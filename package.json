@@ -1,0 +1,51 @@
+{
+  "name": "math-reasoning-workspace",
+  "version": "0.1.0",
+  "description": "Independent framework-agnostic Web Component for step-by-step mathematical reasoning and symbolic validation.",
+  "type": "module",
+  "main": "./dist/math-reasoning-workspace.es.js",
+  "module": "./dist/math-reasoning-workspace.es.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/math-reasoning-workspace.es.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core.es.js"
+    },
+    "./standalone": "./dist/math-reasoning-workspace.iife.js",
+    "./fonts/*": "./dist/fonts/*"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "docs"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "@cortex-js/compute-engine": "^0.30.2",
+    "mathlive": "^0.105.0"
+  },
+  "devDependencies": {
+    "happy-dom": "^17.4.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vitest": "^3.0.5"
+  },
+  "keywords": [
+    "web-component",
+    "mathlive",
+    "compute-engine",
+    "math",
+    "calculus",
+    "education"
+  ],
+  "license": "MIT"
+}

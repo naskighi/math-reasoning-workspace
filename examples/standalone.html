@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MathReasoningWorkspace — Exemplo Standalone</title>
+  <style>
+    :root {
+      --page-bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+    }
+    html[data-theme="dark"] {
+      --page-bg: #0b1120;
+      --card-bg: #162033;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #26334a;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--page-bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .toolbar h1 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    button, select {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    html[data-theme="dark"] .tab-btn.active {
+      color: #0f172a;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .log-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .log-box h2 {
+      margin: 0 0 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    pre {
+      margin: 0;
+      max-height: 180px;
+      overflow: auto;
+      font-size: 0.78rem;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="toolbar">
+      <div>
+        <h1>MathReasoningWorkspace — Standalone (HTML puro)</h1>
+        <small style="color: var(--muted)">Sem Angular/React/Vue • MathLive + Compute Engine embutidos</small>
+      </div>
+      <div class="controls">
+        <select id="modeSelect" aria-label="Modo de validação">
+          <option value="guided">Modo: Guiado</option>
+          <option value="strict">Modo: Estrito</option>
+          <option value="exploratory">Modo: Exploratório</option>
+        </select>
+        <button type="button" id="themeBtn">Alternar Tema</button>
+        <button type="button" id="saveBtn">Salvar Snapshot</button>
+        <button type="button" id="restoreBtn">Restaurar Snapshot</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="ex1">Exercício 1: Função &amp; Derivada</button>
+      <button type="button" class="tab-btn" data-tab="ex2">Exercício 2: Regra da Cadeia</button>
+      <button type="button" class="tab-btn" data-tab="scratch">Rascunho Livre (Scratchpad)</button>
+    </div>
+
+    <div class="panel active" id="panel-ex1">
+      <math-reasoning-workspace id="ws1" fonts-directory="../dist/fonts">
+        <script type="application/json">
+          {
+            "id": "ex-func-deriv-1",
+            "title": "Avaliação e Derivada de Polinômio",
+            "statement": "Considere a função $f(x) = x^2 + 12x + 2$. Determine $f(1)$ e encontre a derivada $f'(x)$.",
+            "definitions": [
+              { "id": "def-f", "name": "f", "expression": "f(x) = x^2 + 12x + 2" }
+            ],
+            "validation": { "mode": "guided" },
+            "expectedResults": [
+              {
+                "id": "goal-f1",
+                "description": "Calcular $f(1) = 15$",
+                "latex": "f(1) = 15",
+                "requireSimplified": true,
+                "hints": [
+                  "Substitua x por 1 em x^2 + 12x + 2.",
+                  "Calcule 1^2 + 12(1) + 2 passo a passo."
+                ]
+              },
+              {
+                "id": "goal-df",
+                "description": "Encontrar a derivada $f'(x) = 2x + 12$",
+                "latex": "f'(x) = 2x + 12",
+                "requireSimplified": true
+              }
+            ]
+          }
+        </script>
+      </math-reasoning-workspace>
+    </div>
+
+    <div class="panel" id="panel-ex2">
+      <math-reasoning-workspace id="ws2" fonts-directory="../dist/fonts">
+        <script type="application/json">
+          {
+            "id": "ex-chain-rule",
+            "title": "Regra da Cadeia",
+            "statement": "Dada a função composta $h(x) = (2x + 1)^2$, determine sua derivada $h'(x)$.",
+            "definitions": [
+              { "id": "def-h", "name": "h", "expression": "h(x) = (2x + 1)^2" }
+            ],
+            "validation": { "mode": "guided" },
+            "expectedResults": [
+              {
+                "id": "goal-dh",
+                "description": "Determinar $h'(x) = 4(2x + 1)$ ou $8x + 4$",
+                "latex": "h'(x) = 4(2x + 1)",
+                "acceptedFormsLatex": ["h'(x) = 8x + 4"],
+                "requireSimplified": true
+              }
+            ]
+          }
+        </script>
+      </math-reasoning-workspace>
+    </div>
+
+    <div class="panel" id="panel-scratch">
+      <math-reasoning-workspace
+        id="wsScratch"
+        variant="scratchpad"
+        fonts-directory="../dist/fonts"
+      ></math-reasoning-workspace>
+    </div>
+
+    <div class="log-box">
+      <h2>Eventos DOM (CustomEvents com composed: true)</h2>
+      <pre id="eventLog">Aguardando eventos...</pre>
+    </div>
+  </div>
+
+  <script src="../dist/math-reasoning-workspace.iife.js"></script>
+  <script>
+    const wsList = [
+      document.getElementById('ws1'),
+      document.getElementById('ws2'),
+      document.getElementById('wsScratch'),
+    ];
+    const logEl = document.getElementById('eventLog');
+    let savedSnapshot = null;
+
+    function appendLog(name, detail) {
+      const line = `[${new Date().toLocaleTimeString()}] ${name}: ${JSON.stringify(detail).slice(0, 180)}`;
+      logEl.textContent = line + '\n' + logEl.textContent;
+    }
+
+    ['math-workspace-ready', 'assertion-added', 'assertion-changed', 'assertion-removed', 'assertion-validated', 'exercise-completed', 'workspace-error'].forEach((evtName) => {
+      document.addEventListener(evtName, (e) => appendLog(evtName, e.detail));
+    });
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      wsList.forEach((ws) => ws.setAttribute('theme', next));
+    });
+
+    document.getElementById('modeSelect').addEventListener('change', (e) => {
+      const mode = e.target.value;
+      document.getElementById('ws1').mode = mode;
+      document.getElementById('ws2').mode = mode;
+    });
+
+    document.getElementById('saveBtn').addEventListener('click', () => {
+      savedSnapshot = document.getElementById('ws1').getResult();
+      appendLog('snapshot-saved', { assertions: savedSnapshot.assertions.length, completed: savedSnapshot.completed });
+    });
+
+    document.getElementById('restoreBtn').addEventListener('click', () => {
+      if (savedSnapshot) {
+        document.getElementById('ws1').restoreResult(savedSnapshot);
+        appendLog('snapshot-restored', { assertions: savedSnapshot.assertions.length });
+      }
+    });
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.tab;
+        const map = { ex1: 'panel-ex1', ex2: 'panel-ex2', scratch: 'panel-scratch' };
+        document.getElementById(map[target]).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

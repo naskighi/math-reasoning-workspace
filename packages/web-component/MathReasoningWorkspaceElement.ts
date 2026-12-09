@@ -1,0 +1,685 @@
+import 'mathlive';
+import { MathfieldElement } from 'mathlive';
+import {
+  MathWorkspaceCore,
+  type MathAssertion,
+  type MathEngineAdapter,
+  type MathExercise,
+  type MathExerciseResult,
+  type WorkspaceMode,
+  type WorkspaceVariant,
+} from '@mrw/core';
+import { WORKSPACE_STYLES } from './styles.js';
+
+export class MathReasoningWorkspaceElement extends HTMLElement {
+  static observedAttributes = [
+    'mode',
+    'variant',
+    'readonly',
+    'locale',
+    'theme',
+    'fonts-directory',
+  ];
+
+  private core: MathWorkspaceCore;
+  private shadow: ShadowRoot;
+  private mathInput: MathfieldElement | null = null;
+  private editingAssertionId: string | null = null;
+  private editorError: string | null = null;
+  private isSubmitting = false;
+  private initializedFromChildJson = false;
+  private liveMessage = '';
+
+  constructor() {
+    super();
+    this.core = new MathWorkspaceCore();
+    this.shadow = this.attachShadow({ mode: 'open' });
+    if (MathfieldElement) {
+      MathfieldElement.soundsDirectory = null;
+    }
+  }
+
+  static setFontsDirectory(dir: string): void {
+    if (MathfieldElement) {
+      MathfieldElement.fontsDirectory = dir;
+    }
+  }
+
+  get exercise(): MathExercise {
+    return this.core.getExercise();
+  }
+
+  set exercise(value: MathExercise) {
+    void this.setExercise(value);
+  }
+
+  get mode(): WorkspaceMode {
+    return this.core.getMode();
+  }
+
+  set mode(value: WorkspaceMode) {
+    this.core.setMode(value);
+    this.setAttribute('mode', value);
+    this.render();
+  }
+
+  get variant(): WorkspaceVariant {
+    return this.core.getVariant();
+  }
+
+  set variant(value: WorkspaceVariant) {
+    this.core.setVariant(value);
+    this.setAttribute('variant', value);
+    this.render();
+  }
+
+  get engineAdapter(): MathEngineAdapter {
+    return this.core.getAdapter();
+  }
+
+  set engineAdapter(adapter: MathEngineAdapter) {
+    this.core.setAdapter(adapter);
+  }
+
+  get readonly(): boolean {
+    return this.hasAttribute('readonly');
+  }
+
+  set readonly(value: boolean) {
+    if (value) this.setAttribute('readonly', '');
+    else this.removeAttribute('readonly');
+    this.render();
+  }
+
+  get locale(): string {
+    return this.getAttribute('locale') || 'pt-BR';
+  }
+
+  set locale(value: string) {
+    this.setAttribute('locale', value);
+    this.core.setLocale(value);
+  }
+
+  get theme(): string | Record<string, string> {
+    return this.getAttribute('theme') || 'light';
+  }
+
+  set theme(value: string | Record<string, string>) {
+    if (typeof value === 'string') {
+      this.setAttribute('theme', value);
+    } else if (value && typeof value === 'object') {
+      for (const [k, v] of Object.entries(value)) {
+        this.style.setProperty(k.startsWith('--') ? k : `--mrw-${k}`, v);
+      }
+    }
+  }
+
+  get fontsDirectory(): string | null {
+    return this.getAttribute('fonts-directory');
+  }
+
+  set fontsDirectory(value: string | null) {
+    if (value) {
+      this.setAttribute('fonts-directory', value);
+      if (MathfieldElement) MathfieldElement.fontsDirectory = value;
+    } else {
+      this.removeAttribute('fonts-directory');
+    }
+  }
+
+  connectedCallback(): void {
+    const fontsAttr = this.getAttribute('fonts-directory');
+    if (fontsAttr && MathfieldElement) {
+      MathfieldElement.fontsDirectory = fontsAttr;
+    }
+
+    const modeAttr = this.getAttribute('mode') as WorkspaceMode | null;
+    if (modeAttr) this.core.setMode(modeAttr);
+
+    const variantAttr = this.getAttribute('variant') as WorkspaceVariant | null;
+    if (variantAttr) this.core.setVariant(variantAttr);
+
+    const localeAttr = this.getAttribute('locale');
+    if (localeAttr) this.core.setLocale(localeAttr);
+
+    // Support declarative <script type="application/json"> inside the element
+    if (!this.initializedFromChildJson) {
+      const jsonScript = this.querySelector('script[type="application/json"]');
+      if (jsonScript?.textContent?.trim()) {
+        this.initializedFromChildJson = true;
+        try {
+          const parsed = JSON.parse(jsonScript.textContent) as MathExercise;
+          void this.setExercise(parsed);
+        } catch (err) {
+          this.emit('workspace-error', {
+            message: 'Falha ao ler configuração JSON do exercício.',
+            error: err instanceof Error ? err.message : String(err),
+          });
+        }
+      }
+    }
+
+    this.render();
+    this.emit('math-workspace-ready', {
+      exerciseId: this.core.getExercise().id,
+      variant: this.core.getVariant(),
+      mode: this.core.getMode(),
+    });
+  }
+
+  attributeChangedCallback(name: string, _oldVal: string | null, newVal: string | null): void {
+    if (name === 'mode' && newVal && (newVal === 'guided' || newVal === 'strict' || newVal === 'exploratory')) {
+      this.core.setMode(newVal);
+      this.render();
+    } else if (name === 'variant' && newVal && (newVal === 'exercise' || newVal === 'scratchpad')) {
+      this.core.setVariant(newVal);
+      this.render();
+    } else if (name === 'locale' && newVal) {
+      this.core.setLocale(newVal);
+    } else if (name === 'fonts-directory' && newVal) {
+      if (MathfieldElement) MathfieldElement.fontsDirectory = newVal;
+    } else if (name === 'readonly') {
+      this.render();
+    }
+  }
+
+  async setExercise(exercise: MathExercise): Promise<void> {
+    this.editingAssertionId = null;
+    this.editorError = null;
+    await this.core.setExercise(exercise);
+    this.render();
+  }
+
+  async addAssertion(latex: string): Promise<MathAssertion> {
+    this.isSubmitting = true;
+    this.editorError = null;
+    this.emit('assertion-validation-started', { latex });
+
+    try {
+      const res = await this.core.addAssertion(latex);
+      if (!res.added) {
+        this.editorError = res.assertion.feedback?.message || 'Sintaxe inválida.';
+        this.announce(this.editorError);
+        this.render();
+        return res.assertion;
+      }
+
+      if (this.mathInput) {
+        this.mathInput.value = '';
+      }
+
+      this.emit('assertion-added', { assertion: res.assertion });
+      this.emit('assertion-validated', { assertion: res.assertion });
+      this.announce(res.assertion.feedback?.message || 'Etapa validada.');
+
+      const result = this.core.getResult();
+      if (result.completed) {
+        this.emit('exercise-completed', { result });
+      }
+
+      this.render();
+      return res.assertion;
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Erro ao validar etapa.';
+      this.editorError = message;
+      this.emit('workspace-error', { message });
+      this.render();
+      throw err;
+    } finally {
+      this.isSubmitting = false;
+    }
+  }
+
+  async updateAssertion(id: string, latex: string): Promise<MathAssertion> {
+    this.isSubmitting = true;
+    this.editorError = null;
+    this.emit('assertion-validation-started', { id, latex });
+
+    try {
+      const res = await this.core.updateAssertion(id, latex);
+      if (!res.added) {
+        this.editorError = res.assertion.feedback?.message || 'Sintaxe inválida.';
+        this.announce(this.editorError);
+        this.render();
+        return res.assertion;
+      }
+
+      this.editingAssertionId = null;
+      if (this.mathInput) {
+        this.mathInput.value = '';
+      }
+
+      this.emit('assertion-changed', { assertion: res.assertion });
+      this.emit('assertion-validated', { assertion: res.assertion });
+
+      const result = this.core.getResult();
+      if (result.completed) {
+        this.emit('exercise-completed', { result });
+      }
+
+      this.render();
+      return res.assertion;
+    } finally {
+      this.isSubmitting = false;
+    }
+  }
+
+  async removeAssertion(id: string): Promise<void> {
+    await this.core.removeAssertion(id);
+    if (this.editingAssertionId === id) {
+      this.editingAssertionId = null;
+    }
+    this.emit('assertion-removed', { id });
+    this.render();
+  }
+
+  getAssertions(): MathAssertion[] {
+    return this.core.getAssertions();
+  }
+
+  getResult(): MathExerciseResult {
+    return this.core.getResult();
+  }
+
+  async restoreResult(snapshot: MathExerciseResult): Promise<void> {
+    await this.core.restoreResult(snapshot);
+    this.render();
+  }
+
+  reset(): void {
+    this.core.reset();
+    this.editingAssertionId = null;
+    this.editorError = null;
+    if (this.mathInput) this.mathInput.value = '';
+    this.render();
+  }
+
+  focusEditor(): void {
+    this.mathInput?.focus();
+  }
+
+  private emit(name: string, detail: unknown): void {
+    this.dispatchEvent(
+      new CustomEvent(name, {
+        bubbles: true,
+        composed: true,
+        detail,
+      })
+    );
+  }
+
+  private announce(message: string): void {
+    this.liveMessage = message;
+  }
+
+  private async handleSubmitFromEditor(): Promise<void> {
+    if (this.readonly || this.isSubmitting || !this.mathInput) return;
+    const latex = this.mathInput.value?.trim() ?? '';
+    if (this.editingAssertionId) {
+      await this.updateAssertion(this.editingAssertionId, latex);
+    } else {
+      await this.addAssertion(latex);
+    }
+    this.focusEditor();
+  }
+
+  private render(): void {
+    const preservedValue = this.mathInput?.value ?? '';
+    const exercise = this.core.getExercise();
+    const assertions = this.core.getAssertions();
+    const result = this.core.getResult();
+    const isScratchpad = this.variant === 'scratchpad';
+    const isReadonly = this.readonly;
+
+    this.shadow.innerHTML = '';
+
+    const styleEl = document.createElement('style');
+    styleEl.textContent = WORKSPACE_STYLES;
+    this.shadow.appendChild(styleEl);
+
+    const shell = document.createElement('div');
+    shell.className = `mrw-shell${isScratchpad ? ' is-scratchpad' : ''}`;
+
+    // Header
+    const header = document.createElement('div');
+    header.className = 'mrw-header';
+
+    const title = document.createElement('h3');
+    title.className = 'mrw-title';
+    title.textContent =
+      exercise.title || (isScratchpad ? 'Rascunho Matemático' : 'Resolução Passo a Passo');
+    header.appendChild(title);
+
+    const badges = document.createElement('div');
+    badges.className = 'mrw-badges';
+    if (!isScratchpad) {
+      const modeBadge = document.createElement('span');
+      modeBadge.className = 'mrw-badge';
+      modeBadge.textContent =
+        this.mode === 'strict' ? 'Modo Estrito' : this.mode === 'exploratory' ? 'Exploratório' : 'Guiado';
+      badges.appendChild(modeBadge);
+    } else {
+      const clearBtn = document.createElement('button');
+      clearBtn.type = 'button';
+      clearBtn.className = 'mrw-icon-btn';
+      clearBtn.textContent = 'Limpar';
+      clearBtn.disabled = assertions.length === 0;
+      clearBtn.addEventListener('click', () => this.reset());
+      badges.appendChild(clearBtn);
+    }
+    header.appendChild(badges);
+    shell.appendChild(header);
+
+    // Statement
+    if (!isScratchpad && exercise.statement) {
+      const stmt = document.createElement('div');
+      stmt.className = 'mrw-statement';
+      this.appendRichMathText(stmt, exercise.statement);
+      shell.appendChild(stmt);
+    }
+
+    // Definitions
+    if (!isScratchpad && exercise.definitions && exercise.definitions.length > 0) {
+      const defsBox = document.createElement('div');
+      defsBox.className = 'mrw-definitions';
+      const lbl = document.createElement('p');
+      lbl.className = 'mrw-section-label';
+      lbl.textContent = 'Definições do Exercício';
+      defsBox.appendChild(lbl);
+
+      const list = document.createElement('div');
+      list.className = 'mrw-def-list';
+      for (const def of exercise.definitions) {
+        const chip = document.createElement('div');
+        chip.className = 'mrw-def-chip';
+        chip.appendChild(this.createStaticMath(def.expression, 'mrw-static-math'));
+        list.appendChild(chip);
+      }
+      defsBox.appendChild(list);
+      shell.appendChild(defsBox);
+    }
+
+    // Goals checklist
+    if (!isScratchpad && exercise.expectedResults && exercise.expectedResults.length > 0) {
+      const goalsBox = document.createElement('div');
+      goalsBox.className = 'mrw-goals';
+      const lbl = document.createElement('p');
+      lbl.className = 'mrw-section-label';
+      lbl.textContent = `Metas (${result.matchedGoalIds.length}/${exercise.expectedResults.length})`;
+      goalsBox.appendChild(lbl);
+
+      const ul = document.createElement('ul');
+      ul.className = 'mrw-goal-list';
+      for (const goal of exercise.expectedResults) {
+        const done = result.matchedGoalIds.includes(goal.id);
+        const li = document.createElement('li');
+        li.className = `mrw-goal-item${done ? ' is-done' : ''}`;
+
+        const icon = document.createElement('span');
+        icon.className = 'mrw-goal-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = done ? '✓' : '○';
+        li.appendChild(icon);
+
+        const textSpan = document.createElement('span');
+        this.appendRichMathText(textSpan, goal.description || `$${goal.latex}$`);
+        li.appendChild(textSpan);
+        ul.appendChild(li);
+      }
+      goalsBox.appendChild(ul);
+      shell.appendChild(goalsBox);
+    }
+
+    // Assertions history
+    const history = document.createElement('div');
+    history.className = 'mrw-history';
+    if (assertions.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'mrw-empty';
+      empty.textContent = isScratchpad
+        ? 'Digite expressões, funções (ex.: f(x) = x^2 + 3x) ou derivadas para testar livremente.'
+        : 'Nenhuma etapa adicionada ainda. Escreva sua primeira afirmação abaixo.';
+      history.appendChild(empty);
+    } else {
+      for (const item of assertions) {
+        history.appendChild(this.renderAssertionRow(item, isReadonly));
+      }
+    }
+    shell.appendChild(history);
+
+    // Completion banner
+    if (result.completed) {
+      const banner = document.createElement('div');
+      banner.className = 'mrw-completion-banner';
+      banner.textContent = '✓ Exercício concluído! Todas as metas foram atingidas.';
+      shell.appendChild(banner);
+    }
+
+    // Editor
+    if (!isReadonly) {
+      const editorBox = document.createElement('div');
+      editorBox.className = 'mrw-editor-box';
+
+      const row = document.createElement('div');
+      row.className = 'mrw-editor-row';
+
+      const mf = (typeof MathfieldElement === 'function'
+        ? new MathfieldElement()
+        : document.createElement('math-field')) as MathfieldElement;
+      mf.className = 'mrw-math-input';
+      mf.setAttribute('aria-label', 'Editor de expressão matemática');
+      mf.value = preservedValue;
+      mf.addEventListener('keydown', (e: KeyboardEvent) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          void this.handleSubmitFromEditor();
+        }
+      });
+      this.mathInput = mf;
+      row.appendChild(mf);
+
+      const kbBtn = document.createElement('button');
+      kbBtn.type = 'button';
+      kbBtn.className = 'mrw-btn';
+      kbBtn.textContent = '⌨';
+      kbBtn.title = 'Abrir ou fechar teclado matemático';
+      kbBtn.setAttribute('aria-label', 'Teclado matemático');
+      kbBtn.addEventListener('click', () => {
+        mf.focus();
+        mf.executeCommand('toggleVirtualKeyboard');
+      });
+      row.appendChild(kbBtn);
+
+      const submitBtn = document.createElement('button');
+      submitBtn.type = 'button';
+      submitBtn.className = 'mrw-btn mrw-btn-primary';
+      submitBtn.textContent = this.editingAssertionId ? 'Atualizar etapa' : 'Validar etapa';
+      submitBtn.addEventListener('click', () => {
+        void this.handleSubmitFromEditor();
+      });
+      row.appendChild(submitBtn);
+
+      if (this.editingAssertionId) {
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'mrw-btn';
+        cancelBtn.textContent = 'Cancelar';
+        cancelBtn.addEventListener('click', () => {
+          this.editingAssertionId = null;
+          if (this.mathInput) this.mathInput.value = '';
+          this.editorError = null;
+          this.render();
+        });
+        row.appendChild(cancelBtn);
+      }
+
+      editorBox.appendChild(row);
+
+      if (this.editorError) {
+        const errDiv = document.createElement('div');
+        errDiv.className = 'mrw-editor-error';
+        errDiv.setAttribute('role', 'alert');
+        errDiv.textContent = this.editorError;
+        editorBox.appendChild(errDiv);
+      }
+
+      shell.appendChild(editorBox);
+    }
+
+    // Accessible live region
+    const live = document.createElement('div');
+    live.className = 'mrw-sr-only';
+    live.setAttribute('aria-live', 'polite');
+    live.textContent = this.liveMessage;
+    shell.appendChild(live);
+
+    this.shadow.appendChild(shell);
+  }
+
+  private renderAssertionRow(item: MathAssertion, isReadonly: boolean): HTMLElement {
+    const row = document.createElement('div');
+    row.className = `mrw-step-row status-${item.status}${item.isStale ? ' is-stale' : ''}`;
+
+    const top = document.createElement('div');
+    top.className = 'mrw-step-top';
+
+    const left = document.createElement('div');
+    left.className = 'mrw-step-left';
+
+    const num = document.createElement('span');
+    num.className = 'mrw-step-num';
+    num.textContent = `#${item.sequence}`;
+    left.appendChild(num);
+
+    left.appendChild(this.createStaticMath(item.latex, 'mrw-static-math'));
+    top.appendChild(left);
+
+    const actions = document.createElement('div');
+    actions.className = 'mrw-step-actions';
+
+    const pill = document.createElement('span');
+    const pillInfo = getStatusLabel(item);
+    pill.className = `mrw-status-pill ${pillInfo.cls}`;
+    pill.textContent = pillInfo.label;
+    actions.appendChild(pill);
+
+    if (!isReadonly) {
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'mrw-icon-btn';
+      editBtn.textContent = 'Editar';
+      editBtn.addEventListener('click', () => {
+        this.editingAssertionId = item.id;
+        this.editorError = null;
+        this.render();
+        if (this.mathInput) {
+          this.mathInput.value = item.latex;
+          this.mathInput.focus();
+        }
+      });
+      actions.appendChild(editBtn);
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'mrw-icon-btn';
+      delBtn.textContent = 'Remover';
+      delBtn.addEventListener('click', () => {
+        void this.removeAssertion(item.id);
+      });
+      actions.appendChild(delBtn);
+    }
+
+    top.appendChild(actions);
+    row.appendChild(top);
+
+    if (item.feedback?.message) {
+      const fb = document.createElement('div');
+      fb.className = `mrw-feedback${
+        item.status === 'incorrect' ? ' is-error' : item.status === 'correct' ? ' is-success' : ''
+      }`;
+      fb.textContent = item.feedback.detail
+        ? `${item.feedback.message} (${item.feedback.detail})`
+        : item.feedback.message;
+      row.appendChild(fb);
+    }
+
+    // Progressive hints
+    const hints = item.feedback?.hints ?? [];
+    if (hints.length > 0 && item.status === 'incorrect') {
+      const shownCount = item.hintLevel ?? 0;
+      if (shownCount > 0) {
+        const hintsWrap = document.createElement('div');
+        hintsWrap.className = 'mrw-hints';
+        for (let i = 0; i < Math.min(shownCount, hints.length); i++) {
+          const hBox = document.createElement('div');
+          hBox.className = 'mrw-hint-box';
+          hBox.textContent = `Dica ${i + 1}: ${hints[i]}`;
+          hintsWrap.appendChild(hBox);
+        }
+        row.appendChild(hintsWrap);
+      }
+
+      if (shownCount < hints.length) {
+        const hintBtn = document.createElement('button');
+        hintBtn.type = 'button';
+        hintBtn.className = 'mrw-icon-btn';
+        hintBtn.style.alignSelf = 'flex-start';
+        hintBtn.textContent = shownCount === 0 ? 'Pedir dica' : 'Próxima dica';
+        hintBtn.addEventListener('click', () => {
+          this.core.revealNextHint(item.id);
+          this.render();
+        });
+        row.appendChild(hintBtn);
+      }
+    }
+
+    return row;
+  }
+
+  private createStaticMath(latex: string, cls: string): HTMLElement {
+    const mf = (typeof MathfieldElement === 'function'
+      ? new MathfieldElement()
+      : document.createElement('math-field')) as MathfieldElement;
+    mf.className = cls;
+    mf.setAttribute('read-only', '');
+    mf.value = latex;
+    return mf;
+  }
+
+  private appendRichMathText(container: HTMLElement, text: string): void {
+    const parts = text.split(/\$([^$]+)\$/g);
+    for (let i = 0; i < parts.length; i++) {
+      if (i % 2 === 0) {
+        if (parts[i]) container.appendChild(document.createTextNode(parts[i]));
+      } else {
+        container.appendChild(this.createStaticMath(parts[i], 'mrw-inline-math'));
+      }
+    }
+  }
+}
+
+function getStatusLabel(item: MathAssertion): { label: string; cls: string } {
+  if (item.status === 'correct') {
+    return item.stepKind === 'goal_match'
+      ? { label: '✓ Meta concluída', cls: 'is-goal' }
+      : { label: '✓ Passo válido', cls: 'is-intermediate' };
+  }
+  if (item.status === 'incorrect') {
+    return item.stepKind === 'contradiction'
+      ? { label: '✕ Contradição', cls: 'is-error' }
+      : { label: '✕ Incorreta', cls: 'is-error' };
+  }
+  if (item.status === 'incomplete') {
+    return { label: '! Incompleta', cls: 'is-warn' };
+  }
+  if (item.status === 'unverified') {
+    return { label: '• Registrada', cls: 'is-intermediate' };
+  }
+  return { label: '… Validando', cls: 'is-warn' };
+}
+
+export function registerMathReasoningWorkspace(tagName = 'math-reasoning-workspace'): void {
+  if (typeof customElements !== 'undefined' && !customElements.get(tagName)) {
+    customElements.define(tagName, MathReasoningWorkspaceElement);
+  }
+}
