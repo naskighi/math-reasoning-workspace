@@ -23,6 +23,7 @@ export declare class MathWorkspaceCore {
     private registerExerciseDefinitions;
     private resolveDecimalSeparator;
     private abortPending;
+    private parseAssertionInput;
     addAssertion(rawLatex: string): Promise<AddAssertionResult>;
     updateAssertion(id: string, newRawLatex: string): Promise<AddAssertionResult>;
     removeAssertion(id: string): Promise<void>;

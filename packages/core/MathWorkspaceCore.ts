@@ -1,7 +1,9 @@
 import { CortexEngineAdapter } from './adapters/CortexEngineAdapter.js';
 import {
   normalizeLatex,
+  parseDerivativeTarget,
   parseFunctionCall,
+  preValidateLatex,
   splitTopLevelEquality,
 } from './adapters/latexNormalizer.js';
 import { extractSymbols } from './adapters/mathJsonEval.js';
@@ -155,9 +157,31 @@ export class MathWorkspaceCore {
     }
   }
 
-  async addAssertion(rawLatex: string): Promise<AddAssertionResult> {
+  private async parseAssertionInput(rawLatex: string) {
     const decimalSeparator = this.resolveDecimalSeparator();
+    const pre = preValidateLatex(rawLatex, { decimalSeparator });
+    if (!pre.valid) {
+      return { valid: false as const, error: pre.error };
+    }
+
+    const eq = splitTopLevelEquality(pre.normalized);
+    if (eq && parseDerivativeTarget(eq.lhs)) {
+      // For derivative targets like dL/dw = ... or \frac{dL}{dw} = ...,
+      // validate syntax via RHS parse so Compute Engine doesn't choke on Leibniz LHS.
+      const rhsParsed = await this.adapter.parse(eq.rhs, { decimalSeparator });
+      return rhsParsed.valid
+        ? { valid: true as const, canonicalJson: rhsParsed.canonicalJson }
+        : { valid: false as const, error: rhsParsed.error };
+    }
+
     const parsed = await this.adapter.parse(rawLatex, { decimalSeparator });
+    return parsed.valid
+      ? { valid: true as const, canonicalJson: parsed.canonicalJson }
+      : { valid: false as const, error: parsed.error };
+  }
+
+  async addAssertion(rawLatex: string): Promise<AddAssertionResult> {
+    const parsed = await this.parseAssertionInput(rawLatex);
 
     if (!parsed.valid) {
       const invalidAssertion: MathAssertion = {
@@ -209,8 +233,7 @@ export class MathWorkspaceCore {
       return this.addAssertion(newRawLatex);
     }
 
-    const decimalSeparator = this.resolveDecimalSeparator();
-    const parsed = await this.adapter.parse(newRawLatex, { decimalSeparator });
+    const parsed = await this.parseAssertionInput(newRawLatex);
     if (!parsed.valid) {
       const invalidAssertion: MathAssertion = {
         ...this.assertions[idx],

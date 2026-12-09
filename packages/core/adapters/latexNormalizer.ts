@@ -100,9 +100,11 @@ export function normalizeLatex(
   s = s.replace(/\^\\prime/g, "'");
   s = s.replace(/\\prime/g, "'");
 
-  // Normalize multiplication operators
+  // Normalize multiplication operators and slash variants
   s = s.replace(/\\cdot/g, '\\cdot ');
   s = s.replace(/\\times/g, '\\cdot ');
+  s = s.replace(/\\mathbin\{\/\}/g, '/');
+  s = s.replace(/\\slash\b/g, '/');
 
   // Normalize common exponential notation \mathrm{e}^{...} -> e^{...}
   s = s.replace(/\\mathrm\{e\}/g, 'e');
@@ -347,6 +349,34 @@ export function parseDerivativeTarget(lhs: string): ParsedDerivativeTarget | nul
       kind: 'leibniz',
       fnName: leibnizFnMatch[1],
       varName: leibnizFnMatch[2],
+    };
+  }
+
+  // Leibniz slash notation: dL/dw, df/dx, \partial L / \partial w
+  const leibnizSlashFnMatch = s.match(
+    /^(?:d|\\partial)\s*([a-zA-Z]+)\s*\/\s*(?:d|\\partial)\s*([a-zA-Z])$/
+  );
+  if (leibnizSlashFnMatch) {
+    return {
+      kind: 'leibniz',
+      fnName: leibnizSlashFnMatch[1],
+      varName: leibnizSlashFnMatch[2],
+    };
+  }
+
+  // Leibniz slash operator: d/dx(expr) or d/dx f(x)
+  const leibnizSlashOpMatch = s.match(
+    /^(?:d|\\partial)\s*\/\s*(?:d|\\partial)\s*([a-zA-Z])\s*(?:\((.+)\)|([a-zA-Z]+\([^)]+\)))$/
+  );
+  if (leibnizSlashOpMatch) {
+    const varName = leibnizSlashOpMatch[1];
+    const inner = (leibnizSlashOpMatch[2] || leibnizSlashOpMatch[3] || '').trim();
+    const fnCall = inner.match(/^([a-zA-Z]+)\(([^)]+)\)$/);
+    return {
+      kind: 'leibniz',
+      varName,
+      fnName: fnCall ? fnCall[1] : undefined,
+      innerExprLatex: fnCall ? undefined : inner,
     };
   }
 

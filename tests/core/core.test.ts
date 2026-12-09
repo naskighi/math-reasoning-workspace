@@ -154,6 +154,18 @@ describe('MathWorkspaceCore — Cenários A-J da Especificação', () => {
     expect(res.assertion.status).toBe('correct');
   });
 
+  it('suporta notação de Leibniz com barra (dL/dw) e função multivariável L(w)', async () => {
+    const core = new MathWorkspaceCore({ variant: 'scratchpad' });
+    const def = await core.addAssertion('L(w) = \\frac{1}{2}(w \\cdot x - y)^2');
+    expect(def.assertion.status).toBe('correct');
+
+    const slashRes = await core.addAssertion('dL/dw = x^2w - xy');
+    expect(slashRes.assertion.status).toBe('correct');
+
+    const fracRes = await core.addAssertion('\\frac{dL}{dw} = x^2w - xy');
+    expect(fracRes.assertion.status).toBe('correct');
+  });
+
   it('modo scratchpad permite declarar funções livres e simplificar expressões', async () => {
     const core = new MathWorkspaceCore({ variant: 'scratchpad' });
     const def = await core.addAssertion('g(x) = x^3');
