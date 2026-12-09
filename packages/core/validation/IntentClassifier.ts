@@ -1,6 +1,7 @@
 import type { AssertionIntent } from '../types/index.js';
 import type { ScopeManager } from '../scope/ScopeManager.js';
 import {
+  parseAssignableVariableLhs,
   parseDerivativeTarget,
   parseFunctionCall,
   splitTopLevelEquality,
@@ -113,12 +114,10 @@ export function classifyAssertionIntent(
     };
   }
 
-  // 3. Simple or normalized variable assignment: a = 1, u = 2x + 1, \mathrm{mrwhaty} = w x
-  const trimmedLhs = lhs.trim();
-  const simpleVar = trimmedLhs.match(/^(?:([a-zA-Z])|\\mathrm\{(mrw[a-zA-Z0-9]+)\}|(mrw[a-zA-Z0-9]+))$/);
-  if (simpleVar) {
-    const varName = simpleVar[1] || simpleVar[2] || simpleVar[3];
-    if (!scope.isLockedVariable(varName)) {
+  // 3. Variable assignment (1st time -> auxiliary_definition; subsequent -> equality to validate!)
+  const varName = parseAssignableVariableLhs(lhs);
+  if (varName) {
+    if (!scope.getVariable(varName)) {
       return {
         intent: 'auxiliary_definition',
         lhs,
@@ -127,6 +126,12 @@ export function classifyAssertionIntent(
         varName,
       };
     }
+    return {
+      intent: 'equality',
+      lhs,
+      rhs,
+      targetKey: varName,
+    };
   }
 
   // 4. General algebraic / integral / limit / matrix equality

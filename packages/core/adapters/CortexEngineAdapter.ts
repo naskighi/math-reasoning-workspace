@@ -12,6 +12,7 @@ import {
   extractSymbols,
 } from './mathJsonEval.js';
 import {
+  denormalizeLatexString,
   expandActivationFunctions,
   extractMrwSymbols,
 } from './symbolRegistry.js';
@@ -50,10 +51,15 @@ export class CortexEngineAdapter implements MathEngineAdapter {
 
   async parse(
     latex: string,
-    options?: { form?: 'raw' | 'canonical'; decimalSeparator?: '.' | ',' }
+    options?: {
+      form?: 'raw' | 'canonical';
+      decimalSeparator?: '.' | ',';
+      multiArgFunctions?: Set<string>;
+    }
   ): Promise<ParseResult> {
     const pre = preValidateLatex(latex, {
       decimalSeparator: options?.decimalSeparator,
+      multiArgFunctions: options?.multiArgFunctions,
     });
     if (!pre.valid) {
       return {
@@ -324,7 +330,8 @@ export class CortexEngineAdapter implements MathEngineAdapter {
    */
   toLatex(json: MathJsonExpression): string {
     try {
-      return this.ce.box(json as Parameters<ComputeEngine['box']>[0]).latex;
+      const raw = this.ce.box(json as Parameters<ComputeEngine['box']>[0]).latex;
+      return denormalizeLatexString(raw);
     } catch {
       return '';
     }

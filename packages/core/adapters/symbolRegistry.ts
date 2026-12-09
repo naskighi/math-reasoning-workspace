@@ -78,12 +78,49 @@ function expandFunctionCallMacro(
   return out;
 }
 
+const UNICODE_GREEK_MAP: Record<string, string> = {
+  α: '\\alpha',
+  β: '\\beta',
+  γ: '\\gamma',
+  δ: '\\delta',
+  ε: '\\epsilon',
+  ζ: '\\zeta',
+  η: '\\eta',
+  θ: '\\theta',
+  ι: '\\iota',
+  κ: '\\kappa',
+  λ: '\\lambda',
+  μ: '\\mu',
+  ν: '\\nu',
+  ξ: '\\xi',
+  ρ: '\\rho',
+  σ: '\\sigma',
+  τ: '\\tau',
+  υ: '\\upsilon',
+  φ: '\\phi',
+  χ: '\\chi',
+  ψ: '\\psi',
+  ω: '\\omega',
+  Δ: '\\Delta',
+  Θ: '\\Theta',
+  Λ: '\\Lambda',
+  Σ: '\\Sigma',
+  Ω: '\\Omega',
+  π: '\\pi',
+};
+
+const UNICODE_GREEK_RE = new RegExp(`[${Object.keys(UNICODE_GREEK_MAP).join('')}]`, 'g');
+
+export function normalizeUnicodeGreek(latex: string): string {
+  return latex.replace(UNICODE_GREEK_RE, (ch) => `${UNICODE_GREEK_MAP[ch]} `);
+}
+
 /**
  * Normalizes Unicode accented math letters (`ŷ`, `x̄`, `ỹ`) and decorated/layered symbols
  * into `\mathrm{mrw...}` identifiers safe for Compute Engine.
  */
 export function normalizeDecoratedSymbols(latex: string): string {
-  let s = latex;
+  let s = normalizeUnicodeGreek(latex);
 
   // Unicode precomposed / combining math characters
   s = s.replace(/ŷ/g, '\\hat{y}');
@@ -150,4 +187,18 @@ export function denormalizeSymbolToLatex(sym: string): string {
   const sub = sym.match(/^mrwsub([a-zA-Z])S([a-zA-Z0-9]+)$/);
   if (sub) return `${sub[1]}_{${sub[2].replace(/C/g, ',')}}`;
   return sym;
+}
+
+/**
+ * Replaces any internal `\mathrm{mrw...}` or `mrw...` tokens in a LaTeX string
+ * back into user-facing LaTeX (e.g. `\hat{y}`, `\bar{x}`, `z^{(1)}`).
+ */
+export function denormalizeLatexString(latex: string): string {
+  return latex
+    .replace(/\\mathrm\{(mrw(?:what|bar|tilde|vec|star|layer|sub)[a-zA-Z0-9]+)\}/g, (_m, sym: string) =>
+      denormalizeSymbolToLatex(sym)
+    )
+    .replace(/\b(mrw(?:what|bar|tilde|vec|star|layer|sub)[a-zA-Z0-9]+)\b/g, (sym: string) =>
+      denormalizeSymbolToLatex(sym)
+    );
 }

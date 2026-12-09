@@ -621,9 +621,10 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
       fb.className = `mrw-feedback${
         item.status === 'incorrect' ? ' is-error' : item.status === 'correct' ? ' is-success' : ''
       }`;
-      fb.textContent = item.feedback.detail
+      const fbText = item.feedback.detail
         ? `${item.feedback.message} (${item.feedback.detail})`
         : item.feedback.message;
+      this.appendRichMathText(fb, fbText);
       row.appendChild(fb);
     }
 
@@ -637,7 +638,7 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
         for (let i = 0; i < Math.min(shownCount, hints.length); i++) {
           const hBox = document.createElement('div');
           hBox.className = 'mrw-hint-box';
-          hBox.textContent = `Dica ${i + 1}: ${hints[i]}`;
+          this.appendRichMathText(hBox, `Dica ${i + 1}: ${hints[i]}`);
           hintsWrap.appendChild(hBox);
         }
         row.appendChild(hintsWrap);

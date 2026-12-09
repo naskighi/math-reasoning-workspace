@@ -192,3 +192,45 @@ describe('Funções de Ativação e Proteção de Modo Texto', () => {
     expect(bad.assertion.status).toBe('invalid_syntax');
   });
 });
+
+describe('Variáveis Gregas/Subscritas, Vírgula pt-BR e Feedback Limpo (v0.2.1)', () => {
+  it('declara η = 0,10 e w_0 = 1 sem erro e valida passos seguintes de Descida do Gradiente', async () => {
+    const core = new MathWorkspaceCore({ variant: 'scratchpad' });
+
+    const rEta = await core.addAssertion('η = 0,10');
+    expect(rEta.assertion.status).toBe('correct');
+    expect(rEta.assertion.intent).toBe('auxiliary_definition');
+
+    const rW0 = await core.addAssertion('w_0 = 1');
+    expect(rW0.assertion.status).toBe('correct');
+    expect(rW0.assertion.intent).toBe('auxiliary_definition');
+
+    const rW1Def = await core.addAssertion('w_1 = w_0 - η \\cdot 4');
+    expect(rW1Def.assertion.status).toBe('correct');
+    expect(rW1Def.assertion.intent).toBe('auxiliary_definition');
+
+    // Próxima linha sobre w_1 valida contra a definição anterior (1 - 0.1*4 = 0.6)
+    const rW1Eval = await core.addAssertion('w_1 = 0,6');
+    expect(rW1Eval.assertion.status).toBe('correct');
+
+    const rW1Wrong = await core.addAssertion('w_1 = 0,7');
+    expect(rW1Wrong.assertion.status).toBe('incorrect');
+  });
+
+  it('não vaza mrwhaty no feedback de ŷ = w * x e suporta pt-BR em 1D vs multivariável', async () => {
+    const core = new MathWorkspaceCore({ variant: 'scratchpad' });
+
+    const yHat = await core.addAssertion('ŷ = w \\cdot x');
+    expect(yHat.assertion.status).toBe('correct');
+    expect(yHat.assertion.feedback?.message).toContain('$ŷ$');
+    expect(yHat.assertion.feedback?.message).not.toContain('mrwhaty');
+
+    await core.addAssertion('d(s) = s(1 - s)');
+    const dPt = await core.addAssertion('d(0,5) = 0,25');
+    expect(dPt.assertion.status).toBe('correct');
+
+    await core.addAssertion('f(x, y) = x^2 y + 3y^2');
+    const fMulti = await core.addAssertion('f(1,2) = 14');
+    expect(fMulti.assertion.status).toBe('correct');
+  });
+});

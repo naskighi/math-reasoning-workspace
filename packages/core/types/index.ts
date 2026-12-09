@@ -27,7 +27,11 @@ export interface MathEngineAdapter {
 
   parse(
     latex: string,
-    options?: { form?: 'raw' | 'canonical'; decimalSeparator?: '.' | ',' }
+    options?: {
+      form?: 'raw' | 'canonical';
+      decimalSeparator?: '.' | ',';
+      multiArgFunctions?: Set<string>;
+    }
   ): Promise<ParseResult>;
 
   differentiate(

@@ -14,6 +14,7 @@ export declare class CortexEngineAdapter implements MathEngineAdapter {
     parse(latex: string, options?: {
         form?: 'raw' | 'canonical';
         decimalSeparator?: '.' | ',';
+        multiArgFunctions?: Set<string>;
     }): Promise<ParseResult>;
     differentiate(exprLatex: string, varName: string, signal?: AbortSignal): Promise<MathJsonExpression | null>;
     checkEquivalence(lhs: MathJsonExpression, rhs: MathJsonExpression, varName?: string, signal?: AbortSignal): Promise<EquivalenceResult>;

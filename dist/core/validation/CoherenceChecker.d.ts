@@ -8,4 +8,4 @@ export interface CoherenceCheckResult {
  * Checks whether a new assertion contradicts a previously validated assertion
  * on the same mathematical target (e.g., `f(1) = 15` followed by `f(1) = 16`).
  */
-export declare function checkCoherence(targetKey: string | undefined, newRhsCanonical: MathJsonExpression, previousAssertions: MathAssertion[], adapter: MathEngineAdapter, signal?: AbortSignal): Promise<CoherenceCheckResult>;
+export declare function checkCoherence(targetKey: string | undefined, newRhsCanonical: MathJsonExpression, previousAssertions: MathAssertion[], adapter: MathEngineAdapter, signal?: AbortSignal, expandJson?: (json: MathJsonExpression) => MathJsonExpression): Promise<CoherenceCheckResult>;

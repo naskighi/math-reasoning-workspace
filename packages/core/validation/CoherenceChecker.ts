@@ -16,7 +16,8 @@ export async function checkCoherence(
   newRhsCanonical: MathJsonExpression,
   previousAssertions: MathAssertion[],
   adapter: MathEngineAdapter,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  expandJson?: (json: MathJsonExpression) => MathJsonExpression
 ): Promise<CoherenceCheckResult> {
   if (!targetKey) {
     return { coherent: true };
@@ -34,8 +35,10 @@ export async function checkCoherence(
     const prevParsed = await adapter.parse(prevEq.rhs);
     if (!prevParsed.valid || prevParsed.canonicalJson === undefined) continue;
 
+    const prevExpanded = expandJson ? expandJson(prevParsed.canonicalJson) : prevParsed.canonicalJson;
+
     const eqRes = await adapter.checkEquivalence(
-      prevParsed.canonicalJson,
+      prevExpanded,
       newRhsCanonical,
       undefined,
       signal

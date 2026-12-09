@@ -1,12 +1,14 @@
 import { CortexEngineAdapter } from './adapters/CortexEngineAdapter.js';
 import {
   normalizeLatex,
+  parseAssignableVariableLhs,
   parseDerivativeTarget,
   parseFunctionCall,
   preValidateLatex,
   splitTopLevelComma,
   splitTopLevelEquality,
 } from './adapters/latexNormalizer.js';
+import { denormalizeLatexString } from './adapters/symbolRegistry.js';
 import { extractSymbols } from './adapters/mathJsonEval.js';
 import {
   parseIntegralExpression,
@@ -165,15 +167,21 @@ export class MathWorkspaceCore {
   }
 
   private extractVarNameFromLhs(lhs: string): string | null {
-    const trimmed = lhs.trim();
-    const m = trimmed.match(/^(?:([a-zA-Z])|\\mathrm\{(mrw[a-zA-Z0-9]+)\}|(mrw[a-zA-Z0-9]+))$/);
-    return m ? m[1] || m[2] || m[3] : null;
+    return parseAssignableVariableLhs(lhs);
+  }
+
+  private getMultiArgFunctions(): Set<string> {
+    const set = new Set<string>();
+    for (const fn of this.scope.listFunctions()) {
+      if (fn.paramNames.length > 1) set.add(fn.name);
+    }
+    return set;
   }
 
   private resolveDecimalSeparator(): '.' | ',' {
     const cfg = this.exercise.validation?.decimalSeparator;
     if (cfg === ',' || cfg === '.') return cfg;
-    return '.';
+    return this.locale.toLowerCase().startsWith('pt') ? ',' : '.';
   }
 
   private abortPending(): void {
@@ -210,7 +218,8 @@ export class MathWorkspaceCore {
 
   private async parseAssertionInput(rawLatex: string) {
     const decimalSeparator = this.resolveDecimalSeparator();
-    const pre = preValidateLatex(rawLatex, { decimalSeparator });
+    const multiArgFunctions = this.getMultiArgFunctions();
+    const pre = preValidateLatex(rawLatex, { decimalSeparator, multiArgFunctions });
     if (!pre.valid) {
       return { valid: false as const, error: pre.error };
     }
@@ -230,7 +239,7 @@ export class MathWorkspaceCore {
         if (/\\infty/.test(eq.rhs.trim())) {
           return { valid: true as const, canonicalJson: undefined };
         }
-        const rhsParsed = await this.adapter.parse(eq.rhs, { decimalSeparator });
+        const rhsParsed = await this.adapter.parse(eq.rhs, { decimalSeparator, multiArgFunctions });
         return rhsParsed.valid
           ? { valid: true as const, canonicalJson: rhsParsed.canonicalJson }
           : { valid: false as const, error: rhsParsed.error };
@@ -239,7 +248,7 @@ export class MathWorkspaceCore {
       return { valid: true as const, canonicalJson: undefined };
     }
 
-    const parsed = await this.adapter.parse(rawLatex, { decimalSeparator });
+    const parsed = await this.adapter.parse(rawLatex, { decimalSeparator, multiArgFunctions });
     return parsed.valid
       ? { valid: true as const, canonicalJson: parsed.canonicalJson }
       : { valid: false as const, error: parsed.error };
@@ -473,7 +482,8 @@ export class MathWorkspaceCore {
     signal: AbortSignal
   ): Promise<void> {
     const decimalSeparator = this.resolveDecimalSeparator();
-    const normalized = normalizeLatex(assertion.latex, { decimalSeparator });
+    const multiArgFunctions = this.getMultiArgFunctions();
+    const normalized = normalizeLatex(assertion.latex, { decimalSeparator, multiArgFunctions });
     const classified = classifyAssertionIntent(normalized, this.scope);
     assertion.intent = classified.intent;
 
@@ -503,7 +513,7 @@ export class MathWorkspaceCore {
             const simp = this.adapter.simplifyJson(expanded);
             const simpLatex = this.adapter.toLatex(simp);
             if (simpLatex && simpLatex !== normalized) {
-              detail = `Forma simplificada: ${simpLatex}`;
+              detail = `Forma simplificada: $${simpLatex}$`;
             }
           }
         }
@@ -615,13 +625,14 @@ export class MathWorkspaceCore {
         );
       }
 
+      const rawLhs = splitTopLevelEquality(assertion.latex)?.lhs?.trim() || denormalizeLatexString(lhs);
       assertion.status = 'correct';
       assertion.stepKind = 'intermediate';
       assertion.feedback = {
         message:
           this.variant === 'scratchpad'
-            ? `Definição "${lhs}" registrada no rascunho.`
-            : `Definição auxiliar "${lhs}" registrada.`,
+            ? `Definição $${rawLhs}$ registrada no rascunho.`
+            : `Definição auxiliar $${rawLhs}$ registrada.`,
         severity: 'success',
       };
       assertion.validation = {
@@ -1072,7 +1083,8 @@ export class MathWorkspaceCore {
         rhsExpanded,
         previousAssertions,
         this.adapter,
-        signal
+        signal,
+        (j) => this.expandWithScope(j)
       );
       if (!coherence.coherent) {
         assertion.status = 'incorrect';

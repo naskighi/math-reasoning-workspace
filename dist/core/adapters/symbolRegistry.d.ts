@@ -13,6 +13,7 @@ export declare function normalizeKnownOperators(latex: string): string;
  * for symbolic/numeric evaluation.
  */
 export declare function expandActivationFunctions(latex: string): string;
+export declare function normalizeUnicodeGreek(latex: string): string;
 /**
  * Normalizes Unicode accented math letters (`ŷ`, `x̄`, `ỹ`) and decorated/layered symbols
  * into `\mathrm{mrw...}` identifiers safe for Compute Engine.
@@ -27,3 +28,8 @@ export declare function extractMrwSymbols(normalizedLatex: string): string[];
  * Converts an internal `mrw...` symbol name back to readable LaTeX for feedback.
  */
 export declare function denormalizeSymbolToLatex(sym: string): string;
+/**
+ * Replaces any internal `\mathrm{mrw...}` or `mrw...` tokens in a LaTeX string
+ * back into user-facing LaTeX (e.g. `\hat{y}`, `\bar{x}`, `z^{(1)}`).
+ */
+export declare function denormalizeLatexString(latex: string): string;

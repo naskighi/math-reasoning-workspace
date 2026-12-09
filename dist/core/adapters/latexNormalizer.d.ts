@@ -28,12 +28,14 @@ export declare function convertNonMathTextToFormula(rawLatex: string): string;
  */
 export declare function normalizeLatex(rawLatex: string, options?: {
     decimalSeparator?: '.' | ',';
+    multiArgFunctions?: Set<string>;
 }): string;
 /**
  * Checks syntactic sanity before calling the symbolic engine.
  */
 export declare function preValidateLatex(rawLatex: string, options?: {
     decimalSeparator?: '.' | ',';
+    multiArgFunctions?: Set<string>;
 }): PreValidationResult;
 export declare function countTopLevelEquals(latex: string): number;
 export declare function splitTopLevelEquality(latex: string): {
@@ -60,3 +62,9 @@ export declare function parseFunctionCall(lhs: string): {
     argLatex: string;
     argsLatex: string[];
 } | null;
+/**
+ * Recognizes an assignable variable LHS (single Latin letter, subscripted `w_0`,
+ * Greek letter `\eta` / `\theta_0`, or normalized `mrw...`) and returns the
+ * canonical symbol key used by Compute Engine (e.g. `"w_0"`, `"eta"`, `"mrwhaty"`).
+ */
+export declare function parseAssignableVariableLhs(normalizedLhs: string): string | null;

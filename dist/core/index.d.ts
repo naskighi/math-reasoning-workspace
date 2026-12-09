@@ -1,8 +1,8 @@
 export * from './types/index.js';
 export { CortexEngineAdapter } from './adapters/CortexEngineAdapter.js';
-export { normalizeLatex, preValidateLatex, detectNonMathTextSegments, convertNonMathTextToFormula, splitTopLevelEquality, parseDerivativeTarget, parseFunctionCall, } from './adapters/latexNormalizer.js';
+export { normalizeLatex, preValidateLatex, detectNonMathTextSegments, convertNonMathTextToFormula, splitTopLevelEquality, parseDerivativeTarget, parseFunctionCall, parseAssignableVariableLhs, } from './adapters/latexNormalizer.js';
 export { evaluateMathJson, extractSymbols, numericalDerivativeAt, countAstNodes, } from './adapters/mathJsonEval.js';
-export { normalizeKnownOperators, expandActivationFunctions, normalizeDecoratedSymbols, denormalizeSymbolToLatex, } from './adapters/symbolRegistry.js';
+export { normalizeKnownOperators, expandActivationFunctions, normalizeDecoratedSymbols, denormalizeSymbolToLatex, denormalizeLatexString, } from './adapters/symbolRegistry.js';
 export { parseIntegralExpression, parseLimitExpression, validateIntegralEquality, validateLimitEquality, } from './calculus/calculusEngine.js';
 export { containsMatrixSyntax, parseMatrixLiteral, evaluateLinearExpression, checkMatrixEquivalence, isMatrixSimplified, } from './linear-algebra/matrixEngine.js';
 export { ScopeManager } from './scope/ScopeManager.js';

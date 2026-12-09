@@ -90,7 +90,7 @@ export function convertNonMathTextToFormula(rawLatex: string): string {
  */
 export function normalizeLatex(
   rawLatex: string,
-  options?: { decimalSeparator?: '.' | ',' }
+  options?: { decimalSeparator?: '.' | ','; multiArgFunctions?: Set<string> }
 ): string {
   let s = (rawLatex ?? '').trim();
   if (!s) return '';
@@ -125,26 +125,25 @@ export function normalizeLatex(
   // Conservative pt-BR decimal comma conversion: only when explicitly requested
   if (options?.decimalSeparator === ',') {
     // Convert digits like 1,5 or 0,25 (no whitespace after comma)
-    // Avoid converting f(1, 2) or f(1,2) inside function call argument lists
-    s = convertSafeDecimalCommas(s);
+    // Avoid converting f(1, 2) or f(1,2) when f is a registered multivariable function
+    s = convertSafeDecimalCommas(s, options.multiArgFunctions);
   }
 
   return s.replace(/\s+/g, ' ').trim();
 }
 
-function convertSafeDecimalCommas(input: string): string {
-  // Replace \d+,\d+ only when NOT immediately inside a 2+ argument function call like f(1,2)
-  // First, check if comma is inside parens preceded by an identifier (e.g. f(1,2))
+function convertSafeDecimalCommas(input: string, multiArgFunctions?: Set<string>): string {
   let out = '';
   let i = 0;
-  const parenStack: boolean[] = []; // true if looks like function call f(...)
+  const parenStack: boolean[] = []; // true if inside a multi-arg function call
 
   while (i < input.length) {
     const ch = input[i];
     if (ch === '(') {
       const prev = input.slice(0, i).trimEnd();
-      const isFnCall = /[a-zA-Z'\}]$/.test(prev);
-      parenStack.push(isFnCall);
+      const fnMatch = prev.match(/([a-zA-Z]+)$/);
+      const isMultiArgFn = Boolean(fnMatch && multiArgFunctions?.has(fnMatch[1]));
+      parenStack.push(isMultiArgFn);
       out += ch;
       i += 1;
       continue;
@@ -159,8 +158,8 @@ function convertSafeDecimalCommas(input: string): string {
     if (ch === ',') {
       const prevChar = i > 0 ? input[i - 1] : '';
       const nextChar = i + 1 < input.length ? input[i + 1] : '';
-      const insideFnCall = parenStack.some(Boolean);
-      if (!insideFnCall && /\d/.test(prevChar) && /\d/.test(nextChar)) {
+      const insideMultiArgFn = parenStack.some(Boolean);
+      if (!insideMultiArgFn && /\d/.test(prevChar) && /\d/.test(nextChar)) {
         out += '.';
         i += 1;
         continue;
@@ -179,7 +178,7 @@ function convertSafeDecimalCommas(input: string): string {
  */
 export function preValidateLatex(
   rawLatex: string,
-  options?: { decimalSeparator?: '.' | ',' }
+  options?: { decimalSeparator?: '.' | ','; multiArgFunctions?: Set<string> }
 ): PreValidationResult {
   const trimmed = (rawLatex ?? '').trim();
   if (!trimmed) {
@@ -526,4 +525,41 @@ export function parseFunctionCall(
   if (builtins.has(m[1].toLowerCase())) return null;
   const argsLatex = splitTopLevelComma(m[2]);
   return { fnName: m[1], argLatex: m[2].trim(), argsLatex };
+}
+
+const GREEK_VAR_CMD_RE =
+  /^\\(alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|vartheta|iota|kappa|lambda|mu|nu|xi|rho|sigma|tau|upsilon|phi|varphi|chi|psi|omega|Gamma|Delta|Theta|Lambda|Xi|Sigma|Phi|Psi|Omega)(?:\s*_\s*(?:\{([a-zA-Z0-9])\}|([a-zA-Z0-9])))?$/;
+
+/**
+ * Recognizes an assignable variable LHS (single Latin letter, subscripted `w_0`,
+ * Greek letter `\eta` / `\theta_0`, or normalized `mrw...`) and returns the
+ * canonical symbol key used by Compute Engine (e.g. `"w_0"`, `"eta"`, `"mrwhaty"`).
+ */
+export function parseAssignableVariableLhs(normalizedLhs: string): string | null {
+  const s = normalizedLhs.trim();
+
+  // Normalized decorated / layered / compound-subscript symbol
+  const mrwMatch = s.match(/^(?:\\mathrm\{(mrw[a-zA-Z0-9]+)\}|(mrw[a-zA-Z0-9]+))$/);
+  if (mrwMatch) {
+    return mrwMatch[1] || mrwMatch[2];
+  }
+
+  // Single Latin letter (excluding Euler's constant `e` unless subscripted) with optional 1-char subscript
+  const latinMatch = s.match(/^([a-zA-Z])(?:\s*_\s*(?:\{([a-zA-Z0-9])\}|([a-zA-Z0-9])))?$/);
+  if (latinMatch) {
+    const base = latinMatch[1];
+    const sub = latinMatch[2] || latinMatch[3];
+    if (!sub && base === 'e') return null;
+    return sub ? `${base}_${sub}` : base;
+  }
+
+  // Greek command with optional 1-char subscript
+  const greekMatch = s.match(GREEK_VAR_CMD_RE);
+  if (greekMatch) {
+    const base = greekMatch[1];
+    const sub = greekMatch[2] || greekMatch[3];
+    return sub ? `${base}_${sub}` : base;
+  }
+
+  return null;
 }

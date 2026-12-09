@@ -22,6 +22,7 @@ export declare class MathWorkspaceCore {
     setExercise(exercise: MathExercise): Promise<void>;
     private registerExerciseDefinitions;
     private extractVarNameFromLhs;
+    private getMultiArgFunctions;
     private resolveDecimalSeparator;
     private abortPending;
     private expandWithScope;

@@ -8,6 +8,7 @@ export {
   splitTopLevelEquality,
   parseDerivativeTarget,
   parseFunctionCall,
+  parseAssignableVariableLhs,
 } from './adapters/latexNormalizer.js';
 export {
   evaluateMathJson,
@@ -20,6 +21,7 @@ export {
   expandActivationFunctions,
   normalizeDecoratedSymbols,
   denormalizeSymbolToLatex,
+  denormalizeLatexString,
 } from './adapters/symbolRegistry.js';
 export {
   parseIntegralExpression,
