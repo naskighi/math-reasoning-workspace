@@ -326,4 +326,42 @@ describe('Variáveis Gregas/Subscritas, Vírgula pt-BR e Feedback Limpo (v0.2.1)
     const md = exportResultToMarkdown(core.getExercise(), core.getResult());
     expect(md).toContain('### Encontrar derivada de f(x)');
   });
+
+  it('suporta blocos e subblocos aninhados (ScopeNode), shadowing, conflito no mesmo escopo e moveAssertion', async () => {
+    const core = new MathWorkspaceCore({ variant: 'scratchpad' });
+
+    await core.addNote('# Bloco Raiz');
+    expect((await core.addAssertion('y = 3w')).assertion.status).toBe('correct');
+    expect((await core.addAssertion('e = y - 10')).assertion.status).toBe('correct');
+    expect((await core.addAssertion('L = \\frac{1}{2} e^2')).assertion.status).toBe('correct');
+    expect((await core.addAssertion('\\frac{dy}{dw} = 3')).assertion.status).toBe('correct');
+
+    await core.addNote('## Subbloco 1');
+    const w2 = await core.addAssertion('w = 2');
+    expect(w2.assertion.status).toBe('correct');
+    // Conflito no mesmo escopo: w=2 e w=5 no mesmo bloco
+    expect((await core.addAssertion('w = 5')).assertion.status).toBe('incorrect');
+    expect((await core.addAssertion('y = 6')).assertion.status).toBe('correct');
+    expect((await core.addAssertion('y = 7')).assertion.status).toBe('incorrect');
+    expect((await core.addAssertion('\\frac{dy}{dw} = 3')).assertion.status).toBe('correct');
+
+    await core.addNote('### Subbloco 1.1');
+    expect((await core.addAssertion('e = -4')).assertion.status).toBe('correct');
+    expect((await core.addAssertion('L = 8')).assertion.status).toBe('correct');
+    // Shadowing em subbloco filho: w=5 é válido no Subbloco 1.1 sem afetar o pai
+    expect((await core.addAssertion('w = 5')).assertion.status).toBe('correct');
+
+    await core.addNote('## Subbloco 2');
+    expect((await core.addAssertion('w = 1')).assertion.status).toBe('correct');
+    expect((await core.addAssertion('y = 3')).assertion.status).toBe('correct');
+    expect((await core.addAssertion('e = -7')).assertion.status).toBe('correct');
+
+    // Reordenação com reavaliação
+    const assertions = core.getAssertions();
+    const lastId = assertions[assertions.length - 1].id;
+    expect(await core.moveAssertion(lastId, 'up')).toBe(true);
+    const afterMove = core.getAssertions();
+    expect(afterMove[afterMove.length - 2].id).toBe(lastId);
+    expect(afterMove[afterMove.length - 2].status).toBe('correct');
+  });
 });

@@ -303,6 +303,20 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     this.render();
   }
 
+  async moveAssertion(id: string, direction: 'up' | 'down'): Promise<void> {
+    const moved = await this.core.moveAssertion(id, direction);
+    if (!moved) return;
+    this.emit('assertion-changed', { id, direction });
+    this.render();
+  }
+
+  async setAssertionDepth(id: string, depth: number): Promise<void> {
+    const changed = await this.core.setAssertionDepth(id, depth);
+    if (!changed) return;
+    this.emit('assertion-changed', { id, depth });
+    this.render();
+  }
+
   getAssertions(): MathAssertion[] {
     return this.core.getAssertions();
   }
@@ -346,9 +360,10 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
 
     const stepsHtml = assertions
       .map((item) => {
-        if (item.kind === 'note') {
-          return `<h3 class="mrw-print-section">${escapeHtml(item.latex)}</h3>`;
-        }
+      const indentStyle = (item.depth ?? 0) > 0 ? `margin-left:${(item.depth ?? 0) * 18}px;` : '';
+      if (item.kind === 'note') {
+        return `<h3 class="mrw-print-section" style="${indentStyle}">${escapeHtml(item.latex)}</h3>`;
+      }
         const badge = getStatusLabel(item).label;
         let formulaHtml = '';
         try {
@@ -357,7 +372,7 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
           formulaHtml = `<code>${escapeHtml(item.latex)}</code>`;
         }
         return `
-          <div class="mrw-print-step">
+          <div class="mrw-print-step" style="${indentStyle}">
             <span class="mrw-print-num">#${item.sequence}</span>
             <div class="mrw-print-math">${formulaHtml}</div>
             <span class="mrw-print-badge">${escapeHtml(badge)}</span>
@@ -626,8 +641,8 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
         : 'Nenhuma etapa adicionada ainda. Escreva sua primeira afirmação abaixo.';
       history.appendChild(empty);
     } else {
-      for (const item of assertions) {
-        history.appendChild(this.renderAssertionRow(item, isReadonly));
+      for (let i = 0; i < assertions.length; i++) {
+        history.appendChild(this.renderAssertionRow(assertions[i], isReadonly, i, assertions.length));
       }
     }
     shell.appendChild(history);
@@ -885,12 +900,21 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     this.shadow.appendChild(shell);
   }
 
-  private renderAssertionRow(item: MathAssertion, isReadonly: boolean): HTMLElement {
+  private renderAssertionRow(
+    item: MathAssertion,
+    isReadonly: boolean,
+    index = 0,
+    total = 1
+  ): HTMLElement {
     const isNote = item.kind === 'note';
+    const depth = item.depth ?? 0;
     const row = document.createElement('div');
     row.className = isNote
-      ? 'mrw-step-row is-note'
-      : `mrw-step-row status-${item.status}${item.isStale ? ' is-stale' : ''}`;
+      ? `mrw-step-row is-note${depth > 0 ? ' is-nested' : ''}`
+      : `mrw-step-row status-${item.status}${item.isStale ? ' is-stale' : ''}${depth > 0 ? ' is-nested' : ''}`;
+    if (depth > 0) {
+      row.style.setProperty('--mrw-depth', String(depth));
+    }
 
     const top = document.createElement('div');
     top.className = 'mrw-step-top';
@@ -934,6 +958,60 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     }
 
     if (!isReadonly) {
+      const upBtn = document.createElement('button');
+      upBtn.type = 'button';
+      upBtn.className = 'mrw-action-icon-btn';
+      upBtn.disabled = index === 0;
+      upBtn.title = 'Mover para cima';
+      upBtn.setAttribute('aria-label', 'Mover para cima');
+      upBtn.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>';
+      upBtn.addEventListener('click', () => {
+        void this.moveAssertion(item.id, 'up');
+      });
+      actions.appendChild(upBtn);
+
+      const downBtn = document.createElement('button');
+      downBtn.type = 'button';
+      downBtn.className = 'mrw-action-icon-btn';
+      downBtn.disabled = index >= total - 1;
+      downBtn.title = 'Mover para baixo';
+      downBtn.setAttribute('aria-label', 'Mover para baixo');
+      downBtn.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+      downBtn.addEventListener('click', () => {
+        void this.moveAssertion(item.id, 'down');
+      });
+      actions.appendChild(downBtn);
+
+      if (depth > 0) {
+        const outdentBtn = document.createElement('button');
+        outdentBtn.type = 'button';
+        outdentBtn.className = 'mrw-action-icon-btn';
+        outdentBtn.title = 'Diminuir nível (subir escopo)';
+        outdentBtn.setAttribute('aria-label', 'Diminuir nível');
+        outdentBtn.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
+        outdentBtn.addEventListener('click', () => {
+          void this.setAssertionDepth(item.id, depth - 1);
+        });
+        actions.appendChild(outdentBtn);
+      }
+
+      if (depth < 3) {
+        const indentBtn = document.createElement('button');
+        indentBtn.type = 'button';
+        indentBtn.className = 'mrw-action-icon-btn';
+        indentBtn.title = 'Aumentar nível (subbloco aninhado)';
+        indentBtn.setAttribute('aria-label', 'Aumentar nível');
+        indentBtn.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+        indentBtn.addEventListener('click', () => {
+          void this.setAssertionDepth(item.id, depth + 1);
+        });
+        actions.appendChild(indentBtn);
+      }
+
       const editBtn = document.createElement('button');
       editBtn.type = 'button';
       editBtn.className = 'mrw-action-icon-btn';

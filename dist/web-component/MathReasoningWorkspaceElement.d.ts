@@ -38,6 +38,8 @@ export declare class MathReasoningWorkspaceElement extends HTMLElement {
     addNote(rawText: string): Promise<MathAssertion>;
     updateAssertion(id: string, latex: string): Promise<MathAssertion>;
     removeAssertion(id: string): Promise<void>;
+    moveAssertion(id: string, direction: 'up' | 'down'): Promise<void>;
+    setAssertionDepth(id: string, depth: number): Promise<void>;
     getAssertions(): MathAssertion[];
     getResult(): MathExerciseResult;
     restoreResult(snapshot: MathExerciseResult): Promise<void>;

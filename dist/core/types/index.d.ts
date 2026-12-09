@@ -72,6 +72,7 @@ export interface MathAssertion {
     id: string;
     sequence: number;
     kind?: 'math' | 'note';
+    depth?: number;
     latex: string;
     canonical?: MathJsonExpression;
     intent?: AssertionIntent;

@@ -662,6 +662,16 @@ math-field.mrw-static-math {
   border-color: var(--mrw-accent);
 }
 
+.mrw-step-row.is-nested {
+  margin-left: calc(var(--mrw-depth, 0) * 16px);
+}
+
+.mrw-action-icon-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+  pointer-events: none;
+}
+
 .mrw-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;

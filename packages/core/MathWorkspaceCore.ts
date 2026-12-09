@@ -49,6 +49,34 @@ function nextId(prefix: string): string {
   return `${prefix}_${Date.now().toString(36)}_${idCounter}`;
 }
 
+function parseHeadingDepth(text: string): number | undefined {
+  const m = text.trim().match(/^(#{1,4})\s+/);
+  if (!m) return undefined;
+  return Math.max(0, m[1].length - 1);
+}
+
+function hasMathJsonSymbol(node: MathJsonExpression, target: string): boolean {
+  if (typeof node === 'string') return node === target;
+  if (Array.isArray(node)) {
+    for (let i = 1; i < node.length; i++) {
+      if (hasMathJsonSymbol(node[i], target)) return true;
+    }
+  }
+  return false;
+}
+
+function replaceMathJsonSymbol(
+  node: MathJsonExpression,
+  target: string,
+  replacement: MathJsonExpression
+): MathJsonExpression {
+  if (typeof node === 'string') return node === target ? replacement : node;
+  if (Array.isArray(node)) {
+    return [node[0], ...node.slice(1).map((child) => replaceMathJsonSymbol(child, target, replacement))] as MathJsonExpression;
+  }
+  return node;
+}
+
 export class MathWorkspaceCore {
   private adapter: MathEngineAdapter;
   private scope = new ScopeManager();
@@ -212,6 +240,10 @@ export class MathWorkspaceCore {
           hasMatch = true;
         }
       }
+      if (subs.e !== undefined && !excludeVars?.has('e') && hasMathJsonSymbol(current, 'ExponentialE')) {
+        current = replaceMathJsonSymbol(current, 'ExponentialE', subs.e);
+        continue;
+      }
       if (!hasMatch) break;
       const next = this.adapter.substituteMany(current, activeSubs);
       if (next === null || JSON.stringify(next) === JSON.stringify(current)) break;
@@ -362,6 +394,8 @@ export class MathWorkspaceCore {
     const assertion: MathAssertion = {
       id: nextId('assert'),
       sequence: this.assertions.length + 1,
+      kind: 'math',
+      depth: this.scope.getActiveDepth(),
       latex: rawLatex.trim(),
       canonical: parsed.canonicalJson,
       status: 'validating',
@@ -383,7 +417,7 @@ export class MathWorkspaceCore {
     return { assertion: { ...assertion }, added: true };
   }
 
-  async addNote(rawText: string): Promise<AddAssertionResult> {
+  async addNote(rawText: string, explicitDepth?: number): Promise<AddAssertionResult> {
     const clean = (rawText ?? '').trim();
     if (!clean) {
       return {
@@ -391,6 +425,7 @@ export class MathWorkspaceCore {
           id: nextId('note'),
           sequence: this.assertions.length + 1,
           kind: 'note',
+          depth: this.scope.getActiveDepth(),
           latex: '',
           status: 'invalid_syntax',
           feedback: { message: 'Digite um título ou comentário.', severity: 'error' },
@@ -404,10 +439,16 @@ export class MathWorkspaceCore {
       this.startedAt = new Date().toISOString();
     }
 
+    const headingDepth = parseHeadingDepth(clean);
+    const depth = explicitDepth !== undefined ? Math.max(0, Math.min(4, explicitDepth)) : (headingDepth ?? this.scope.getActiveDepth());
+    this.scope.enterScopeAtDepth(depth);
+    this.activeEquation = null;
+
     const noteAssertion: MathAssertion = {
       id: nextId('note'),
       sequence: this.assertions.length + 1,
       kind: 'note',
+      depth,
       latex: clean,
       status: 'unverified',
       stepKind: null,
@@ -415,6 +456,33 @@ export class MathWorkspaceCore {
     };
     this.assertions.push(noteAssertion);
     return { assertion: { ...noteAssertion }, added: true };
+  }
+
+  async moveAssertion(id: string, direction: 'up' | 'down'): Promise<boolean> {
+    const idx = this.assertions.findIndex((a) => a.id === id);
+    if (idx === -1) return false;
+    const targetIdx = direction === 'up' ? idx - 1 : idx + 1;
+    if (targetIdx < 0 || targetIdx >= this.assertions.length) return false;
+
+    const [item] = this.assertions.splice(idx, 1);
+    this.assertions.splice(targetIdx, 0, item);
+    for (let i = 0; i < this.assertions.length; i++) {
+      this.assertions[i].sequence = i + 1;
+      this.assertions[i].isStale = true;
+    }
+    await this.revalidateAll();
+    return true;
+  }
+
+  async setAssertionDepth(id: string, depth: number): Promise<boolean> {
+    const item = this.assertions.find((a) => a.id === id);
+    if (!item) return false;
+    const clamped = Math.max(0, Math.min(4, depth));
+    if (item.depth === clamped) return false;
+    item.depth = clamped;
+    item.updatedAt = new Date().toISOString();
+    await this.revalidateAll();
+    return true;
   }
 
   async updateAssertion(id: string, newRawLatex: string): Promise<AddAssertionResult> {
@@ -435,12 +503,15 @@ export class MathWorkspaceCore {
           added: false,
         };
       }
+      const headingDepth = parseHeadingDepth(clean);
       this.assertions[idx] = {
         ...this.assertions[idx],
         latex: clean,
+        depth: headingDepth ?? this.assertions[idx].depth,
         status: 'unverified',
         updatedAt: new Date().toISOString(),
       };
+      await this.revalidateAll();
       return { assertion: { ...this.assertions[idx] }, added: true };
     }
 
@@ -503,8 +574,17 @@ export class MathWorkspaceCore {
       current.sequence = i + 1;
       current.isStale = false;
       if (current.kind === 'note') {
+        const d = current.depth ?? parseHeadingDepth(current.latex) ?? 0;
+        current.depth = d;
+        this.scope.enterScopeAtDepth(d);
+        this.activeEquation = null;
         current.status = 'unverified';
         continue;
+      }
+      if (current.depth !== undefined && current.depth < this.scope.getActiveDepth()) {
+        this.scope.enterScopeAtDepth(current.depth);
+      } else if (current.depth === undefined) {
+        current.depth = this.scope.getActiveDepth();
       }
       await this.validateSingleAssertion(
         current,
@@ -734,6 +814,7 @@ export class MathWorkspaceCore {
     previousAssertions: MathAssertion[],
     signal: AbortSignal
   ): Promise<void> {
+    this.scope.recordAssertion(assertion.id);
     const commaParts = splitTopLevelCommaAssignments(assertion.latex);
     if (commaParts) {
       await this.validateCommaAssignments(assertion, commaParts, previousAssertions, signal);
@@ -910,11 +991,15 @@ export class MathWorkspaceCore {
           rhsCanon !== undefined ? this.expandWithScope(rhsCanon) : undefined
         );
       } else if (classified.varName) {
+        const expandedRhs = rhsCanon !== undefined ? this.expandWithScope(rhsCanon) : undefined;
+        const varKind: 'binding' | 'equation' =
+          rhsCanon !== undefined && extractSymbols(rhsCanon).size === 0 ? 'binding' : 'equation';
         this.scope.registerAuxiliaryVariable(
           classified.varName,
           rhs,
-          rhsCanon !== undefined ? this.expandWithScope(rhsCanon) : undefined,
-          assertion.sequence
+          expandedRhs,
+          assertion.sequence,
+          varKind
         );
       }
 
@@ -1374,6 +1459,50 @@ export class MathWorkspaceCore {
         if (eqRes.equivalent === true && !(this.mode === 'strict' && eqRes.method === 'numerical_check')) {
           isValidMath = true;
         } else {
+          // Check child-scope shadowing vs same-scope conflict for a simple variable LHS
+          const lhsVarName = parseAssignableVariableLhs(lhs);
+          const inheritedVar = lhsVarName ? this.scope.getVariable(lhsVarName) : undefined;
+          const localVar = lhsVarName ? this.scope.getLocalVariable(lhsVarName) : undefined;
+          if (lhsVarName && inheritedVar && !inheritedVar.locked) {
+            if (!localVar && inheritedVar.kind === 'binding') {
+              const varKind: 'binding' | 'equation' =
+                rhsCanon !== undefined && extractSymbols(rhsCanon).size === 0 ? 'binding' : 'equation';
+              this.scope.registerAuxiliaryVariable(
+                lhsVarName,
+                rhs,
+                rhsExpanded,
+                assertion.sequence,
+                varKind
+              );
+              assertion.status = 'correct';
+              assertion.stepKind = 'intermediate';
+              assertion.feedback = {
+                message: `Cenário $${denormalizeLatexString(lhsVarName)}$ definido neste subbloco.`,
+                severity: 'success',
+              };
+              assertion.validation = {
+                engineId: this.adapter.id,
+                method: 'scope_shadowing',
+                validatedAt: new Date().toISOString(),
+              };
+              return;
+            }
+            if (localVar && localVar.kind === 'binding') {
+              assertion.status = 'incorrect';
+              assertion.stepKind = null;
+              assertion.feedback = {
+                message: `Redefinição conflitante de $${denormalizeLatexString(lhsVarName)}$ no mesmo escopo (já definido como $${localVar.rhsLatex}$). Use um subbloco filho para outro cenário.`,
+                severity: 'error',
+              };
+              assertion.validation = {
+                engineId: this.adapter.id,
+                method: 'scope_conflict',
+                validatedAt: new Date().toISOString(),
+              };
+              return;
+            }
+          }
+
           // Conditional equation solving (e.g. `0 = 10w - 20` -> `20 = 10w` -> `w = 2`)
           const freeSyms = new Set([
             ...Array.from(extractSymbols(lhsExpanded)),
@@ -1437,12 +1566,13 @@ export class MathWorkspaceCore {
 
     if (!isValidMath) return;
 
-    // Coherence check against previous valid assertions on the same target
+    // Coherence check against previous valid assertions on the same target in active scope chain
     if (rhsExpanded !== undefined) {
+      const scopedPrevious = previousAssertions.filter((a) => this.scope.isAssertionInActiveChain(a.id));
       const coherence = await checkCoherence(
         classified.targetKey,
         rhsExpanded,
-        previousAssertions,
+        scopedPrevious,
         this.adapter,
         signal,
         (j) => this.expandWithScope(j)

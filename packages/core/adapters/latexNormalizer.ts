@@ -586,12 +586,11 @@ export function parseAssignableVariableLhs(normalizedLhs: string): string | null
     return mrwMatch[1] || mrwMatch[2];
   }
 
-  // Single Latin letter (excluding Euler's constant `e` unless subscripted) with optional 1-char subscript
+  // Single Latin letter with optional 1-char subscript
   const latinMatch = s.match(/^([a-zA-Z])(?:\s*_\s*(?:\{([a-zA-Z0-9])\}|([a-zA-Z0-9])))?$/);
   if (latinMatch) {
     const base = latinMatch[1];
     const sub = latinMatch[2] || latinMatch[3];
-    if (!sub && base === 'e') return null;
     return sub ? `${base}_${sub}` : base;
   }
 
