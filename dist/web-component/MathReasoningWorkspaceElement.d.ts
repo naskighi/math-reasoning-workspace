@@ -40,6 +40,8 @@ export declare class MathReasoningWorkspaceElement extends HTMLElement {
     restoreResult(snapshot: MathExerciseResult): Promise<void>;
     reset(): void;
     focusEditor(): void;
+    exportMarkdown(): string;
+    private copyMarkdownToClipboard;
     private emit;
     private announce;
     private handleSubmitFromEditor;

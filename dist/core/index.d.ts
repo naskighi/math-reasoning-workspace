@@ -9,4 +9,4 @@ export { ScopeManager } from './scope/ScopeManager.js';
 export { classifyAssertionIntent } from './validation/IntentClassifier.js';
 export { checkCoherence } from './validation/CoherenceChecker.js';
 export { buildErrorFeedback } from './validation/FeedbackEngine.js';
-export { MathWorkspaceCore } from './MathWorkspaceCore.js';
+export { MathWorkspaceCore, exportResultToMarkdown } from './MathWorkspaceCore.js';

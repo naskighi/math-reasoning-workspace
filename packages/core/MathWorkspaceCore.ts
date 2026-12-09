@@ -1280,3 +1280,50 @@ export class MathWorkspaceCore {
 function compactStr(s: string): string {
   return s.replace(/\s+/g, '');
 }
+
+/**
+ * Formats an exercise and its step-by-step assertions into clean Markdown (with $ / $$ math blocks).
+ */
+export function exportResultToMarkdown(
+  exercise: MathExercise,
+  result: MathExerciseResult
+): string {
+  const lines: string[] = [];
+  const title = exercise.title || (result.exerciseId === 'scratchpad' ? 'Rascunho Matemático' : 'Resolução Passo a Passo');
+  lines.push(`## ${title}`);
+
+  if (exercise.statement) {
+    lines.push('', exercise.statement);
+  }
+
+  if (exercise.definitions && exercise.definitions.length > 0) {
+    lines.push('', '**Definições:**');
+    for (const def of exercise.definitions) {
+      lines.push(`- $${def.expression}$`);
+    }
+  }
+
+  if (result.assertions.length > 0) {
+    lines.push('', '**Passo a passo:**');
+    for (const item of result.assertions) {
+      const badge =
+        item.status === 'correct'
+          ? item.stepKind === 'goal_match'
+            ? '✓ Meta concluída'
+            : '✓ Passo válido'
+          : item.status === 'incorrect'
+            ? item.stepKind === 'contradiction'
+              ? '✕ Contradição'
+              : '✕ Incorreta'
+            : item.status === 'incomplete'
+              ? '! Incompleta'
+              : '• Registrada';
+      lines.push(`${item.sequence}. $$${item.latex}$$ *(${badge})*`);
+      if (item.feedback?.message) {
+        lines.push(`   > ${item.feedback.detail ? `${item.feedback.message} (${item.feedback.detail})` : item.feedback.message}`);
+      }
+    }
+  }
+
+  return lines.join('\n');
+}

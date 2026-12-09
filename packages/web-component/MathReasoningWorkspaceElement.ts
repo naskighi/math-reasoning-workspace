@@ -4,6 +4,7 @@ import {
   MathWorkspaceCore,
   convertNonMathTextToFormula,
   detectNonMathTextSegments,
+  exportResultToMarkdown,
   type MathAssertion,
   type MathEngineAdapter,
   type MathExercise,
@@ -301,6 +302,42 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     this.mathInput?.focus();
   }
 
+  exportMarkdown(): string {
+    return exportResultToMarkdown(this.core.getExercise(), this.core.getResult());
+  }
+
+  private async copyMarkdownToClipboard(btn: HTMLButtonElement): Promise<void> {
+    const md = this.exportMarkdown();
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(md);
+      } else {
+        throw new Error('Clipboard API unavailable');
+      }
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = md;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } finally {
+        ta.remove();
+      }
+    }
+    this.emit('markdown-copied', { markdown: md });
+    this.announce('Passo a passo copiado em Markdown.');
+    const prevHtml = btn.innerHTML;
+    btn.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+    setTimeout(() => {
+      btn.innerHTML = prevHtml;
+    }, 1500);
+  }
+
   private emit(name: string, detail: unknown): void {
     this.dispatchEvent(
       new CustomEvent(name, {
@@ -355,6 +392,19 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
 
     const badges = document.createElement('div');
     badges.className = 'mrw-badges';
+    if (assertions.length > 0) {
+      const copyMdBtn = document.createElement('button');
+      copyMdBtn.type = 'button';
+      copyMdBtn.className = 'mrw-action-icon-btn';
+      copyMdBtn.title = 'Copiar passo a passo em Markdown';
+      copyMdBtn.setAttribute('aria-label', 'Copiar passo a passo em Markdown');
+      copyMdBtn.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+      copyMdBtn.addEventListener('click', () => {
+        void this.copyMarkdownToClipboard(copyMdBtn);
+      });
+      badges.appendChild(copyMdBtn);
+    }
     if (!isScratchpad) {
       const modeBadge = document.createElement('span');
       modeBadge.className = 'mrw-badge';

@@ -43,3 +43,7 @@ export declare class MathWorkspaceCore {
     private tryMatchExpectedGoal;
     private findMatchingGoalHint;
 }
+/**
+ * Formats an exercise and its step-by-step assertions into clean Markdown (with $ / $$ math blocks).
+ */
+export declare function exportResultToMarkdown(exercise: MathExercise, result: MathExerciseResult): string;

@@ -51,6 +51,11 @@ describe('<math-reasoning-workspace> Web Component integration', () => {
     expect(a2.status).toBe('correct');
     expect(el.getResult().completed).toBe(false);
 
+    const md = el.exportMarkdown();
+    expect(md).toContain('## Rascunho Matemático');
+    expect(md).toContain('1. $$f(x) = 3x^2$$');
+    expect(md).toContain("2. $$f'(x) = 6x$$");
+
     el.remove();
   });
 });
