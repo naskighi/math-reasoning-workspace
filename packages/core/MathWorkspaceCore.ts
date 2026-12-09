@@ -195,7 +195,7 @@ export class MathWorkspaceCore {
     }
   }
 
-  private expandWithScope(json: MathJsonExpression): MathJsonExpression {
+  private expandWithScope(json: MathJsonExpression, excludeVars?: Set<string>): MathJsonExpression {
     if (!(this.adapter instanceof CortexEngineAdapter)) return json;
     const subs = this.scope.getVariableSubstitutions();
     const keys = Object.keys(subs);
@@ -207,7 +207,7 @@ export class MathWorkspaceCore {
       const activeSubs: Record<string, MathJsonExpression> = {};
       let hasMatch = false;
       for (const k of keys) {
-        if (symbols.has(k)) {
+        if (symbols.has(k) && !excludeVars?.has(k)) {
           activeSubs[k] = subs[k];
           hasMatch = true;
         }
@@ -1081,20 +1081,34 @@ export class MathWorkspaceCore {
 
         if (classified.fnName) {
           const fnDef = this.scope.getFunction(classified.fnName);
-          if (!fnDef) {
-            assertion.status = 'incorrect';
-            assertion.stepKind = null;
-            assertion.feedback = buildErrorFeedback('unknown_function', {
-              fnName: classified.fnName,
-            });
-            assertion.validation = { engineId: this.adapter.id, validatedAt: new Date().toISOString() };
-            return;
-          }
-          baseExprLatex = fnDef.rhsLatex;
-          fnParamNames = fnDef.paramNames;
-          // If point evaluation like L'(1) where vars defaulted to ['x'], use fnDef.paramNames[0]
-          if (classified.evalAtLatex && fnDef.paramNames.length === 1 && !vars.some((v) => v !== 'x')) {
-            for (let i = 0; i < vars.length; i++) vars[i] = fnDef.paramNames[0];
+          if (fnDef) {
+            baseExprLatex = fnDef.rhsLatex;
+            fnParamNames = fnDef.paramNames;
+            // If point evaluation like L'(1) where vars defaulted to ['x'], use fnDef.paramNames[0]
+            if (classified.evalAtLatex && fnDef.paramNames.length === 1 && !vars.some((v) => v !== 'x')) {
+              for (let i = 0; i < vars.length; i++) vars[i] = fnDef.paramNames[0];
+            }
+            if (fnDef.canonicalRhs !== undefined && this.adapter instanceof CortexEngineAdapter) {
+              const expandedBase = this.expandWithScope(fnDef.canonicalRhs, new Set(vars));
+              baseExprLatex = this.adapter.toLatex(expandedBase);
+            }
+          } else {
+            const varDef = this.scope.getVariable(classified.fnName);
+            if (!varDef) {
+              assertion.status = 'incorrect';
+              assertion.stepKind = null;
+              assertion.feedback = buildErrorFeedback('unknown_function', {
+                fnName: classified.fnName,
+              });
+              assertion.validation = { engineId: this.adapter.id, validatedAt: new Date().toISOString() };
+              return;
+            }
+            baseExprLatex = varDef.rhsLatex;
+            fnParamNames = [vars[0]];
+            if (varDef.canonicalRhs !== undefined && this.adapter instanceof CortexEngineAdapter) {
+              const expandedBase = this.expandWithScope(varDef.canonicalRhs, new Set(vars));
+              baseExprLatex = this.adapter.toLatex(expandedBase);
+            }
           }
         }
 

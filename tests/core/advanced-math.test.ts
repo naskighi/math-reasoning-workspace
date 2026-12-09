@@ -298,4 +298,18 @@ describe('Variáveis Gregas/Subscritas, Vírgula pt-BR e Feedback Limpo (v0.2.1)
     expect((await core.addAssertion('L(2) = 5 \\cdot 4 - 20 \\cdot 2 + 23')).assertion.status).toBe('correct');
     expect((await core.addAssertion('L(2) = 3')).assertion.status).toBe('correct');
   });
+
+  it('deriva variável auxiliar encadeada sem parênteses (L = 1/2(ŷ-y)^2 -> dL/dw)', async () => {
+    const core = new MathWorkspaceCore({ variant: 'scratchpad' });
+    expect((await core.addAssertion('ŷ = w \\cdot x')).assertion.status).toBe('correct');
+    expect((await core.addAssertion('x = -2')).assertion.status).toBe('correct');
+    expect((await core.addAssertion('y = 4')).assertion.status).toBe('correct');
+    expect((await core.addAssertion('L = \\frac{1}{2}(ŷ - y)^2')).assertion.status).toBe('correct');
+    expect((await core.addAssertion('\\frac{dL}{dw} = (ŷ - y) \\cdot x')).assertion.status).toBe('correct');
+    expect((await core.addAssertion('w = 1')).assertion.status).toBe('correct');
+    expect((await core.addAssertion('ŷ = -2')).assertion.status).toBe('correct');
+    expect((await core.addAssertion('\\frac{dL}{dw} = (-2 - 4) \\cdot -2')).assertion.status).toBe('correct');
+    expect((await core.addAssertion('\\frac{dL}{dw} = (-6) \\cdot -2')).assertion.status).toBe('correct');
+    expect((await core.addAssertion('\\frac{dL}{dw} = 12')).assertion.status).toBe('correct');
+  });
 });
