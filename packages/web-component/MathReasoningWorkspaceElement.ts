@@ -626,6 +626,7 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
       const mf = (typeof MathfieldElement === 'function'
         ? new MathfieldElement()
         : document.createElement('math-field')) as MathfieldElement;
+      configureMathfieldSandbox(mf, false);
       mf.className = 'mrw-math-input';
       mf.setAttribute('aria-label', 'Editor de expressão matemática');
       if ('defaultMode' in mf) {
@@ -931,6 +932,7 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     const mf = (typeof MathfieldElement === 'function'
       ? new MathfieldElement()
       : document.createElement('math-field')) as MathfieldElement;
+    configureMathfieldSandbox(mf, true);
     mf.className = cls;
     mf.setAttribute('read-only', '');
     mf.value = latex;
@@ -946,6 +948,24 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
         container.appendChild(this.createStaticMath(parts[i], 'mrw-inline-math'));
       }
     }
+  }
+}
+
+function configureMathfieldSandbox(mf: MathfieldElement, isStatic: boolean): void {
+  const isOpaqueOrigin =
+    typeof window !== 'undefined' &&
+    (!window.origin || window.origin === 'null');
+  const mfAny = mf as unknown as {
+    virtualKeyboardTargetOrigin?: string;
+    mathVirtualKeyboardPolicy?: string;
+  };
+  if (isStatic) {
+    mfAny.mathVirtualKeyboardPolicy = 'manual';
+  } else if (isOpaqueOrigin) {
+    mfAny.mathVirtualKeyboardPolicy = 'sandboxed';
+  }
+  if (isOpaqueOrigin) {
+    mfAny.virtualKeyboardTargetOrigin = '*';
   }
 }
 

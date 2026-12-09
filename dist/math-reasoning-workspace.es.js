@@ -1,34 +1,34 @@
-var Y7 = Object.defineProperty;
-var Q7 = (r, n, o) => n in r ? Y7(r, n, { enumerable: !0, configurable: !0, writable: !0, value: o }) : r[n] = o;
-var D = (r, n, o) => Q7(r, typeof n != "symbol" ? n + "" : n, o);
-var ew = Object.defineProperty, tw = Object.defineProperties, iw = Object.getOwnPropertyDescriptors, eh = Object.getOwnPropertySymbols, Z2 = Object.prototype.hasOwnProperty, H2 = Object.prototype.propertyIsEnumerable, G1 = (r, n, o) => n in r ? ew(r, n, { enumerable: !0, configurable: !0, writable: !0, value: o }) : r[n] = o, A = (r, n) => {
-  for (var o in n || (n = {})) Z2.call(n, o) && G1(r, o, n[o]);
-  if (eh) for (var o of eh(n)) H2.call(n, o) && G1(r, o, n[o]);
+var Q7 = Object.defineProperty;
+var ew = (r, n, o) => n in r ? Q7(r, n, { enumerable: !0, configurable: !0, writable: !0, value: o }) : r[n] = o;
+var D = (r, n, o) => ew(r, typeof n != "symbol" ? n + "" : n, o);
+var tw = Object.defineProperty, iw = Object.defineProperties, rw = Object.getOwnPropertyDescriptors, eh = Object.getOwnPropertySymbols, H2 = Object.prototype.hasOwnProperty, G2 = Object.prototype.propertyIsEnumerable, G1 = (r, n, o) => n in r ? tw(r, n, { enumerable: !0, configurable: !0, writable: !0, value: o }) : r[n] = o, A = (r, n) => {
+  for (var o in n || (n = {})) H2.call(n, o) && G1(r, o, n[o]);
+  if (eh) for (var o of eh(n)) G2.call(n, o) && G1(r, o, n[o]);
   return r;
-}, F = (r, n) => tw(r, iw(n)), J1 = (r) => typeof r == "symbol" ? r : r + "", th = (r, n) => {
+}, F = (r, n) => iw(r, rw(n)), J1 = (r) => typeof r == "symbol" ? r : r + "", th = (r, n) => {
   var o = {};
-  for (var l in r) Z2.call(r, l) && n.indexOf(l) < 0 && (o[l] = r[l]);
-  if (r != null && eh) for (var l of eh(r)) n.indexOf(l) < 0 && H2.call(r, l) && (o[l] = r[l]);
+  for (var l in r) H2.call(r, l) && n.indexOf(l) < 0 && (o[l] = r[l]);
+  if (r != null && eh) for (var l of eh(r)) n.indexOf(l) < 0 && G2.call(r, l) && (o[l] = r[l]);
   return o;
 };
 function Rt(r) {
   return Array.isArray(r);
 }
-var rw = { en: { "keyboard.tooltip.symbols": "Symbols", "keyboard.tooltip.greek": "Greek Letters", "keyboard.tooltip.numeric": "Numeric", "keyboard.tooltip.alphabetic": "Roman Letters", "tooltip.copy to clipboard": "Copy to Clipboard", "tooltip.cut to clipboard": "Cut to Clipboard", "tooltip.paste from clipboard": "Paste from Clipboard", "tooltip.redo": "Redo", "tooltip.toggle virtual keyboard": "Toggle Virtual Keyboard", "tooltip.menu": "Menu", "tooltip.undo": "Undo", "menu.borders": "Borders", "menu.insert matrix": "Insert Matrix", "menu.array.add row above": "Add Row Before", "menu.array.add row below": "Add Row After", "menu.array.add column after": "Add Column After", "menu.array.add column before": "Add Column Before", "menu.array.delete row": "Delete Row", "menu.array.delete rows": "Delete Selected Rows", "menu.array.delete column": "Delete Column", "menu.array.delete columns": "Delete Selected Columns", "menu.mode": "Mode", "menu.mode-math": "Math", "menu.mode-text": "Text", "menu.mode-latex": "LaTeX", "menu.insert": "Insert", "menu.insert.abs": "Absolute Value", "menu.insert.abs-template": "\\left|x\\right|", "menu.insert.nth-root": "n<sup>th</sup> Root", "menu.insert.nth-root-template": "\\sqrt[n]{x}", "menu.insert.log-base": "Logarithm base a", "menu.insert.log-base-template": "\\log_a(x)", "menu.insert.heading-calculus": "Calculus", "menu.insert.derivative": "Derivative", "menu.insert.derivative-template": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}f(x)\\bigm|_{x=a}", "menu.insert.nth-derivative": "n<sup>th</sup> derivative", "menu.insert.nth-derivative-template": "\\dfrac{\\mathrm{d}^n}{\\mathrm{d}x^n}f(x)\\bigm|_{x=a}", "menu.insert.integral": "Integral", "menu.insert.integral-template": "$\\int_a^b f(x)\\,\\mathrm{d}x$", "menu.insert.sum": "Sum", "menu.insert.sum-template": "$\\sum_{i=1}^n x_i$", "menu.insert.product": "Product", "menu.insert.product-template": "\\prod_{i=1}^n x_i", "menu.insert.heading-complex-numbers": "Complex Numbers", "menu.insert.modulus": "Modulus", "menu.insert.modulus-template": "\\lvert z \\rvert", "menu.insert.argument": "Argument", "menu.insert.argument-template": "\\arg(z)", "menu.insert.real-part": "Real Part", "menu.insert.real-part-template": "\\Re(z)", "menu.insert.imaginary-part": "Imaginary Part", "menu.insert.imaginary-part-template": "\\Im(z)", "menu.insert.conjugate": "Conjugate", "menu.insert.conjugate-template": "\\overline{z}", "tooltip.blackboard": "Blackboard", "tooltip.bold": "Bold", "tooltip.italic": "Italic", "tooltip.fraktur": "Fraktur", "tooltip.script": "Script", "tooltip.caligraphic": "Caligraphic", "tooltip.typewriter": "Typewriter", "tooltip.roman-upright": "Roman Upright", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "Font Style", "menu.accent": "Accent", "menu.decoration": "Decoration", "menu.color": "Color", "menu.background-color": "Background", "menu.evaluate": "Evaluate", "menu.simplify": "Simplify", "menu.solve": "Solve", "menu.solve-for": "Solve for %@", "menu.cut": "Cut", "menu.copy": "Copy", "menu.copy-as-latex": "Copy as LaTeX", "menu.copy-as-ascii-math": "Copy as ASCII Math", "menu.copy-as-mathml": "Copy as MathML", "menu.paste": "Paste", "menu.select-all": "Select All", "color.red": "Red", "color.orange": "Orange", "color.yellow": "Yellow", "color.lime": "Lime", "color.green": "Green", "color.teal": "Teal", "color.cyan": "Cyan", "color.blue": "Blue", "color.indigo": "Indigo", "color.purple": "Purple", "color.magenta": "Magenta", "color.black": "Black", "color.dark-grey": "Dark Grey", "color.grey": "Grey", "color.light-grey": "Light Grey", "color.white": "White" }, ar: { "keyboard.tooltip.symbols": "حرف او رمز", "keyboard.tooltip.greek": "حروف يونانية", "keyboard.tooltip.numeric": "الرقمية", "keyboard.tooltip.alphabetic": "رموز الاحرف الرومانية", "tooltip.copy to clipboard": "نسخ إلى الحافظة", "tooltip.cut to clipboard": "قص إلى الحافظة", "tooltip.paste from clipboard": "لصق من الحافظة", "tooltip.redo": "الإعادة", "tooltip.toggle virtual keyboard": "تبديل لوحة المفاتيح الإفتراضية", "tooltip.undo": "إلغاء", "menu.insert matrix": "أدخل المصفوفة", "menu.borders": "محددات المصفوفة", "menu.array.add row above": "أضف صفًا بعد ذلك", "menu.array.add row below": "أضف الصف قبل", "menu.array.add column after": "أضف العمود بعد ذلك", "menu.array.add column before": "أضف العمود قبل", "menu.array.delete row": "احذف صف", "menu.array.delete rows": "حذف الصفوف المحددة", "menu.array.delete column": "حذف العمود", "menu.array.delete columns": "حذف الأعمدة المحددة", "menu.mode": "وضع", "menu.mode-math": "رياضيات", "menu.mode-text": "نص", "menu.mode-latex": "لاتكس", "tooltip.blackboard": "سبورة", "tooltip.bold": "عريض", "tooltip.italic": "مائل", "tooltip.fraktur": "فراكتور", "tooltip.script": "سكريبت", "tooltip.caligraphic": "كاليجرافيك", "tooltip.typewriter": "آلة كاتبة", "tooltip.roman-upright": "روماني مستقيم", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "نمط الخط", "menu.accent": "تشكيل", "menu.decoration": "زخرفة", "menu.color": "لون", "menu.background-color": "الخلفية", "menu.evaluate": "تقييم", "menu.simplify": "تبسيط", "menu.solve": "حل", "menu.solve-for": "حل لـ %@", "menu.cut": "قص", "menu.copy": "نسخ", "menu.copy-as-latex": "نسخ كـ LaTeX", "menu.copy-as-ascii-math": "نسخ كـ ASCII Math", "menu.copy-as-mathml": "نسخ كـ MathML", "menu.paste": "لصق", "menu.select-all": "تحديد الكل", "color.red": "أحمر", "color.orange": "برتقالي", "color.yellow": "أصفر", "color.lime": "ليموني", "color.green": "أخضر", "color.teal": "سماوي", "color.cyan": "سماوي فاتح", "color.blue": "أزرق", "color.indigo": "نيلي", "color.purple": "بنفسجي", "color.magenta": "أرجواني", "color.black": "أسود", "color.dark-grey": "رمادي غامق", "color.grey": "رمادي", "color.light-grey": "رمادي فاتح", "color.white": "أبيض" }, de: { "keyboard.tooltip.symbols": "Symbole", "keyboard.tooltip.greek": "Griechische Buchstaben", "keyboard.tooltip.numeric": "Numerisch", "keyboard.tooltip.alphabetic": "Römische Buchstaben", "tooltip.copy to clipboard": "In die Zwischenablage kopieren", "tooltip.redo": "Wiederholen", "tooltip.toggle virtual keyboard": "Virtuelle Tastatur umschalten", "tooltip.undo": "Widerrufen", "menu.insert matrix": "Matrix einfügen", "menu.borders": "Matrixtrennzeichen", "menu.array.add row above": "Zeile hinzufügen nach", "menu.array.add row below": "Zeile hinzufügen vor", "menu.array.add column after": "Spalte hinzufügen nach", "menu.array.add column before": "Spalte hinzufügen vor", "menu.array.delete row": "Zeile löschen", "menu.array.delete rows": "Ausgewählte Zeilen löschen", "menu.array.delete column": "Spalte löschen", "menu.array.delete columns": "Ausgewählte Spalten löschen", "menu.mode": "Modus", "menu.mode-math": "Mathematik", "menu.mode-text": "Text", "menu.mode-latex": "LaTeX", "tooltip.blackboard": "Tafel", "tooltip.bold": "Fett", "tooltip.italic": "Kursiv", "tooltip.fraktur": "Fraktur", "tooltip.script": "Skript", "tooltip.caligraphic": "Kalligraphie", "tooltip.typewriter": "Schreibmaschine", "tooltip.roman-upright": "Römisch aufrecht", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "Schriftstil", "menu.accent": "Akzent", "menu.decoration": "Dekoration", "menu.color": "Farbe", "menu.background-color": "Hintergrund", "menu.evaluate": "Auswerten", "menu.simplify": "Vereinfachen", "menu.solve": "Lösen", "menu.solve-for": "Lösen für %@", "menu.cut": "Ausschneiden", "menu.copy": "Kopieren", "menu.copy-as-latex": "Als LaTeX kopieren", "menu.copy-as-ascii-math": "Als ASCII Math kopieren", "menu.copy-as-mathml": "Als MathML kopieren", "menu.paste": "Einfügen", "menu.select-all": "Alles auswählen", "color.red": "Rot", "color.orange": "Orange", "color.yellow": "Gelb", "color.lime": "Limette", "color.green": "Grün", "color.teal": "Blaugrün", "color.cyan": "Cyan", "color.blue": "Blau", "color.indigo": "Indigo", "color.purple": "Lila", "color.magenta": "Magenta", "color.black": "Schwarz", "color.dark-grey": "Dunkelgrau", "color.grey": "Grau", "color.light-grey": "Hellgrau", "color.white": "Weiß" }, el: { "keyboard.tooltip.symbols": "σύμβολα", "keyboard.tooltip.greek": "ελληνικά γράμματα", "keyboard.tooltip.numeric": "Αριθμητικός", "keyboard.tooltip.alphabetic": "Ρωμαϊκά γράμματα", "tooltip.copy to clipboard": "Αντιγραφή στο πρόχειρο", "tooltip.redo": "Ξανακάνω", "tooltip.toggle virtual keyboard": "Εναλλαγή εικονικού πληκτρολογίου", "tooltip.undo": "Ξεκάνω", "menu.insert matrix": "Εισαγωγή μήτρα", "menu.borders": "Οριοθέτες μήτρα", "menu.array.add row above": "Προσθήκη σειράς μετά", "menu.array.add row below": "Προσθήκη σειράς πριν", "menu.array.add column after": "Προσθήκη στήλης μετά", "menu.array.add column before": "Προσθήκη στήλης πριν", "menu.array.delete row": "Διαγραφή σειράς", "menu.array.delete rows": "Διαγραφή επιλεγμένων σειρών", "menu.array.delete column": "Διαγραφή στήλης", "menu.array.delete columns": "Διαγραφή επιλεγμένων στηλών", "menu.mode": "Λειτουργία", "menu.mode-math": "Μαθηματικά", "menu.mode-text": "Κείμενο", "menu.mode-latex": "LaTeX", "tooltip.blackboard": "Πίνακας", "tooltip.bold": "Έντονη", "tooltip.italic": "Πλάγια", "tooltip.fraktur": "Φράκτουρ", "tooltip.script": "Σενάριο", "tooltip.caligraphic": "Καλλιγραφική", "tooltip.typewriter": "Μηχανή γραφής", "tooltip.roman-upright": "Ρωμαϊκό Κατακόρυφο", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "Στυλ γραμματοσειράς", "menu.accent": "Τόνος", "menu.decoration": "Διακόσμηση", "menu.color": "Χρώμα", "menu.background-color": "Χρώμα φόντου", "menu.evaluate": "Αξιολόγηση", "menu.simplify": "Απλοποίηση", "menu.solve": "Λύση", "menu.solve-for": "Λύση για %@", "menu.cut": "Αποκοπή", "menu.copy": "Αντιγραφή", "menu.copy-as-latex": "Αντιγραφή ως LaTeX", "menu.copy-as-ascii-math": "Αντιγραφή ως ASCII Math", "menu.copy-as-mathml": "Αντιγραφή ως MathML", "menu.paste": "Επικόλληση", "menu.select-all": "Επιλογή όλων", "color.red": "Κόκκινο", "color.orange": "Πορτοκαλί", "color.yellow": "Κίτρινο", "color.lime": "Λαχανί", "color.green": "Πράσινο", "color.teal": "Κυανό", "color.cyan": "Γαλάζιο", "color.blue": "Μπλε", "color.indigo": "Ινδικό", "color.purple": "Μωβ", "color.magenta": "Ματζέντα", "color.black": "Μαύρο", "color.dark-grey": "Σκούρο Γκρι", "color.grey": "Γκρι", "color.light-grey": "Ανοιχτό Γκρι", "color.white": "Λευκό" }, es: { "keyboard.tooltip.symbols": "Símbolos", "keyboard.tooltip.greek": "Letras griegas", "keyboard.tooltip.numeric": "Numérico", "keyboard.tooltip.alphabetic": "Letras romanas", "tooltip.copy to clipboard": "Copiar al portapapeles", "tooltip.redo": "Rehacer", "tooltip.toggle virtual keyboard": "Alternar teclado virtual", "tooltip.undo": "Deshacer", "menu.insert matrix": "Añadir Matriz", "menu.borders": "Delimitadores de Matriz", "menu.array.add row above": "Añadir Línea Antes", "menu.array.add row below": "Añadir Línea Despues", "menu.array.add column after": "Añadir Columna Despues", "menu.array.add column before": "Añadir Columna Antes", "menu.array.delete row": "Borrar Línea", "menu.array.delete rows": "Borrar Líneas Seleccionadas", "menu.array.delete column": "Borrar Columna", "menu.array.delete columns": "Borrar Columnas Seleccionadas", "menu.mode": "Modo", "menu.mode-math": "Matemáticas", "menu.mode-text": "Texto", "menu.mode-latex": "LaTeX", "tooltip.blackboard": "Pizarra", "tooltip.bold": "Negrita", "tooltip.italic": "Cursiva", "tooltip.fraktur": "Fraktur", "tooltip.script": "Script", "tooltip.caligraphic": "Caligráfico", "tooltip.typewriter": "Máquina de escribir", "tooltip.roman-upright": "Romano Vertical", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "Estilo de fuente", "menu.accent": "Acento", "menu.decoration": "Decoración", "menu.color": "Color", "menu.background-color": "Fondo", "menu.evaluate": "Evaluar", "menu.simplify": "Simplificar", "menu.solve": "Resolver", "menu.solve-for": "Resolver para %@", "menu.cut": "Cortar", "menu.copy": "Copiar", "menu.copy-as-latex": "Copiar como LaTeX", "menu.copy-as-ascii-math": "Copiar como ASCII Math", "menu.copy-as-mathml": "Copiar como MathML", "menu.paste": "Pegar", "menu.select-all": "Seleccionar todo", "color.red": "Rojo", "color.orange": "Naranja", "color.yellow": "Amarillo", "color.lime": "Lima", "color.green": "Verde", "color.teal": "Verde azulado", "color.cyan": "Cian", "color.blue": "Azul", "color.indigo": "Índigo", "color.purple": "Morado", "color.magenta": "Magenta", "color.black": "Negro", "color.dark-grey": "Gris oscuro", "color.grey": "Gris", "color.light-grey": "Gris claro", "color.white": "Blanco" }, fr: { "keyboard.tooltip.symbols": "Symboles", "keyboard.tooltip.greek": "Lettres grecques", "keyboard.tooltip.numeric": "Numérique", "keyboard.tooltip.alphabetic": "Lettres romaines", "tooltip.menu": "Menu", "tooltip.copy to clipboard": "Copier dans le presse-papiers", "tooltip.redo": "Rétablir", "tooltip.toggle virtual keyboard": "Afficher/Masquer le clavier virtuel", "tooltip.undo": "Annuler", "menu.insert matrix": "Insérer une Matrice", "menu.borders": "Bords", "menu.array.add row above": "Ajouter une Ligne Avant", "menu.array.add row below": "Ajouter une Ligne Après", "menu.array.add column before": "Ajouter une Colonne Avant", "menu.array.add column after": "Ajouter une Colonne Après", "menu.array.delete row": "Enlever une Ligne", "menu.array.delete rows": "Enlever les Lignes Sélectionées", "menu.array.delete column": "Enlever une Colone", "menu.array.delete columns": "Enlever les Colonnes Sélectionées", "menu.mode": "Mode", "menu.mode-math": "Math", "menu.mode-text": "Text", "menu.mode-latex": "LaTeX", "tooltip.blackboard": "Tableau noir", "tooltip.bold": "Gras", "tooltip.italic": "Italique", "tooltip.fraktur": "Fraktur", "tooltip.script": "Script", "tooltip.caligraphic": "Calligraphique", "tooltip.typewriter": "Machine à écrire", "tooltip.roman-upright": "Romain droit", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "Style de police", "menu.accent": "Accent", "menu.decoration": "Décoration", "menu.color": "Couleur", "menu.background-color": "Arrière-plan", "menu.evaluate": "Évaluer", "menu.simplify": "Simplifier", "menu.solve": "Résoudre", "menu.solve-for": "Résoudre pour %@", "menu.cut": "Couper", "menu.copy": "Copier", "menu.copy-as-latex": "Copier en LaTeX", "menu.copy-as-ascii-math": "Copier en ASCII Math", "menu.copy-as-mathml": "Copier en MathML", "menu.paste": "Coller", "menu.select-all": "Sélectionner tout", "color.red": "Rouge", "color.orange": "Orange", "color.yellow": "Jaune", "color.lime": "Citron vert", "color.green": "Vert", "color.teal": "Turquoise", "color.cyan": "Cyan", "color.blue": "Bleu", "color.indigo": "Indigo", "color.purple": "Violet", "color.magenta": "Magenta", "color.black": "Noir", "color.dark-grey": "Gris foncé", "color.grey": "Gris", "color.light-grey": "Gris clair", "color.white": "Blanc" }, he: { "keyboard.tooltip.symbols": "סמלים", "keyboard.tooltip.greek": "אותיות יווניות", "keyboard.tooltip.numeric": "מספרי", "keyboard.tooltip.alphabetic": "מכתבים רומיים", "tooltip.copy to clipboard": "העתק ללוח", "tooltip.redo": "לַעֲשׂוֹת שׁוּב", "tooltip.toggle virtual keyboard": "החלף את המקלדת הווירטואלית", "tooltip.undo": "לבטל", "menu.insert matrix": "הכנס מטריקס", "menu.borders": "מפרידי מטריקס", "menu.array.add row above": "הוסף שורה אחרי", "menu.array.add row below": "הוסף שורה לפני", "menu.array.add column after": "הוסף עמודה אחרי", "menu.array.add column before": "הוסף עמודה לפני", "menu.array.delete row": "מחק שורה", "menu.array.delete rows": "מחק שורות שנבחרו", "menu.array.delete column": "מחק עמודה", "menu.array.delete columns": "מחק עמודות שנבחרו", "menu.mode": "מצב", "menu.mode-math": "מתמטיקה", "menu.mode-text": "טקסט", "menu.mode-latex": "LaTeX", "tooltip.blackboard": "לוח שחור", "tooltip.bold": "מודגש", "tooltip.italic": "נטוי", "tooltip.fraktur": "פרקטור", "tooltip.script": "כתב", "tooltip.caligraphic": "קליגרפי", "tooltip.typewriter": "מכונת כתיבה", "tooltip.roman-upright": "רומי ישר", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "סגנון גופן", "menu.accent": "צליל", "menu.decoration": "קישוט", "menu.color": "צבע", "menu.background-color": "רקע", "menu.evaluate": "חשב", "menu.simplify": "פשט", "menu.solve": "פתור", "menu.solve-for": "פתור עבור %@", "menu.cut": "גזור", "menu.copy": "העתק", "menu.copy-as-latex": "העתק כ־LaTeX", "menu.copy-as-ascii-math": "העתק כ־ASCII Math", "menu.copy-as-mathml": "העתק כ־MathML", "menu.paste": "הדבק", "menu.select-all": "בחר הכל", "color.red": "אדום", "color.orange": "כתום", "color.yellow": "צהוב", "color.lime": "ירוק ליים", "color.green": "ירוק", "color.teal": "טיל", "color.cyan": "ציאן", "color.blue": "כחול", "color.indigo": "אינדיגו", "color.purple": "סגול", "color.magenta": "מגנטה", "color.black": "שחור", "color.dark-grey": "אפור כהה", "color.grey": "אפור", "color.light-grey": "אפור בהיר", "color.white": "לבן" }, it: { "keyboard.tooltip.symbols": "Simboli", "keyboard.tooltip.greek": "Lettere Greche", "keyboard.tooltip.numeric": "Numerico", "keyboard.tooltip.alphabetic": "Lettere Romane", "tooltip.copy to clipboard": "Copia negli appunti", "tooltip.cut to clipboard": "Taglia negli appunti", "tooltip.paste from clipboard": "Incolla dagli appunti", "tooltip.redo": "Ripeti", "tooltip.toggle virtual keyboard": "Attiva/Disattiva Tastiera Virtuale", "tooltip.menu": "Menu", "tooltip.undo": "Annulla", "menu.borders": "Bordi", "menu.insert matrix": "Inserisci Matrice", "menu.array.add row above": "Aggiungi Riga Prima", "menu.array.add row below": "Aggiungi Riga Dopo", "menu.array.add column after": "Aggiungi Colonna Dopo", "menu.array.add column before": "Aggiungi Colonna Prima", "menu.array.delete row": "Elimina Riga", "menu.array.delete rows": "Elimina Righe Selezionate", "menu.array.delete column": "Elimina Colonna", "menu.array.delete columns": "Elimina Colonne Selezionate", "menu.mode": "Modalità", "menu.mode-math": "Matematica", "menu.mode-text": "Testo", "menu.mode-latex": "LaTeX", "menu.insert": "Inserisci", "menu.insert.abs": "Valore Assoluto", "menu.insert.abs-template": "\\left|x\\right|", "menu.insert.nth-root": "Radice n-esima", "menu.insert.nth-root-template": "\\sqrt[n]{x}", "menu.insert.log-base": "Logaritmo in base a", "menu.insert.log-base-template": "\\log_a(x)", "menu.insert.heading-calculus": "Calcolo", "menu.insert.derivative": "Derivata", "menu.insert.derivative-template": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}f(x)\\bigm|_{x=a}", "menu.insert.nth-derivative": "Derivata n-esima", "menu.insert.nth-derivative-template": "\\dfrac{\\mathrm{d}^n}{\\mathrm{d}x^n}f(x)\\bigm|_{x=a}", "menu.insert.integral": "Integrale", "menu.insert.integral-template": "$\\int_a^b f(x)\\,\\mathrm{d}x$", "menu.insert.sum": "Somma", "menu.insert.sum-template": "$\\sum_{i=1}^n x_i$", "menu.insert.product": "Prodotto", "menu.insert.product-template": "\\prod_{i=1}^n x_i", "menu.insert.heading-complex-numbers": "Numeri Complessi", "menu.insert.modulus": "Modulo", "menu.insert.modulus-template": "\\lvert z \\rvert", "menu.insert.argument": "Argomento", "menu.insert.argument-template": "\\arg(z)", "menu.insert.real-part": "Parte Reale", "menu.insert.real-part-template": "\\Re(z)", "menu.insert.imaginary-part": "Parte Immaginaria", "menu.insert.imaginary-part-template": "\\Im(z)", "menu.insert.conjugate": "Coniugato", "menu.insert.conjugate-template": "\\overline{z}", "tooltip.blackboard": "Lavagna", "tooltip.bold": "Grassetto", "tooltip.italic": "Corsivo", "tooltip.fraktur": "Fraktur", "tooltip.script": "Script", "tooltip.caligraphic": "Calligrafico", "tooltip.typewriter": "Macchina da Scrivere", "tooltip.roman-upright": "Romano Dritto", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "Stile del Carattere", "menu.accent": "Accento", "menu.decoration": "Decorazione", "menu.color": "Colore", "menu.background-color": "Sfondo", "menu.evaluate": "Valuta", "menu.simplify": "Semplifica", "menu.solve": "Risolvi", "menu.solve-for": "Risolvi per %@", "menu.cut": "Taglia", "menu.copy": "Copia", "menu.copy-as-latex": "Copia come LaTeX", "menu.copy-as-ascii-math": "Copia come ASCII Math", "menu.copy-as-mathml": "Copia come MathML", "menu.paste": "Incolla", "menu.select-all": "Seleziona Tutto", "color.red": "Rosso", "color.orange": "Arancione", "color.yellow": "Giallo", "color.lime": "Lime", "color.green": "Verde", "color.teal": "Verde Acqua", "color.cyan": "Ciano", "color.blue": "Blu", "color.indigo": "Indaco", "color.purple": "Viola", "color.magenta": "Magenta", "color.black": "Nero", "color.dark-grey": "Grigio Scuro", "color.grey": "Grigio", "color.light-grey": "Grigio Chiaro", "color.white": "Bianco" }, ja: { "keyboard.tooltip.symbols": "シンボル", "keyboard.tooltip.greek": "ギリシャ文字", "keyboard.tooltip.numeric": "数値", "keyboard.tooltip.alphabetic": "ローマ字", "tooltip.menu": "メニュー", "tooltip.copy to clipboard": "クリップボードにコピー", "tooltip.redo": "やり直し", "tooltip.toggle virtual keyboard": "仮想キーボードの切り替え", "tooltip.undo": "元に戻す", "menu.insert matrix": "マトリックスを挿入", "menu.borders": "行列区切り文字", "menu.array.add row above": "後に行を追加", "menu.array.add row below": "前に行を追加", "menu.array.add column after": "後に列を追加", "menu.array.add column before": "前に列を追加", "menu.array.delete row": "行を削除", "menu.array.delete rows": "選択した行を削除する", "menu.array.delete column": "列を削除", "menu.array.delete columns": "選択した列を削除する", "menu.mode": "モード", "menu.mode-math": "数式", "menu.mode-text": "テキスト", "menu.mode-latex": "LaTeX", "tooltip.blackboard": "黒板", "tooltip.bold": "太字", "tooltip.italic": "イタリック", "tooltip.fraktur": "フラクトゥール", "tooltip.script": "スクリプト", "tooltip.caligraphic": "カリグラフィック", "tooltip.typewriter": "タイプライター", "tooltip.roman-upright": "ローマ直立", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "フォントスタイル", "menu.accent": "アクセント", "menu.decoration": "装飾", "menu.color": "色", "menu.background-color": "背景", "menu.evaluate": "評価", "menu.simplify": "簡略化", "menu.solve": "解く", "menu.solve-for": "%@ を解く", "menu.cut": "切り取り", "menu.copy": "コピー", "menu.copy-as-latex": "LaTeXとしてコピー", "menu.copy-as-ascii-math": "ASCII Mathとしてコピー", "menu.copy-as-mathml": "MathMLとしてコピー", "menu.paste": "貼り付け", "menu.select-all": "すべて選択", "color.red": "赤", "color.orange": "オレンジ", "color.yellow": "黄色", "color.lime": "ライム", "color.green": "緑", "color.teal": "ティール", "color.cyan": "シアン", "color.blue": "青", "color.indigo": "インディゴ", "color.purple": "紫", "color.magenta": "マゼンタ", "color.black": "黒", "color.dark-grey": "濃いグレー", "color.grey": "グレー", "color.light-grey": "薄いグレー", "color.white": "白" }, ko: { "keyboard.tooltip.symbols": "기호", "keyboard.tooltip.greek": "그리스 문자", "keyboard.tooltip.numeric": "숫자", "keyboard.tooltip.alphabetic": "로마 문자", "tooltip.copy to clipboard": "클립 보드에 복사", "tooltip.redo": "다시 하다", "tooltip.toggle virtual keyboard": "가상 키보드 전환", "tooltip.undo": "실행 취소", "menu.insert matrix": "매트릭스 삽입", "menu.borders": "행렬 구분 기호", "menu.array.add row above": "뒤에 행 추가", "menu.array.add row below": "앞에 행 추가", "menu.array.add column after": "뒤에 열 추가", "menu.array.add column before": "앞에 열 추가", "menu.array.delete row": "행 삭제", "menu.array.delete rows": "선택한 행 삭제", "menu.array.delete column": "열 삭제", "menu.array.delete columns": "선택한 열 삭제", "menu.mode": "モード", "menu.mode-math": "数式", "menu.mode-text": "テキスト", "menu.mode-latex": "LaTeX", "tooltip.blackboard": "칠판", "tooltip.bold": "굵게", "tooltip.italic": "이탤릭", "tooltip.fraktur": "프랙투어", "tooltip.script": "스크립트", "tooltip.caligraphic": "캘리그래픽", "tooltip.typewriter": "타자기", "tooltip.roman-upright": "로마 직립", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "글꼴 스타일", "menu.accent": "악센트", "menu.decoration": "장식", "menu.color": "색상", "menu.background-color": "배경", "menu.evaluate": "평가", "menu.simplify": "간소화", "menu.solve": "해결", "menu.solve-for": "%@에 대해 해결", "menu.cut": "잘라내기", "menu.copy": "복사", "menu.copy-as-latex": "LaTeX로 복사", "menu.copy-as-ascii-math": "ASCII Math로 복사", "menu.copy-as-mathml": "MathML로 복사", "menu.paste": "붙여넣기", "menu.select-all": "모두 선택", "color.red": "빨강", "color.orange": "주황", "color.yellow": "노랑", "color.lime": "라임", "color.green": "초록", "color.teal": "청록", "color.cyan": "청색", "color.blue": "파랑", "color.indigo": "남색", "color.purple": "보라", "color.magenta": "자홍", "color.black": "검정", "color.dark-grey": "진한 회색", "color.grey": "회색", "color.light-grey": "연한 회색", "color.white": "흰색" }, pl: { "keyboard.tooltip.symbols": "Symbolika", "keyboard.tooltip.greek": "Litery greckie", "keyboard.tooltip.numeric": "Numeryczne", "keyboard.tooltip.alphabetic": "Litery rzymskie", "tooltip.copy to clipboard": "Kopiuj do Schowka", "tooltip.cut to clipboard": "Wytnij ze Schowka", "tooltip.paste from clipboard": "Wklej ze Schowka", "tooltip.redo": "Przywróć", "tooltip.toggle virtual keyboard": "Przełącz klawiaturę wirtualną", "tooltip.menu": "Menu", "tooltip.undo": "Cofnij", "menu.borders": "Ograniczniki macierzy", "menu.insert matrix": "Wstaw macierz", "menu.array.add row above": "Dodaj wiersz przed", "menu.array.add row below": "Dodaj wiersz po", "menu.array.add column after": "Dodaj kolumnę po", "menu.array.add column before": "Dodaj kolumnę przed", "menu.array.delete row": "Usuń wiersz", "menu.array.delete rows": "Usuń wybrane wiersze", "menu.array.delete column": "Usuń kolumnę", "menu.array.delete columns": "Usuń wybrane kolumny", "menu.mode": "Tryb", "menu.mode-math": "Formuła", "menu.mode-text": "Tekst", "menu.mode-latex": "LaTeX", "menu.insert": "Wstaw", "menu.insert.abs": "Wartość bezwzględna", "menu.insert.abs-template": "\\left|x\\right|", "menu.insert.nth-root": "Pierwiastek n-tego stopnia", "menu.insert.nth-root-template": "\\sqrt[n]{x}", "menu.insert.log-base": "Logarytm o podstawie a", "menu.insert.log-base-template": "\\log_a(x)", "menu.insert.heading-calculus": "Rachunek różniczkowy i całkowy", "menu.insert.derivative": "Pochodna", "menu.insert.derivative-template": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}f(x)\\bigm|_{x=a}", "menu.insert.nth-derivative": "Pochodna n-tego rzędu", "menu.insert.nth-derivative-template": "\\dfrac{\\mathrm{d}^n}{\\mathrm{d}x^n}f(x)\\bigm|_{x=a}", "menu.insert.integral": "Całka", "menu.insert.integral-template": "$\\int_a^b f(x)\\,\\mathrm{d}x$", "menu.insert.sum": "Suma", "menu.insert.sum-template": "$\\sum_{i=1}^n x_i$", "menu.insert.product": "Iloczyn", "menu.insert.product-template": "\\prod_{i=1}^n x_i", "menu.insert.heading-complex-numbers": "Liczby zespolone", "menu.insert.modulus": "Moduł", "menu.insert.modulus-template": "\\lvert z \\rvert", "menu.insert.argument": "Argument", "menu.insert.argument-template": "\\arg(z)", "menu.insert.real-part": "Część rzeczywista", "menu.insert.real-part-template": "\\Re(z)", "menu.insert.imaginary-part": "Część urojona", "menu.insert.imaginary-part-template": "\\Im(z)", "menu.insert.conjugate": "Sprzężenie", "menu.insert.conjugate-template": "\\overline{z}", "tooltip.blackboard": "Tablica", "tooltip.bold": "Pogrubienie", "tooltip.italic": "Kursywa", "tooltip.fraktur": "Fraktura", "tooltip.script": "Skrypt", "tooltip.caligraphic": "Kaligraficzny", "tooltip.typewriter": "Maszynowy", "tooltip.roman-upright": "Rzymski prosto", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "Styl czcionki", "menu.accent": "Akcent", "menu.decoration": "Dekoracja", "menu.color": "Kolor", "menu.background-color": "Tło", "menu.evaluate": "Oblicz", "menu.simplify": "Uprość", "menu.solve": "Rozwiąż", "menu.solve-for": "Rozwiąż dla %@", "menu.cut": "Wytnij", "menu.copy": "Kopiuj", "menu.copy-as-latex": "Kopiuj jako LaTeX", "menu.copy-as-ascii-math": "Kopiuj jako ASCII Math", "menu.copy-as-mathml": "Kopiuj jako MathML", "menu.paste": "Wklej", "menu.select-all": "Zaznacz wszystko", "color.red": "Czerwony", "color.orange": "Pomarańczowy", "color.yellow": "Żółty", "color.lime": "Limetkowy", "color.green": "Zielony", "color.teal": "Turkusowy", "color.cyan": "Cyjan", "color.blue": "Niebieski", "color.indigo": "Indygo", "color.purple": "Fioletowy", "color.magenta": "Magenta", "color.black": "Czarny", "color.dark-grey": "Ciemnoszary", "color.grey": "Szary", "color.light-grey": "Jasnoszary", "color.white": "Biały" }, pt: { "keyboard.tooltip.symbols": "Símbolos", "keyboard.tooltip.greek": "Letras gregas", "keyboard.tooltip.numeric": "Numérico", "keyboard.tooltip.alphabetic": "Letras romanas", "tooltip.copy to clipboard": "Copiar para área de transferência", "tooltip.redo": "Refazer", "tooltip.toggle virtual keyboard": "Alternar teclado virtual", "tooltip.undo": "Desfazer", "menu.insert matrix": "Inserir Matriz", "menu.borders": "Delimitadores de matriz", "menu.array.add row above": "Adicionar linha depois", "menu.array.add row below": "Adicionar linha antes", "menu.array.add column after": "Adicionar coluna depois", "menu.array.add column before": "Adicionar coluna antes", "menu.array.delete row": "Excluir linha", "menu.array.delete rows": "Excluir linhas selecionadas", "menu.array.delete column": "Apagar Coluna", "menu.array.delete columns": "Excluir Colunas Selecionadas", "menu.mode": "Modo", "menu.mode-math": "Fórmula", "menu.mode-text": "Texto", "menu.mode-latex": "LaTeX", "tooltip.blackboard": "Quadro Negro", "tooltip.bold": "Negrito", "tooltip.italic": "Itálico", "tooltip.fraktur": "Fraktur", "tooltip.script": "Script", "tooltip.caligraphic": "Caligráfico", "tooltip.typewriter": "Máquina de Escrever", "tooltip.roman-upright": "Romano Vertical", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "Estilo da Fonte", "menu.accent": "Acento", "menu.decoration": "Decoração", "menu.color": "Cor", "menu.background-color": "Cor de Fundo", "menu.evaluate": "Avaliar", "menu.simplify": "Simplificar", "menu.solve": "Resolver", "menu.solve-for": "Resolver para %@", "menu.cut": "Recortar", "menu.copy": "Copiar", "menu.copy-as-latex": "Copiar como LaTeX", "menu.copy-as-ascii-math": "Copiar como ASCII Math", "menu.copy-as-mathml": "Copiar como MathML", "menu.paste": "Colar", "menu.select-all": "Selecionar Tudo", "color.red": "Vermelho", "color.orange": "Laranja", "color.yellow": "Amarelo", "color.lime": "Verde Lima", "color.green": "Verde", "color.teal": "Verde-azulado", "color.cyan": "Ciano", "color.blue": "Azul", "color.indigo": "Índigo", "color.purple": "Roxo", "color.magenta": "Magenta", "color.black": "Preto", "color.dark-grey": "Cinza Escuro", "color.grey": "Cinza", "color.light-grey": "Cinza Claro", "color.white": "Branco" }, uk: { "keyboard.tooltip.symbols": "Символи", "keyboard.tooltip.greek": "Грецькі літери", "keyboard.tooltip.numeric": "Числовий", "keyboard.tooltip.alphabetic": "Римські літери", "tooltip.copy to clipboard": "Копіювати в буфер обміну", "tooltip.cut to clipboard": "Вирізати в буфер обміну", "tooltip.paste from clipboard": "Вставити з буфера обміну", "tooltip.redo": "Повторити", "tooltip.toggle virtual keyboard": "Переключити віртуальну клавіатуру", "tooltip.menu": "Меню", "tooltip.undo": "Скасувати", "menu.borders": "Межі", "menu.insert matrix": "Вставити матрицю", "menu.array.add row above": "Додати рядок перед", "menu.array.add row below": "Додати рядок після", "menu.array.add column after": "Додати стовпець після", "menu.array.add column before": "Додати стовпець перед", "menu.array.delete row": "Видалити рядок", "menu.array.delete rows": "Видалити вибрані рядки", "menu.array.delete column": "Видалити стовпець", "menu.array.delete columns": "Видалити вибрані стовпці", "menu.mode": "Режим", "menu.mode-math": "Математика", "menu.mode-text": "Текст", "menu.mode-latex": "LaTeX", "menu.insert": "Вставити", "menu.insert.abs": "Абсолютне значення", "menu.insert.abs-template": "\\left|x\\right|", "menu.insert.nth-root": "Корінь n-го степеня", "menu.insert.nth-root-template": "\\sqrt[n]{x}", "menu.insert.log-base": "Логарифм за основою a", "menu.insert.log-base-template": "\\log_a(x)", "menu.insert.heading-calculus": "Обчислення", "menu.insert.derivative": "Похідна", "menu.insert.derivative-template": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}f(x)\\bigm|_{x=a}", "menu.insert.nth-derivative": "Похідна n-го порядку", "menu.insert.nth-derivative-template": "\\dfrac{\\mathrm{d}^n}{\\mathrm{d}x^n}f(x)\\bigm|_{x=a}", "menu.insert.integral": "Інтеграл", "menu.insert.integral-template": "$\\int_a^b f(x)\\,\\mathrm{d}x$", "menu.insert.sum": "Сума", "menu.insert.sum-template": "$\\sum_{i=1}^n x_i$", "menu.insert.product": "Добуток", "menu.insert.product-template": "\\prod_{i=1}^n x_i", "menu.insert.heading-complex-numbers": "Комплексні числа", "menu.insert.modulus": "Модуль", "menu.insert.modulus-template": "\\lvert z \\rvert", "menu.insert.argument": "Аргумент", "menu.insert.argument-template": "\\arg(z)", "menu.insert.real-part": "Дійсна частина", "menu.insert.real-part-template": "\\Re(z)", "menu.insert.imaginary-part": "Уявна частина", "menu.insert.imaginary-part-template": "\\Im(z)", "menu.insert.conjugate": "Спряжене число", "menu.insert.conjugate-template": "\\overline{z}", "tooltip.blackboard": "Дошка", "tooltip.bold": "Жирний", "tooltip.italic": "Курсив", "tooltip.fraktur": "Фрактурний", "tooltip.script": "Рукописний", "tooltip.caligraphic": "Каліграфічний", "tooltip.typewriter": "Друкарський", "tooltip.roman-upright": "Прямий римський", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "Стиль шрифту", "menu.accent": "Акцент", "menu.decoration": "Оформлення", "menu.color": "Колір", "menu.background-color": "Фон", "menu.evaluate": "Обчислити", "menu.simplify": "Спростити", "menu.solve": "Розв’язати", "menu.solve-for": "Розв’язати для %@", "menu.cut": "Вирізати", "menu.copy": "Копіювати", "menu.copy-as-latex": "Копіювати як LaTeX", "menu.copy-as-ascii-math": "Копіювати як ASCII Math", "menu.copy-as-mathml": "Копіювати як MathML", "menu.paste": "Вставити", "menu.select-all": "Вибрати все", "color.red": "Червоний", "color.orange": "Помаранчевий", "color.yellow": "Жовтий", "color.lime": "Лаймовий", "color.green": "Зелений", "color.teal": "Бірюзовий", "color.cyan": "Синьо-зелений", "color.blue": "Синій", "color.indigo": "Індиго", "color.purple": "Фіолетовий", "color.magenta": "Пурпурний", "color.black": "Чорний", "color.dark-grey": "Темно-сірий", "color.grey": "Сірий", "color.light-grey": "Світло-сірий", "color.white": "Білий" }, "zh-cn": { "keyboard.tooltip.symbols": "符号", "keyboard.tooltip.greek": "希腊字母", "keyboard.tooltip.numeric": "数字", "keyboard.tooltip.alphabetic": "罗马字母", "tooltip.copy to clipboard": "复制到剪贴板", "tooltip.redo": "重做", "tooltip.toggle virtual keyboard": "切换虚拟键盘", "tooltip.undo": "撤消", "menu.insert matrix": "插入矩阵", "menu.borders": "矩阵分隔符", "menu.array.add row above": "在后面添加行", "menu.array.add row below": "在前面添加行", "menu.array.add column after": "在后面添加列r", "menu.array.add column before": "在前面添加列", "menu.array.delete row": "删除行", "menu.array.delete rows": "删除选定行", "menu.array.delete column": "删除列", "menu.array.delete columns": "删除选定的列", "menu.mode": "模式", "menu.mode-math": "数学", "menu.mode-text": "文本", "menu.mode-latex": "LaTeX", "tooltip.blackboard": "黑板", "tooltip.bold": "粗体", "tooltip.italic": "斜体", "tooltip.fraktur": "Fraktur", "tooltip.script": "脚本", "tooltip.caligraphic": "草书", "tooltip.typewriter": "打字机", "tooltip.roman-upright": "罗马直立", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "字体样式", "menu.accent": "重音", "menu.decoration": "装饰", "menu.color": "颜色", "menu.background-color": "背景", "menu.evaluate": "计算", "menu.simplify": "简化", "menu.solve": "求解", "menu.solve-for": "求解 %@", "menu.cut": "剪切", "menu.copy": "复制", "menu.copy-as-latex": "复制为 LaTeX", "menu.copy-as-ascii-math": "复制为 ASCII Math", "menu.copy-as-mathml": "复制为 MathML", "menu.paste": "粘贴", "menu.select-all": "全选", "color.red": "红色", "color.orange": "橙色", "color.yellow": "黄色", "color.lime": "绿黄色", "color.green": "绿色", "color.teal": "青色", "color.cyan": "蓝绿色", "color.blue": "蓝色", "color.indigo": "靛蓝色", "color.purple": "紫色", "color.magenta": "洋红色", "color.black": "黑色", "color.dark-grey": "深灰色", "color.grey": "灰色", "color.light-grey": "浅灰色", "color.white": "白色" }, "zh-tw": { "keyboard.tooltip.symbols": "符號", "keyboard.tooltip.greek": "希臘字母", "keyboard.tooltip.numeric": "數字", "keyboard.tooltip.alphabetic": "羅馬字母", "tooltip.copy to clipboard": "複製到剪貼板", "tooltip.redo": "重做", "tooltip.toggle virtual keyboard": "切換虛擬鍵盤", "tooltip.undo": "撤消", "menu.insert matrix": "插入矩陣", "menu.borders": "矩陣分隔符", "menu.array.add row above": "在後面添加行", "menu.array.add row below": "在前面添加行", "menu.array.add column after": "在後面添加列", "menu.array.add column before": "在前面添加列", "menu.array.delete row": "刪除行", "menu.array.delete rows": "刪除選定行", "menu.array.delete column": "刪除列", "menu.array.delete columns": "刪除選定的列", "menu.mode": "模式", "menu.mode-math": "數學", "menu.mode-text": "文本", "menu.mode-latex": "LaTeX", "tooltip.blackboard": "黑板", "tooltip.bold": "粗體", "tooltip.italic": "斜體", "tooltip.fraktur": "Fraktur", "tooltip.script": "腳本", "tooltip.caligraphic": "草書", "tooltip.typewriter": "打字機", "tooltip.roman-upright": "羅馬直立", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "字體樣式", "menu.accent": "重音", "menu.decoration": "裝飾", "menu.color": "顏色", "menu.background-color": "背景", "menu.evaluate": "計算", "menu.simplify": "簡化", "menu.solve": "求解", "menu.solve-for": "求解 %@", "menu.cut": "剪下", "menu.copy": "複製", "menu.copy-as-latex": "複製為 LaTeX", "menu.copy-as-ascii-math": "複製為 ASCII Math", "menu.copy-as-mathml": "複製為 MathML", "menu.paste": "貼上", "menu.select-all": "全選", "color.red": "紅色", "color.orange": "橙色", "color.yellow": "黃色", "color.lime": "綠黃色", "color.green": "綠色", "color.teal": "青色", "color.cyan": "藍綠色", "color.blue": "藍色", "color.indigo": "靛藍色", "color.purple": "紫色", "color.magenta": "洋紅色", "color.black": "黑色", "color.dark-grey": "深灰色", "color.grey": "灰色", "color.light-grey": "淺灰色", "color.white": "白色" } };
+var nw = { en: { "keyboard.tooltip.symbols": "Symbols", "keyboard.tooltip.greek": "Greek Letters", "keyboard.tooltip.numeric": "Numeric", "keyboard.tooltip.alphabetic": "Roman Letters", "tooltip.copy to clipboard": "Copy to Clipboard", "tooltip.cut to clipboard": "Cut to Clipboard", "tooltip.paste from clipboard": "Paste from Clipboard", "tooltip.redo": "Redo", "tooltip.toggle virtual keyboard": "Toggle Virtual Keyboard", "tooltip.menu": "Menu", "tooltip.undo": "Undo", "menu.borders": "Borders", "menu.insert matrix": "Insert Matrix", "menu.array.add row above": "Add Row Before", "menu.array.add row below": "Add Row After", "menu.array.add column after": "Add Column After", "menu.array.add column before": "Add Column Before", "menu.array.delete row": "Delete Row", "menu.array.delete rows": "Delete Selected Rows", "menu.array.delete column": "Delete Column", "menu.array.delete columns": "Delete Selected Columns", "menu.mode": "Mode", "menu.mode-math": "Math", "menu.mode-text": "Text", "menu.mode-latex": "LaTeX", "menu.insert": "Insert", "menu.insert.abs": "Absolute Value", "menu.insert.abs-template": "\\left|x\\right|", "menu.insert.nth-root": "n<sup>th</sup> Root", "menu.insert.nth-root-template": "\\sqrt[n]{x}", "menu.insert.log-base": "Logarithm base a", "menu.insert.log-base-template": "\\log_a(x)", "menu.insert.heading-calculus": "Calculus", "menu.insert.derivative": "Derivative", "menu.insert.derivative-template": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}f(x)\\bigm|_{x=a}", "menu.insert.nth-derivative": "n<sup>th</sup> derivative", "menu.insert.nth-derivative-template": "\\dfrac{\\mathrm{d}^n}{\\mathrm{d}x^n}f(x)\\bigm|_{x=a}", "menu.insert.integral": "Integral", "menu.insert.integral-template": "$\\int_a^b f(x)\\,\\mathrm{d}x$", "menu.insert.sum": "Sum", "menu.insert.sum-template": "$\\sum_{i=1}^n x_i$", "menu.insert.product": "Product", "menu.insert.product-template": "\\prod_{i=1}^n x_i", "menu.insert.heading-complex-numbers": "Complex Numbers", "menu.insert.modulus": "Modulus", "menu.insert.modulus-template": "\\lvert z \\rvert", "menu.insert.argument": "Argument", "menu.insert.argument-template": "\\arg(z)", "menu.insert.real-part": "Real Part", "menu.insert.real-part-template": "\\Re(z)", "menu.insert.imaginary-part": "Imaginary Part", "menu.insert.imaginary-part-template": "\\Im(z)", "menu.insert.conjugate": "Conjugate", "menu.insert.conjugate-template": "\\overline{z}", "tooltip.blackboard": "Blackboard", "tooltip.bold": "Bold", "tooltip.italic": "Italic", "tooltip.fraktur": "Fraktur", "tooltip.script": "Script", "tooltip.caligraphic": "Caligraphic", "tooltip.typewriter": "Typewriter", "tooltip.roman-upright": "Roman Upright", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "Font Style", "menu.accent": "Accent", "menu.decoration": "Decoration", "menu.color": "Color", "menu.background-color": "Background", "menu.evaluate": "Evaluate", "menu.simplify": "Simplify", "menu.solve": "Solve", "menu.solve-for": "Solve for %@", "menu.cut": "Cut", "menu.copy": "Copy", "menu.copy-as-latex": "Copy as LaTeX", "menu.copy-as-ascii-math": "Copy as ASCII Math", "menu.copy-as-mathml": "Copy as MathML", "menu.paste": "Paste", "menu.select-all": "Select All", "color.red": "Red", "color.orange": "Orange", "color.yellow": "Yellow", "color.lime": "Lime", "color.green": "Green", "color.teal": "Teal", "color.cyan": "Cyan", "color.blue": "Blue", "color.indigo": "Indigo", "color.purple": "Purple", "color.magenta": "Magenta", "color.black": "Black", "color.dark-grey": "Dark Grey", "color.grey": "Grey", "color.light-grey": "Light Grey", "color.white": "White" }, ar: { "keyboard.tooltip.symbols": "حرف او رمز", "keyboard.tooltip.greek": "حروف يونانية", "keyboard.tooltip.numeric": "الرقمية", "keyboard.tooltip.alphabetic": "رموز الاحرف الرومانية", "tooltip.copy to clipboard": "نسخ إلى الحافظة", "tooltip.cut to clipboard": "قص إلى الحافظة", "tooltip.paste from clipboard": "لصق من الحافظة", "tooltip.redo": "الإعادة", "tooltip.toggle virtual keyboard": "تبديل لوحة المفاتيح الإفتراضية", "tooltip.undo": "إلغاء", "menu.insert matrix": "أدخل المصفوفة", "menu.borders": "محددات المصفوفة", "menu.array.add row above": "أضف صفًا بعد ذلك", "menu.array.add row below": "أضف الصف قبل", "menu.array.add column after": "أضف العمود بعد ذلك", "menu.array.add column before": "أضف العمود قبل", "menu.array.delete row": "احذف صف", "menu.array.delete rows": "حذف الصفوف المحددة", "menu.array.delete column": "حذف العمود", "menu.array.delete columns": "حذف الأعمدة المحددة", "menu.mode": "وضع", "menu.mode-math": "رياضيات", "menu.mode-text": "نص", "menu.mode-latex": "لاتكس", "tooltip.blackboard": "سبورة", "tooltip.bold": "عريض", "tooltip.italic": "مائل", "tooltip.fraktur": "فراكتور", "tooltip.script": "سكريبت", "tooltip.caligraphic": "كاليجرافيك", "tooltip.typewriter": "آلة كاتبة", "tooltip.roman-upright": "روماني مستقيم", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "نمط الخط", "menu.accent": "تشكيل", "menu.decoration": "زخرفة", "menu.color": "لون", "menu.background-color": "الخلفية", "menu.evaluate": "تقييم", "menu.simplify": "تبسيط", "menu.solve": "حل", "menu.solve-for": "حل لـ %@", "menu.cut": "قص", "menu.copy": "نسخ", "menu.copy-as-latex": "نسخ كـ LaTeX", "menu.copy-as-ascii-math": "نسخ كـ ASCII Math", "menu.copy-as-mathml": "نسخ كـ MathML", "menu.paste": "لصق", "menu.select-all": "تحديد الكل", "color.red": "أحمر", "color.orange": "برتقالي", "color.yellow": "أصفر", "color.lime": "ليموني", "color.green": "أخضر", "color.teal": "سماوي", "color.cyan": "سماوي فاتح", "color.blue": "أزرق", "color.indigo": "نيلي", "color.purple": "بنفسجي", "color.magenta": "أرجواني", "color.black": "أسود", "color.dark-grey": "رمادي غامق", "color.grey": "رمادي", "color.light-grey": "رمادي فاتح", "color.white": "أبيض" }, de: { "keyboard.tooltip.symbols": "Symbole", "keyboard.tooltip.greek": "Griechische Buchstaben", "keyboard.tooltip.numeric": "Numerisch", "keyboard.tooltip.alphabetic": "Römische Buchstaben", "tooltip.copy to clipboard": "In die Zwischenablage kopieren", "tooltip.redo": "Wiederholen", "tooltip.toggle virtual keyboard": "Virtuelle Tastatur umschalten", "tooltip.undo": "Widerrufen", "menu.insert matrix": "Matrix einfügen", "menu.borders": "Matrixtrennzeichen", "menu.array.add row above": "Zeile hinzufügen nach", "menu.array.add row below": "Zeile hinzufügen vor", "menu.array.add column after": "Spalte hinzufügen nach", "menu.array.add column before": "Spalte hinzufügen vor", "menu.array.delete row": "Zeile löschen", "menu.array.delete rows": "Ausgewählte Zeilen löschen", "menu.array.delete column": "Spalte löschen", "menu.array.delete columns": "Ausgewählte Spalten löschen", "menu.mode": "Modus", "menu.mode-math": "Mathematik", "menu.mode-text": "Text", "menu.mode-latex": "LaTeX", "tooltip.blackboard": "Tafel", "tooltip.bold": "Fett", "tooltip.italic": "Kursiv", "tooltip.fraktur": "Fraktur", "tooltip.script": "Skript", "tooltip.caligraphic": "Kalligraphie", "tooltip.typewriter": "Schreibmaschine", "tooltip.roman-upright": "Römisch aufrecht", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "Schriftstil", "menu.accent": "Akzent", "menu.decoration": "Dekoration", "menu.color": "Farbe", "menu.background-color": "Hintergrund", "menu.evaluate": "Auswerten", "menu.simplify": "Vereinfachen", "menu.solve": "Lösen", "menu.solve-for": "Lösen für %@", "menu.cut": "Ausschneiden", "menu.copy": "Kopieren", "menu.copy-as-latex": "Als LaTeX kopieren", "menu.copy-as-ascii-math": "Als ASCII Math kopieren", "menu.copy-as-mathml": "Als MathML kopieren", "menu.paste": "Einfügen", "menu.select-all": "Alles auswählen", "color.red": "Rot", "color.orange": "Orange", "color.yellow": "Gelb", "color.lime": "Limette", "color.green": "Grün", "color.teal": "Blaugrün", "color.cyan": "Cyan", "color.blue": "Blau", "color.indigo": "Indigo", "color.purple": "Lila", "color.magenta": "Magenta", "color.black": "Schwarz", "color.dark-grey": "Dunkelgrau", "color.grey": "Grau", "color.light-grey": "Hellgrau", "color.white": "Weiß" }, el: { "keyboard.tooltip.symbols": "σύμβολα", "keyboard.tooltip.greek": "ελληνικά γράμματα", "keyboard.tooltip.numeric": "Αριθμητικός", "keyboard.tooltip.alphabetic": "Ρωμαϊκά γράμματα", "tooltip.copy to clipboard": "Αντιγραφή στο πρόχειρο", "tooltip.redo": "Ξανακάνω", "tooltip.toggle virtual keyboard": "Εναλλαγή εικονικού πληκτρολογίου", "tooltip.undo": "Ξεκάνω", "menu.insert matrix": "Εισαγωγή μήτρα", "menu.borders": "Οριοθέτες μήτρα", "menu.array.add row above": "Προσθήκη σειράς μετά", "menu.array.add row below": "Προσθήκη σειράς πριν", "menu.array.add column after": "Προσθήκη στήλης μετά", "menu.array.add column before": "Προσθήκη στήλης πριν", "menu.array.delete row": "Διαγραφή σειράς", "menu.array.delete rows": "Διαγραφή επιλεγμένων σειρών", "menu.array.delete column": "Διαγραφή στήλης", "menu.array.delete columns": "Διαγραφή επιλεγμένων στηλών", "menu.mode": "Λειτουργία", "menu.mode-math": "Μαθηματικά", "menu.mode-text": "Κείμενο", "menu.mode-latex": "LaTeX", "tooltip.blackboard": "Πίνακας", "tooltip.bold": "Έντονη", "tooltip.italic": "Πλάγια", "tooltip.fraktur": "Φράκτουρ", "tooltip.script": "Σενάριο", "tooltip.caligraphic": "Καλλιγραφική", "tooltip.typewriter": "Μηχανή γραφής", "tooltip.roman-upright": "Ρωμαϊκό Κατακόρυφο", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "Στυλ γραμματοσειράς", "menu.accent": "Τόνος", "menu.decoration": "Διακόσμηση", "menu.color": "Χρώμα", "menu.background-color": "Χρώμα φόντου", "menu.evaluate": "Αξιολόγηση", "menu.simplify": "Απλοποίηση", "menu.solve": "Λύση", "menu.solve-for": "Λύση για %@", "menu.cut": "Αποκοπή", "menu.copy": "Αντιγραφή", "menu.copy-as-latex": "Αντιγραφή ως LaTeX", "menu.copy-as-ascii-math": "Αντιγραφή ως ASCII Math", "menu.copy-as-mathml": "Αντιγραφή ως MathML", "menu.paste": "Επικόλληση", "menu.select-all": "Επιλογή όλων", "color.red": "Κόκκινο", "color.orange": "Πορτοκαλί", "color.yellow": "Κίτρινο", "color.lime": "Λαχανί", "color.green": "Πράσινο", "color.teal": "Κυανό", "color.cyan": "Γαλάζιο", "color.blue": "Μπλε", "color.indigo": "Ινδικό", "color.purple": "Μωβ", "color.magenta": "Ματζέντα", "color.black": "Μαύρο", "color.dark-grey": "Σκούρο Γκρι", "color.grey": "Γκρι", "color.light-grey": "Ανοιχτό Γκρι", "color.white": "Λευκό" }, es: { "keyboard.tooltip.symbols": "Símbolos", "keyboard.tooltip.greek": "Letras griegas", "keyboard.tooltip.numeric": "Numérico", "keyboard.tooltip.alphabetic": "Letras romanas", "tooltip.copy to clipboard": "Copiar al portapapeles", "tooltip.redo": "Rehacer", "tooltip.toggle virtual keyboard": "Alternar teclado virtual", "tooltip.undo": "Deshacer", "menu.insert matrix": "Añadir Matriz", "menu.borders": "Delimitadores de Matriz", "menu.array.add row above": "Añadir Línea Antes", "menu.array.add row below": "Añadir Línea Despues", "menu.array.add column after": "Añadir Columna Despues", "menu.array.add column before": "Añadir Columna Antes", "menu.array.delete row": "Borrar Línea", "menu.array.delete rows": "Borrar Líneas Seleccionadas", "menu.array.delete column": "Borrar Columna", "menu.array.delete columns": "Borrar Columnas Seleccionadas", "menu.mode": "Modo", "menu.mode-math": "Matemáticas", "menu.mode-text": "Texto", "menu.mode-latex": "LaTeX", "tooltip.blackboard": "Pizarra", "tooltip.bold": "Negrita", "tooltip.italic": "Cursiva", "tooltip.fraktur": "Fraktur", "tooltip.script": "Script", "tooltip.caligraphic": "Caligráfico", "tooltip.typewriter": "Máquina de escribir", "tooltip.roman-upright": "Romano Vertical", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "Estilo de fuente", "menu.accent": "Acento", "menu.decoration": "Decoración", "menu.color": "Color", "menu.background-color": "Fondo", "menu.evaluate": "Evaluar", "menu.simplify": "Simplificar", "menu.solve": "Resolver", "menu.solve-for": "Resolver para %@", "menu.cut": "Cortar", "menu.copy": "Copiar", "menu.copy-as-latex": "Copiar como LaTeX", "menu.copy-as-ascii-math": "Copiar como ASCII Math", "menu.copy-as-mathml": "Copiar como MathML", "menu.paste": "Pegar", "menu.select-all": "Seleccionar todo", "color.red": "Rojo", "color.orange": "Naranja", "color.yellow": "Amarillo", "color.lime": "Lima", "color.green": "Verde", "color.teal": "Verde azulado", "color.cyan": "Cian", "color.blue": "Azul", "color.indigo": "Índigo", "color.purple": "Morado", "color.magenta": "Magenta", "color.black": "Negro", "color.dark-grey": "Gris oscuro", "color.grey": "Gris", "color.light-grey": "Gris claro", "color.white": "Blanco" }, fr: { "keyboard.tooltip.symbols": "Symboles", "keyboard.tooltip.greek": "Lettres grecques", "keyboard.tooltip.numeric": "Numérique", "keyboard.tooltip.alphabetic": "Lettres romaines", "tooltip.menu": "Menu", "tooltip.copy to clipboard": "Copier dans le presse-papiers", "tooltip.redo": "Rétablir", "tooltip.toggle virtual keyboard": "Afficher/Masquer le clavier virtuel", "tooltip.undo": "Annuler", "menu.insert matrix": "Insérer une Matrice", "menu.borders": "Bords", "menu.array.add row above": "Ajouter une Ligne Avant", "menu.array.add row below": "Ajouter une Ligne Après", "menu.array.add column before": "Ajouter une Colonne Avant", "menu.array.add column after": "Ajouter une Colonne Après", "menu.array.delete row": "Enlever une Ligne", "menu.array.delete rows": "Enlever les Lignes Sélectionées", "menu.array.delete column": "Enlever une Colone", "menu.array.delete columns": "Enlever les Colonnes Sélectionées", "menu.mode": "Mode", "menu.mode-math": "Math", "menu.mode-text": "Text", "menu.mode-latex": "LaTeX", "tooltip.blackboard": "Tableau noir", "tooltip.bold": "Gras", "tooltip.italic": "Italique", "tooltip.fraktur": "Fraktur", "tooltip.script": "Script", "tooltip.caligraphic": "Calligraphique", "tooltip.typewriter": "Machine à écrire", "tooltip.roman-upright": "Romain droit", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "Style de police", "menu.accent": "Accent", "menu.decoration": "Décoration", "menu.color": "Couleur", "menu.background-color": "Arrière-plan", "menu.evaluate": "Évaluer", "menu.simplify": "Simplifier", "menu.solve": "Résoudre", "menu.solve-for": "Résoudre pour %@", "menu.cut": "Couper", "menu.copy": "Copier", "menu.copy-as-latex": "Copier en LaTeX", "menu.copy-as-ascii-math": "Copier en ASCII Math", "menu.copy-as-mathml": "Copier en MathML", "menu.paste": "Coller", "menu.select-all": "Sélectionner tout", "color.red": "Rouge", "color.orange": "Orange", "color.yellow": "Jaune", "color.lime": "Citron vert", "color.green": "Vert", "color.teal": "Turquoise", "color.cyan": "Cyan", "color.blue": "Bleu", "color.indigo": "Indigo", "color.purple": "Violet", "color.magenta": "Magenta", "color.black": "Noir", "color.dark-grey": "Gris foncé", "color.grey": "Gris", "color.light-grey": "Gris clair", "color.white": "Blanc" }, he: { "keyboard.tooltip.symbols": "סמלים", "keyboard.tooltip.greek": "אותיות יווניות", "keyboard.tooltip.numeric": "מספרי", "keyboard.tooltip.alphabetic": "מכתבים רומיים", "tooltip.copy to clipboard": "העתק ללוח", "tooltip.redo": "לַעֲשׂוֹת שׁוּב", "tooltip.toggle virtual keyboard": "החלף את המקלדת הווירטואלית", "tooltip.undo": "לבטל", "menu.insert matrix": "הכנס מטריקס", "menu.borders": "מפרידי מטריקס", "menu.array.add row above": "הוסף שורה אחרי", "menu.array.add row below": "הוסף שורה לפני", "menu.array.add column after": "הוסף עמודה אחרי", "menu.array.add column before": "הוסף עמודה לפני", "menu.array.delete row": "מחק שורה", "menu.array.delete rows": "מחק שורות שנבחרו", "menu.array.delete column": "מחק עמודה", "menu.array.delete columns": "מחק עמודות שנבחרו", "menu.mode": "מצב", "menu.mode-math": "מתמטיקה", "menu.mode-text": "טקסט", "menu.mode-latex": "LaTeX", "tooltip.blackboard": "לוח שחור", "tooltip.bold": "מודגש", "tooltip.italic": "נטוי", "tooltip.fraktur": "פרקטור", "tooltip.script": "כתב", "tooltip.caligraphic": "קליגרפי", "tooltip.typewriter": "מכונת כתיבה", "tooltip.roman-upright": "רומי ישר", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "סגנון גופן", "menu.accent": "צליל", "menu.decoration": "קישוט", "menu.color": "צבע", "menu.background-color": "רקע", "menu.evaluate": "חשב", "menu.simplify": "פשט", "menu.solve": "פתור", "menu.solve-for": "פתור עבור %@", "menu.cut": "גזור", "menu.copy": "העתק", "menu.copy-as-latex": "העתק כ־LaTeX", "menu.copy-as-ascii-math": "העתק כ־ASCII Math", "menu.copy-as-mathml": "העתק כ־MathML", "menu.paste": "הדבק", "menu.select-all": "בחר הכל", "color.red": "אדום", "color.orange": "כתום", "color.yellow": "צהוב", "color.lime": "ירוק ליים", "color.green": "ירוק", "color.teal": "טיל", "color.cyan": "ציאן", "color.blue": "כחול", "color.indigo": "אינדיגו", "color.purple": "סגול", "color.magenta": "מגנטה", "color.black": "שחור", "color.dark-grey": "אפור כהה", "color.grey": "אפור", "color.light-grey": "אפור בהיר", "color.white": "לבן" }, it: { "keyboard.tooltip.symbols": "Simboli", "keyboard.tooltip.greek": "Lettere Greche", "keyboard.tooltip.numeric": "Numerico", "keyboard.tooltip.alphabetic": "Lettere Romane", "tooltip.copy to clipboard": "Copia negli appunti", "tooltip.cut to clipboard": "Taglia negli appunti", "tooltip.paste from clipboard": "Incolla dagli appunti", "tooltip.redo": "Ripeti", "tooltip.toggle virtual keyboard": "Attiva/Disattiva Tastiera Virtuale", "tooltip.menu": "Menu", "tooltip.undo": "Annulla", "menu.borders": "Bordi", "menu.insert matrix": "Inserisci Matrice", "menu.array.add row above": "Aggiungi Riga Prima", "menu.array.add row below": "Aggiungi Riga Dopo", "menu.array.add column after": "Aggiungi Colonna Dopo", "menu.array.add column before": "Aggiungi Colonna Prima", "menu.array.delete row": "Elimina Riga", "menu.array.delete rows": "Elimina Righe Selezionate", "menu.array.delete column": "Elimina Colonna", "menu.array.delete columns": "Elimina Colonne Selezionate", "menu.mode": "Modalità", "menu.mode-math": "Matematica", "menu.mode-text": "Testo", "menu.mode-latex": "LaTeX", "menu.insert": "Inserisci", "menu.insert.abs": "Valore Assoluto", "menu.insert.abs-template": "\\left|x\\right|", "menu.insert.nth-root": "Radice n-esima", "menu.insert.nth-root-template": "\\sqrt[n]{x}", "menu.insert.log-base": "Logaritmo in base a", "menu.insert.log-base-template": "\\log_a(x)", "menu.insert.heading-calculus": "Calcolo", "menu.insert.derivative": "Derivata", "menu.insert.derivative-template": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}f(x)\\bigm|_{x=a}", "menu.insert.nth-derivative": "Derivata n-esima", "menu.insert.nth-derivative-template": "\\dfrac{\\mathrm{d}^n}{\\mathrm{d}x^n}f(x)\\bigm|_{x=a}", "menu.insert.integral": "Integrale", "menu.insert.integral-template": "$\\int_a^b f(x)\\,\\mathrm{d}x$", "menu.insert.sum": "Somma", "menu.insert.sum-template": "$\\sum_{i=1}^n x_i$", "menu.insert.product": "Prodotto", "menu.insert.product-template": "\\prod_{i=1}^n x_i", "menu.insert.heading-complex-numbers": "Numeri Complessi", "menu.insert.modulus": "Modulo", "menu.insert.modulus-template": "\\lvert z \\rvert", "menu.insert.argument": "Argomento", "menu.insert.argument-template": "\\arg(z)", "menu.insert.real-part": "Parte Reale", "menu.insert.real-part-template": "\\Re(z)", "menu.insert.imaginary-part": "Parte Immaginaria", "menu.insert.imaginary-part-template": "\\Im(z)", "menu.insert.conjugate": "Coniugato", "menu.insert.conjugate-template": "\\overline{z}", "tooltip.blackboard": "Lavagna", "tooltip.bold": "Grassetto", "tooltip.italic": "Corsivo", "tooltip.fraktur": "Fraktur", "tooltip.script": "Script", "tooltip.caligraphic": "Calligrafico", "tooltip.typewriter": "Macchina da Scrivere", "tooltip.roman-upright": "Romano Dritto", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "Stile del Carattere", "menu.accent": "Accento", "menu.decoration": "Decorazione", "menu.color": "Colore", "menu.background-color": "Sfondo", "menu.evaluate": "Valuta", "menu.simplify": "Semplifica", "menu.solve": "Risolvi", "menu.solve-for": "Risolvi per %@", "menu.cut": "Taglia", "menu.copy": "Copia", "menu.copy-as-latex": "Copia come LaTeX", "menu.copy-as-ascii-math": "Copia come ASCII Math", "menu.copy-as-mathml": "Copia come MathML", "menu.paste": "Incolla", "menu.select-all": "Seleziona Tutto", "color.red": "Rosso", "color.orange": "Arancione", "color.yellow": "Giallo", "color.lime": "Lime", "color.green": "Verde", "color.teal": "Verde Acqua", "color.cyan": "Ciano", "color.blue": "Blu", "color.indigo": "Indaco", "color.purple": "Viola", "color.magenta": "Magenta", "color.black": "Nero", "color.dark-grey": "Grigio Scuro", "color.grey": "Grigio", "color.light-grey": "Grigio Chiaro", "color.white": "Bianco" }, ja: { "keyboard.tooltip.symbols": "シンボル", "keyboard.tooltip.greek": "ギリシャ文字", "keyboard.tooltip.numeric": "数値", "keyboard.tooltip.alphabetic": "ローマ字", "tooltip.menu": "メニュー", "tooltip.copy to clipboard": "クリップボードにコピー", "tooltip.redo": "やり直し", "tooltip.toggle virtual keyboard": "仮想キーボードの切り替え", "tooltip.undo": "元に戻す", "menu.insert matrix": "マトリックスを挿入", "menu.borders": "行列区切り文字", "menu.array.add row above": "後に行を追加", "menu.array.add row below": "前に行を追加", "menu.array.add column after": "後に列を追加", "menu.array.add column before": "前に列を追加", "menu.array.delete row": "行を削除", "menu.array.delete rows": "選択した行を削除する", "menu.array.delete column": "列を削除", "menu.array.delete columns": "選択した列を削除する", "menu.mode": "モード", "menu.mode-math": "数式", "menu.mode-text": "テキスト", "menu.mode-latex": "LaTeX", "tooltip.blackboard": "黒板", "tooltip.bold": "太字", "tooltip.italic": "イタリック", "tooltip.fraktur": "フラクトゥール", "tooltip.script": "スクリプト", "tooltip.caligraphic": "カリグラフィック", "tooltip.typewriter": "タイプライター", "tooltip.roman-upright": "ローマ直立", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "フォントスタイル", "menu.accent": "アクセント", "menu.decoration": "装飾", "menu.color": "色", "menu.background-color": "背景", "menu.evaluate": "評価", "menu.simplify": "簡略化", "menu.solve": "解く", "menu.solve-for": "%@ を解く", "menu.cut": "切り取り", "menu.copy": "コピー", "menu.copy-as-latex": "LaTeXとしてコピー", "menu.copy-as-ascii-math": "ASCII Mathとしてコピー", "menu.copy-as-mathml": "MathMLとしてコピー", "menu.paste": "貼り付け", "menu.select-all": "すべて選択", "color.red": "赤", "color.orange": "オレンジ", "color.yellow": "黄色", "color.lime": "ライム", "color.green": "緑", "color.teal": "ティール", "color.cyan": "シアン", "color.blue": "青", "color.indigo": "インディゴ", "color.purple": "紫", "color.magenta": "マゼンタ", "color.black": "黒", "color.dark-grey": "濃いグレー", "color.grey": "グレー", "color.light-grey": "薄いグレー", "color.white": "白" }, ko: { "keyboard.tooltip.symbols": "기호", "keyboard.tooltip.greek": "그리스 문자", "keyboard.tooltip.numeric": "숫자", "keyboard.tooltip.alphabetic": "로마 문자", "tooltip.copy to clipboard": "클립 보드에 복사", "tooltip.redo": "다시 하다", "tooltip.toggle virtual keyboard": "가상 키보드 전환", "tooltip.undo": "실행 취소", "menu.insert matrix": "매트릭스 삽입", "menu.borders": "행렬 구분 기호", "menu.array.add row above": "뒤에 행 추가", "menu.array.add row below": "앞에 행 추가", "menu.array.add column after": "뒤에 열 추가", "menu.array.add column before": "앞에 열 추가", "menu.array.delete row": "행 삭제", "menu.array.delete rows": "선택한 행 삭제", "menu.array.delete column": "열 삭제", "menu.array.delete columns": "선택한 열 삭제", "menu.mode": "モード", "menu.mode-math": "数式", "menu.mode-text": "テキスト", "menu.mode-latex": "LaTeX", "tooltip.blackboard": "칠판", "tooltip.bold": "굵게", "tooltip.italic": "이탤릭", "tooltip.fraktur": "프랙투어", "tooltip.script": "스크립트", "tooltip.caligraphic": "캘리그래픽", "tooltip.typewriter": "타자기", "tooltip.roman-upright": "로마 직립", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "글꼴 스타일", "menu.accent": "악센트", "menu.decoration": "장식", "menu.color": "색상", "menu.background-color": "배경", "menu.evaluate": "평가", "menu.simplify": "간소화", "menu.solve": "해결", "menu.solve-for": "%@에 대해 해결", "menu.cut": "잘라내기", "menu.copy": "복사", "menu.copy-as-latex": "LaTeX로 복사", "menu.copy-as-ascii-math": "ASCII Math로 복사", "menu.copy-as-mathml": "MathML로 복사", "menu.paste": "붙여넣기", "menu.select-all": "모두 선택", "color.red": "빨강", "color.orange": "주황", "color.yellow": "노랑", "color.lime": "라임", "color.green": "초록", "color.teal": "청록", "color.cyan": "청색", "color.blue": "파랑", "color.indigo": "남색", "color.purple": "보라", "color.magenta": "자홍", "color.black": "검정", "color.dark-grey": "진한 회색", "color.grey": "회색", "color.light-grey": "연한 회색", "color.white": "흰색" }, pl: { "keyboard.tooltip.symbols": "Symbolika", "keyboard.tooltip.greek": "Litery greckie", "keyboard.tooltip.numeric": "Numeryczne", "keyboard.tooltip.alphabetic": "Litery rzymskie", "tooltip.copy to clipboard": "Kopiuj do Schowka", "tooltip.cut to clipboard": "Wytnij ze Schowka", "tooltip.paste from clipboard": "Wklej ze Schowka", "tooltip.redo": "Przywróć", "tooltip.toggle virtual keyboard": "Przełącz klawiaturę wirtualną", "tooltip.menu": "Menu", "tooltip.undo": "Cofnij", "menu.borders": "Ograniczniki macierzy", "menu.insert matrix": "Wstaw macierz", "menu.array.add row above": "Dodaj wiersz przed", "menu.array.add row below": "Dodaj wiersz po", "menu.array.add column after": "Dodaj kolumnę po", "menu.array.add column before": "Dodaj kolumnę przed", "menu.array.delete row": "Usuń wiersz", "menu.array.delete rows": "Usuń wybrane wiersze", "menu.array.delete column": "Usuń kolumnę", "menu.array.delete columns": "Usuń wybrane kolumny", "menu.mode": "Tryb", "menu.mode-math": "Formuła", "menu.mode-text": "Tekst", "menu.mode-latex": "LaTeX", "menu.insert": "Wstaw", "menu.insert.abs": "Wartość bezwzględna", "menu.insert.abs-template": "\\left|x\\right|", "menu.insert.nth-root": "Pierwiastek n-tego stopnia", "menu.insert.nth-root-template": "\\sqrt[n]{x}", "menu.insert.log-base": "Logarytm o podstawie a", "menu.insert.log-base-template": "\\log_a(x)", "menu.insert.heading-calculus": "Rachunek różniczkowy i całkowy", "menu.insert.derivative": "Pochodna", "menu.insert.derivative-template": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}f(x)\\bigm|_{x=a}", "menu.insert.nth-derivative": "Pochodna n-tego rzędu", "menu.insert.nth-derivative-template": "\\dfrac{\\mathrm{d}^n}{\\mathrm{d}x^n}f(x)\\bigm|_{x=a}", "menu.insert.integral": "Całka", "menu.insert.integral-template": "$\\int_a^b f(x)\\,\\mathrm{d}x$", "menu.insert.sum": "Suma", "menu.insert.sum-template": "$\\sum_{i=1}^n x_i$", "menu.insert.product": "Iloczyn", "menu.insert.product-template": "\\prod_{i=1}^n x_i", "menu.insert.heading-complex-numbers": "Liczby zespolone", "menu.insert.modulus": "Moduł", "menu.insert.modulus-template": "\\lvert z \\rvert", "menu.insert.argument": "Argument", "menu.insert.argument-template": "\\arg(z)", "menu.insert.real-part": "Część rzeczywista", "menu.insert.real-part-template": "\\Re(z)", "menu.insert.imaginary-part": "Część urojona", "menu.insert.imaginary-part-template": "\\Im(z)", "menu.insert.conjugate": "Sprzężenie", "menu.insert.conjugate-template": "\\overline{z}", "tooltip.blackboard": "Tablica", "tooltip.bold": "Pogrubienie", "tooltip.italic": "Kursywa", "tooltip.fraktur": "Fraktura", "tooltip.script": "Skrypt", "tooltip.caligraphic": "Kaligraficzny", "tooltip.typewriter": "Maszynowy", "tooltip.roman-upright": "Rzymski prosto", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "Styl czcionki", "menu.accent": "Akcent", "menu.decoration": "Dekoracja", "menu.color": "Kolor", "menu.background-color": "Tło", "menu.evaluate": "Oblicz", "menu.simplify": "Uprość", "menu.solve": "Rozwiąż", "menu.solve-for": "Rozwiąż dla %@", "menu.cut": "Wytnij", "menu.copy": "Kopiuj", "menu.copy-as-latex": "Kopiuj jako LaTeX", "menu.copy-as-ascii-math": "Kopiuj jako ASCII Math", "menu.copy-as-mathml": "Kopiuj jako MathML", "menu.paste": "Wklej", "menu.select-all": "Zaznacz wszystko", "color.red": "Czerwony", "color.orange": "Pomarańczowy", "color.yellow": "Żółty", "color.lime": "Limetkowy", "color.green": "Zielony", "color.teal": "Turkusowy", "color.cyan": "Cyjan", "color.blue": "Niebieski", "color.indigo": "Indygo", "color.purple": "Fioletowy", "color.magenta": "Magenta", "color.black": "Czarny", "color.dark-grey": "Ciemnoszary", "color.grey": "Szary", "color.light-grey": "Jasnoszary", "color.white": "Biały" }, pt: { "keyboard.tooltip.symbols": "Símbolos", "keyboard.tooltip.greek": "Letras gregas", "keyboard.tooltip.numeric": "Numérico", "keyboard.tooltip.alphabetic": "Letras romanas", "tooltip.copy to clipboard": "Copiar para área de transferência", "tooltip.redo": "Refazer", "tooltip.toggle virtual keyboard": "Alternar teclado virtual", "tooltip.undo": "Desfazer", "menu.insert matrix": "Inserir Matriz", "menu.borders": "Delimitadores de matriz", "menu.array.add row above": "Adicionar linha depois", "menu.array.add row below": "Adicionar linha antes", "menu.array.add column after": "Adicionar coluna depois", "menu.array.add column before": "Adicionar coluna antes", "menu.array.delete row": "Excluir linha", "menu.array.delete rows": "Excluir linhas selecionadas", "menu.array.delete column": "Apagar Coluna", "menu.array.delete columns": "Excluir Colunas Selecionadas", "menu.mode": "Modo", "menu.mode-math": "Fórmula", "menu.mode-text": "Texto", "menu.mode-latex": "LaTeX", "tooltip.blackboard": "Quadro Negro", "tooltip.bold": "Negrito", "tooltip.italic": "Itálico", "tooltip.fraktur": "Fraktur", "tooltip.script": "Script", "tooltip.caligraphic": "Caligráfico", "tooltip.typewriter": "Máquina de Escrever", "tooltip.roman-upright": "Romano Vertical", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "Estilo da Fonte", "menu.accent": "Acento", "menu.decoration": "Decoração", "menu.color": "Cor", "menu.background-color": "Cor de Fundo", "menu.evaluate": "Avaliar", "menu.simplify": "Simplificar", "menu.solve": "Resolver", "menu.solve-for": "Resolver para %@", "menu.cut": "Recortar", "menu.copy": "Copiar", "menu.copy-as-latex": "Copiar como LaTeX", "menu.copy-as-ascii-math": "Copiar como ASCII Math", "menu.copy-as-mathml": "Copiar como MathML", "menu.paste": "Colar", "menu.select-all": "Selecionar Tudo", "color.red": "Vermelho", "color.orange": "Laranja", "color.yellow": "Amarelo", "color.lime": "Verde Lima", "color.green": "Verde", "color.teal": "Verde-azulado", "color.cyan": "Ciano", "color.blue": "Azul", "color.indigo": "Índigo", "color.purple": "Roxo", "color.magenta": "Magenta", "color.black": "Preto", "color.dark-grey": "Cinza Escuro", "color.grey": "Cinza", "color.light-grey": "Cinza Claro", "color.white": "Branco" }, uk: { "keyboard.tooltip.symbols": "Символи", "keyboard.tooltip.greek": "Грецькі літери", "keyboard.tooltip.numeric": "Числовий", "keyboard.tooltip.alphabetic": "Римські літери", "tooltip.copy to clipboard": "Копіювати в буфер обміну", "tooltip.cut to clipboard": "Вирізати в буфер обміну", "tooltip.paste from clipboard": "Вставити з буфера обміну", "tooltip.redo": "Повторити", "tooltip.toggle virtual keyboard": "Переключити віртуальну клавіатуру", "tooltip.menu": "Меню", "tooltip.undo": "Скасувати", "menu.borders": "Межі", "menu.insert matrix": "Вставити матрицю", "menu.array.add row above": "Додати рядок перед", "menu.array.add row below": "Додати рядок після", "menu.array.add column after": "Додати стовпець після", "menu.array.add column before": "Додати стовпець перед", "menu.array.delete row": "Видалити рядок", "menu.array.delete rows": "Видалити вибрані рядки", "menu.array.delete column": "Видалити стовпець", "menu.array.delete columns": "Видалити вибрані стовпці", "menu.mode": "Режим", "menu.mode-math": "Математика", "menu.mode-text": "Текст", "menu.mode-latex": "LaTeX", "menu.insert": "Вставити", "menu.insert.abs": "Абсолютне значення", "menu.insert.abs-template": "\\left|x\\right|", "menu.insert.nth-root": "Корінь n-го степеня", "menu.insert.nth-root-template": "\\sqrt[n]{x}", "menu.insert.log-base": "Логарифм за основою a", "menu.insert.log-base-template": "\\log_a(x)", "menu.insert.heading-calculus": "Обчислення", "menu.insert.derivative": "Похідна", "menu.insert.derivative-template": "\\dfrac{\\mathrm{d}}{\\mathrm{d}x}f(x)\\bigm|_{x=a}", "menu.insert.nth-derivative": "Похідна n-го порядку", "menu.insert.nth-derivative-template": "\\dfrac{\\mathrm{d}^n}{\\mathrm{d}x^n}f(x)\\bigm|_{x=a}", "menu.insert.integral": "Інтеграл", "menu.insert.integral-template": "$\\int_a^b f(x)\\,\\mathrm{d}x$", "menu.insert.sum": "Сума", "menu.insert.sum-template": "$\\sum_{i=1}^n x_i$", "menu.insert.product": "Добуток", "menu.insert.product-template": "\\prod_{i=1}^n x_i", "menu.insert.heading-complex-numbers": "Комплексні числа", "menu.insert.modulus": "Модуль", "menu.insert.modulus-template": "\\lvert z \\rvert", "menu.insert.argument": "Аргумент", "menu.insert.argument-template": "\\arg(z)", "menu.insert.real-part": "Дійсна частина", "menu.insert.real-part-template": "\\Re(z)", "menu.insert.imaginary-part": "Уявна частина", "menu.insert.imaginary-part-template": "\\Im(z)", "menu.insert.conjugate": "Спряжене число", "menu.insert.conjugate-template": "\\overline{z}", "tooltip.blackboard": "Дошка", "tooltip.bold": "Жирний", "tooltip.italic": "Курсив", "tooltip.fraktur": "Фрактурний", "tooltip.script": "Рукописний", "tooltip.caligraphic": "Каліграфічний", "tooltip.typewriter": "Друкарський", "tooltip.roman-upright": "Прямий римський", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "Стиль шрифту", "menu.accent": "Акцент", "menu.decoration": "Оформлення", "menu.color": "Колір", "menu.background-color": "Фон", "menu.evaluate": "Обчислити", "menu.simplify": "Спростити", "menu.solve": "Розв’язати", "menu.solve-for": "Розв’язати для %@", "menu.cut": "Вирізати", "menu.copy": "Копіювати", "menu.copy-as-latex": "Копіювати як LaTeX", "menu.copy-as-ascii-math": "Копіювати як ASCII Math", "menu.copy-as-mathml": "Копіювати як MathML", "menu.paste": "Вставити", "menu.select-all": "Вибрати все", "color.red": "Червоний", "color.orange": "Помаранчевий", "color.yellow": "Жовтий", "color.lime": "Лаймовий", "color.green": "Зелений", "color.teal": "Бірюзовий", "color.cyan": "Синьо-зелений", "color.blue": "Синій", "color.indigo": "Індиго", "color.purple": "Фіолетовий", "color.magenta": "Пурпурний", "color.black": "Чорний", "color.dark-grey": "Темно-сірий", "color.grey": "Сірий", "color.light-grey": "Світло-сірий", "color.white": "Білий" }, "zh-cn": { "keyboard.tooltip.symbols": "符号", "keyboard.tooltip.greek": "希腊字母", "keyboard.tooltip.numeric": "数字", "keyboard.tooltip.alphabetic": "罗马字母", "tooltip.copy to clipboard": "复制到剪贴板", "tooltip.redo": "重做", "tooltip.toggle virtual keyboard": "切换虚拟键盘", "tooltip.undo": "撤消", "menu.insert matrix": "插入矩阵", "menu.borders": "矩阵分隔符", "menu.array.add row above": "在后面添加行", "menu.array.add row below": "在前面添加行", "menu.array.add column after": "在后面添加列r", "menu.array.add column before": "在前面添加列", "menu.array.delete row": "删除行", "menu.array.delete rows": "删除选定行", "menu.array.delete column": "删除列", "menu.array.delete columns": "删除选定的列", "menu.mode": "模式", "menu.mode-math": "数学", "menu.mode-text": "文本", "menu.mode-latex": "LaTeX", "tooltip.blackboard": "黑板", "tooltip.bold": "粗体", "tooltip.italic": "斜体", "tooltip.fraktur": "Fraktur", "tooltip.script": "脚本", "tooltip.caligraphic": "草书", "tooltip.typewriter": "打字机", "tooltip.roman-upright": "罗马直立", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "字体样式", "menu.accent": "重音", "menu.decoration": "装饰", "menu.color": "颜色", "menu.background-color": "背景", "menu.evaluate": "计算", "menu.simplify": "简化", "menu.solve": "求解", "menu.solve-for": "求解 %@", "menu.cut": "剪切", "menu.copy": "复制", "menu.copy-as-latex": "复制为 LaTeX", "menu.copy-as-ascii-math": "复制为 ASCII Math", "menu.copy-as-mathml": "复制为 MathML", "menu.paste": "粘贴", "menu.select-all": "全选", "color.red": "红色", "color.orange": "橙色", "color.yellow": "黄色", "color.lime": "绿黄色", "color.green": "绿色", "color.teal": "青色", "color.cyan": "蓝绿色", "color.blue": "蓝色", "color.indigo": "靛蓝色", "color.purple": "紫色", "color.magenta": "洋红色", "color.black": "黑色", "color.dark-grey": "深灰色", "color.grey": "灰色", "color.light-grey": "浅灰色", "color.white": "白色" }, "zh-tw": { "keyboard.tooltip.symbols": "符號", "keyboard.tooltip.greek": "希臘字母", "keyboard.tooltip.numeric": "數字", "keyboard.tooltip.alphabetic": "羅馬字母", "tooltip.copy to clipboard": "複製到剪貼板", "tooltip.redo": "重做", "tooltip.toggle virtual keyboard": "切換虛擬鍵盤", "tooltip.undo": "撤消", "menu.insert matrix": "插入矩陣", "menu.borders": "矩陣分隔符", "menu.array.add row above": "在後面添加行", "menu.array.add row below": "在前面添加行", "menu.array.add column after": "在後面添加列", "menu.array.add column before": "在前面添加列", "menu.array.delete row": "刪除行", "menu.array.delete rows": "刪除選定行", "menu.array.delete column": "刪除列", "menu.array.delete columns": "刪除選定的列", "menu.mode": "模式", "menu.mode-math": "數學", "menu.mode-text": "文本", "menu.mode-latex": "LaTeX", "tooltip.blackboard": "黑板", "tooltip.bold": "粗體", "tooltip.italic": "斜體", "tooltip.fraktur": "Fraktur", "tooltip.script": "腳本", "tooltip.caligraphic": "草書", "tooltip.typewriter": "打字機", "tooltip.roman-upright": "羅馬直立", "tooltip.row-by-col": "%@ × %@", "menu.font-style": "字體樣式", "menu.accent": "重音", "menu.decoration": "裝飾", "menu.color": "顏色", "menu.background-color": "背景", "menu.evaluate": "計算", "menu.simplify": "簡化", "menu.solve": "求解", "menu.solve-for": "求解 %@", "menu.cut": "剪下", "menu.copy": "複製", "menu.copy-as-latex": "複製為 LaTeX", "menu.copy-as-ascii-math": "複製為 ASCII Math", "menu.copy-as-mathml": "複製為 MathML", "menu.paste": "貼上", "menu.select-all": "全選", "color.red": "紅色", "color.orange": "橙色", "color.yellow": "黃色", "color.lime": "綠黃色", "color.green": "綠色", "color.teal": "青色", "color.cyan": "藍綠色", "color.blue": "藍色", "color.indigo": "靛藍色", "color.purple": "紫色", "color.magenta": "洋紅色", "color.black": "黑色", "color.dark-grey": "深灰色", "color.grey": "灰色", "color.light-grey": "淺灰色", "color.white": "白色" } };
 function Ri() {
   return "window" in globalThis && "document" in globalThis;
 }
-function G2() {
+function J2() {
   return "matchMedia" in window ? window.matchMedia("(pointer: coarse)").matches : "ontouchstart" in window || navigator.maxTouchPoints > 0;
 }
-function nw() {
+function aw() {
   try {
     return window.self !== window.top;
   } catch {
     return !0;
   }
 }
-function J2() {
+function X2() {
   return typeof navigator.vibrate == "function";
 }
 function Yo() {
@@ -37,7 +37,7 @@ function Yo() {
   let o = (n = (r = navigator.userAgentData) == null ? void 0 : r.platform) != null ? n : navigator.platform;
   return /^mac/i.test(o) ? navigator.maxTouchPoints === 5 ? "ios" : "macos" : /^win/i.test(o) ? "windows" : /android/i.test(navigator.userAgent) ? "android" : /iphone|ipod|ipad/i.test(navigator.userAgent) ? "ios" : /\bcros\b/i.test(navigator.userAgent) ? "chromeos" : "other";
 }
-function aw() {
+function ow() {
   if (!Ri()) return !0;
   if (/firefox/i.test(navigator.userAgent)) {
     let r = navigator.userAgent.match(/firefox\/(\d+)/i);
@@ -53,7 +53,7 @@ function aw() {
 function X1() {
   return HTMLElement.prototype.hasOwnProperty("popover");
 }
-var Se = { strings: rw, _locale: "", _dirty: !1, _subscribers: [], _numberFormatter: void 0, get locale() {
+var Se = { strings: nw, _locale: "", _dirty: !1, _subscribers: [], _numberFormatter: void 0, get locale() {
   return Se._locale || (Se._locale = Ri() ? navigator.language.slice(0, 5) : "en-US"), Se._locale;
 }, set locale(r) {
   Se._locale = r, Se._numberFormatter = void 0, Se.dirty = !0;
@@ -115,14 +115,14 @@ function ve(r, ...n) {
   }
   return o = o.replace(/%%/g, "%"), o;
 }
-var ow = { m0: "#3F3D99", m1: "#993D71", m2: "#998B3D", m3: "#3D9956", m4: "#3D5A99", m5: "#993D90", m6: "#996D3D", m7: "#43993D", m8: "#3D7999", m9: "#843D99" }, sw = { blue: "#0072BD", orange: "#D95319", yellow: "#EDB120", purple: "#7E2F8E", green: "#77AC30", cyan: "#4DBEEE", red: "#A2142F" }, Aa = { red: "#fbbbb6", orange: "#ffe0c2", yellow: "#fff1c2", lime: "#d0e8b9", green: "#bceac4", teal: "#b9f1f1", cyan: "#b8e5c9", blue: "#b6d9fb", indigo: "#d1c2f0", purple: "#e3baf8", magenta: "#f9c8e0", black: "#353535", "dark-grey": "#8C8C8C", grey: "#D0D0D0", "light-grey": "#F0F0F0", white: "#ffffff" }, La = { red: "#d7170b", orange: "#fe8a2b", yellow: "#ffc02b", lime: "#63b215", green: "#21ba3a", teal: "#17cfcf", cyan: "#13a7ec", blue: "#0d80f2", indigo: "#63c", purple: "#a219e6", magenta: "#eb4799", black: "#000", "dark-grey": "#666", grey: "#A6A6A6", "light-grey": "#d4d5d2", white: "#ffffff" }, X2 = { Red: "red", Orange: "orange", Yellow: "yellow", LimeGreen: "lime", Green: "green", TealBlue: "teal", Blue: "blue", Violet: "indigo", Purple: "purple", Magenta: "magenta", Black: "black", Gray: "grey", White: "white" }, lw = { Apricot: "#FBB982", Aquamarine: "#00B5BE", Bittersweet: "#C04F17", Black: "#221E1F", Blue: "#2D2F92", BlueGreen: "#00B3B8", BlueViolet: "#473992", BrickRed: "#B6321C", Brown: "#792500", BurntOrange: "#F7921D", CadetBlue: "#74729A", CarnationPink: "#F282B4", Cerulean: "#00A2E3", CornflowerBlue: "#41B0E4", Cyan: "#00AEEF", Dandelion: "#FDBC42", DarkOrchid: "#A4538A", Emerald: "#00A99D", ForestGreen: "#009B55", Fuchsia: "#8C368C", Goldenrod: "#FFDF42", Gray: "#949698", Green: "#00A64F", GreenYellow: "#DFE674", JungleGreen: "#00A99A", Lavender: "#F49EC4", Limegreen: "#8DC73E", Magenta: "#EC008C", Mahogany: "#A9341F", Maroon: "#AF3235", Melon: "#F89E7B", MidnightBlue: "#006795", Mulberry: "#A93C93", NavyBlue: "#006EB8", OliveGreen: "#3C8031", Orange: "#F58137", OrangeRed: "#ED135A", Orchid: "#AF72B0", Peach: "#F7965A", Periwinkle: "#7977B8", PineGreen: "#008B72", Plum: "#92268F", ProcessBlue: "#00B0F0", Purple: "#99479B", RawSienna: "#974006", Red: "#ED1B23", RedOrange: "#F26035", RedViolet: "#A1246B", Rhodamine: "#EF559F", RoyalBlue: "#0071BC", RoyalPurple: "#613F99", RubineRed: "#ED017D", Salmon: "#F69289", SeaGreen: "#3FBC9D", Sepia: "#671800", SkyBlue: "#46C5DD", SpringGreen: "#C6DC67", Tan: "#DA9D76", TealBlue: "#00AEB3", Thistle: "#D883B7", Turquoise: "#00B4CE", Violet: "#58429B", VioletRed: "#EF58A0", White: "#FFFFFF", WildStrawberry: "#EE2967", Yellow: "#FFF200", YellowGreen: "#98CC70", YellowOrange: "#FAA21A" };
+var sw = { m0: "#3F3D99", m1: "#993D71", m2: "#998B3D", m3: "#3D9956", m4: "#3D5A99", m5: "#993D90", m6: "#996D3D", m7: "#43993D", m8: "#3D7999", m9: "#843D99" }, lw = { blue: "#0072BD", orange: "#D95319", yellow: "#EDB120", purple: "#7E2F8E", green: "#77AC30", cyan: "#4DBEEE", red: "#A2142F" }, Aa = { red: "#fbbbb6", orange: "#ffe0c2", yellow: "#fff1c2", lime: "#d0e8b9", green: "#bceac4", teal: "#b9f1f1", cyan: "#b8e5c9", blue: "#b6d9fb", indigo: "#d1c2f0", purple: "#e3baf8", magenta: "#f9c8e0", black: "#353535", "dark-grey": "#8C8C8C", grey: "#D0D0D0", "light-grey": "#F0F0F0", white: "#ffffff" }, La = { red: "#d7170b", orange: "#fe8a2b", yellow: "#ffc02b", lime: "#63b215", green: "#21ba3a", teal: "#17cfcf", cyan: "#13a7ec", blue: "#0d80f2", indigo: "#63c", purple: "#a219e6", magenta: "#eb4799", black: "#000", "dark-grey": "#666", grey: "#A6A6A6", "light-grey": "#d4d5d2", white: "#ffffff" }, Y2 = { Red: "red", Orange: "orange", Yellow: "yellow", LimeGreen: "lime", Green: "green", TealBlue: "teal", Blue: "blue", Violet: "indigo", Purple: "purple", Magenta: "magenta", Black: "black", Gray: "grey", White: "white" }, uw = { Apricot: "#FBB982", Aquamarine: "#00B5BE", Bittersweet: "#C04F17", Black: "#221E1F", Blue: "#2D2F92", BlueGreen: "#00B3B8", BlueViolet: "#473992", BrickRed: "#B6321C", Brown: "#792500", BurntOrange: "#F7921D", CadetBlue: "#74729A", CarnationPink: "#F282B4", Cerulean: "#00A2E3", CornflowerBlue: "#41B0E4", Cyan: "#00AEEF", Dandelion: "#FDBC42", DarkOrchid: "#A4538A", Emerald: "#00A99D", ForestGreen: "#009B55", Fuchsia: "#8C368C", Goldenrod: "#FFDF42", Gray: "#949698", Green: "#00A64F", GreenYellow: "#DFE674", JungleGreen: "#00A99A", Lavender: "#F49EC4", Limegreen: "#8DC73E", Magenta: "#EC008C", Mahogany: "#A9341F", Maroon: "#AF3235", Melon: "#F89E7B", MidnightBlue: "#006795", Mulberry: "#A93C93", NavyBlue: "#006EB8", OliveGreen: "#3C8031", Orange: "#F58137", OrangeRed: "#ED135A", Orchid: "#AF72B0", Peach: "#F7965A", Periwinkle: "#7977B8", PineGreen: "#008B72", Plum: "#92268F", ProcessBlue: "#00B0F0", Purple: "#99479B", RawSienna: "#974006", Red: "#ED1B23", RedOrange: "#F26035", RedViolet: "#A1246B", Rhodamine: "#EF559F", RoyalBlue: "#0071BC", RoyalPurple: "#613F99", RubineRed: "#ED017D", Salmon: "#F69289", SeaGreen: "#3FBC9D", Sepia: "#671800", SkyBlue: "#46C5DD", SpringGreen: "#C6DC67", Tan: "#DA9D76", TealBlue: "#00AEB3", Thistle: "#D883B7", Turquoise: "#00B4CE", Violet: "#58429B", VioletRed: "#EF58A0", White: "#FFFFFF", WildStrawberry: "#EE2967", Yellow: "#FFF200", YellowGreen: "#98CC70", YellowOrange: "#FAA21A" };
 function xh(r) {
   var n, o, l, u, d, p;
   let f = r.split("!"), b, v, x, _ = 255, k = 255, S = 255, N = -1, $ = f.length > 0 && f[0].startsWith("-");
   $ && (f[0] = f[0].slice(1));
   for (let L = 0; L < f.length; L++) {
     b = _, v = k, x = S;
-    let E = (n = f[L].trim().match(/^([A-Za-z\d-]+)/)) == null ? void 0 : n[1], z = E == null ? void 0 : E.toLowerCase(), B = E && (p = (d = (u = (l = (o = La[z]) != null ? o : La[X2[E]]) != null ? l : sw[E]) != null ? u : lw[E]) != null ? d : ow[E]) != null ? p : f[L].trim(), P = B.match(/^#([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i);
+    let E = (n = f[L].trim().match(/^([A-Za-z\d-]+)/)) == null ? void 0 : n[1], z = E == null ? void 0 : E.toLowerCase(), B = E && (p = (d = (u = (l = (o = La[z]) != null ? o : La[Y2[E]]) != null ? l : lw[E]) != null ? u : uw[E]) != null ? d : sw[E]) != null ? p : f[L].trim(), P = B.match(/^#([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i);
     if (P != null && P[1] && P[2] && P[3]) _ = Math.max(0, Math.min(255, Number.parseInt(P[1], 16))), k = Math.max(0, Math.min(255, Number.parseInt(P[2], 16))), S = Math.max(0, Math.min(255, Number.parseInt(P[3], 16)));
     else if (P = B.match(/^#([\da-f]{3})$/i), P != null && P[1]) {
       let te = Number.parseInt(P[1][0], 16), G = Number.parseInt(P[1][1], 16), W = Number.parseInt(P[1][2], 16);
@@ -135,9 +135,9 @@ function xh(r) {
 }
 function nf(r) {
   var n, o;
-  return r = r.trim(), (o = (n = Aa[r.toLowerCase()]) != null ? n : Aa[X2[r]]) != null ? o : xh(r);
+  return r = r.trim(), (o = (n = Aa[r.toLowerCase()]) != null ? n : Aa[Y2[r]]) != null ? o : xh(r);
 }
-function uw(r) {
+function cw(r) {
   if (!r || r[0] !== "#") return;
   r = r.slice(1);
   let n;
@@ -146,7 +146,7 @@ function uw(r) {
 function mp(r, n, o) {
   return o < 0 && (o += 6), o >= 6 && (o -= 6), o < 1 ? (n - r) * o + r : o < 3 ? n : o < 4 ? (n - r) * (4 - o) + r : r;
 }
-function cw(r) {
+function hw(r) {
   let [n, o, l] = [r.h, r.s, r.l];
   n = (n + 360) % 360 / 60, l = Math.max(0, Math.min(l, 1)), o = Math.max(0, Math.min(o, 1));
   let u = l <= 0.5 ? l * (o + 1) : l + o - l * o, d = l * 2 - u;
@@ -155,11 +155,11 @@ function cw(r) {
 function fp(r) {
   return r < 0 ? 0 : r > 255 ? 255 : Math.round(r);
 }
-function hw(r) {
+function dw(r) {
   let { r: n, g: o, b: l } = r, u = ((1 << 24) + (fp(n) << 16) + (fp(o) << 8) + fp(l)).toString(16).slice(1);
   return u[0] === u[1] && u[2] === u[3] && u[4] === u[5] && u[6] === u[7] && (u = u[0] + u[2] + u[4]), "#" + u;
 }
-function dw(r) {
+function pw(r) {
   let { r: n, g: o, b: l } = r;
   n = n / 255, o = o / 255, l = l / 255;
   let u = Math.min(n, o, l), d = Math.max(n, o, l), p = d - u, f, b;
@@ -167,38 +167,38 @@ function dw(r) {
   let v = (u + d) / 2;
   return d === u ? b = 0 : v <= 0.5 ? b = p / (d + u) : b = p / (2 - d - u), { h: f, s: b, l: v };
 }
-function pw(r) {
-  let n = uw(r);
+function mw(r) {
+  let n = cw(r);
   if (!n) return r;
-  let { h: o, s: l, l: u } = dw(n);
-  return l += 0.1, u -= 0.1, hw(cw({ h: o, s: l, l: u }));
+  let { h: o, s: l, l: u } = pw(n);
+  return l += 0.1, u -= 0.1, dw(hw({ h: o, s: l, l: u }));
 }
-var Y2 = { 60: "\\lt", 62: "\\gt", 111: "o", 38: "\\&", 123: "\\lbrace", 125: "\\rbrace", 91: "\\lbrack", 93: "\\rbrack", 58: "\\colon", 160: "~", 172: "\\neg", 183: "\\cdot", 188: "\\frac{1}{4}", 189: "\\frac{1}{2}", 190: "\\frac{3}{4}", 8304: "^{0}", 8305: "^{i}", 185: "^{1}", 178: "^{2}", 179: "^{3}", 8224: "\\dagger", 8225: "\\ddagger", 8230: "\\ldots", 8308: "^{4}", 8309: "^{5}", 8310: "^{6}", 8311: "^{7}", 8312: "^{8}", 8313: "^{9}", 8314: "^{+}", 8315: "^{-}", 8316: "^{=}", 8319: "^{n}", 8320: "_{0}", 8321: "_{1}", 8322: "_{2}", 8323: "_{3}", 8324: "_{4}", 8325: "_{5}", 8326: "_{6}", 8327: "_{7}", 8328: "_{8}", 8329: "_{9}", 8330: "_{+}", 8331: "_{-}", 8332: "_{=}", 8336: "_{a}", 8337: "_{e}", 8338: "_{o}", 8339: "_{x}", 8242: "\\prime", 39: "\\prime", 8592: "\\gets", 8594: "\\to", 9651: "\\triangle", 9661: "\\triangledown", 8715: "\\owns", 8727: "\\ast", 8739: "\\vert", 8741: "\\Vert", 8743: "\\land", 8744: "\\lor", 8901: "\\cdot", 8904: "\\bowtie", 8800: "\\ne", 8804: "\\le", 8805: "\\ge", 8869: "\\bot", 10178: "\\perp", 10231: "\\biconditional", 10232: "\\impliedby", 10233: "\\implies", 10234: "\\iff", 8450: "\\mathbb{C}", 8469: "\\mathbb{N}", 8473: "\\mathbb{P}", 8474: "\\mathbb{Q}", 8477: "\\mathbb{R}", 8484: "\\mathbb{Z}", 8461: "\\mathbb{H}", 8476: "\\Re", 8465: "\\Im", 42: "\\ast", 11036: "\\square", 9633: "\\square", 8720: "\\coprod", 8716: "\\not\\ni", 9671: "\\diamond", 8846: "\\uplus", 8851: "\\sqcap", 8852: "\\sqcup", 8768: "\\wr", 8750: "\\oint", 8226: "\\textbullet", 8722: "-", 978: "\\Upsilon" }, ym = { 119893: 8462, 119965: 8492, 119968: 8496, 119969: 8497, 119971: 8459, 119972: 8464, 119975: 8466, 119976: 8499, 119981: 8475, 119994: 8495, 119996: 8458, 120004: 8500, 120070: 8493, 120075: 8460, 120076: 8465, 120085: 8476, 120093: 8488, 120122: 8450, 120127: 8461, 120133: 8469, 120135: 8473, 120136: 8474, 120137: 8477, 120145: 8484 }, Q2 = [{ start: 119808, len: 26, offset: 65, style: "bold" }, { start: 119834, len: 26, offset: 97, style: "bold" }, { start: 120488, len: 25, offset: 913, style: "bold" }, { start: 120514, len: 25, offset: 945, style: "bold" }, { start: 119860, len: 26, offset: 65, style: "italic" }, { start: 119886, len: 26, offset: 97, style: "italic" }, { start: 120546, len: 25, offset: 913, style: "italic" }, { start: 120572, len: 25, offset: 945, style: "italic" }, { start: 119912, len: 26, offset: 65, style: "bolditalic" }, { start: 119938, len: 26, offset: 97, style: "bolditalic" }, { start: 120604, len: 25, offset: 913, style: "bolditalic" }, { start: 120630, len: 25, offset: 945, style: "bolditalic" }, { start: 120782, len: 10, offset: 48, variant: "main", style: "bold" }, { start: 119964, len: 26, offset: 65, variant: "script" }, { start: 119990, len: 26, offset: 97, variant: "script" }, { start: 120016, len: 26, offset: 65, variant: "script", style: "bold" }, { start: 120042, len: 26, offset: 97, variant: "script", style: "bold" }, { start: 120068, len: 26, offset: 65, variant: "fraktur" }, { start: 120094, len: 26, offset: 97, variant: "fraktur" }, { start: 120172, len: 26, offset: 65, variant: "fraktur", style: "bold" }, { start: 120198, len: 26, offset: 97, variant: "fraktur", style: "bold" }, { start: 120120, len: 26, offset: 65, variant: "double-struck" }, { start: 120146, len: 26, offset: 97, variant: "double-struck" }, { start: 120792, len: 10, offset: 48, variant: "double-struck" }, { start: 120432, len: 26, offset: 65, variant: "monospace" }, { start: 120458, len: 26, offset: 97, variant: "monospace" }, { start: 120822, len: 10, offset: 48, variant: "monospace" }, { start: 120224, len: 26, offset: 65, variant: "sans-serif" }, { start: 120250, len: 26, offset: 97, variant: "sans-serif" }, { start: 120276, len: 26, offset: 65, variant: "sans-serif", style: "bold" }, { start: 120302, len: 26, offset: 97, variant: "sans-serif", style: "bold" }, { start: 120328, len: 26, offset: 65, variant: "sans-serif", style: "italic" }, { start: 120354, len: 26, offset: 97, variant: "sans-serif", style: "italic" }, { start: 120380, len: 26, offset: 65, variant: "sans-serif", style: "bolditalic" }, { start: 120406, len: 26, offset: 97, variant: "sans-serif", style: "bolditalic" }, { start: 120662, len: 25, offset: 913, variant: "sans-serif", style: "bold" }, { start: 120688, len: 25, offset: 945, variant: "sans-serif", style: "bold" }, { start: 120720, len: 25, offset: 913, variant: "sans-serif", style: "bolditalic" }, { start: 120746, len: 25, offset: 945, variant: "sans-serif", style: "bolditalic" }, { start: 120803, len: 10, offset: 48, variant: "sans-serif" }, { start: 120812, len: 10, offset: 48, variant: "sans-serif", style: "bold" }];
+var Q2 = { 60: "\\lt", 62: "\\gt", 111: "o", 38: "\\&", 123: "\\lbrace", 125: "\\rbrace", 91: "\\lbrack", 93: "\\rbrack", 58: "\\colon", 160: "~", 172: "\\neg", 183: "\\cdot", 188: "\\frac{1}{4}", 189: "\\frac{1}{2}", 190: "\\frac{3}{4}", 8304: "^{0}", 8305: "^{i}", 185: "^{1}", 178: "^{2}", 179: "^{3}", 8224: "\\dagger", 8225: "\\ddagger", 8230: "\\ldots", 8308: "^{4}", 8309: "^{5}", 8310: "^{6}", 8311: "^{7}", 8312: "^{8}", 8313: "^{9}", 8314: "^{+}", 8315: "^{-}", 8316: "^{=}", 8319: "^{n}", 8320: "_{0}", 8321: "_{1}", 8322: "_{2}", 8323: "_{3}", 8324: "_{4}", 8325: "_{5}", 8326: "_{6}", 8327: "_{7}", 8328: "_{8}", 8329: "_{9}", 8330: "_{+}", 8331: "_{-}", 8332: "_{=}", 8336: "_{a}", 8337: "_{e}", 8338: "_{o}", 8339: "_{x}", 8242: "\\prime", 39: "\\prime", 8592: "\\gets", 8594: "\\to", 9651: "\\triangle", 9661: "\\triangledown", 8715: "\\owns", 8727: "\\ast", 8739: "\\vert", 8741: "\\Vert", 8743: "\\land", 8744: "\\lor", 8901: "\\cdot", 8904: "\\bowtie", 8800: "\\ne", 8804: "\\le", 8805: "\\ge", 8869: "\\bot", 10178: "\\perp", 10231: "\\biconditional", 10232: "\\impliedby", 10233: "\\implies", 10234: "\\iff", 8450: "\\mathbb{C}", 8469: "\\mathbb{N}", 8473: "\\mathbb{P}", 8474: "\\mathbb{Q}", 8477: "\\mathbb{R}", 8484: "\\mathbb{Z}", 8461: "\\mathbb{H}", 8476: "\\Re", 8465: "\\Im", 42: "\\ast", 11036: "\\square", 9633: "\\square", 8720: "\\coprod", 8716: "\\not\\ni", 9671: "\\diamond", 8846: "\\uplus", 8851: "\\sqcap", 8852: "\\sqcup", 8768: "\\wr", 8750: "\\oint", 8226: "\\textbullet", 8722: "-", 978: "\\Upsilon" }, ym = { 119893: 8462, 119965: 8492, 119968: 8496, 119969: 8497, 119971: 8459, 119972: 8464, 119975: 8466, 119976: 8499, 119981: 8475, 119994: 8495, 119996: 8458, 120004: 8500, 120070: 8493, 120075: 8460, 120076: 8465, 120085: 8476, 120093: 8488, 120122: 8450, 120127: 8461, 120133: 8469, 120135: 8473, 120136: 8474, 120137: 8477, 120145: 8484 }, e3 = [{ start: 119808, len: 26, offset: 65, style: "bold" }, { start: 119834, len: 26, offset: 97, style: "bold" }, { start: 120488, len: 25, offset: 913, style: "bold" }, { start: 120514, len: 25, offset: 945, style: "bold" }, { start: 119860, len: 26, offset: 65, style: "italic" }, { start: 119886, len: 26, offset: 97, style: "italic" }, { start: 120546, len: 25, offset: 913, style: "italic" }, { start: 120572, len: 25, offset: 945, style: "italic" }, { start: 119912, len: 26, offset: 65, style: "bolditalic" }, { start: 119938, len: 26, offset: 97, style: "bolditalic" }, { start: 120604, len: 25, offset: 913, style: "bolditalic" }, { start: 120630, len: 25, offset: 945, style: "bolditalic" }, { start: 120782, len: 10, offset: 48, variant: "main", style: "bold" }, { start: 119964, len: 26, offset: 65, variant: "script" }, { start: 119990, len: 26, offset: 97, variant: "script" }, { start: 120016, len: 26, offset: 65, variant: "script", style: "bold" }, { start: 120042, len: 26, offset: 97, variant: "script", style: "bold" }, { start: 120068, len: 26, offset: 65, variant: "fraktur" }, { start: 120094, len: 26, offset: 97, variant: "fraktur" }, { start: 120172, len: 26, offset: 65, variant: "fraktur", style: "bold" }, { start: 120198, len: 26, offset: 97, variant: "fraktur", style: "bold" }, { start: 120120, len: 26, offset: 65, variant: "double-struck" }, { start: 120146, len: 26, offset: 97, variant: "double-struck" }, { start: 120792, len: 10, offset: 48, variant: "double-struck" }, { start: 120432, len: 26, offset: 65, variant: "monospace" }, { start: 120458, len: 26, offset: 97, variant: "monospace" }, { start: 120822, len: 10, offset: 48, variant: "monospace" }, { start: 120224, len: 26, offset: 65, variant: "sans-serif" }, { start: 120250, len: 26, offset: 97, variant: "sans-serif" }, { start: 120276, len: 26, offset: 65, variant: "sans-serif", style: "bold" }, { start: 120302, len: 26, offset: 97, variant: "sans-serif", style: "bold" }, { start: 120328, len: 26, offset: 65, variant: "sans-serif", style: "italic" }, { start: 120354, len: 26, offset: 97, variant: "sans-serif", style: "italic" }, { start: 120380, len: 26, offset: 65, variant: "sans-serif", style: "bolditalic" }, { start: 120406, len: 26, offset: 97, variant: "sans-serif", style: "bolditalic" }, { start: 120662, len: 25, offset: 913, variant: "sans-serif", style: "bold" }, { start: 120688, len: 25, offset: 945, variant: "sans-serif", style: "bold" }, { start: 120720, len: 25, offset: 913, variant: "sans-serif", style: "bolditalic" }, { start: 120746, len: 25, offset: 945, variant: "sans-serif", style: "bolditalic" }, { start: 120803, len: 10, offset: 48, variant: "sans-serif" }, { start: 120812, len: 10, offset: 48, variant: "sans-serif", style: "bold" }];
 function vm(r, n, o) {
   if (!/[A-Za-z\d]/.test(r) || (o === "up" && (o = void 0), !n && !o)) return;
   let l = r.codePointAt(0);
   if (l === void 0) return r;
-  for (let u of Q2) if ((!n || u.variant === n) && (!o || u.style === o) && l >= u.offset && l < u.offset + u.len) {
+  for (let u of e3) if ((!n || u.variant === n) && (!o || u.style === o) && l >= u.offset && l < u.offset + u.len) {
     let d = u.start + l - u.offset;
     return String.fromCodePoint(ym[d] || d);
   }
 }
-function mw(r) {
+function fw(r) {
   var n;
   if ((r < 119808 || r > 120831) && (r < 8448 || r > 8527)) return { char: String.fromCodePoint(r) };
   for (let o in ym) if (ym[o] === r) {
     r = (n = o.codePointAt(0)) != null ? n : 0;
     break;
   }
-  for (let o of Q2) if (r >= o.start && r < o.start + o.len) return { char: String.fromCodePoint(r - o.start + o.offset), variant: o.variant, style: o.style };
+  for (let o of e3) if (r >= o.start && r < o.start + o.len) return { char: String.fromCodePoint(r - o.start + o.offset), variant: o.variant, style: o.style };
   return { char: String.fromCodePoint(r) };
 }
-function fw(r) {
+function gw(r) {
   var n;
   if ("{}<>[]$&*#^_%:'˜".includes(r) || r.length > 1) return;
-  let o = (n = r.codePointAt(0)) != null ? n : 0, l = Y2[o];
+  let o = (n = r.codePointAt(0)) != null ? n : 0, l = Q2[o];
   if (l) return l;
-  let { char: u, variant: d, style: p } = mw(o);
+  let { char: u, variant: d, style: p } = fw(o);
   if (!(!d && !p)) {
     switch (l = u, d) {
       case "double-struck":
@@ -237,8 +237,8 @@ function fw(r) {
 function ie(r) {
   return r ? Array.isArray(r) ? r : typeof r == "object" && "group" in r ? r.group : [] : [];
 }
-var dl = {}, ih = A({}, Y2), Oo = {}, af = {}, gw = { darr: "\\downarrow", dArr: "\\Downarrow", Darr: "\\Downarrow", lang: "\\langle", rang: "\\rangle", uarr: "\\uparrow", uArr: "\\Uparrow", Uarr: "\\Uparrow", C: "\\mathbb{C}", H: "\\mathbb{H}", N: "\\mathbb{N}", Q: "\\mathbb{Q}", R: "\\mathbb{R}", Z: "\\mathbb{Z}", alef: "\\aleph", alefsym: "\\aleph", Alpha: "\\mathrm{A}", Beta: "\\mathrm{B}", bull: "\\bullet", Chi: "\\mathrm{X}", clubs: "\\clubsuit", cnums: "\\mathbb{C}", Complex: "\\mathbb{C}", Dagger: "\\ddagger", diamonds: "\\diamondsuit", doublecap: "\\Cap", doublecup: "\\Cup", empty: "\\emptyset", Epsilon: "\\mathrm{E}", Eta: "\\mathrm{H}", exist: "\\exists", hAar: "\\Leftrightarrow", harr: "\\leftrightarrow", Harr: "\\Leftrightarrow", hearts: "\\heartsuit", image: "\\Im", infin: "\\infty", Iota: "\\mathrm{I}", isin: "\\in", Kappa: "\\mathrm{K}", larr: "\\leftarrow", Larr: "\\Leftarrow", lArr: "\\Leftarrow", lrarr: "\\leftrightarrow", Lrarr: "\\Leftrightarrow", lrArr: "\\Leftrightarrow", Mu: "\\mathrm{M}", natnums: "\\mathbb{N}", Nu: "\\mathrm{N}", Omicron: "\\mathrm{O}", part: "\\partial", plusmn: "\\pm", rarr: "\\rightarrow", Rarr: "\\Rightarrow", rArr: "\\Rightarrow", real: "\\Re", reals: "\\mathbb{R}", Reals: "\\mathbb{R}", restriction: "\\upharpoonright", Rho: "\\mathrm{P}", sdot: "\\cdot", sect: "\\S", spades: "\\spadesuit", sub: "\\subset", sube: "\\subseteq", supe: "\\supseteq", Tau: "\\mathrm{T}", thetasym: "\\vartheta", varcoppa: "\\coppa", weierp: "\\wp", Zeta: "\\mathrm{Z}" }, bw = { varGamma: "\\mathit{\\Gamma}", varDelta: "\\mathit{\\Delta}", varTheta: "\\mathit{\\Theta}", varLambda: "\\mathit{\\Lambda}", varXi: "\\mathit{\\Xi}", varPi: "\\mathit{\\Pi}", varSigma: "\\mathit{\\Sigma}", varUpsilon: "\\mathit{\\Upsilon}", varPhi: "\\mathit{\\Phi}", varPsi: "\\mathit{\\Psi}", varOmega: "\\mathit{\\Omega}", pmod: { def: "\\quad(\\operatorname{mod}\\ #1)", args: 1, expand: !1, captureSelection: !1 }, mod: { def: "\\quad\\operatorname{mod}\\,\\,#1", args: 1, expand: !1 }, bmod: { def: "\\;\\mathbin{\\operatorname{mod }}", expand: !1 } }, yw = { bra: { def: "\\mathinner{\\langle{#1}|}", args: 1, captureSelection: !1 }, ket: { def: "\\mathinner{|{#1}\\rangle}", args: 1, captureSelection: !1 }, braket: { def: "\\mathinner{\\langle{#1}\\rangle}", args: 1, captureSelection: !1 }, set: { def: "\\mathinner{\\lbrace #1 \\rbrace}", args: 1, captureSelection: !1 }, Bra: { def: "\\left\\langle #1\\right|", args: 1, captureSelection: !1 }, Ket: { def: "\\left|#1\\right\\rangle", args: 1, captureSelection: !1 }, Braket: { def: "\\left\\langle{#1}\\right\\rangle", args: 1, captureSelection: !1 }, Set: { def: "\\left\\lbrace #1 \\right\\rbrace", args: 1, captureSelection: !1 } }, vw = { strut: { primitive: !0, def: "\\phantom{\\rule[0.3\\baselineskip]{0}{0.7\\baselineskip}}", args: 0, captureSelection: !0 }, iff: { primitive: !0, captureSelection: !0, def: "\\;\\Longleftrightarrow\\;}" }, nicefrac: "^{#1}\\!\\!/\\!_{#2}", phase: { def: "\\enclose{phasorangle}{#1}", args: 1, captureSelection: !1 }, rd: "\\mathrm{d}", rD: "\\mathrm{D}", odif: "\\mathrm{d}", doubleStruckCapitalN: "\\mathbb{N}", doubleStruckCapitalR: "\\mathbb{R}", doubleStruckCapitalQ: "\\mathbb{Q}", doubleStruckCapitalZ: "\\mathbb{Z}", doubleStruckCapitalP: "\\mathbb{P}", scriptCapitalE: "\\mathscr{E}", scriptCapitalH: "\\mathscr{H}", scriptCapitalL: "\\mathscr{L}", gothicCapitalC: "\\mathfrak{C}", gothicCapitalH: "\\mathfrak{H}", gothicCapitalI: "\\mathfrak{I}", gothicCapitalR: "\\mathfrak{R}", imaginaryI: "\\mathrm{i}", imaginaryJ: "\\mathrm{j}", exponentialE: "\\mathrm{e}", differentialD: "\\mathrm{d}", capitalDifferentialD: "\\mathrm{D}", mathstrut: { def: "\\vphantom{(}", primitive: !0 }, angl: "\\enclose{actuarial}{#1}", angln: "\\enclose{actuarial}{n}", anglr: "\\enclose{actuarial}{r}", anglk: "\\enclose{actuarial}{k}", mathtools: { primitive: !0, package: { ordinarycolon: ":", vcentcolon: "\\mathrel{\\mathop\\ordinarycolon}", dblcolon: '{\\mathop{\\char"2237}}', coloneqq: '{\\mathop{\\char"2254}}', Coloneqq: '{\\mathop{\\char"2a74}}', coloneq: '{\\mathop{\\char"2254}}', Coloneq: '{\\mathop{\\char"2A74}}', eqqcolon: '{\\mathop{\\char"2255}}', Eqqcolon: '{\\mathop{\\char"3D\\char"2237}}', eqcolon: '{\\mathop{\\char"2255}}', Eqcolon: '{\\mathop{\\char"3D\\char"2237}}', colonapprox: '{\\mathop{\\char"003A\\char"2248}}', Colonapprox: '{\\mathop{\\char"2237\\char"2248}}', colonsim: '{\\mathop{\\char"3A\\char"223C}}', Colonsim: '{\\mathop{\\char"2237\\char"223C}}', colondash: "\\mathrel{\\vcentcolon\\mathrel{\\mkern-1.2mu}\\mathrel{-}}", Colondash: "\\mathrel{\\dblcolon\\mathrel{\\mkern-1.2mu}\\mathrel{-}}", dashcolon: "\\mathrel{\\mathrel{-}\\mathrel{\\mkern-1.2mu}\\vcentcolon}", Dashcolon: "\\mathrel{\\mathrel{-}\\mathrel{\\mkern-1.2mu}\\dblcolon}" } }, ratio: "\\vcentcolon", coloncolon: "\\dblcolon", colonequals: "\\coloneq", coloncolonequals: "\\Coloneq", equalscolon: "\\eqcolon", equalscoloncolon: "\\Eqcolon", colonminus: "\\colondash", coloncolonminus: "\\Colondash", minuscolon: "\\dashcolon", minuscoloncolon: "\\Dashcolon", coloncolonapprox: "\\Colonapprox", coloncolonsim: "\\Colonsim", simcolon: "\\mathrel{\\sim\\mathrel{\\mkern-1.2mu}\\vcentcolon}", Simcolon: "\\mathrel{\\sim\\mathrel{\\mkern-1.2mu}\\dblcolon}", simcoloncolon: "\\mathrel{\\sim\\mathrel{\\mkern-1.2mu}\\dblcolon}", approxcolon: "\\mathrel{\\approx\\mathrel{\\mkern-1.2mu}\\vcentcolon}", Approxcolon: "\\mathrel{\\approx\\mathrel{\\mkern-1.2mu}\\dblcolon}", approxcoloncolon: "\\mathrel{\\approx\\mathrel{\\mkern-1.2mu}\\dblcolon}", notni: "\\mathrel{\\char`∌}", limsup: "\\operatorname*{lim\\,sup}", liminf: "\\operatorname*{lim\\,inf}", injlim: "\\operatorname*{inj\\,lim}", projlim: "\\operatorname*{proj\\,lim}", varlimsup: "\\operatorname*{\\overline{lim}}", varliminf: "\\operatorname*{\\underline{lim}}", varinjlim: "\\operatorname*{\\underrightarrow{lim}}", varprojlim: "\\operatorname*{\\underleftarrow{lim}}", argmin: "\\operatorname*{arg\\,min}", argmax: "\\operatorname*{arg\\,max}", plim: "\\mathop{\\operatorname{plim}}\\limits", tripledash: { def: "\\vphantom{-}\\raise{4mu}{\\mkern1.5mu\\rule{2mu}{1.5mu}\\mkern{2.25mu}\\rule{2mu}{1.5mu}\\mkern{2.25mu}\\rule{2mu}{1.5mu}\\mkern{2mu}}", expand: !0 }, "braket.sty": { package: yw }, "amsmath.sty": { package: bw, primitive: !0 }, "texvc.sty": { package: gw, primitive: !1 } }, To = { " ": 32, "\\!": 33, "\\#": 35, "\\$": 36, "\\%": 37, "\\&": 38, "\\_": 95, "-": 45, "\\textunderscore": 95, "\\euro": 8364, "\\maltese": 10016, "\\{": 123, "\\}": 125, "\\textbraceleft": 123, "\\textbraceright": 125, "\\lbrace": 123, "\\rbrace": 125, "\\lbrack": 91, "\\rbrack": 93, "\\nobreakspace": 160, "\\ldots": 8230, "\\textellipsis": 8230, "\\backslash": 92, "`": 8216, "'": 8217, "``": 8220, "''": 8221, "\\degree": 176, "\\textasciicircum": 94, "\\textasciitilde": 126, "\\textasteriskcentered": 42, "\\textbackslash": 92, "\\textbullet": 8226, "\\textdollar": 36, "\\textsterling": 163, "\\textdagger": 8224, "\\textdaggerdbl": 8225, "–": 8211, "—": 8212, "‘": 8216, "’": 8217, "“": 8220, "”": 8221, '"': 8221, "\\ss": 223, "\\ae": 230, "\\oe": 339, "\\AE": 198, "\\OE": 338, "\\O": 216, "\\i": 305, "\\j": 567, "\\aa": 229, "\\AA": 197 }, xw = /[\w!@*()-=+{}\[\]\\';:?/.,~<>`|$%#&^" ]/, xm, pl;
-aw() ? (xm = new RegExp("\\p{Letter}", "u"), pl = new RegExp("[0-9\\p{Letter}]", "u")) : (xm = /[a-zA-ZаАбБвВгГдДеЕёЁжЖзЗиИйЙкКлЛмМнНоОпПрРсСтТуУфФхХцЦчЧшШщЩъЪыЫьЬэЭюЮяĄąĆćĘęŁłŃńÓóŚśŹźŻżàâäôéèëêïîçùûüÿæœÀÂÄÔÉÈËÊÏÎŸÇÙÛÜÆŒößÖẞìíòúÌÍÒÚáñÁÑ]/, pl = /[\da-zA-ZаАбБвВгГдДеЕёЁжЖзЗиИйЙкКлЛмМнНоОпПрРсСтТуУфФхХцЦчЧшШщЩъЪыЫьЬэЭюЮяĄąĆćĘęŁłŃńÓóŚśŹźŻżàâäôéèëêïîçùûüÿæœÀÂÄÔÉÈËÊÏÎŸÇÙÛÜÆŒößÖẞìíòúÌÍÒÚáñÁÑ]/);
+var dl = {}, ih = A({}, Q2), Oo = {}, af = {}, bw = { darr: "\\downarrow", dArr: "\\Downarrow", Darr: "\\Downarrow", lang: "\\langle", rang: "\\rangle", uarr: "\\uparrow", uArr: "\\Uparrow", Uarr: "\\Uparrow", C: "\\mathbb{C}", H: "\\mathbb{H}", N: "\\mathbb{N}", Q: "\\mathbb{Q}", R: "\\mathbb{R}", Z: "\\mathbb{Z}", alef: "\\aleph", alefsym: "\\aleph", Alpha: "\\mathrm{A}", Beta: "\\mathrm{B}", bull: "\\bullet", Chi: "\\mathrm{X}", clubs: "\\clubsuit", cnums: "\\mathbb{C}", Complex: "\\mathbb{C}", Dagger: "\\ddagger", diamonds: "\\diamondsuit", doublecap: "\\Cap", doublecup: "\\Cup", empty: "\\emptyset", Epsilon: "\\mathrm{E}", Eta: "\\mathrm{H}", exist: "\\exists", hAar: "\\Leftrightarrow", harr: "\\leftrightarrow", Harr: "\\Leftrightarrow", hearts: "\\heartsuit", image: "\\Im", infin: "\\infty", Iota: "\\mathrm{I}", isin: "\\in", Kappa: "\\mathrm{K}", larr: "\\leftarrow", Larr: "\\Leftarrow", lArr: "\\Leftarrow", lrarr: "\\leftrightarrow", Lrarr: "\\Leftrightarrow", lrArr: "\\Leftrightarrow", Mu: "\\mathrm{M}", natnums: "\\mathbb{N}", Nu: "\\mathrm{N}", Omicron: "\\mathrm{O}", part: "\\partial", plusmn: "\\pm", rarr: "\\rightarrow", Rarr: "\\Rightarrow", rArr: "\\Rightarrow", real: "\\Re", reals: "\\mathbb{R}", Reals: "\\mathbb{R}", restriction: "\\upharpoonright", Rho: "\\mathrm{P}", sdot: "\\cdot", sect: "\\S", spades: "\\spadesuit", sub: "\\subset", sube: "\\subseteq", supe: "\\supseteq", Tau: "\\mathrm{T}", thetasym: "\\vartheta", varcoppa: "\\coppa", weierp: "\\wp", Zeta: "\\mathrm{Z}" }, yw = { varGamma: "\\mathit{\\Gamma}", varDelta: "\\mathit{\\Delta}", varTheta: "\\mathit{\\Theta}", varLambda: "\\mathit{\\Lambda}", varXi: "\\mathit{\\Xi}", varPi: "\\mathit{\\Pi}", varSigma: "\\mathit{\\Sigma}", varUpsilon: "\\mathit{\\Upsilon}", varPhi: "\\mathit{\\Phi}", varPsi: "\\mathit{\\Psi}", varOmega: "\\mathit{\\Omega}", pmod: { def: "\\quad(\\operatorname{mod}\\ #1)", args: 1, expand: !1, captureSelection: !1 }, mod: { def: "\\quad\\operatorname{mod}\\,\\,#1", args: 1, expand: !1 }, bmod: { def: "\\;\\mathbin{\\operatorname{mod }}", expand: !1 } }, vw = { bra: { def: "\\mathinner{\\langle{#1}|}", args: 1, captureSelection: !1 }, ket: { def: "\\mathinner{|{#1}\\rangle}", args: 1, captureSelection: !1 }, braket: { def: "\\mathinner{\\langle{#1}\\rangle}", args: 1, captureSelection: !1 }, set: { def: "\\mathinner{\\lbrace #1 \\rbrace}", args: 1, captureSelection: !1 }, Bra: { def: "\\left\\langle #1\\right|", args: 1, captureSelection: !1 }, Ket: { def: "\\left|#1\\right\\rangle", args: 1, captureSelection: !1 }, Braket: { def: "\\left\\langle{#1}\\right\\rangle", args: 1, captureSelection: !1 }, Set: { def: "\\left\\lbrace #1 \\right\\rbrace", args: 1, captureSelection: !1 } }, xw = { strut: { primitive: !0, def: "\\phantom{\\rule[0.3\\baselineskip]{0}{0.7\\baselineskip}}", args: 0, captureSelection: !0 }, iff: { primitive: !0, captureSelection: !0, def: "\\;\\Longleftrightarrow\\;}" }, nicefrac: "^{#1}\\!\\!/\\!_{#2}", phase: { def: "\\enclose{phasorangle}{#1}", args: 1, captureSelection: !1 }, rd: "\\mathrm{d}", rD: "\\mathrm{D}", odif: "\\mathrm{d}", doubleStruckCapitalN: "\\mathbb{N}", doubleStruckCapitalR: "\\mathbb{R}", doubleStruckCapitalQ: "\\mathbb{Q}", doubleStruckCapitalZ: "\\mathbb{Z}", doubleStruckCapitalP: "\\mathbb{P}", scriptCapitalE: "\\mathscr{E}", scriptCapitalH: "\\mathscr{H}", scriptCapitalL: "\\mathscr{L}", gothicCapitalC: "\\mathfrak{C}", gothicCapitalH: "\\mathfrak{H}", gothicCapitalI: "\\mathfrak{I}", gothicCapitalR: "\\mathfrak{R}", imaginaryI: "\\mathrm{i}", imaginaryJ: "\\mathrm{j}", exponentialE: "\\mathrm{e}", differentialD: "\\mathrm{d}", capitalDifferentialD: "\\mathrm{D}", mathstrut: { def: "\\vphantom{(}", primitive: !0 }, angl: "\\enclose{actuarial}{#1}", angln: "\\enclose{actuarial}{n}", anglr: "\\enclose{actuarial}{r}", anglk: "\\enclose{actuarial}{k}", mathtools: { primitive: !0, package: { ordinarycolon: ":", vcentcolon: "\\mathrel{\\mathop\\ordinarycolon}", dblcolon: '{\\mathop{\\char"2237}}', coloneqq: '{\\mathop{\\char"2254}}', Coloneqq: '{\\mathop{\\char"2a74}}', coloneq: '{\\mathop{\\char"2254}}', Coloneq: '{\\mathop{\\char"2A74}}', eqqcolon: '{\\mathop{\\char"2255}}', Eqqcolon: '{\\mathop{\\char"3D\\char"2237}}', eqcolon: '{\\mathop{\\char"2255}}', Eqcolon: '{\\mathop{\\char"3D\\char"2237}}', colonapprox: '{\\mathop{\\char"003A\\char"2248}}', Colonapprox: '{\\mathop{\\char"2237\\char"2248}}', colonsim: '{\\mathop{\\char"3A\\char"223C}}', Colonsim: '{\\mathop{\\char"2237\\char"223C}}', colondash: "\\mathrel{\\vcentcolon\\mathrel{\\mkern-1.2mu}\\mathrel{-}}", Colondash: "\\mathrel{\\dblcolon\\mathrel{\\mkern-1.2mu}\\mathrel{-}}", dashcolon: "\\mathrel{\\mathrel{-}\\mathrel{\\mkern-1.2mu}\\vcentcolon}", Dashcolon: "\\mathrel{\\mathrel{-}\\mathrel{\\mkern-1.2mu}\\dblcolon}" } }, ratio: "\\vcentcolon", coloncolon: "\\dblcolon", colonequals: "\\coloneq", coloncolonequals: "\\Coloneq", equalscolon: "\\eqcolon", equalscoloncolon: "\\Eqcolon", colonminus: "\\colondash", coloncolonminus: "\\Colondash", minuscolon: "\\dashcolon", minuscoloncolon: "\\Dashcolon", coloncolonapprox: "\\Colonapprox", coloncolonsim: "\\Colonsim", simcolon: "\\mathrel{\\sim\\mathrel{\\mkern-1.2mu}\\vcentcolon}", Simcolon: "\\mathrel{\\sim\\mathrel{\\mkern-1.2mu}\\dblcolon}", simcoloncolon: "\\mathrel{\\sim\\mathrel{\\mkern-1.2mu}\\dblcolon}", approxcolon: "\\mathrel{\\approx\\mathrel{\\mkern-1.2mu}\\vcentcolon}", Approxcolon: "\\mathrel{\\approx\\mathrel{\\mkern-1.2mu}\\dblcolon}", approxcoloncolon: "\\mathrel{\\approx\\mathrel{\\mkern-1.2mu}\\dblcolon}", notni: "\\mathrel{\\char`∌}", limsup: "\\operatorname*{lim\\,sup}", liminf: "\\operatorname*{lim\\,inf}", injlim: "\\operatorname*{inj\\,lim}", projlim: "\\operatorname*{proj\\,lim}", varlimsup: "\\operatorname*{\\overline{lim}}", varliminf: "\\operatorname*{\\underline{lim}}", varinjlim: "\\operatorname*{\\underrightarrow{lim}}", varprojlim: "\\operatorname*{\\underleftarrow{lim}}", argmin: "\\operatorname*{arg\\,min}", argmax: "\\operatorname*{arg\\,max}", plim: "\\mathop{\\operatorname{plim}}\\limits", tripledash: { def: "\\vphantom{-}\\raise{4mu}{\\mkern1.5mu\\rule{2mu}{1.5mu}\\mkern{2.25mu}\\rule{2mu}{1.5mu}\\mkern{2.25mu}\\rule{2mu}{1.5mu}\\mkern{2mu}}", expand: !0 }, "braket.sty": { package: vw }, "amsmath.sty": { package: yw, primitive: !0 }, "texvc.sty": { package: bw, primitive: !1 } }, To = { " ": 32, "\\!": 33, "\\#": 35, "\\$": 36, "\\%": 37, "\\&": 38, "\\_": 95, "-": 45, "\\textunderscore": 95, "\\euro": 8364, "\\maltese": 10016, "\\{": 123, "\\}": 125, "\\textbraceleft": 123, "\\textbraceright": 125, "\\lbrace": 123, "\\rbrace": 125, "\\lbrack": 91, "\\rbrack": 93, "\\nobreakspace": 160, "\\ldots": 8230, "\\textellipsis": 8230, "\\backslash": 92, "`": 8216, "'": 8217, "``": 8220, "''": 8221, "\\degree": 176, "\\textasciicircum": 94, "\\textasciitilde": 126, "\\textasteriskcentered": 42, "\\textbackslash": 92, "\\textbullet": 8226, "\\textdollar": 36, "\\textsterling": 163, "\\textdagger": 8224, "\\textdaggerdbl": 8225, "–": 8211, "—": 8212, "‘": 8216, "’": 8217, "“": 8220, "”": 8221, '"': 8221, "\\ss": 223, "\\ae": 230, "\\oe": 339, "\\AE": 198, "\\OE": 338, "\\O": 216, "\\i": 305, "\\j": 567, "\\aa": 229, "\\AA": 197 }, _w = /[\w!@*()-=+{}\[\]\\';:?/.,~<>`|$%#&^" ]/, xm, pl;
+ow() ? (xm = new RegExp("\\p{Letter}", "u"), pl = new RegExp("[0-9\\p{Letter}]", "u")) : (xm = /[a-zA-ZаАбБвВгГдДеЕёЁжЖзЗиИйЙкКлЛмМнНоОпПрРсСтТуУфФхХцЦчЧшШщЩъЪыЫьЬэЭюЮяĄąĆćĘęŁłŃńÓóŚśŹźŻżàâäôéèëêïîçùûüÿæœÀÂÄÔÉÈËÊÏÎŸÇÙÛÜÆŒößÖẞìíòúÌÍÒÚáñÁÑ]/, pl = /[\da-zA-ZаАбБвВгГдДеЕёЁжЖзЗиИйЙкКлЛмМнНоОпПрРсСтТуУфФхХцЦчЧшШщЩъЪыЫьЬэЭюЮяĄąĆćĘęŁłŃńÓóŚśŹźŻżàâäôéèëêïîçùûüÿæœÀÂÄÔÉÈËÊÏÎŸÇÙÛÜÆŒößÖẞìíòúÌÍÒÚáñÁÑ]/);
 function _m(r, n, o = "mord", l) {
   n !== void 0 && (dl[r] = { definitionType: "symbol", type: o, variant: l, codepoint: n }, ih[n] || (ih[n] = r));
 }
@@ -252,14 +252,14 @@ function Bt(r, n, o) {
   }
   for (let [l, u, d, p] of r) _m(l, u, d ?? n, p ?? o);
 }
-function e3(r, n) {
+function t3(r, n) {
   for (let o = r; o <= n; o++) _m(String.fromCodePoint(o), o);
 }
-function _w(r) {
+function ww(r) {
   var n;
   return (n = af[r]) != null ? n : null;
 }
-function ww(r, n) {
+function kw(r, n) {
   var o, l;
   if (n.length === 0 || n === "\\" || !n.startsWith("\\")) return [];
   let u = [];
@@ -288,7 +288,7 @@ function rh(r) {
   }
   return n;
 }
-function t3(r) {
+function i3(r) {
   if (!r) return "";
   let n = "", o = !0;
   for (let l of r) typeof l.value == "string" ? n += l.value : o = !1;
@@ -314,7 +314,7 @@ function V(r, n, o) {
 }
 var zu;
 function sf(r) {
-  return zu || (zu = wm(vw)), r ? wm(A(A({}, zu), r)) : zu;
+  return zu || (zu = wm(xw)), r ? wm(A(A({}, zu), r)) : zu;
 }
 function Q1(r, n) {
   var o, l, u, d;
@@ -343,29 +343,29 @@ function Zt(r, n = "math") {
     n === "math" ? o = dl[r] : To[r] && (o = { definitionType: "symbol", type: "mord", codepoint: To[r] });
   } else if (n === "math") {
     if (o = dl[r], !o && r.length === 1) {
-      let l = r3("math", r.codePointAt(0));
+      let l = n3("math", r.codePointAt(0));
       return l.startsWith("\\") ? F(A({}, Zt(l, "math")), { command: l }) : null;
     }
   } else To[r] ? o = { definitionType: "symbol", type: "mord", codepoint: To[r] } : n === "text" && (o = { definitionType: "symbol", type: "mord", codepoint: r.codePointAt(0) });
   return o ?? null;
 }
-function i3(r, n) {
+function r3(r, n) {
   if (!r.startsWith("\\")) return null;
   let o = r.slice(1);
   return n[o];
 }
-function r3(r, n) {
+function n3(r, n) {
   return n === void 0 ? "" : r === "math" && ih[n] ? ih[n] : r === "text" && Object.keys(To).find((l) => To[l] === n) || String.fromCodePoint(n);
 }
-var Bi = [0, 0.68889, 0, 0, 0.72222], la = [0, 0.68889, 0, 0, 0.66667], gp = [0, 0.68889, 0, 0, 0.77778], Fu = [0, 0.68889, 0, 0, 0.61111], eb = [0.16667, 0.68889, 0, 0, 0.77778], Bs = [0, 0.68889, 0, 0, 0.55556], Pe = [0, 0, 0, 0, 0.25], tb = [0, 0.825, 0, 0, 2.33334], ib = [0, 0.9, 0, 0, 2.33334], qu = [0, 0.68889, 0, 0, 0.54028], bp = [-0.03598, 0.46402, 0, 0, 0.5], Yt = [-0.13313, 0.36687, 0, 0, 1], Pu = [0.01354, 0.52239, 0, 0, 1], rb = [0.01354, 0.52239, 0, 0, 1.11111], nb = [0, 0.54986, 0, 0, 1], Ou = [0, 0.69224, 0, 0, 0.5], yp = [0, 0.43056, 0, 0, 1], xn = [0.08198, 0.58198, 0, 0, 0.77778], Ru = [0.19444, 0.69224, 0, 0, 0.41667], Ku = [0.1808, 0.675, 0, 0, 1], ab = [0.19444, 0.69224, 0, 0, 0.83334], ob = [0.13667, 0.63667, 0, 0, 1], sb = [-0.064, 0.437, 0, 0, 1.334], _n = [0.08167, 0.58167, 0, 0, 0.77778], $s = [0, 0.69224, 0, 0, 0.72222], vp = [0, 0.69224, 0, 0, 0.66667], Vu = [-0.13313, 0.36687, 0, 0, 0.77778], lb = [0.06062, 0.54986, 0, 0, 0.77778], ju = [0, 0.69224, 0, 0, 0.77778], uo = [0.25583, 0.75583, 0, 0, 0.77778], gr = [0.25142, 0.75726, 0, 0, 0.77778], co = [0.20576, 0.70576, 0, 0, 0.77778], tr = [0.30274, 0.79383, 0, 0, 0.77778], Is = [0.22958, 0.72958, 0, 0, 0.77778], ub = [0.1808, 0.675, 0, 0, 0.77778], br = [0.13667, 0.63667, 0, 0, 0.77778], pi = [0.13597, 0.63597, 0, 0, 0.77778], wn = [0.03517, 0.54986, 0, 0, 0.77778], ho = [0, 0.675, 0, 0, 0.77778], cb = [0.19444, 0.69224, 0, 0, 0.61111], hb = [0, 0.54986, 0, 0, 0.76042], db = [0, 0.54986, 0, 0, 0.66667], kn = [0.0391, 0.5391, 0, 0, 0.77778], pb = [0.03517, 0.54986, 0, 0, 1.33334], mb = [0.38569, 0.88569, 0, 0, 0.77778], Uu = [0.23222, 0.74111, 0, 0, 0.77778], fb = [0.19444, 0.69224, 0, 0, 0.77778], gb = [0, 0.37788, 0, 0, 0.5], Wu = [0, 0.54986, 0, 0, 0.72222], bb = [0, 0.69224, 0, 0, 0.83334], yb = [0.11111, 0.69224, 0, 0, 0.66667], po = [0.26167, 0.75726, 0, 0, 0.77778], vb = [0.48256, 0.98256, 0, 0, 0.77778], xb = [0.28481, 0.79383, 0, 0, 0.77778], _b = [0.08167, 0.58167, 0, 0, 0.22222], wb = [0.08167, 0.58167, 0, 0, 0.38889], kb = [0, 0.43056, 0.04028, 0, 0.66667], Sb = [0.41951, 0.91951, 0, 0, 0.77778], Mb = [0.24982, 0.74947, 0, 0, 0.38865], Cb = [0.08319, 0.58283, 0, 0, 0.75623], Nb = [0, 0.10803, 0, 0, 0.27764], xp = [0, 0.47534, 0, 0, 0.50181], zs = [0.18906, 0.47534, 0, 0, 0.50181], Eb = [0, 0.69141, 0, 0, 0.50181], Ab = [0.24982, 0.74947, 0, 0, 0.27764], _p = [0, 0.69141, 0, 0, 0.21471], Zu = [0.25, 0.75, 0, 0, 0.44722], $i = [0, 0.64444, 0, 0, 0.575], mo = [0.08556, 0.58556, 0, 0, 0.89444], Hu = [0, 0.69444, 0, 0, 0.89444], Gu = [0, 0.68611, 0, 0, 0.9], wp = [0, 0.68611, 0, 0, 0.86944], Sn = [0.25, 0.75, 0, 0, 0.575], Ju = [0.25, 0.75, 0, 0, 0.31944], ua = [0, 0.69444, 0, 0, 0.63889], fo = [0, 0.69444, 0, 0, 0.31944], Lb = [0, 0.44444, 0, 0, 0.63889], Db = [0, 0.44444, 0, 0, 0.51111], Mn = [0, 0.69444, 0, 0, 0.575], ir = [0.13333, 0.63333, 0, 0, 0.89444], Tb = [0, 0.44444, 0, 0, 0.31944], Bb = [0, 0.69444, 0, 0, 0.86944], $b = [0, 0.68611, 0, 0, 0.69166], Xu = [0, 0.68611, 0, 0, 0.83055], kp = [0, 0.68611, 0, 0, 0.89444], Sp = [0, 0.69444, 0, 0, 0.60278], Ib = [0.19444, 0.69444, 0, 0, 0.51111], zb = [0, 0.69444, 0, 0, 0.83055], yr = [-0.10889, 0.39111, 0, 0, 1.14999], Fb = [0.19444, 0.69444, 0, 0, 0.575], Fs = [0.19444, 0.69444, 0, 0, 1.14999], qb = [0.19444, 0.69444, 0, 0, 0.70277], Pb = [0.05556, 0.75, 0, 0, 0.575], Mp = [0, 0.68611, 0, 0, 0.95833], Ob = [0.08556, 0.58556, 0, 0, 0.76666], Cp = [-0.02639, 0.47361, 0, 0, 0.575], Rb = [0, 0.44444, 0, 0, 0.89444], ca = [0, 0.55556, 0, 0, 0.76666], Kb = [-0.10889, 0.39111, 0, 0, 0.89444], Np = [222e-5, 0.50222, 0, 0, 0.89444], Cn = [0.19667, 0.69667, 0, 0, 0.89444], Vb = [0.08556, 0.58556, 0, 0, 1.14999], Ep = [0, 0.69444, 0, 0, 0.70277], Yu = [-0.02778, 0.47222, 0, 0, 0.575], Qu = [0.25, 0.75, 0, 0, 0.51111], jb = [-0.13889, 0.36111, 0, 0, 1.14999], Ub = [0.19444, 0.69444, 0, 0, 1.02222], ec = [0.12963, 0.69444, 0, 0, 0.89444], Wb = [0.19444, 0.69444, 0, 0, 0.44722], Nn = [0, 0.64444, 0.13167, 0, 0.59111], Zb = [0.19444, 0.64444, 0.13167, 0, 0.59111], Ap = [0, 0.68611, 0.17208, 0, 0.8961], Hb = [0.19444, 0.44444, 0.105, 0, 0.53222], Gb = [0, 0.44444, 0.085, 0, 0.82666], Jb = [0, 0.69444, 0.06709, 0, 0.59111], tc = [0, 0.69444, 0.12945, 0, 0.35555], Xb = [0, 0.69444, 0, 0, 0.94888], Lp = [0, 0.69444, 0.11472, 0, 0.59111], Yb = [0, 0.68611, 0.10778, 0, 0.88555], Qb = [0, 0.69444, 0.07939, 0, 0.62055], ic = [0, 0.69444, 0.12417, 0, 0.30667], En = [0, 0.64444, 0.13556, 0, 0.51111], ey = [0.19444, 0.64444, 0.13556, 0, 0.51111], rc = [0, 0.68333, 0.16389, 0, 0.74333], ty = [0.19444, 0.43056, 0.08847, 0, 0.46], iy = [0, 0.43056, 0.07514, 0, 0.71555], ry = [0, 0.69444, 0.06646, 0, 0.51111], ny = [0, 0.69444, 0, 0, 0.83129], ay = [0, 0.69444, 0.1225, 0, 0.51111], oy = [0, 0.68333, 0.09403, 0, 0.76666], sy = [0, 0.68333, 0.11111, 0, 0.76666], ly = [0, 0.69444, 0.06961, 0, 0.51444], jr = [0, 0.69444, 0, 0, 0.27778], go = [0.25, 0.75, 0, 0, 0.38889], Ii = [0, 0.64444, 0, 0, 0.5], ha = [0, 0.69444, 0, 0, 0.77778], da = [0, 0.68333, 0, 0, 0.75], qs = [0, 0.68333, 0, 0, 0.77778], uy = [0, 0.68333, 0, 0, 0.68056], Ps = [0, 0.68333, 0, 0, 0.72222], Ur = [0.25, 0.75, 0, 0, 0.5], nc = [0.25, 0.75, 0, 0, 0.27778], St = [0, 0.69444, 0, 0, 0.5], bo = [0, 0.69444, 0, 0, 0.55556], Dp = [0, 0.43056, 0, 0, 0.44445], Os = [0, 0.43056, 0, 0, 0.5], cy = [0.19444, 0.43056, 0, 0, 0.55556], hy = [0, 0.43056, 0, 0, 0.55556], zi = [0.08333, 0.58333, 0, 0, 0.77778], dy = [0, 0.43056, 0, 0, 0.27778], py = [0, 0.66786, 0, 0, 0.27778], my = [0, 0.69444, 0, 0, 0.75], fy = [0, 0.66786, 0, 0, 0.5], gy = [0, 0.68333, 0, 0, 0.625], Tp = [0.19444, 0.69444, 0, 0, 0.44445], Rs = [0, 0.69444, 0, 0, 0.72222], by = [0.19444, 0.69444, 0, 0, 0.5], Ks = [0.19444, 0.69444, 0, 0, 1], yy = [0.011, 0.511, 0, 0, 1.126], Bp = [0.19444, 0.69444, 0, 0, 0.61111], $p = [0.05556, 0.75, 0, 0, 0.5], vy = [0, 0.68333, 0, 0, 0.83334], xy = [0.0391, 0.5391, 0, 0, 0.66667], Ip = [-0.05555, 0.44445, 0, 0, 0.5], _y = [0, 0.43056, 0, 0, 0.77778], pa = [0, 0.55556, 0, 0, 0.66667], ac = [-0.03625, 0.46375, 0, 0, 0.77778], wy = [-0.01688, 0.48312, 0, 0, 0.77778], ky = [0.0391, 0.5391, 0, 0, 1], An = [0, 0.69444, 0, 0, 0.61111], oc = [-0.03472, 0.46528, 0, 0, 0.5], sc = [0.25, 0.75, 0, 0, 0.44445], Sy = [-0.14236, 0.35764, 0, 0, 1], lc = [0.244, 0.744, 0, 0, 0.412], My = [0.19444, 0.69444, 0, 0, 0.88889], uc = [0.12963, 0.69444, 0, 0, 0.77778], Cy = [0.19444, 0.69444, 0, 0, 0.38889], Ny = [0.011, 0.511, 0, 0, 1.638], Ey = [0.19444, 0.69444, 0, 0, 0], cc = [0, 0.44444, 0, 0, 0.575], Vs = [0.19444, 0.44444, 0, 0, 0.575], Ay = [0, 0.68611, 0, 0, 0.75555], Ly = [0, 0.69444, 0, 0, 0.66759], Dy = [0, 0.68611, 0, 0, 0.80555], Ty = [0, 0.68611, 0.08229, 0, 0.98229], By = [0, 0.68611, 0, 0, 0.76666], $y = [0, 0.44444, 0, 0, 0.58472], Iy = [0.19444, 0.44444, 0, 0, 0.6118], js = [0.19444, 0.43056, 0, 0, 0.5], zy = [0, 0.68333, 0.02778, 0.08334, 0.76278], Fy = [0, 0.68333, 0.08125, 0.05556, 0.83125], qy = [0, 0.43056, 0, 0.05556, 0.48472], Py = [0.19444, 0.43056, 0, 0.08334, 0.51702], Oy = [0.25, 0.75, 0, 0, 0.42778], Wt = [0, 0.69444, 0, 0, 0.55], Wr = [0, 0.69444, 0, 0, 0.73334], Ln = [0, 0.69444, 0, 0, 0.79445], Ry = [0, 0.69444, 0, 0, 0.51945], zp = [0, 0.69444, 0, 0, 0.70278], Ky = [0, 0.69444, 0, 0, 0.76389], Vy = [0.25, 0.75, 0, 0, 0.34306], Fp = [0, 0.69444, 0, 0, 0.56111], jy = [0, 0.69444, 0, 0, 0.25556], Uy = [0.19444, 0.45833, 0, 0, 0.56111], Wy = [0, 0.45833, 0, 0, 0.56111], hc = [0, 0.69444, 0, 0, 0.30556], Zy = [0, 0.69444, 0, 0, 0.58056], Hy = [0, 0.69444, 0, 0, 0.67223], qp = [0, 0.69444, 0, 0, 0.85556], Pp = [0, 0.69444, 0, 0, 0.55834], vr = [0, 0.65556, 0.11156, 0, 0.5], Op = [0, 0.69444, 0.08094, 0, 0.70834], Rp = [0.17014, 0, 0, 0, 0.44445], Gy = [0, 0.69444, 0.0799, 0, 0.5], Jy = [0, 0.69444, 0, 0, 0.73752], Xy = [0, 0.69444, 0.09205, 0, 0.5], Yy = [0, 0.69444, 0.09031, 0, 0.77778], Kp = [0, 0.69444, 0.07816, 0, 0.27778], Qy = [0, 0.69444, 316e-5, 0, 0.5], ev = [0.19444, 0.69444, 0, 0, 0.83334], tv = [0.05556, 0.75, 0, 0, 0.83334], iv = [0, 0.75, 0, 0, 0.5], rv = [0.125, 0.08333, 0, 0, 0.27778], nv = [0, 0.08333, 0, 0, 0.27778], xr = [0, 0.65556, 0, 0, 0.5], Vp = [0, 0.69444, 0, 0, 0.47222], Zr = [0, 0.69444, 0, 0, 0.66667], av = [0, 0.69444, 0, 0, 0.59722], jp = [0, 0.69444, 0, 0, 0.54167], Up = [0, 0.69444, 0, 0, 0.70834], ov = [0.25, 0.75, 0, 0, 0.28889], Wp = [0, 0.69444, 0, 0, 0.51667], sv = [0, 0.44444, 0, 0, 0.44445], lv = [0.19444, 0.44444, 0, 0, 0.51667], uv = [0, 0.44444, 0, 0, 0.38333], cv = [0, 0.44444, 0, 0, 0.51667], hv = [0, 0.69444, 0, 0, 0.83334], dv = [0.35001, 0.85, 0, 0, 0.45834], pv = [0.35001, 0.85, 0, 0, 0.57778], mv = [0.35001, 0.85, 0, 0, 0.41667], fv = [0.35001, 0.85, 0, 0, 0.58334], dc = [0, 0.72222, 0, 0, 0.55556], gv = [1e-5, 0.6, 0, 0, 0.66667], bv = [1e-5, 0.6, 0, 0, 0.77778], yv = [0.25001, 0.75, 0, 0, 0.94445], vv = [0.306, 0.805, 0.19445, 0, 0.47222], xv = [0.30612, 0.805, 0.19445, 0, 0.47222], yo = [0.25001, 0.75, 0, 0, 0.83334], vo = [0.35001, 0.85, 0, 0, 0.47222], Zp = [0.25001, 0.75, 0, 0, 1.11111], _v = [0.65002, 1.15, 0, 0, 0.59722], wv = [0.65002, 1.15, 0, 0, 0.81111], kv = [0.65002, 1.15, 0, 0, 0.47222], Sv = [0.65002, 1.15, 0, 0, 0.66667], pc = [0, 0.75, 0, 0, 1], Mv = [0.55001, 1.05, 0, 0, 1.27778], Cv = [0.862, 1.36, 0.44445, 0, 0.55556], Nv = [0.86225, 1.36, 0.44445, 0, 0.55556], xo = [0.55001, 1.05, 0, 0, 1.11111], mc = [0.65002, 1.15, 0, 0, 0.52778], Ev = [0.65002, 1.15, 0, 0, 0.61111], Hp = [0.55001, 1.05, 0, 0, 1.51112], Av = [0.95003, 1.45, 0, 0, 0.73611], Lv = [0.95003, 1.45, 0, 0, 1.04445], Dv = [0.95003, 1.45, 0, 0, 0.52778], fc = [0.95003, 1.45, 0, 0, 0.75], gc = [0, 0.75, 0, 0, 1.44445], bc = [0.95003, 1.45, 0, 0, 0.58334], Tv = [1.25003, 1.75, 0, 0, 0.79167], Bv = [1.25003, 1.75, 0, 0, 1.27778], $v = [1.25003, 1.75, 0, 0, 0.58334], yc = [1.25003, 1.75, 0, 0, 0.80556], vc = [0, 0.825, 0, 0, 1.8889], xc = [1.25003, 1.75, 0, 0, 0.63889], _c = [0.64502, 1.155, 0, 0, 0.875], Iv = [1e-5, 0.6, 0, 0, 0.875], Gp = [-99e-5, 0.601, 0, 0, 0.66667], wc = [0.64502, 1.155, 0, 0, 0.66667], zv = [1e-5, 0.9, 0, 0, 0.88889], Fv = [0.65002, 1.15, 0, 0, 0.88889], qv = [0.90001, 0, 0, 0, 0.88889], Pv = [-499e-5, 0.605, 0, 0, 1.05556], kc = [0, 0.12, 0, 0, 0.45], ne = [0, 0.61111, 0, 0, 0.525], rr = [0.08333, 0.69444, 0, 0, 0.525], Ov = [-0.08056, 0.53055, 0, 0, 0.525], Rv = [-0.05556, 0.55556, 0, 0, 0.525], oi = [0, 0.43056, 0, 0, 0.525], Us = [0.22222, 0.43056, 0, 0, 0.525], Kv = [0, 0, 0, 0, 0.525], kw = { "AMS-Regular": { 32: Pe, 65: Bi, 66: la, 67: Bi, 68: Bi, 69: la, 70: Fu, 71: gp, 72: gp, 73: [0, 0.68889, 0, 0, 0.38889], 74: [0.16667, 0.68889, 0, 0, 0.5], 75: gp, 76: la, 77: [0, 0.68889, 0, 0, 0.94445], 78: Bi, 79: eb, 80: Fu, 81: eb, 82: Bi, 83: Bs, 84: la, 85: Bi, 86: Bi, 87: [0, 0.68889, 0, 0, 1], 88: Bi, 89: Bi, 90: la, 107: Bs, 160: Pe, 165: [0, 0.675, 0.025, 0, 0.75], 174: [0.15559, 0.69224, 0, 0, 0.94666], 240: Bs, 295: qu, 710: tb, 732: ib, 770: tb, 771: ib, 989: _n, 1008: kb, 8245: [0, 0.54986, 0, 0, 0.275], 8463: qu, 8487: Bi, 8498: Bs, 8502: la, 8503: [0, 0.68889, 0, 0, 0.44445], 8504: la, 8513: [0, 0.68889, 0, 0, 0.63889], 8592: bp, 8594: bp, 8602: Yt, 8603: Yt, 8606: Pu, 8608: Pu, 8610: rb, 8611: rb, 8619: nb, 8620: nb, 8621: [-0.13313, 0.37788, 0, 0, 1.38889], 8622: Yt, 8624: Ou, 8625: Ou, 8630: yp, 8631: yp, 8634: xn, 8635: xn, 8638: Ru, 8639: Ru, 8642: Ru, 8643: Ru, 8644: Ku, 8646: Ku, 8647: Ku, 8648: ab, 8649: Ku, 8650: ab, 8651: Pu, 8652: Pu, 8653: Yt, 8654: Yt, 8655: Yt, 8666: ob, 8667: ob, 8669: [-0.13313, 0.37788, 0, 0, 1], 8672: sb, 8674: sb, 8705: [0, 0.825, 0, 0, 0.5], 8708: Bs, 8709: _n, 8717: [0, 0.43056, 0, 0, 0.42917], 8722: bp, 8724: [0.08198, 0.69224, 0, 0, 0.77778], 8726: _n, 8733: ju, 8736: $s, 8737: $s, 8738: [0.03517, 0.52239, 0, 0, 0.72222], 8739: _b, 8740: [0.25142, 0.74111, 0, 0, 0.27778], 8741: wb, 8742: [0.25142, 0.74111, 0, 0, 0.5], 8756: vp, 8757: vp, 8764: Vu, 8765: [-0.13313, 0.37788, 0, 0, 0.77778], 8769: Vu, 8770: ac, 8774: tr, 8776: wy, 8778: _n, 8782: lb, 8783: lb, 8785: xn, 8786: xn, 8787: xn, 8790: ju, 8791: Is, 8796: [0.08198, 0.91667, 0, 0, 0.77778], 8806: uo, 8807: uo, 8808: gr, 8809: gr, 8812: [0.25583, 0.75583, 0, 0, 0.5], 8814: co, 8815: co, 8816: tr, 8817: tr, 8818: Is, 8819: Is, 8822: ub, 8823: ub, 8828: br, 8829: br, 8830: Is, 8831: Is, 8832: co, 8833: co, 8840: tr, 8841: tr, 8842: pi, 8843: pi, 8847: wn, 8848: wn, 8858: xn, 8859: xn, 8861: xn, 8862: ho, 8863: ho, 8864: ho, 8865: ho, 8872: [0, 0.69224, 0, 0, 0.61111], 8873: $s, 8874: [0, 0.69224, 0, 0, 0.88889], 8876: Fu, 8877: Fu, 8878: Bi, 8879: Bi, 8882: wn, 8883: wn, 8884: br, 8885: br, 8888: [0, 0.54986, 0, 0, 1.11111], 8890: cy, 8891: cb, 8892: cb, 8901: [0, 0.54986, 0, 0, 0.27778], 8903: _n, 8905: _n, 8906: _n, 8907: ju, 8908: ju, 8909: [-0.03598, 0.46402, 0, 0, 0.77778], 8910: hb, 8911: hb, 8912: wn, 8913: wn, 8914: db, 8915: db, 8916: vp, 8918: kn, 8919: kn, 8920: pb, 8921: pb, 8922: mb, 8923: mb, 8926: br, 8927: br, 8928: tr, 8929: tr, 8934: Uu, 8935: Uu, 8936: Uu, 8937: Uu, 8938: co, 8939: co, 8940: tr, 8941: tr, 8994: fb, 8995: fb, 9416: [0.15559, 0.69224, 0, 0, 0.90222], 9484: Ou, 9488: Ou, 9492: gb, 9496: gb, 9585: [0.19444, 0.68889, 0, 0, 0.88889], 9586: [0.19444, 0.74111, 0, 0, 0.88889], 9632: ho, 9633: ho, 9650: Wu, 9651: Wu, 9654: wn, 9660: Wu, 9661: Wu, 9664: wn, 9674: yb, 9733: [0.19444, 0.69224, 0, 0, 0.94445], 10003: bb, 10016: bb, 10731: yb, 10846: [0.19444, 0.75583, 0, 0, 0.61111], 10877: br, 10878: br, 10885: uo, 10886: uo, 10887: pi, 10888: pi, 10889: po, 10890: po, 10891: vb, 10892: vb, 10901: br, 10902: br, 10933: gr, 10934: gr, 10935: po, 10936: po, 10937: po, 10938: po, 10949: uo, 10950: uo, 10955: xb, 10956: xb, 57350: _b, 57351: wb, 57352: _n, 57353: kb, 57356: gr, 57357: gr, 57358: Sb, 57359: tr, 57360: tr, 57361: Sb, 57366: gr, 57367: gr, 57368: gr, 57369: gr, 57370: pi, 57371: pi }, "Caligraphic-Regular": { 32: Pe, 65: [0, 0.68333, 0, 0.19445, 0.79847], 66: [0, 0.68333, 0.03041, 0.13889, 0.65681], 67: [0, 0.68333, 0.05834, 0.13889, 0.52653], 68: [0, 0.68333, 0.02778, 0.08334, 0.77139], 69: [0, 0.68333, 0.08944, 0.11111, 0.52778], 70: [0, 0.68333, 0.09931, 0.11111, 0.71875], 71: [0.09722, 0.68333, 0.0593, 0.11111, 0.59487], 72: [0, 0.68333, 965e-5, 0.11111, 0.84452], 73: [0, 0.68333, 0.07382, 0, 0.54452], 74: [0.09722, 0.68333, 0.18472, 0.16667, 0.67778], 75: [0, 0.68333, 0.01445, 0.05556, 0.76195], 76: [0, 0.68333, 0, 0.13889, 0.68972], 77: [0, 0.68333, 0, 0.13889, 1.2009], 78: [0, 0.68333, 0.14736, 0.08334, 0.82049], 79: [0, 0.68333, 0.02778, 0.11111, 0.79611], 80: [0, 0.68333, 0.08222, 0.08334, 0.69556], 81: [0.09722, 0.68333, 0, 0.11111, 0.81667], 82: [0, 0.68333, 0, 0.08334, 0.8475], 83: [0, 0.68333, 0.075, 0.13889, 0.60556], 84: [0, 0.68333, 0.25417, 0, 0.54464], 85: [0, 0.68333, 0.09931, 0.08334, 0.62583], 86: [0, 0.68333, 0.08222, 0, 0.61278], 87: [0, 0.68333, 0.08222, 0.08334, 0.98778], 88: [0, 0.68333, 0.14643, 0.13889, 0.7133], 89: [0.09722, 0.68333, 0.08222, 0.08334, 0.66834], 90: [0, 0.68333, 0.07944, 0.13889, 0.72473], 160: Pe }, "Fraktur-Regular": { 32: Pe, 33: [0, 0.69141, 0, 0, 0.29574], 34: _p, 38: [0, 0.69141, 0, 0, 0.73786], 39: [0, 0.69141, 0, 0, 0.21201], 40: Mb, 41: Mb, 42: [0, 0.62119, 0, 0, 0.27764], 43: Cb, 44: Nb, 45: Cb, 46: Nb, 47: [0.24982, 0.74947, 0, 0, 0.50181], 48: xp, 49: xp, 50: xp, 51: zs, 52: zs, 53: zs, 54: Eb, 55: zs, 56: Eb, 57: zs, 58: [0, 0.47534, 0, 0, 0.21606], 59: [0.12604, 0.47534, 0, 0, 0.21606], 61: [-0.13099, 0.36866, 0, 0, 0.75623], 63: [0, 0.69141, 0, 0, 0.36245], 65: [0, 0.69141, 0, 0, 0.7176], 66: [0, 0.69141, 0, 0, 0.88397], 67: [0, 0.69141, 0, 0, 0.61254], 68: [0, 0.69141, 0, 0, 0.83158], 69: [0, 0.69141, 0, 0, 0.66278], 70: [0.12604, 0.69141, 0, 0, 0.61119], 71: [0, 0.69141, 0, 0, 0.78539], 72: [0.06302, 0.69141, 0, 0, 0.7203], 73: [0, 0.69141, 0, 0, 0.55448], 74: [0.12604, 0.69141, 0, 0, 0.55231], 75: [0, 0.69141, 0, 0, 0.66845], 76: [0, 0.69141, 0, 0, 0.66602], 77: [0, 0.69141, 0, 0, 1.04953], 78: [0, 0.69141, 0, 0, 0.83212], 79: [0, 0.69141, 0, 0, 0.82699], 80: [0.18906, 0.69141, 0, 0, 0.82753], 81: [0.03781, 0.69141, 0, 0, 0.82699], 82: [0, 0.69141, 0, 0, 0.82807], 83: [0, 0.69141, 0, 0, 0.82861], 84: [0, 0.69141, 0, 0, 0.66899], 85: [0, 0.69141, 0, 0, 0.64576], 86: [0, 0.69141, 0, 0, 0.83131], 87: [0, 0.69141, 0, 0, 1.04602], 88: [0, 0.69141, 0, 0, 0.71922], 89: [0.18906, 0.69141, 0, 0, 0.83293], 90: [0.12604, 0.69141, 0, 0, 0.60201], 91: Ab, 93: Ab, 94: [0, 0.69141, 0, 0, 0.49965], 97: [0, 0.47534, 0, 0, 0.50046], 98: [0, 0.69141, 0, 0, 0.51315], 99: [0, 0.47534, 0, 0, 0.38946], 100: [0, 0.62119, 0, 0, 0.49857], 101: [0, 0.47534, 0, 0, 0.40053], 102: [0.18906, 0.69141, 0, 0, 0.32626], 103: [0.18906, 0.47534, 0, 0, 0.5037], 104: [0.18906, 0.69141, 0, 0, 0.52126], 105: [0, 0.69141, 0, 0, 0.27899], 106: [0, 0.69141, 0, 0, 0.28088], 107: [0, 0.69141, 0, 0, 0.38946], 108: [0, 0.69141, 0, 0, 0.27953], 109: [0, 0.47534, 0, 0, 0.76676], 110: [0, 0.47534, 0, 0, 0.52666], 111: [0, 0.47534, 0, 0, 0.48885], 112: [0.18906, 0.52396, 0, 0, 0.50046], 113: [0.18906, 0.47534, 0, 0, 0.48912], 114: [0, 0.47534, 0, 0, 0.38919], 115: [0, 0.47534, 0, 0, 0.44266], 116: [0, 0.62119, 0, 0, 0.33301], 117: [0, 0.47534, 0, 0, 0.5172], 118: [0, 0.52396, 0, 0, 0.5118], 119: [0, 0.52396, 0, 0, 0.77351], 120: [0.18906, 0.47534, 0, 0, 0.38865], 121: [0.18906, 0.47534, 0, 0, 0.49884], 122: [0.18906, 0.47534, 0, 0, 0.39054], 160: Pe, 8216: _p, 8217: _p, 58112: [0, 0.62119, 0, 0, 0.49749], 58113: [0, 0.62119, 0, 0, 0.4983], 58114: [0.18906, 0.69141, 0, 0, 0.33328], 58115: [0.18906, 0.69141, 0, 0, 0.32923], 58116: [0.18906, 0.47534, 0, 0, 0.50343], 58117: [0, 0.69141, 0, 0, 0.33301], 58118: [0, 0.62119, 0, 0, 0.33409], 58119: [0, 0.47534, 0, 0, 0.50073] }, "Main-Bold": { 32: Pe, 33: [0, 0.69444, 0, 0, 0.35], 34: Sp, 35: [0.19444, 0.69444, 0, 0, 0.95833], 36: Pb, 37: [0.05556, 0.75, 0, 0, 0.95833], 38: Hu, 39: fo, 40: Zu, 41: Zu, 42: [0, 0.75, 0, 0, 0.575], 43: ir, 44: [0.19444, 0.15556, 0, 0, 0.31944], 45: uv, 46: [0, 0.15556, 0, 0, 0.31944], 47: Sn, 48: $i, 49: $i, 50: $i, 51: $i, 52: $i, 53: $i, 54: $i, 55: $i, 56: $i, 57: $i, 58: Tb, 59: [0.19444, 0.44444, 0, 0, 0.31944], 60: mo, 61: Kb, 62: mo, 63: [0, 0.69444, 0, 0, 0.54305], 64: Hu, 65: wp, 66: [0, 0.68611, 0, 0, 0.81805], 67: Xu, 68: [0, 0.68611, 0, 0, 0.88194], 69: Ay, 70: [0, 0.68611, 0, 0, 0.72361], 71: [0, 0.68611, 0, 0, 0.90416], 72: Gu, 73: [0, 0.68611, 0, 0, 0.43611], 74: [0, 0.68611, 0, 0, 0.59444], 75: [0, 0.68611, 0, 0, 0.90138], 76: $b, 77: [0, 0.68611, 0, 0, 1.09166], 78: Gu, 79: [0, 0.68611, 0, 0, 0.86388], 80: [0, 0.68611, 0, 0, 0.78611], 81: [0.19444, 0.68611, 0, 0, 0.86388], 82: [0, 0.68611, 0, 0, 0.8625], 83: [0, 0.68611, 0, 0, 0.63889], 84: [0, 0.68611, 0, 0, 0.8], 85: [0, 0.68611, 0, 0, 0.88472], 86: [0, 0.68611, 0.01597, 0, 0.86944], 87: [0, 0.68611, 0.01597, 0, 1.18888], 88: wp, 89: [0, 0.68611, 0.02875, 0, 0.86944], 90: [0, 0.68611, 0, 0, 0.70277], 91: Ju, 92: Sn, 93: Ju, 94: Mn, 95: [0.31, 0.13444, 0.03194, 0, 0.575], 97: [0, 0.44444, 0, 0, 0.55902], 98: ua, 99: Db, 100: ua, 101: [0, 0.44444, 0, 0, 0.52708], 102: [0, 0.69444, 0.10903, 0, 0.35139], 103: [0.19444, 0.44444, 0.01597, 0, 0.575], 104: ua, 105: fo, 106: [0.19444, 0.69444, 0, 0, 0.35139], 107: [0, 0.69444, 0, 0, 0.60694], 108: fo, 109: [0, 0.44444, 0, 0, 0.95833], 110: Lb, 111: cc, 112: [0.19444, 0.44444, 0, 0, 0.63889], 113: [0.19444, 0.44444, 0, 0, 0.60694], 114: [0, 0.44444, 0, 0, 0.47361], 115: [0, 0.44444, 0, 0, 0.45361], 116: [0, 0.63492, 0, 0, 0.44722], 117: Lb, 118: [0, 0.44444, 0.01597, 0, 0.60694], 119: [0, 0.44444, 0.01597, 0, 0.83055], 120: [0, 0.44444, 0, 0, 0.60694], 121: [0.19444, 0.44444, 0.01597, 0, 0.60694], 122: Db, 123: Sn, 124: Ju, 125: Sn, 126: [0.35, 0.34444, 0, 0, 0.575], 160: Pe, 163: [0, 0.69444, 0, 0, 0.86853], 168: Mn, 172: [0, 0.44444, 0, 0, 0.76666], 176: Bb, 177: ir, 184: [0.17014, 0, 0, 0, 0.51111], 198: [0, 0.68611, 0, 0, 1.04166], 215: ir, 216: [0.04861, 0.73472, 0, 0, 0.89444], 223: av, 230: [0, 0.44444, 0, 0, 0.83055], 247: ir, 248: [0.09722, 0.54167, 0, 0, 0.575], 305: Tb, 338: [0, 0.68611, 0, 0, 1.16944], 339: Rb, 567: [0.19444, 0.44444, 0, 0, 0.35139], 710: Mn, 711: [0, 0.63194, 0, 0, 0.575], 713: [0, 0.59611, 0, 0, 0.575], 714: Mn, 715: Mn, 728: Mn, 729: fo, 730: Bb, 732: Mn, 733: Mn, 915: $b, 916: Mp, 920: kp, 923: Dy, 926: By, 928: Gu, 931: Xu, 933: kp, 934: Xu, 936: kp, 937: Xu, 8211: [0, 0.44444, 0.03194, 0, 0.575], 8212: [0, 0.44444, 0.03194, 0, 1.14999], 8216: fo, 8217: fo, 8220: Sp, 8221: Sp, 8224: Ib, 8225: Ib, 8242: [0, 0.55556, 0, 0, 0.34444], 8407: [0, 0.72444, 0.15486, 0, 0.575], 8463: Ly, 8465: zb, 8467: [0, 0.69444, 0, 0, 0.47361], 8472: [0.19444, 0.44444, 0, 0, 0.74027], 8476: zb, 8501: Ep, 8592: yr, 8593: Fb, 8594: yr, 8595: Fb, 8596: yr, 8597: Sn, 8598: Fs, 8599: Fs, 8600: Fs, 8601: Fs, 8636: yr, 8637: yr, 8640: yr, 8641: yr, 8656: yr, 8657: qb, 8658: yr, 8659: qb, 8660: yr, 8661: [0.25, 0.75, 0, 0, 0.70277], 8704: ua, 8706: [0, 0.69444, 0.06389, 0, 0.62847], 8707: ua, 8709: Pb, 8711: Mp, 8712: Ob, 8715: Ob, 8722: ir, 8723: ir, 8725: Sn, 8726: Sn, 8727: Yu, 8728: Cp, 8729: Cp, 8730: [0.18, 0.82, 0, 0, 0.95833], 8733: Rb, 8734: [0, 0.44444, 0, 0, 1.14999], 8736: $s, 8739: Ju, 8741: Sn, 8743: ca, 8744: ca, 8745: ca, 8746: ca, 8747: [0.19444, 0.69444, 0.12778, 0, 0.56875], 8764: Kb, 8768: [0.19444, 0.69444, 0, 0, 0.31944], 8771: Np, 8776: [0.02444, 0.52444, 0, 0, 0.89444], 8781: Np, 8801: Np, 8804: Cn, 8805: Cn, 8810: Vb, 8811: Vb, 8826: mo, 8827: mo, 8834: mo, 8835: mo, 8838: Cn, 8839: Cn, 8846: ca, 8849: Cn, 8850: Cn, 8851: ca, 8852: ca, 8853: ir, 8854: ir, 8855: ir, 8856: ir, 8857: ir, 8866: Ep, 8867: Ep, 8868: Hu, 8869: Hu, 8900: Cp, 8901: [-0.02639, 0.47361, 0, 0, 0.31944], 8902: Yu, 8968: Qu, 8969: Qu, 8970: Qu, 8971: Qu, 8994: jb, 8995: jb, 9651: Ub, 9657: Yu, 9661: Ub, 9667: Yu, 9711: Fs, 9824: ec, 9825: ec, 9826: ec, 9827: ec, 9837: [0, 0.75, 0, 0, 0.44722], 9838: Wb, 9839: Wb, 10216: Zu, 10217: Zu, 10815: Gu, 10927: Cn, 10928: Cn, 57376: Ey }, "Main-BoldItalic": { 32: Pe, 33: [0, 0.69444, 0.11417, 0, 0.38611], 34: Qb, 35: [0.19444, 0.69444, 0.06833, 0, 0.94444], 37: [0.05556, 0.75, 0.12861, 0, 0.94444], 38: [0, 0.69444, 0.08528, 0, 0.88555], 39: tc, 40: [0.25, 0.75, 0.15806, 0, 0.47333], 41: [0.25, 0.75, 0.03306, 0, 0.47333], 42: [0, 0.75, 0.14333, 0, 0.59111], 43: [0.10333, 0.60333, 0.03306, 0, 0.88555], 44: [0.19444, 0.14722, 0, 0, 0.35555], 45: [0, 0.44444, 0.02611, 0, 0.41444], 46: [0, 0.14722, 0, 0, 0.35555], 47: [0.25, 0.75, 0.15806, 0, 0.59111], 48: Nn, 49: Nn, 50: Nn, 51: Nn, 52: Zb, 53: Nn, 54: Nn, 55: Zb, 56: Nn, 57: Nn, 58: [0, 0.44444, 0.06695, 0, 0.35555], 59: [0.19444, 0.44444, 0.06695, 0, 0.35555], 61: [-0.10889, 0.39111, 0.06833, 0, 0.88555], 63: Lp, 64: [0, 0.69444, 0.09208, 0, 0.88555], 65: [0, 0.68611, 0, 0, 0.86555], 66: [0, 0.68611, 0.0992, 0, 0.81666], 67: [0, 0.68611, 0.14208, 0, 0.82666], 68: [0, 0.68611, 0.09062, 0, 0.87555], 69: [0, 0.68611, 0.11431, 0, 0.75666], 70: [0, 0.68611, 0.12903, 0, 0.72722], 71: [0, 0.68611, 0.07347, 0, 0.89527], 72: Ap, 73: [0, 0.68611, 0.15681, 0, 0.47166], 74: [0, 0.68611, 0.145, 0, 0.61055], 75: [0, 0.68611, 0.14208, 0, 0.89499], 76: [0, 0.68611, 0, 0, 0.69777], 77: [0, 0.68611, 0.17208, 0, 1.07277], 78: Ap, 79: [0, 0.68611, 0.09062, 0, 0.85499], 80: [0, 0.68611, 0.0992, 0, 0.78721], 81: [0.19444, 0.68611, 0.09062, 0, 0.85499], 82: [0, 0.68611, 0.02559, 0, 0.85944], 83: [0, 0.68611, 0.11264, 0, 0.64999], 84: [0, 0.68611, 0.12903, 0, 0.7961], 85: [0, 0.68611, 0.17208, 0, 0.88083], 86: [0, 0.68611, 0.18625, 0, 0.86555], 87: [0, 0.68611, 0.18625, 0, 1.15999], 88: [0, 0.68611, 0.15681, 0, 0.86555], 89: [0, 0.68611, 0.19803, 0, 0.86555], 90: [0, 0.68611, 0.14208, 0, 0.70888], 91: [0.25, 0.75, 0.1875, 0, 0.35611], 93: [0.25, 0.75, 0.09972, 0, 0.35611], 94: Jb, 95: [0.31, 0.13444, 0.09811, 0, 0.59111], 97: [0, 0.44444, 0.09426, 0, 0.59111], 98: [0, 0.69444, 0.07861, 0, 0.53222], 99: [0, 0.44444, 0.05222, 0, 0.53222], 100: [0, 0.69444, 0.10861, 0, 0.59111], 101: [0, 0.44444, 0.085, 0, 0.53222], 102: [0.19444, 0.69444, 0.21778, 0, 0.4], 103: Hb, 104: [0, 0.69444, 0.09426, 0, 0.59111], 105: [0, 0.69326, 0.11387, 0, 0.35555], 106: [0.19444, 0.69326, 0.1672, 0, 0.35555], 107: [0, 0.69444, 0.11111, 0, 0.53222], 108: [0, 0.69444, 0.10861, 0, 0.29666], 109: [0, 0.44444, 0.09426, 0, 0.94444], 110: [0, 0.44444, 0.09426, 0, 0.64999], 111: [0, 0.44444, 0.07861, 0, 0.59111], 112: [0.19444, 0.44444, 0.07861, 0, 0.59111], 113: Hb, 114: [0, 0.44444, 0.11111, 0, 0.50167], 115: [0, 0.44444, 0.08167, 0, 0.48694], 116: [0, 0.63492, 0.09639, 0, 0.385], 117: [0, 0.44444, 0.09426, 0, 0.62055], 118: [0, 0.44444, 0.11111, 0, 0.53222], 119: [0, 0.44444, 0.11111, 0, 0.76777], 120: [0, 0.44444, 0.12583, 0, 0.56055], 121: [0.19444, 0.44444, 0.105, 0, 0.56166], 122: [0, 0.44444, 0.13889, 0, 0.49055], 126: [0.35, 0.34444, 0.11472, 0, 0.59111], 160: Pe, 168: [0, 0.69444, 0.11473, 0, 0.59111], 176: Xb, 184: [0.17014, 0, 0, 0, 0.53222], 198: [0, 0.68611, 0.11431, 0, 1.02277], 216: [0.04861, 0.73472, 0.09062, 0, 0.88555], 223: [0.19444, 0.69444, 0.09736, 0, 0.665], 230: Gb, 248: [0.09722, 0.54167, 0.09458, 0, 0.59111], 305: [0, 0.44444, 0.09426, 0, 0.35555], 338: [0, 0.68611, 0.11431, 0, 1.14054], 339: Gb, 567: [0.19444, 0.44444, 0.04611, 0, 0.385], 710: Jb, 711: [0, 0.63194, 0.08271, 0, 0.59111], 713: [0, 0.59444, 0.10444, 0, 0.59111], 714: [0, 0.69444, 0.08528, 0, 0.59111], 715: [0, 0.69444, 0, 0, 0.59111], 728: [0, 0.69444, 0.10333, 0, 0.59111], 729: tc, 730: Xb, 732: Lp, 733: Lp, 915: [0, 0.68611, 0.12903, 0, 0.69777], 916: [0, 0.68611, 0, 0, 0.94444], 920: [0, 0.68611, 0.09062, 0, 0.88555], 923: [0, 0.68611, 0, 0, 0.80666], 926: [0, 0.68611, 0.15092, 0, 0.76777], 928: Ap, 931: [0, 0.68611, 0.11431, 0, 0.82666], 933: Yb, 934: [0, 0.68611, 0.05632, 0, 0.82666], 936: Yb, 937: [0, 0.68611, 0.0992, 0, 0.82666], 8211: [0, 0.44444, 0.09811, 0, 0.59111], 8212: [0, 0.44444, 0.09811, 0, 1.18221], 8216: tc, 8217: tc, 8220: [0, 0.69444, 0.16772, 0, 0.62055], 8221: Qb }, "Main-Italic": { 32: Pe, 33: ic, 34: ly, 35: [0.19444, 0.69444, 0.06616, 0, 0.81777], 37: [0.05556, 0.75, 0.13639, 0, 0.81777], 38: [0, 0.69444, 0.09694, 0, 0.76666], 39: ic, 40: [0.25, 0.75, 0.16194, 0, 0.40889], 41: [0.25, 0.75, 0.03694, 0, 0.40889], 42: [0, 0.75, 0.14917, 0, 0.51111], 43: [0.05667, 0.56167, 0.03694, 0, 0.76666], 44: [0.19444, 0.10556, 0, 0, 0.30667], 45: [0, 0.43056, 0.02826, 0, 0.35778], 46: [0, 0.10556, 0, 0, 0.30667], 47: [0.25, 0.75, 0.16194, 0, 0.51111], 48: En, 49: En, 50: En, 51: En, 52: ey, 53: En, 54: En, 55: ey, 56: En, 57: En, 58: [0, 0.43056, 0.0582, 0, 0.30667], 59: [0.19444, 0.43056, 0.0582, 0, 0.30667], 61: [-0.13313, 0.36687, 0.06616, 0, 0.76666], 63: ay, 64: [0, 0.69444, 0.09597, 0, 0.76666], 65: [0, 0.68333, 0, 0, 0.74333], 66: [0, 0.68333, 0.10257, 0, 0.70389], 67: [0, 0.68333, 0.14528, 0, 0.71555], 68: [0, 0.68333, 0.09403, 0, 0.755], 69: [0, 0.68333, 0.12028, 0, 0.67833], 70: [0, 0.68333, 0.13305, 0, 0.65277], 71: [0, 0.68333, 0.08722, 0, 0.77361], 72: rc, 73: [0, 0.68333, 0.15806, 0, 0.38555], 74: [0, 0.68333, 0.14028, 0, 0.525], 75: [0, 0.68333, 0.14528, 0, 0.76888], 76: [0, 0.68333, 0, 0, 0.62722], 77: [0, 0.68333, 0.16389, 0, 0.89666], 78: rc, 79: oy, 80: [0, 0.68333, 0.10257, 0, 0.67833], 81: [0.19444, 0.68333, 0.09403, 0, 0.76666], 82: [0, 0.68333, 0.03868, 0, 0.72944], 83: [0, 0.68333, 0.11972, 0, 0.56222], 84: [0, 0.68333, 0.13305, 0, 0.71555], 85: rc, 86: [0, 0.68333, 0.18361, 0, 0.74333], 87: [0, 0.68333, 0.18361, 0, 0.99888], 88: [0, 0.68333, 0.15806, 0, 0.74333], 89: [0, 0.68333, 0.19383, 0, 0.74333], 90: [0, 0.68333, 0.14528, 0, 0.61333], 91: [0.25, 0.75, 0.1875, 0, 0.30667], 93: [0.25, 0.75, 0.10528, 0, 0.30667], 94: ry, 95: [0.31, 0.12056, 0.09208, 0, 0.51111], 97: [0, 0.43056, 0.07671, 0, 0.51111], 98: [0, 0.69444, 0.06312, 0, 0.46], 99: [0, 0.43056, 0.05653, 0, 0.46], 100: [0, 0.69444, 0.10333, 0, 0.51111], 101: [0, 0.43056, 0.07514, 0, 0.46], 102: [0.19444, 0.69444, 0.21194, 0, 0.30667], 103: ty, 104: [0, 0.69444, 0.07671, 0, 0.51111], 105: [0, 0.65536, 0.1019, 0, 0.30667], 106: [0.19444, 0.65536, 0.14467, 0, 0.30667], 107: [0, 0.69444, 0.10764, 0, 0.46], 108: [0, 0.69444, 0.10333, 0, 0.25555], 109: [0, 0.43056, 0.07671, 0, 0.81777], 110: [0, 0.43056, 0.07671, 0, 0.56222], 111: [0, 0.43056, 0.06312, 0, 0.51111], 112: [0.19444, 0.43056, 0.06312, 0, 0.51111], 113: ty, 114: [0, 0.43056, 0.10764, 0, 0.42166], 115: [0, 0.43056, 0.08208, 0, 0.40889], 116: [0, 0.61508, 0.09486, 0, 0.33222], 117: [0, 0.43056, 0.07671, 0, 0.53666], 118: [0, 0.43056, 0.10764, 0, 0.46], 119: [0, 0.43056, 0.10764, 0, 0.66444], 120: [0, 0.43056, 0.12042, 0, 0.46389], 121: [0.19444, 0.43056, 0.08847, 0, 0.48555], 122: [0, 0.43056, 0.12292, 0, 0.40889], 126: [0.35, 0.31786, 0.11585, 0, 0.51111], 160: Pe, 168: [0, 0.66786, 0.10474, 0, 0.51111], 176: ny, 184: [0.17014, 0, 0, 0, 0.46], 198: [0, 0.68333, 0.12028, 0, 0.88277], 216: [0.04861, 0.73194, 0.09403, 0, 0.76666], 223: [0.19444, 0.69444, 0.10514, 0, 0.53666], 230: iy, 248: [0.09722, 0.52778, 0.09194, 0, 0.51111], 338: [0, 0.68333, 0.12028, 0, 0.98499], 339: iy, 710: ry, 711: [0, 0.62847, 0.08295, 0, 0.51111], 713: [0, 0.56167, 0.10333, 0, 0.51111], 714: [0, 0.69444, 0.09694, 0, 0.51111], 715: [0, 0.69444, 0, 0, 0.51111], 728: [0, 0.69444, 0.10806, 0, 0.51111], 729: [0, 0.66786, 0.11752, 0, 0.30667], 730: ny, 732: [0, 0.66786, 0.11585, 0, 0.51111], 733: ay, 915: [0, 0.68333, 0.13305, 0, 0.62722], 916: [0, 0.68333, 0, 0, 0.81777], 920: oy, 923: [0, 0.68333, 0, 0, 0.69222], 926: [0, 0.68333, 0.15294, 0, 0.66444], 928: rc, 931: [0, 0.68333, 0.12028, 0, 0.71555], 933: sy, 934: [0, 0.68333, 0.05986, 0, 0.71555], 936: sy, 937: [0, 0.68333, 0.10257, 0, 0.71555], 8211: [0, 0.43056, 0.09208, 0, 0.51111], 8212: [0, 0.43056, 0.09208, 0, 1.02222], 8216: ic, 8217: ic, 8220: [0, 0.69444, 0.1685, 0, 0.51444], 8221: ly, 8463: qu }, "Main-Regular": { 32: Pe, 33: jr, 34: St, 35: ev, 36: $p, 37: tv, 38: ha, 39: jr, 40: go, 41: go, 42: iv, 43: zi, 44: [0.19444, 0.10556, 0, 0, 0.27778], 45: [0, 0.43056, 0, 0, 0.33333], 46: [0, 0.10556, 0, 0, 0.27778], 47: Ur, 48: Ii, 49: Ii, 50: Ii, 51: Ii, 52: Ii, 53: Ii, 54: Ii, 55: Ii, 56: Ii, 57: Ii, 58: dy, 59: [0.19444, 0.43056, 0, 0, 0.27778], 60: kn, 61: Vu, 62: kn, 63: Vp, 64: ha, 65: da, 66: [0, 0.68333, 0, 0, 0.70834], 67: Ps, 68: [0, 0.68333, 0, 0, 0.76389], 69: uy, 70: [0, 0.68333, 0, 0, 0.65278], 71: [0, 0.68333, 0, 0, 0.78472], 72: da, 73: [0, 0.68333, 0, 0, 0.36111], 74: [0, 0.68333, 0, 0, 0.51389], 75: qs, 76: gy, 77: [0, 0.68333, 0, 0, 0.91667], 78: da, 79: qs, 80: uy, 81: [0.19444, 0.68333, 0, 0, 0.77778], 82: [0, 0.68333, 0, 0, 0.73611], 83: [0, 0.68333, 0, 0, 0.55556], 84: Ps, 85: da, 86: [0, 0.68333, 0.01389, 0, 0.75], 87: [0, 0.68333, 0.01389, 0, 1.02778], 88: da, 89: [0, 0.68333, 0.025, 0, 0.75], 90: [0, 0.68333, 0, 0, 0.61111], 91: nc, 92: Ur, 93: nc, 94: St, 95: [0.31, 0.12056, 0.02778, 0, 0.5], 97: Os, 98: bo, 99: Dp, 100: bo, 101: Dp, 102: [0, 0.69444, 0.07778, 0, 0.30556], 103: [0.19444, 0.43056, 0.01389, 0, 0.5], 104: bo, 105: py, 106: [0.19444, 0.66786, 0, 0, 0.30556], 107: [0, 0.69444, 0, 0, 0.52778], 108: jr, 109: [0, 0.43056, 0, 0, 0.83334], 110: hy, 111: Os, 112: cy, 113: [0.19444, 0.43056, 0, 0, 0.52778], 114: [0, 0.43056, 0, 0, 0.39167], 115: [0, 0.43056, 0, 0, 0.39445], 116: [0, 0.61508, 0, 0, 0.38889], 117: hy, 118: [0, 0.43056, 0.01389, 0, 0.52778], 119: [0, 0.43056, 0.01389, 0, 0.72222], 120: [0, 0.43056, 0, 0, 0.52778], 121: [0.19444, 0.43056, 0.01389, 0, 0.52778], 122: Dp, 123: Ur, 124: nc, 125: Ur, 126: [0.35, 0.31786, 0, 0, 0.5], 160: Pe, 163: [0, 0.69444, 0, 0, 0.76909], 167: Tp, 168: fy, 172: [0, 0.43056, 0, 0, 0.66667], 176: my, 177: zi, 182: Bp, 184: Rp, 198: [0, 0.68333, 0, 0, 0.90278], 215: zi, 216: [0.04861, 0.73194, 0, 0, 0.77778], 223: St, 230: [0, 0.43056, 0, 0, 0.72222], 247: zi, 248: [0.09722, 0.52778, 0, 0, 0.5], 305: dy, 338: [0, 0.68333, 0, 0, 1.01389], 339: _y, 567: [0.19444, 0.43056, 0, 0, 0.30556], 710: St, 711: [0, 0.62847, 0, 0, 0.5], 713: [0, 0.56778, 0, 0, 0.5], 714: St, 715: St, 728: St, 729: py, 730: my, 732: fy, 733: St, 915: gy, 916: vy, 920: qs, 923: [0, 0.68333, 0, 0, 0.69445], 926: [0, 0.68333, 0, 0, 0.66667], 928: da, 931: Ps, 933: qs, 934: Ps, 936: qs, 937: Ps, 8211: [0, 0.43056, 0.02778, 0, 0.5], 8212: [0, 0.43056, 0.02778, 0, 1], 8216: jr, 8217: jr, 8220: St, 8221: St, 8224: Tp, 8225: Tp, 8230: [0, 0.12, 0, 0, 1.172], 8242: [0, 0.55556, 0, 0, 0.275], 8407: [0, 0.71444, 0.15382, 0, 0.5], 8463: qu, 8465: Rs, 8467: [0, 0.69444, 0, 0.11111, 0.41667], 8472: [0.19444, 0.43056, 0, 0.11111, 0.63646], 8476: Rs, 8501: An, 8592: Yt, 8593: by, 8594: Yt, 8595: by, 8596: Yt, 8597: Ur, 8598: Ks, 8599: Ks, 8600: Ks, 8601: Ks, 8614: [0.011, 0.511, 0, 0, 1], 8617: yy, 8618: yy, 8636: Yt, 8637: Yt, 8640: Yt, 8641: Yt, 8652: [0.011, 0.671, 0, 0, 1], 8656: Yt, 8657: Bp, 8658: Yt, 8659: Bp, 8660: Yt, 8661: [0.25, 0.75, 0, 0, 0.61111], 8704: bo, 8706: [0, 0.69444, 0.05556, 0.08334, 0.5309], 8707: bo, 8709: $p, 8711: vy, 8712: xy, 8715: xy, 8722: zi, 8723: zi, 8725: Ur, 8726: Ur, 8727: oc, 8728: Ip, 8729: Ip, 8730: [0.2, 0.8, 0, 0, 0.83334], 8733: _y, 8734: yp, 8736: $s, 8739: nc, 8741: Ur, 8743: pa, 8744: pa, 8745: pa, 8746: pa, 8747: [0.19444, 0.69444, 0.11111, 0, 0.41667], 8764: Vu, 8768: [0.19444, 0.69444, 0, 0, 0.27778], 8771: ac, 8773: [-0.022, 0.589, 0, 0, 1], 8776: wy, 8781: ac, 8784: [-0.133, 0.67, 0, 0, 0.778], 8801: ac, 8804: pi, 8805: pi, 8810: ky, 8811: ky, 8826: kn, 8827: kn, 8834: kn, 8835: kn, 8838: pi, 8839: pi, 8846: pa, 8849: pi, 8850: pi, 8851: pa, 8852: pa, 8853: zi, 8854: zi, 8855: zi, 8856: zi, 8857: zi, 8866: An, 8867: An, 8868: ha, 8869: ha, 8872: [0.249, 0.75, 0, 0, 0.867], 8900: Ip, 8901: [-0.05555, 0.44445, 0, 0, 0.27778], 8902: oc, 8904: [5e-3, 0.505, 0, 0, 0.9], 8942: [0.03, 0.9, 0, 0, 0.278], 8943: [-0.19, 0.31, 0, 0, 1.172], 8945: [-0.1, 0.82, 0, 0, 1.282], 8968: sc, 8969: sc, 8970: sc, 8971: sc, 8994: Sy, 8995: Sy, 9136: lc, 9137: lc, 9651: My, 9657: oc, 9661: My, 9667: oc, 9711: Ks, 9824: uc, 9825: uc, 9826: uc, 9827: uc, 9837: [0, 0.75, 0, 0, 0.38889], 9838: Cy, 9839: Cy, 10216: go, 10217: go, 10222: lc, 10223: lc, 10229: [0.011, 0.511, 0, 0, 1.609], 10230: Ny, 10231: [0.011, 0.511, 0, 0, 1.859], 10232: [0.024, 0.525, 0, 0, 1.609], 10233: [0.024, 0.525, 0, 0, 1.638], 10234: [0.024, 0.525, 0, 0, 1.858], 10236: Ny, 10815: da, 10927: pi, 10928: pi, 57376: Ey }, "Math-BoldItalic": { 32: Pe, 48: cc, 49: cc, 50: cc, 51: Vs, 52: Vs, 53: Vs, 54: $i, 55: Vs, 56: $i, 57: Vs, 65: wp, 66: [0, 0.68611, 0.04835, 0, 0.8664], 67: [0, 0.68611, 0.06979, 0, 0.81694], 68: [0, 0.68611, 0.03194, 0, 0.93812], 69: [0, 0.68611, 0.05451, 0, 0.81007], 70: [0, 0.68611, 0.15972, 0, 0.68889], 71: [0, 0.68611, 0, 0, 0.88673], 72: Ty, 73: [0, 0.68611, 0.07778, 0, 0.51111], 74: [0, 0.68611, 0.10069, 0, 0.63125], 75: [0, 0.68611, 0.06979, 0, 0.97118], 76: Ay, 77: [0, 0.68611, 0.11424, 0, 1.14201], 78: [0, 0.68611, 0.11424, 0, 0.95034], 79: [0, 0.68611, 0.03194, 0, 0.83666], 80: [0, 0.68611, 0.15972, 0, 0.72309], 81: [0.19444, 0.68611, 0, 0, 0.86861], 82: [0, 0.68611, 421e-5, 0, 0.87235], 83: [0, 0.68611, 0.05382, 0, 0.69271], 84: [0, 0.68611, 0.15972, 0, 0.63663], 85: [0, 0.68611, 0.11424, 0, 0.80027], 86: [0, 0.68611, 0.25555, 0, 0.67778], 87: [0, 0.68611, 0.15972, 0, 1.09305], 88: [0, 0.68611, 0.07778, 0, 0.94722], 89: [0, 0.68611, 0.25555, 0, 0.67458], 90: [0, 0.68611, 0.06979, 0, 0.77257], 97: [0, 0.44444, 0, 0, 0.63287], 98: [0, 0.69444, 0, 0, 0.52083], 99: [0, 0.44444, 0, 0, 0.51342], 100: [0, 0.69444, 0, 0, 0.60972], 101: [0, 0.44444, 0, 0, 0.55361], 102: [0.19444, 0.69444, 0.11042, 0, 0.56806], 103: [0.19444, 0.44444, 0.03704, 0, 0.5449], 104: Ly, 105: [0, 0.69326, 0, 0, 0.4048], 106: [0.19444, 0.69326, 0.0622, 0, 0.47083], 107: [0, 0.69444, 0.01852, 0, 0.6037], 108: [0, 0.69444, 88e-4, 0, 0.34815], 109: [0, 0.44444, 0, 0, 1.0324], 110: [0, 0.44444, 0, 0, 0.71296], 111: $y, 112: [0.19444, 0.44444, 0, 0, 0.60092], 113: [0.19444, 0.44444, 0.03704, 0, 0.54213], 114: [0, 0.44444, 0.03194, 0, 0.5287], 115: [0, 0.44444, 0, 0, 0.53125], 116: [0, 0.63492, 0, 0, 0.41528], 117: [0, 0.44444, 0, 0, 0.68102], 118: [0, 0.44444, 0.03704, 0, 0.56666], 119: [0, 0.44444, 0.02778, 0, 0.83148], 120: [0, 0.44444, 0, 0, 0.65903], 121: [0.19444, 0.44444, 0.03704, 0, 0.59028], 122: [0, 0.44444, 0.04213, 0, 0.55509], 160: Pe, 915: [0, 0.68611, 0.15972, 0, 0.65694], 916: Mp, 920: [0, 0.68611, 0.03194, 0, 0.86722], 923: Dy, 926: [0, 0.68611, 0.07458, 0, 0.84125], 928: Ty, 931: [0, 0.68611, 0.05451, 0, 0.88507], 933: [0, 0.68611, 0.15972, 0, 0.67083], 934: By, 936: [0, 0.68611, 0.11653, 0, 0.71402], 937: [0, 0.68611, 0.04835, 0, 0.8789], 945: [0, 0.44444, 0, 0, 0.76064], 946: [0.19444, 0.69444, 0.03403, 0, 0.65972], 947: [0.19444, 0.44444, 0.06389, 0, 0.59003], 948: [0, 0.69444, 0.03819, 0, 0.52222], 949: [0, 0.44444, 0, 0, 0.52882], 950: [0.19444, 0.69444, 0.06215, 0, 0.50833], 951: [0.19444, 0.44444, 0.03704, 0, 0.6], 952: [0, 0.69444, 0.03194, 0, 0.5618], 953: [0, 0.44444, 0, 0, 0.41204], 954: [0, 0.44444, 0, 0, 0.66759], 955: [0, 0.69444, 0, 0, 0.67083], 956: [0.19444, 0.44444, 0, 0, 0.70787], 957: [0, 0.44444, 0.06898, 0, 0.57685], 958: [0.19444, 0.69444, 0.03021, 0, 0.50833], 959: $y, 960: [0, 0.44444, 0.03704, 0, 0.68241], 961: Iy, 962: [0.09722, 0.44444, 0.07917, 0, 0.42361], 963: [0, 0.44444, 0.03704, 0, 0.68588], 964: [0, 0.44444, 0.13472, 0, 0.52083], 965: [0, 0.44444, 0.03704, 0, 0.63055], 966: [0.19444, 0.44444, 0, 0, 0.74722], 967: [0.19444, 0.44444, 0, 0, 0.71805], 968: [0.19444, 0.69444, 0.03704, 0, 0.75833], 969: [0, 0.44444, 0.03704, 0, 0.71782], 977: [0, 0.69444, 0, 0, 0.69155], 981: [0.19444, 0.69444, 0, 0, 0.7125], 982: [0, 0.44444, 0.03194, 0, 0.975], 1009: Iy, 1013: [0, 0.44444, 0, 0, 0.48333], 57649: [0, 0.44444, 0, 0, 0.39352], 57911: [0.19444, 0.44444, 0, 0, 0.43889] }, "Math-Italic": { 32: Pe, 48: Os, 49: Os, 50: Os, 51: js, 52: js, 53: js, 54: Ii, 55: js, 56: Ii, 57: js, 65: [0, 0.68333, 0, 0.13889, 0.75], 66: [0, 0.68333, 0.05017, 0.08334, 0.75851], 67: [0, 0.68333, 0.07153, 0.08334, 0.71472], 68: [0, 0.68333, 0.02778, 0.05556, 0.82792], 69: [0, 0.68333, 0.05764, 0.08334, 0.7382], 70: [0, 0.68333, 0.13889, 0.08334, 0.64306], 71: [0, 0.68333, 0, 0.08334, 0.78625], 72: Fy, 73: [0, 0.68333, 0.07847, 0.11111, 0.43958], 74: [0, 0.68333, 0.09618, 0.16667, 0.55451], 75: [0, 0.68333, 0.07153, 0.05556, 0.84931], 76: [0, 0.68333, 0, 0.02778, 0.68056], 77: [0, 0.68333, 0.10903, 0.08334, 0.97014], 78: [0, 0.68333, 0.10903, 0.08334, 0.80347], 79: zy, 80: [0, 0.68333, 0.13889, 0.08334, 0.64201], 81: [0.19444, 0.68333, 0, 0.08334, 0.79056], 82: [0, 0.68333, 773e-5, 0.08334, 0.75929], 83: [0, 0.68333, 0.05764, 0.08334, 0.6132], 84: [0, 0.68333, 0.13889, 0.08334, 0.58438], 85: [0, 0.68333, 0.10903, 0.02778, 0.68278], 86: [0, 0.68333, 0.22222, 0, 0.58333], 87: [0, 0.68333, 0.13889, 0, 0.94445], 88: [0, 0.68333, 0.07847, 0.08334, 0.82847], 89: [0, 0.68333, 0.22222, 0, 0.58056], 90: [0, 0.68333, 0.07153, 0.08334, 0.68264], 97: [0, 0.43056, 0, 0, 0.52859], 98: [0, 0.69444, 0, 0, 0.42917], 99: [0, 0.43056, 0, 0.05556, 0.43276], 100: [0, 0.69444, 0, 0.16667, 0.52049], 101: [0, 0.43056, 0, 0.05556, 0.46563], 102: [0.19444, 0.69444, 0.10764, 0.16667, 0.48959], 103: [0.19444, 0.43056, 0.03588, 0.02778, 0.47697], 104: [0, 0.69444, 0, 0, 0.57616], 105: [0, 0.65952, 0, 0, 0.34451], 106: [0.19444, 0.65952, 0.05724, 0, 0.41181], 107: [0, 0.69444, 0.03148, 0, 0.5206], 108: [0, 0.69444, 0.01968, 0.08334, 0.29838], 109: [0, 0.43056, 0, 0, 0.87801], 110: [0, 0.43056, 0, 0, 0.60023], 111: qy, 112: [0.19444, 0.43056, 0, 0.08334, 0.50313], 113: [0.19444, 0.43056, 0.03588, 0.08334, 0.44641], 114: [0, 0.43056, 0.02778, 0.05556, 0.45116], 115: [0, 0.43056, 0, 0.05556, 0.46875], 116: [0, 0.61508, 0, 0.08334, 0.36111], 117: [0, 0.43056, 0, 0.02778, 0.57246], 118: [0, 0.43056, 0.03588, 0.02778, 0.48472], 119: [0, 0.43056, 0.02691, 0.08334, 0.71592], 120: [0, 0.43056, 0, 0.02778, 0.57153], 121: [0.19444, 0.43056, 0.03588, 0.05556, 0.49028], 122: [0, 0.43056, 0.04398, 0.05556, 0.46505], 160: Pe, 915: [0, 0.68333, 0.13889, 0.08334, 0.61528], 916: [0, 0.68333, 0, 0.16667, 0.83334], 920: zy, 923: [0, 0.68333, 0, 0.16667, 0.69445], 926: [0, 0.68333, 0.07569, 0.08334, 0.74236], 928: Fy, 931: [0, 0.68333, 0.05764, 0.08334, 0.77986], 933: [0, 0.68333, 0.13889, 0.05556, 0.58333], 934: [0, 0.68333, 0, 0.08334, 0.66667], 936: [0, 0.68333, 0.11, 0.05556, 0.61222], 937: [0, 0.68333, 0.05017, 0.08334, 0.7724], 945: [0, 0.43056, 37e-4, 0.02778, 0.6397], 946: [0.19444, 0.69444, 0.05278, 0.08334, 0.56563], 947: [0.19444, 0.43056, 0.05556, 0, 0.51773], 948: [0, 0.69444, 0.03785, 0.05556, 0.44444], 949: [0, 0.43056, 0, 0.08334, 0.46632], 950: [0.19444, 0.69444, 0.07378, 0.08334, 0.4375], 951: [0.19444, 0.43056, 0.03588, 0.05556, 0.49653], 952: [0, 0.69444, 0.02778, 0.08334, 0.46944], 953: [0, 0.43056, 0, 0.05556, 0.35394], 954: [0, 0.43056, 0, 0, 0.57616], 955: [0, 0.69444, 0, 0, 0.58334], 956: [0.19444, 0.43056, 0, 0.02778, 0.60255], 957: [0, 0.43056, 0.06366, 0.02778, 0.49398], 958: [0.19444, 0.69444, 0.04601, 0.11111, 0.4375], 959: qy, 960: [0, 0.43056, 0.03588, 0, 0.57003], 961: Py, 962: [0.09722, 0.43056, 0.07986, 0.08334, 0.36285], 963: [0, 0.43056, 0.03588, 0, 0.57141], 964: [0, 0.43056, 0.1132, 0.02778, 0.43715], 965: [0, 0.43056, 0.03588, 0.02778, 0.54028], 966: [0.19444, 0.43056, 0, 0.08334, 0.65417], 967: [0.19444, 0.43056, 0, 0.05556, 0.62569], 968: [0.19444, 0.69444, 0.03588, 0.11111, 0.65139], 969: [0, 0.43056, 0.03588, 0, 0.62245], 977: [0, 0.69444, 0, 0.08334, 0.59144], 981: [0.19444, 0.69444, 0, 0.08334, 0.59583], 982: [0, 0.43056, 0.02778, 0, 0.82813], 1009: Py, 1013: [0, 0.43056, 0, 0.05556, 0.4059], 57649: [0, 0.43056, 0, 0.02778, 0.32246], 57911: [0.19444, 0.43056, 0, 0.08334, 0.38403] }, "SansSerif-Bold": { 32: Pe, 33: [0, 0.69444, 0, 0, 0.36667], 34: Pp, 35: [0.19444, 0.69444, 0, 0, 0.91667], 36: [0.05556, 0.75, 0, 0, 0.55], 37: [0.05556, 0.75, 0, 0, 1.02912], 38: [0, 0.69444, 0, 0, 0.83056], 39: hc, 40: Oy, 41: Oy, 42: [0, 0.75, 0, 0, 0.55], 43: [0.11667, 0.61667, 0, 0, 0.85556], 44: [0.10556, 0.13056, 0, 0, 0.30556], 45: [0, 0.45833, 0, 0, 0.36667], 46: [0, 0.13056, 0, 0, 0.30556], 47: [0.25, 0.75, 0, 0, 0.55], 48: Wt, 49: Wt, 50: Wt, 51: Wt, 52: Wt, 53: Wt, 54: Wt, 55: Wt, 56: Wt, 57: Wt, 58: [0, 0.45833, 0, 0, 0.30556], 59: [0.10556, 0.45833, 0, 0, 0.30556], 61: [-0.09375, 0.40625, 0, 0, 0.85556], 63: Ry, 64: Wr, 65: Wr, 66: Wr, 67: zp, 68: Ln, 69: [0, 0.69444, 0, 0, 0.64167], 70: An, 71: Wr, 72: Ln, 73: [0, 0.69444, 0, 0, 0.33056], 74: Ry, 75: Ky, 76: Zy, 77: [0, 0.69444, 0, 0, 0.97778], 78: Ln, 79: Ln, 80: zp, 81: [0.10556, 0.69444, 0, 0, 0.79445], 82: zp, 83: An, 84: Wr, 85: Ky, 86: [0, 0.69444, 0.01528, 0, 0.73334], 87: [0, 0.69444, 0.01528, 0, 1.03889], 88: Wr, 89: [0, 0.69444, 0.0275, 0, 0.73334], 90: Hy, 91: Vy, 93: Vy, 94: Wt, 95: [0.35, 0.10833, 0.03056, 0, 0.55], 97: [0, 0.45833, 0, 0, 0.525], 98: Fp, 99: [0, 0.45833, 0, 0, 0.48889], 100: Fp, 101: [0, 0.45833, 0, 0, 0.51111], 102: [0, 0.69444, 0.07639, 0, 0.33611], 103: [0.19444, 0.45833, 0.01528, 0, 0.55], 104: Fp, 105: jy, 106: [0.19444, 0.69444, 0, 0, 0.28611], 107: [0, 0.69444, 0, 0, 0.53056], 108: jy, 109: [0, 0.45833, 0, 0, 0.86667], 110: Wy, 111: [0, 0.45833, 0, 0, 0.55], 112: Uy, 113: Uy, 114: [0, 0.45833, 0.01528, 0, 0.37222], 115: [0, 0.45833, 0, 0, 0.42167], 116: [0, 0.58929, 0, 0, 0.40417], 117: Wy, 118: [0, 0.45833, 0.01528, 0, 0.5], 119: [0, 0.45833, 0.01528, 0, 0.74445], 120: [0, 0.45833, 0, 0, 0.5], 121: [0.19444, 0.45833, 0.01528, 0, 0.5], 122: [0, 0.45833, 0, 0, 0.47639], 126: [0.35, 0.34444, 0, 0, 0.55], 160: Pe, 168: Wt, 176: Wr, 180: Wt, 184: [0.17014, 0, 0, 0, 0.48889], 305: [0, 0.45833, 0, 0, 0.25556], 567: [0.19444, 0.45833, 0, 0, 0.28611], 710: Wt, 711: [0, 0.63542, 0, 0, 0.55], 713: [0, 0.63778, 0, 0, 0.55], 728: Wt, 729: hc, 730: Wr, 732: Wt, 733: Wt, 915: Zy, 916: [0, 0.69444, 0, 0, 0.91667], 920: qp, 923: Hy, 926: Wr, 928: Ln, 931: Ln, 933: qp, 934: Ln, 936: qp, 937: Ln, 8211: [0, 0.45833, 0.03056, 0, 0.55], 8212: [0, 0.45833, 0.03056, 0, 1.10001], 8216: hc, 8217: hc, 8220: Pp, 8221: Pp }, "SansSerif-Italic": { 32: Pe, 33: [0, 0.69444, 0.05733, 0, 0.31945], 34: Qy, 35: [0.19444, 0.69444, 0.05087, 0, 0.83334], 36: [0.05556, 0.75, 0.11156, 0, 0.5], 37: [0.05556, 0.75, 0.03126, 0, 0.83334], 38: [0, 0.69444, 0.03058, 0, 0.75834], 39: Kp, 40: [0.25, 0.75, 0.13164, 0, 0.38889], 41: [0.25, 0.75, 0.02536, 0, 0.38889], 42: [0, 0.75, 0.11775, 0, 0.5], 43: [0.08333, 0.58333, 0.02536, 0, 0.77778], 44: rv, 45: [0, 0.44444, 0.01946, 0, 0.33333], 46: nv, 47: [0.25, 0.75, 0.13164, 0, 0.5], 48: vr, 49: vr, 50: vr, 51: vr, 52: vr, 53: vr, 54: vr, 55: vr, 56: vr, 57: vr, 58: [0, 0.44444, 0.02502, 0, 0.27778], 59: [0.125, 0.44444, 0.02502, 0, 0.27778], 61: [-0.13, 0.37, 0.05087, 0, 0.77778], 63: [0, 0.69444, 0.11809, 0, 0.47222], 64: [0, 0.69444, 0.07555, 0, 0.66667], 65: Zr, 66: [0, 0.69444, 0.08293, 0, 0.66667], 67: [0, 0.69444, 0.11983, 0, 0.63889], 68: [0, 0.69444, 0.07555, 0, 0.72223], 69: [0, 0.69444, 0.11983, 0, 0.59722], 70: [0, 0.69444, 0.13372, 0, 0.56945], 71: [0, 0.69444, 0.11983, 0, 0.66667], 72: Op, 73: [0, 0.69444, 0.13372, 0, 0.27778], 74: [0, 0.69444, 0.08094, 0, 0.47222], 75: [0, 0.69444, 0.11983, 0, 0.69445], 76: jp, 77: [0, 0.69444, 0.08094, 0, 0.875], 78: Op, 79: [0, 0.69444, 0.07555, 0, 0.73611], 80: [0, 0.69444, 0.08293, 0, 0.63889], 81: [0.125, 0.69444, 0.07555, 0, 0.73611], 82: [0, 0.69444, 0.08293, 0, 0.64584], 83: [0, 0.69444, 0.09205, 0, 0.55556], 84: [0, 0.69444, 0.13372, 0, 0.68056], 85: [0, 0.69444, 0.08094, 0, 0.6875], 86: [0, 0.69444, 0.1615, 0, 0.66667], 87: [0, 0.69444, 0.1615, 0, 0.94445], 88: [0, 0.69444, 0.13372, 0, 0.66667], 89: [0, 0.69444, 0.17261, 0, 0.66667], 90: [0, 0.69444, 0.11983, 0, 0.61111], 91: [0.25, 0.75, 0.15942, 0, 0.28889], 93: [0.25, 0.75, 0.08719, 0, 0.28889], 94: Gy, 95: [0.35, 0.09444, 0.08616, 0, 0.5], 97: [0, 0.44444, 981e-5, 0, 0.48056], 98: [0, 0.69444, 0.03057, 0, 0.51667], 99: [0, 0.44444, 0.08336, 0, 0.44445], 100: [0, 0.69444, 0.09483, 0, 0.51667], 101: [0, 0.44444, 0.06778, 0, 0.44445], 102: [0, 0.69444, 0.21705, 0, 0.30556], 103: [0.19444, 0.44444, 0.10836, 0, 0.5], 104: [0, 0.69444, 0.01778, 0, 0.51667], 105: [0, 0.67937, 0.09718, 0, 0.23889], 106: [0.19444, 0.67937, 0.09162, 0, 0.26667], 107: [0, 0.69444, 0.08336, 0, 0.48889], 108: [0, 0.69444, 0.09483, 0, 0.23889], 109: [0, 0.44444, 0.01778, 0, 0.79445], 110: [0, 0.44444, 0.01778, 0, 0.51667], 111: [0, 0.44444, 0.06613, 0, 0.5], 112: [0.19444, 0.44444, 0.0389, 0, 0.51667], 113: [0.19444, 0.44444, 0.04169, 0, 0.51667], 114: [0, 0.44444, 0.10836, 0, 0.34167], 115: [0, 0.44444, 0.0778, 0, 0.38333], 116: [0, 0.57143, 0.07225, 0, 0.36111], 117: [0, 0.44444, 0.04169, 0, 0.51667], 118: [0, 0.44444, 0.10836, 0, 0.46111], 119: [0, 0.44444, 0.10836, 0, 0.68334], 120: [0, 0.44444, 0.09169, 0, 0.46111], 121: [0.19444, 0.44444, 0.10836, 0, 0.46111], 122: [0, 0.44444, 0.08752, 0, 0.43472], 126: [0.35, 0.32659, 0.08826, 0, 0.5], 160: Pe, 168: [0, 0.67937, 0.06385, 0, 0.5], 176: Jy, 184: Rp, 305: [0, 0.44444, 0.04169, 0, 0.23889], 567: [0.19444, 0.44444, 0.04169, 0, 0.26667], 710: Gy, 711: [0, 0.63194, 0.08432, 0, 0.5], 713: [0, 0.60889, 0.08776, 0, 0.5], 714: Xy, 715: St, 728: [0, 0.69444, 0.09483, 0, 0.5], 729: [0, 0.67937, 0.07774, 0, 0.27778], 730: Jy, 732: [0, 0.67659, 0.08826, 0, 0.5], 733: Xy, 915: [0, 0.69444, 0.13372, 0, 0.54167], 916: hv, 920: [0, 0.69444, 0.07555, 0, 0.77778], 923: An, 926: [0, 0.69444, 0.12816, 0, 0.66667], 928: Op, 931: [0, 0.69444, 0.11983, 0, 0.72222], 933: Yy, 934: [0, 0.69444, 0.04603, 0, 0.72222], 936: Yy, 937: [0, 0.69444, 0.08293, 0, 0.72222], 8211: [0, 0.44444, 0.08616, 0, 0.5], 8212: [0, 0.44444, 0.08616, 0, 1], 8216: Kp, 8217: Kp, 8220: [0, 0.69444, 0.14205, 0, 0.5], 8221: Qy }, "SansSerif-Regular": { 32: Pe, 33: [0, 0.69444, 0, 0, 0.31945], 34: St, 35: ev, 36: $p, 37: tv, 38: [0, 0.69444, 0, 0, 0.75834], 39: jr, 40: go, 41: go, 42: iv, 43: zi, 44: rv, 45: [0, 0.44444, 0, 0, 0.33333], 46: nv, 47: Ur, 48: xr, 49: xr, 50: xr, 51: xr, 52: xr, 53: xr, 54: xr, 55: xr, 56: xr, 57: xr, 58: [0, 0.44444, 0, 0, 0.27778], 59: [0.125, 0.44444, 0, 0, 0.27778], 61: [-0.13, 0.37, 0, 0, 0.77778], 63: Vp, 64: Zr, 65: Zr, 66: Zr, 67: ua, 68: [0, 0.69444, 0, 0, 0.72223], 69: av, 70: [0, 0.69444, 0, 0, 0.56945], 71: Zr, 72: Up, 73: jr, 74: Vp, 75: [0, 0.69444, 0, 0, 0.69445], 76: jp, 77: [0, 0.69444, 0, 0, 0.875], 78: Up, 79: [0, 0.69444, 0, 0, 0.73611], 80: ua, 81: [0.125, 0.69444, 0, 0, 0.73611], 82: [0, 0.69444, 0, 0, 0.64584], 83: bo, 84: [0, 0.69444, 0, 0, 0.68056], 85: [0, 0.69444, 0, 0, 0.6875], 86: [0, 0.69444, 0.01389, 0, 0.66667], 87: [0, 0.69444, 0.01389, 0, 0.94445], 88: Zr, 89: [0, 0.69444, 0.025, 0, 0.66667], 90: An, 91: ov, 93: ov, 94: St, 95: [0.35, 0.09444, 0.02778, 0, 0.5], 97: [0, 0.44444, 0, 0, 0.48056], 98: Wp, 99: sv, 100: Wp, 101: sv, 102: [0, 0.69444, 0.06944, 0, 0.30556], 103: [0.19444, 0.44444, 0.01389, 0, 0.5], 104: Wp, 105: [0, 0.67937, 0, 0, 0.23889], 106: [0.19444, 0.67937, 0, 0, 0.26667], 107: [0, 0.69444, 0, 0, 0.48889], 108: [0, 0.69444, 0, 0, 0.23889], 109: [0, 0.44444, 0, 0, 0.79445], 110: cv, 111: [0, 0.44444, 0, 0, 0.5], 112: lv, 113: lv, 114: [0, 0.44444, 0.01389, 0, 0.34167], 115: uv, 116: [0, 0.57143, 0, 0, 0.36111], 117: cv, 118: [0, 0.44444, 0.01389, 0, 0.46111], 119: [0, 0.44444, 0.01389, 0, 0.68334], 120: [0, 0.44444, 0, 0, 0.46111], 121: [0.19444, 0.44444, 0.01389, 0, 0.46111], 122: [0, 0.44444, 0, 0, 0.43472], 126: [0.35, 0.32659, 0, 0, 0.5], 160: Pe, 168: [0, 0.67937, 0, 0, 0.5], 176: Zr, 184: Rp, 305: [0, 0.44444, 0, 0, 0.23889], 567: [0.19444, 0.44444, 0, 0, 0.26667], 710: St, 711: [0, 0.63194, 0, 0, 0.5], 713: [0, 0.60889, 0, 0, 0.5], 714: St, 715: St, 728: St, 729: [0, 0.67937, 0, 0, 0.27778], 730: Zr, 732: [0, 0.67659, 0, 0, 0.5], 733: St, 915: jp, 916: hv, 920: ha, 923: An, 926: Zr, 928: Up, 931: Rs, 933: ha, 934: Rs, 936: ha, 937: Rs, 8211: [0, 0.44444, 0.02778, 0, 0.5], 8212: [0, 0.44444, 0.02778, 0, 1], 8216: jr, 8217: jr, 8220: St, 8221: St }, "Script-Regular": { 32: Pe, 65: [0, 0.7, 0.22925, 0, 0.80253], 66: [0, 0.7, 0.04087, 0, 0.90757], 67: [0, 0.7, 0.1689, 0, 0.66619], 68: [0, 0.7, 0.09371, 0, 0.77443], 69: [0, 0.7, 0.18583, 0, 0.56162], 70: [0, 0.7, 0.13634, 0, 0.89544], 71: [0, 0.7, 0.17322, 0, 0.60961], 72: [0, 0.7, 0.29694, 0, 0.96919], 73: [0, 0.7, 0.19189, 0, 0.80907], 74: [0.27778, 0.7, 0.19189, 0, 1.05159], 75: [0, 0.7, 0.31259, 0, 0.91364], 76: [0, 0.7, 0.19189, 0, 0.87373], 77: [0, 0.7, 0.15981, 0, 1.08031], 78: [0, 0.7, 0.3525, 0, 0.9015], 79: [0, 0.7, 0.08078, 0, 0.73787], 80: [0, 0.7, 0.08078, 0, 1.01262], 81: [0, 0.7, 0.03305, 0, 0.88282], 82: [0, 0.7, 0.06259, 0, 0.85], 83: [0, 0.7, 0.19189, 0, 0.86767], 84: [0, 0.7, 0.29087, 0, 0.74697], 85: [0, 0.7, 0.25815, 0, 0.79996], 86: [0, 0.7, 0.27523, 0, 0.62204], 87: [0, 0.7, 0.27523, 0, 0.80532], 88: [0, 0.7, 0.26006, 0, 0.94445], 89: [0, 0.7, 0.2939, 0, 0.70961], 90: [0, 0.7, 0.24037, 0, 0.8212], 160: Pe }, "Size1-Regular": { 32: Pe, 40: dv, 41: dv, 47: pv, 91: mv, 92: pv, 93: mv, 123: fv, 125: fv, 160: Pe, 710: dc, 732: dc, 770: dc, 771: dc, 8214: [-99e-5, 0.601, 0, 0, 0.77778], 8593: gv, 8595: gv, 8657: bv, 8659: bv, 8719: yv, 8720: yv, 8721: [0.25001, 0.75, 0, 0, 1.05556], 8730: [0.35001, 0.85, 0, 0, 1], 8739: [-599e-5, 0.606, 0, 0, 0.33333], 8741: [-599e-5, 0.606, 0, 0, 0.55556], 8747: xv, 8748: vv, 8749: vv, 8750: xv, 8896: yo, 8897: yo, 8898: yo, 8899: yo, 8968: vo, 8969: vo, 8970: vo, 8971: vo, 9168: Gp, 10216: vo, 10217: vo, 10752: Zp, 10753: Zp, 10754: Zp, 10756: yo, 10758: yo }, "Size2-Regular": { 32: Pe, 40: _v, 41: _v, 47: wv, 91: kv, 92: wv, 93: kv, 123: Sv, 125: Sv, 160: Pe, 710: pc, 732: pc, 770: pc, 771: pc, 8719: Mv, 8720: Mv, 8721: [0.55001, 1.05, 0, 0, 1.44445], 8730: [0.65002, 1.15, 0, 0, 1], 8747: Nv, 8748: Cv, 8749: Cv, 8750: Nv, 8896: xo, 8897: xo, 8898: xo, 8899: xo, 8968: mc, 8969: mc, 8970: mc, 8971: mc, 10216: Ev, 10217: Ev, 10752: Hp, 10753: Hp, 10754: Hp, 10756: xo, 10758: xo }, "Size3-Regular": { 32: Pe, 40: Av, 41: Av, 47: Lv, 91: Dv, 92: Lv, 93: Dv, 123: fc, 125: fc, 160: Pe, 710: gc, 732: gc, 770: gc, 771: gc, 8730: [0.95003, 1.45, 0, 0, 1], 8968: bc, 8969: bc, 8970: bc, 8971: bc, 10216: fc, 10217: fc }, "Size4-Regular": { 32: Pe, 40: Tv, 41: Tv, 47: Bv, 91: $v, 92: Bv, 93: $v, 123: yc, 125: yc, 160: Pe, 710: vc, 732: vc, 770: vc, 771: vc, 8730: [1.25003, 1.75, 0, 0, 1], 8968: xc, 8969: xc, 8970: xc, 8971: xc, 9115: _c, 9116: Iv, 9117: _c, 9118: _c, 9119: Iv, 9120: _c, 9121: wc, 9122: Gp, 9123: wc, 9124: wc, 9125: Gp, 9126: wc, 9127: zv, 9128: Fv, 9129: qv, 9130: [0, 0.3, 0, 0, 0.88889], 9131: zv, 9132: Fv, 9133: qv, 9143: [0.88502, 0.915, 0, 0, 1.05556], 10216: yc, 10217: yc, 57344: Pv, 57345: Pv, 57680: kc, 57681: kc, 57682: kc, 57683: kc }, "Typewriter-Regular": { 32: Kv, 33: ne, 34: ne, 35: ne, 36: rr, 37: rr, 38: ne, 39: ne, 40: rr, 41: rr, 42: [0, 0.52083, 0, 0, 0.525], 43: Ov, 44: [0.13889, 0.125, 0, 0, 0.525], 45: Ov, 46: [0, 0.125, 0, 0, 0.525], 47: rr, 48: ne, 49: ne, 50: ne, 51: ne, 52: ne, 53: ne, 54: ne, 55: ne, 56: ne, 57: ne, 58: oi, 59: [0.13889, 0.43056, 0, 0, 0.525], 60: Rv, 61: [-0.19549, 0.41562, 0, 0, 0.525], 62: Rv, 63: ne, 64: ne, 65: ne, 66: ne, 67: ne, 68: ne, 69: ne, 70: ne, 71: ne, 72: ne, 73: ne, 74: ne, 75: ne, 76: ne, 77: ne, 78: ne, 79: ne, 80: ne, 81: [0.13889, 0.61111, 0, 0, 0.525], 82: ne, 83: ne, 84: ne, 85: ne, 86: ne, 87: ne, 88: ne, 89: ne, 90: ne, 91: rr, 92: rr, 93: rr, 94: ne, 95: [0.09514, 0, 0, 0, 0.525], 96: ne, 97: oi, 98: ne, 99: oi, 100: ne, 101: oi, 102: ne, 103: Us, 104: ne, 105: ne, 106: [0.22222, 0.61111, 0, 0, 0.525], 107: ne, 108: ne, 109: oi, 110: oi, 111: oi, 112: Us, 113: Us, 114: oi, 115: oi, 116: [0, 0.55358, 0, 0, 0.525], 117: oi, 118: oi, 119: oi, 120: oi, 121: Us, 122: oi, 123: rr, 124: rr, 125: rr, 126: ne, 127: ne, 160: Kv, 176: ne, 184: [0.19445, 0, 0, 0, 0.525], 305: oi, 567: Us, 711: [0, 0.56597, 0, 0, 0.525], 713: [0, 0.56555, 0, 0, 0.525], 714: ne, 715: ne, 728: ne, 730: ne, 770: ne, 771: ne, 776: ne, 915: ne, 916: ne, 920: ne, 923: ne, 926: ne, 928: ne, 931: ne, 933: ne, 934: ne, 936: ne, 937: ne, 8216: ne, 8217: ne, 8242: ne, 9251: [0.11111, 0.21944, 0, 0, 0.525] } }, Sw = /[\u3040-\u309F]|[\u30A0-\u30FF]|[\u4E00-\u9FAF]|[\uAC00-\uD7AF]/, Zo = 10, sr = 0.25, Mw = 1.2, jn = 0.431, Vv = { slant: [0.25, 0.25, 0.25], space: [0, 0, 0], stretch: [0, 0, 0], shrink: [0, 0, 0], xHeight: [jn, jn, jn], quad: [1, 1.171, 1.472], extraSpace: [0, 0, 0], num1: [0.5, 0.732, 0.925], num2: [0.394, 0.384, 0.5], num3: [0.444, 0.471, 0.504], denom1: [0.686, 0.752, 1.025], denom2: [0.345, 0.344, 0.532], sup1: [0.413, 0.503, 0.504], sup2: [0.363, 0.431, 0.404], sup3: [0.289, 0.286, 0.294], sub1: [0.15, 0.143, 0.2], sub2: [0.247, 0.286, 0.4], supDrop: [0.386, 0.353, 0.494], subDrop: [0.05, 0.071, 0.1], delim1: [2.39, 1.7, 1.98], delim2: [1.01, 1.157, 1.42], axisHeight: [sr, sr, sr], defaultRuleThickness: [0.04, 0.049, 0.049], bigOpSpacing1: [0.111, 0.111, 0.111], bigOpSpacing2: [0.166, 0.166, 0.166], bigOpSpacing3: [0.2, 0.2, 0.2], bigOpSpacing4: [0.6, 0.611, 0.611], bigOpSpacing5: [0.1, 0.143, 0.143], sqrtRuleThickness: [0.04, 0.04, 0.04] }, km = [0, 0.5, 0.7, 0.8, 0.9, 1, 1.2, 1.44, 1.728, 2.074, 2.488], lf = 5, jv = { " ": " ", "​": " ", Å: "A", Ç: "C", Ð: "D", Þ: "o", å: "a", ç: "c", ð: "d", þ: "o", А: "A", Б: "B", В: "B", Г: "F", Д: "A", Е: "E", Ж: "K", З: "3", И: "N", Й: "N", К: "K", Л: "N", М: "M", Н: "H", О: "O", П: "N", Р: "P", С: "C", Т: "T", У: "y", Ф: "O", Х: "X", Ц: "U", Ч: "h", Ш: "W", Щ: "W", Ъ: "B", Ы: "X", Ь: "B", Э: "3", Ю: "X", Я: "R", а: "a", б: "b", в: "a", г: "r", д: "y", е: "e", ж: "m", з: "e", и: "n", й: "n", к: "n", л: "n", м: "m", н: "n", о: "o", п: "n", р: "p", с: "c", т: "o", у: "y", ф: "b", х: "x", ц: "n", ч: "n", ш: "w", щ: "w", ъ: "a", ы: "m", ь: "a", э: "e", ю: "m", я: "r" };
+var Bi = [0, 0.68889, 0, 0, 0.72222], la = [0, 0.68889, 0, 0, 0.66667], gp = [0, 0.68889, 0, 0, 0.77778], Fu = [0, 0.68889, 0, 0, 0.61111], eb = [0.16667, 0.68889, 0, 0, 0.77778], Bs = [0, 0.68889, 0, 0, 0.55556], Pe = [0, 0, 0, 0, 0.25], tb = [0, 0.825, 0, 0, 2.33334], ib = [0, 0.9, 0, 0, 2.33334], qu = [0, 0.68889, 0, 0, 0.54028], bp = [-0.03598, 0.46402, 0, 0, 0.5], Yt = [-0.13313, 0.36687, 0, 0, 1], Pu = [0.01354, 0.52239, 0, 0, 1], rb = [0.01354, 0.52239, 0, 0, 1.11111], nb = [0, 0.54986, 0, 0, 1], Ou = [0, 0.69224, 0, 0, 0.5], yp = [0, 0.43056, 0, 0, 1], xn = [0.08198, 0.58198, 0, 0, 0.77778], Ru = [0.19444, 0.69224, 0, 0, 0.41667], Ku = [0.1808, 0.675, 0, 0, 1], ab = [0.19444, 0.69224, 0, 0, 0.83334], ob = [0.13667, 0.63667, 0, 0, 1], sb = [-0.064, 0.437, 0, 0, 1.334], _n = [0.08167, 0.58167, 0, 0, 0.77778], $s = [0, 0.69224, 0, 0, 0.72222], vp = [0, 0.69224, 0, 0, 0.66667], Vu = [-0.13313, 0.36687, 0, 0, 0.77778], lb = [0.06062, 0.54986, 0, 0, 0.77778], ju = [0, 0.69224, 0, 0, 0.77778], uo = [0.25583, 0.75583, 0, 0, 0.77778], gr = [0.25142, 0.75726, 0, 0, 0.77778], co = [0.20576, 0.70576, 0, 0, 0.77778], tr = [0.30274, 0.79383, 0, 0, 0.77778], Is = [0.22958, 0.72958, 0, 0, 0.77778], ub = [0.1808, 0.675, 0, 0, 0.77778], br = [0.13667, 0.63667, 0, 0, 0.77778], pi = [0.13597, 0.63597, 0, 0, 0.77778], wn = [0.03517, 0.54986, 0, 0, 0.77778], ho = [0, 0.675, 0, 0, 0.77778], cb = [0.19444, 0.69224, 0, 0, 0.61111], hb = [0, 0.54986, 0, 0, 0.76042], db = [0, 0.54986, 0, 0, 0.66667], kn = [0.0391, 0.5391, 0, 0, 0.77778], pb = [0.03517, 0.54986, 0, 0, 1.33334], mb = [0.38569, 0.88569, 0, 0, 0.77778], Uu = [0.23222, 0.74111, 0, 0, 0.77778], fb = [0.19444, 0.69224, 0, 0, 0.77778], gb = [0, 0.37788, 0, 0, 0.5], Wu = [0, 0.54986, 0, 0, 0.72222], bb = [0, 0.69224, 0, 0, 0.83334], yb = [0.11111, 0.69224, 0, 0, 0.66667], po = [0.26167, 0.75726, 0, 0, 0.77778], vb = [0.48256, 0.98256, 0, 0, 0.77778], xb = [0.28481, 0.79383, 0, 0, 0.77778], _b = [0.08167, 0.58167, 0, 0, 0.22222], wb = [0.08167, 0.58167, 0, 0, 0.38889], kb = [0, 0.43056, 0.04028, 0, 0.66667], Sb = [0.41951, 0.91951, 0, 0, 0.77778], Mb = [0.24982, 0.74947, 0, 0, 0.38865], Cb = [0.08319, 0.58283, 0, 0, 0.75623], Nb = [0, 0.10803, 0, 0, 0.27764], xp = [0, 0.47534, 0, 0, 0.50181], zs = [0.18906, 0.47534, 0, 0, 0.50181], Eb = [0, 0.69141, 0, 0, 0.50181], Ab = [0.24982, 0.74947, 0, 0, 0.27764], _p = [0, 0.69141, 0, 0, 0.21471], Zu = [0.25, 0.75, 0, 0, 0.44722], $i = [0, 0.64444, 0, 0, 0.575], mo = [0.08556, 0.58556, 0, 0, 0.89444], Hu = [0, 0.69444, 0, 0, 0.89444], Gu = [0, 0.68611, 0, 0, 0.9], wp = [0, 0.68611, 0, 0, 0.86944], Sn = [0.25, 0.75, 0, 0, 0.575], Ju = [0.25, 0.75, 0, 0, 0.31944], ua = [0, 0.69444, 0, 0, 0.63889], fo = [0, 0.69444, 0, 0, 0.31944], Lb = [0, 0.44444, 0, 0, 0.63889], Db = [0, 0.44444, 0, 0, 0.51111], Mn = [0, 0.69444, 0, 0, 0.575], ir = [0.13333, 0.63333, 0, 0, 0.89444], Tb = [0, 0.44444, 0, 0, 0.31944], Bb = [0, 0.69444, 0, 0, 0.86944], $b = [0, 0.68611, 0, 0, 0.69166], Xu = [0, 0.68611, 0, 0, 0.83055], kp = [0, 0.68611, 0, 0, 0.89444], Sp = [0, 0.69444, 0, 0, 0.60278], Ib = [0.19444, 0.69444, 0, 0, 0.51111], zb = [0, 0.69444, 0, 0, 0.83055], yr = [-0.10889, 0.39111, 0, 0, 1.14999], Fb = [0.19444, 0.69444, 0, 0, 0.575], Fs = [0.19444, 0.69444, 0, 0, 1.14999], qb = [0.19444, 0.69444, 0, 0, 0.70277], Pb = [0.05556, 0.75, 0, 0, 0.575], Mp = [0, 0.68611, 0, 0, 0.95833], Ob = [0.08556, 0.58556, 0, 0, 0.76666], Cp = [-0.02639, 0.47361, 0, 0, 0.575], Rb = [0, 0.44444, 0, 0, 0.89444], ca = [0, 0.55556, 0, 0, 0.76666], Kb = [-0.10889, 0.39111, 0, 0, 0.89444], Np = [222e-5, 0.50222, 0, 0, 0.89444], Cn = [0.19667, 0.69667, 0, 0, 0.89444], Vb = [0.08556, 0.58556, 0, 0, 1.14999], Ep = [0, 0.69444, 0, 0, 0.70277], Yu = [-0.02778, 0.47222, 0, 0, 0.575], Qu = [0.25, 0.75, 0, 0, 0.51111], jb = [-0.13889, 0.36111, 0, 0, 1.14999], Ub = [0.19444, 0.69444, 0, 0, 1.02222], ec = [0.12963, 0.69444, 0, 0, 0.89444], Wb = [0.19444, 0.69444, 0, 0, 0.44722], Nn = [0, 0.64444, 0.13167, 0, 0.59111], Zb = [0.19444, 0.64444, 0.13167, 0, 0.59111], Ap = [0, 0.68611, 0.17208, 0, 0.8961], Hb = [0.19444, 0.44444, 0.105, 0, 0.53222], Gb = [0, 0.44444, 0.085, 0, 0.82666], Jb = [0, 0.69444, 0.06709, 0, 0.59111], tc = [0, 0.69444, 0.12945, 0, 0.35555], Xb = [0, 0.69444, 0, 0, 0.94888], Lp = [0, 0.69444, 0.11472, 0, 0.59111], Yb = [0, 0.68611, 0.10778, 0, 0.88555], Qb = [0, 0.69444, 0.07939, 0, 0.62055], ic = [0, 0.69444, 0.12417, 0, 0.30667], En = [0, 0.64444, 0.13556, 0, 0.51111], ey = [0.19444, 0.64444, 0.13556, 0, 0.51111], rc = [0, 0.68333, 0.16389, 0, 0.74333], ty = [0.19444, 0.43056, 0.08847, 0, 0.46], iy = [0, 0.43056, 0.07514, 0, 0.71555], ry = [0, 0.69444, 0.06646, 0, 0.51111], ny = [0, 0.69444, 0, 0, 0.83129], ay = [0, 0.69444, 0.1225, 0, 0.51111], oy = [0, 0.68333, 0.09403, 0, 0.76666], sy = [0, 0.68333, 0.11111, 0, 0.76666], ly = [0, 0.69444, 0.06961, 0, 0.51444], jr = [0, 0.69444, 0, 0, 0.27778], go = [0.25, 0.75, 0, 0, 0.38889], Ii = [0, 0.64444, 0, 0, 0.5], ha = [0, 0.69444, 0, 0, 0.77778], da = [0, 0.68333, 0, 0, 0.75], qs = [0, 0.68333, 0, 0, 0.77778], uy = [0, 0.68333, 0, 0, 0.68056], Ps = [0, 0.68333, 0, 0, 0.72222], Ur = [0.25, 0.75, 0, 0, 0.5], nc = [0.25, 0.75, 0, 0, 0.27778], St = [0, 0.69444, 0, 0, 0.5], bo = [0, 0.69444, 0, 0, 0.55556], Dp = [0, 0.43056, 0, 0, 0.44445], Os = [0, 0.43056, 0, 0, 0.5], cy = [0.19444, 0.43056, 0, 0, 0.55556], hy = [0, 0.43056, 0, 0, 0.55556], zi = [0.08333, 0.58333, 0, 0, 0.77778], dy = [0, 0.43056, 0, 0, 0.27778], py = [0, 0.66786, 0, 0, 0.27778], my = [0, 0.69444, 0, 0, 0.75], fy = [0, 0.66786, 0, 0, 0.5], gy = [0, 0.68333, 0, 0, 0.625], Tp = [0.19444, 0.69444, 0, 0, 0.44445], Rs = [0, 0.69444, 0, 0, 0.72222], by = [0.19444, 0.69444, 0, 0, 0.5], Ks = [0.19444, 0.69444, 0, 0, 1], yy = [0.011, 0.511, 0, 0, 1.126], Bp = [0.19444, 0.69444, 0, 0, 0.61111], $p = [0.05556, 0.75, 0, 0, 0.5], vy = [0, 0.68333, 0, 0, 0.83334], xy = [0.0391, 0.5391, 0, 0, 0.66667], Ip = [-0.05555, 0.44445, 0, 0, 0.5], _y = [0, 0.43056, 0, 0, 0.77778], pa = [0, 0.55556, 0, 0, 0.66667], ac = [-0.03625, 0.46375, 0, 0, 0.77778], wy = [-0.01688, 0.48312, 0, 0, 0.77778], ky = [0.0391, 0.5391, 0, 0, 1], An = [0, 0.69444, 0, 0, 0.61111], oc = [-0.03472, 0.46528, 0, 0, 0.5], sc = [0.25, 0.75, 0, 0, 0.44445], Sy = [-0.14236, 0.35764, 0, 0, 1], lc = [0.244, 0.744, 0, 0, 0.412], My = [0.19444, 0.69444, 0, 0, 0.88889], uc = [0.12963, 0.69444, 0, 0, 0.77778], Cy = [0.19444, 0.69444, 0, 0, 0.38889], Ny = [0.011, 0.511, 0, 0, 1.638], Ey = [0.19444, 0.69444, 0, 0, 0], cc = [0, 0.44444, 0, 0, 0.575], Vs = [0.19444, 0.44444, 0, 0, 0.575], Ay = [0, 0.68611, 0, 0, 0.75555], Ly = [0, 0.69444, 0, 0, 0.66759], Dy = [0, 0.68611, 0, 0, 0.80555], Ty = [0, 0.68611, 0.08229, 0, 0.98229], By = [0, 0.68611, 0, 0, 0.76666], $y = [0, 0.44444, 0, 0, 0.58472], Iy = [0.19444, 0.44444, 0, 0, 0.6118], js = [0.19444, 0.43056, 0, 0, 0.5], zy = [0, 0.68333, 0.02778, 0.08334, 0.76278], Fy = [0, 0.68333, 0.08125, 0.05556, 0.83125], qy = [0, 0.43056, 0, 0.05556, 0.48472], Py = [0.19444, 0.43056, 0, 0.08334, 0.51702], Oy = [0.25, 0.75, 0, 0, 0.42778], Wt = [0, 0.69444, 0, 0, 0.55], Wr = [0, 0.69444, 0, 0, 0.73334], Ln = [0, 0.69444, 0, 0, 0.79445], Ry = [0, 0.69444, 0, 0, 0.51945], zp = [0, 0.69444, 0, 0, 0.70278], Ky = [0, 0.69444, 0, 0, 0.76389], Vy = [0.25, 0.75, 0, 0, 0.34306], Fp = [0, 0.69444, 0, 0, 0.56111], jy = [0, 0.69444, 0, 0, 0.25556], Uy = [0.19444, 0.45833, 0, 0, 0.56111], Wy = [0, 0.45833, 0, 0, 0.56111], hc = [0, 0.69444, 0, 0, 0.30556], Zy = [0, 0.69444, 0, 0, 0.58056], Hy = [0, 0.69444, 0, 0, 0.67223], qp = [0, 0.69444, 0, 0, 0.85556], Pp = [0, 0.69444, 0, 0, 0.55834], vr = [0, 0.65556, 0.11156, 0, 0.5], Op = [0, 0.69444, 0.08094, 0, 0.70834], Rp = [0.17014, 0, 0, 0, 0.44445], Gy = [0, 0.69444, 0.0799, 0, 0.5], Jy = [0, 0.69444, 0, 0, 0.73752], Xy = [0, 0.69444, 0.09205, 0, 0.5], Yy = [0, 0.69444, 0.09031, 0, 0.77778], Kp = [0, 0.69444, 0.07816, 0, 0.27778], Qy = [0, 0.69444, 316e-5, 0, 0.5], ev = [0.19444, 0.69444, 0, 0, 0.83334], tv = [0.05556, 0.75, 0, 0, 0.83334], iv = [0, 0.75, 0, 0, 0.5], rv = [0.125, 0.08333, 0, 0, 0.27778], nv = [0, 0.08333, 0, 0, 0.27778], xr = [0, 0.65556, 0, 0, 0.5], Vp = [0, 0.69444, 0, 0, 0.47222], Zr = [0, 0.69444, 0, 0, 0.66667], av = [0, 0.69444, 0, 0, 0.59722], jp = [0, 0.69444, 0, 0, 0.54167], Up = [0, 0.69444, 0, 0, 0.70834], ov = [0.25, 0.75, 0, 0, 0.28889], Wp = [0, 0.69444, 0, 0, 0.51667], sv = [0, 0.44444, 0, 0, 0.44445], lv = [0.19444, 0.44444, 0, 0, 0.51667], uv = [0, 0.44444, 0, 0, 0.38333], cv = [0, 0.44444, 0, 0, 0.51667], hv = [0, 0.69444, 0, 0, 0.83334], dv = [0.35001, 0.85, 0, 0, 0.45834], pv = [0.35001, 0.85, 0, 0, 0.57778], mv = [0.35001, 0.85, 0, 0, 0.41667], fv = [0.35001, 0.85, 0, 0, 0.58334], dc = [0, 0.72222, 0, 0, 0.55556], gv = [1e-5, 0.6, 0, 0, 0.66667], bv = [1e-5, 0.6, 0, 0, 0.77778], yv = [0.25001, 0.75, 0, 0, 0.94445], vv = [0.306, 0.805, 0.19445, 0, 0.47222], xv = [0.30612, 0.805, 0.19445, 0, 0.47222], yo = [0.25001, 0.75, 0, 0, 0.83334], vo = [0.35001, 0.85, 0, 0, 0.47222], Zp = [0.25001, 0.75, 0, 0, 1.11111], _v = [0.65002, 1.15, 0, 0, 0.59722], wv = [0.65002, 1.15, 0, 0, 0.81111], kv = [0.65002, 1.15, 0, 0, 0.47222], Sv = [0.65002, 1.15, 0, 0, 0.66667], pc = [0, 0.75, 0, 0, 1], Mv = [0.55001, 1.05, 0, 0, 1.27778], Cv = [0.862, 1.36, 0.44445, 0, 0.55556], Nv = [0.86225, 1.36, 0.44445, 0, 0.55556], xo = [0.55001, 1.05, 0, 0, 1.11111], mc = [0.65002, 1.15, 0, 0, 0.52778], Ev = [0.65002, 1.15, 0, 0, 0.61111], Hp = [0.55001, 1.05, 0, 0, 1.51112], Av = [0.95003, 1.45, 0, 0, 0.73611], Lv = [0.95003, 1.45, 0, 0, 1.04445], Dv = [0.95003, 1.45, 0, 0, 0.52778], fc = [0.95003, 1.45, 0, 0, 0.75], gc = [0, 0.75, 0, 0, 1.44445], bc = [0.95003, 1.45, 0, 0, 0.58334], Tv = [1.25003, 1.75, 0, 0, 0.79167], Bv = [1.25003, 1.75, 0, 0, 1.27778], $v = [1.25003, 1.75, 0, 0, 0.58334], yc = [1.25003, 1.75, 0, 0, 0.80556], vc = [0, 0.825, 0, 0, 1.8889], xc = [1.25003, 1.75, 0, 0, 0.63889], _c = [0.64502, 1.155, 0, 0, 0.875], Iv = [1e-5, 0.6, 0, 0, 0.875], Gp = [-99e-5, 0.601, 0, 0, 0.66667], wc = [0.64502, 1.155, 0, 0, 0.66667], zv = [1e-5, 0.9, 0, 0, 0.88889], Fv = [0.65002, 1.15, 0, 0, 0.88889], qv = [0.90001, 0, 0, 0, 0.88889], Pv = [-499e-5, 0.605, 0, 0, 1.05556], kc = [0, 0.12, 0, 0, 0.45], ne = [0, 0.61111, 0, 0, 0.525], rr = [0.08333, 0.69444, 0, 0, 0.525], Ov = [-0.08056, 0.53055, 0, 0, 0.525], Rv = [-0.05556, 0.55556, 0, 0, 0.525], oi = [0, 0.43056, 0, 0, 0.525], Us = [0.22222, 0.43056, 0, 0, 0.525], Kv = [0, 0, 0, 0, 0.525], Sw = { "AMS-Regular": { 32: Pe, 65: Bi, 66: la, 67: Bi, 68: Bi, 69: la, 70: Fu, 71: gp, 72: gp, 73: [0, 0.68889, 0, 0, 0.38889], 74: [0.16667, 0.68889, 0, 0, 0.5], 75: gp, 76: la, 77: [0, 0.68889, 0, 0, 0.94445], 78: Bi, 79: eb, 80: Fu, 81: eb, 82: Bi, 83: Bs, 84: la, 85: Bi, 86: Bi, 87: [0, 0.68889, 0, 0, 1], 88: Bi, 89: Bi, 90: la, 107: Bs, 160: Pe, 165: [0, 0.675, 0.025, 0, 0.75], 174: [0.15559, 0.69224, 0, 0, 0.94666], 240: Bs, 295: qu, 710: tb, 732: ib, 770: tb, 771: ib, 989: _n, 1008: kb, 8245: [0, 0.54986, 0, 0, 0.275], 8463: qu, 8487: Bi, 8498: Bs, 8502: la, 8503: [0, 0.68889, 0, 0, 0.44445], 8504: la, 8513: [0, 0.68889, 0, 0, 0.63889], 8592: bp, 8594: bp, 8602: Yt, 8603: Yt, 8606: Pu, 8608: Pu, 8610: rb, 8611: rb, 8619: nb, 8620: nb, 8621: [-0.13313, 0.37788, 0, 0, 1.38889], 8622: Yt, 8624: Ou, 8625: Ou, 8630: yp, 8631: yp, 8634: xn, 8635: xn, 8638: Ru, 8639: Ru, 8642: Ru, 8643: Ru, 8644: Ku, 8646: Ku, 8647: Ku, 8648: ab, 8649: Ku, 8650: ab, 8651: Pu, 8652: Pu, 8653: Yt, 8654: Yt, 8655: Yt, 8666: ob, 8667: ob, 8669: [-0.13313, 0.37788, 0, 0, 1], 8672: sb, 8674: sb, 8705: [0, 0.825, 0, 0, 0.5], 8708: Bs, 8709: _n, 8717: [0, 0.43056, 0, 0, 0.42917], 8722: bp, 8724: [0.08198, 0.69224, 0, 0, 0.77778], 8726: _n, 8733: ju, 8736: $s, 8737: $s, 8738: [0.03517, 0.52239, 0, 0, 0.72222], 8739: _b, 8740: [0.25142, 0.74111, 0, 0, 0.27778], 8741: wb, 8742: [0.25142, 0.74111, 0, 0, 0.5], 8756: vp, 8757: vp, 8764: Vu, 8765: [-0.13313, 0.37788, 0, 0, 0.77778], 8769: Vu, 8770: ac, 8774: tr, 8776: wy, 8778: _n, 8782: lb, 8783: lb, 8785: xn, 8786: xn, 8787: xn, 8790: ju, 8791: Is, 8796: [0.08198, 0.91667, 0, 0, 0.77778], 8806: uo, 8807: uo, 8808: gr, 8809: gr, 8812: [0.25583, 0.75583, 0, 0, 0.5], 8814: co, 8815: co, 8816: tr, 8817: tr, 8818: Is, 8819: Is, 8822: ub, 8823: ub, 8828: br, 8829: br, 8830: Is, 8831: Is, 8832: co, 8833: co, 8840: tr, 8841: tr, 8842: pi, 8843: pi, 8847: wn, 8848: wn, 8858: xn, 8859: xn, 8861: xn, 8862: ho, 8863: ho, 8864: ho, 8865: ho, 8872: [0, 0.69224, 0, 0, 0.61111], 8873: $s, 8874: [0, 0.69224, 0, 0, 0.88889], 8876: Fu, 8877: Fu, 8878: Bi, 8879: Bi, 8882: wn, 8883: wn, 8884: br, 8885: br, 8888: [0, 0.54986, 0, 0, 1.11111], 8890: cy, 8891: cb, 8892: cb, 8901: [0, 0.54986, 0, 0, 0.27778], 8903: _n, 8905: _n, 8906: _n, 8907: ju, 8908: ju, 8909: [-0.03598, 0.46402, 0, 0, 0.77778], 8910: hb, 8911: hb, 8912: wn, 8913: wn, 8914: db, 8915: db, 8916: vp, 8918: kn, 8919: kn, 8920: pb, 8921: pb, 8922: mb, 8923: mb, 8926: br, 8927: br, 8928: tr, 8929: tr, 8934: Uu, 8935: Uu, 8936: Uu, 8937: Uu, 8938: co, 8939: co, 8940: tr, 8941: tr, 8994: fb, 8995: fb, 9416: [0.15559, 0.69224, 0, 0, 0.90222], 9484: Ou, 9488: Ou, 9492: gb, 9496: gb, 9585: [0.19444, 0.68889, 0, 0, 0.88889], 9586: [0.19444, 0.74111, 0, 0, 0.88889], 9632: ho, 9633: ho, 9650: Wu, 9651: Wu, 9654: wn, 9660: Wu, 9661: Wu, 9664: wn, 9674: yb, 9733: [0.19444, 0.69224, 0, 0, 0.94445], 10003: bb, 10016: bb, 10731: yb, 10846: [0.19444, 0.75583, 0, 0, 0.61111], 10877: br, 10878: br, 10885: uo, 10886: uo, 10887: pi, 10888: pi, 10889: po, 10890: po, 10891: vb, 10892: vb, 10901: br, 10902: br, 10933: gr, 10934: gr, 10935: po, 10936: po, 10937: po, 10938: po, 10949: uo, 10950: uo, 10955: xb, 10956: xb, 57350: _b, 57351: wb, 57352: _n, 57353: kb, 57356: gr, 57357: gr, 57358: Sb, 57359: tr, 57360: tr, 57361: Sb, 57366: gr, 57367: gr, 57368: gr, 57369: gr, 57370: pi, 57371: pi }, "Caligraphic-Regular": { 32: Pe, 65: [0, 0.68333, 0, 0.19445, 0.79847], 66: [0, 0.68333, 0.03041, 0.13889, 0.65681], 67: [0, 0.68333, 0.05834, 0.13889, 0.52653], 68: [0, 0.68333, 0.02778, 0.08334, 0.77139], 69: [0, 0.68333, 0.08944, 0.11111, 0.52778], 70: [0, 0.68333, 0.09931, 0.11111, 0.71875], 71: [0.09722, 0.68333, 0.0593, 0.11111, 0.59487], 72: [0, 0.68333, 965e-5, 0.11111, 0.84452], 73: [0, 0.68333, 0.07382, 0, 0.54452], 74: [0.09722, 0.68333, 0.18472, 0.16667, 0.67778], 75: [0, 0.68333, 0.01445, 0.05556, 0.76195], 76: [0, 0.68333, 0, 0.13889, 0.68972], 77: [0, 0.68333, 0, 0.13889, 1.2009], 78: [0, 0.68333, 0.14736, 0.08334, 0.82049], 79: [0, 0.68333, 0.02778, 0.11111, 0.79611], 80: [0, 0.68333, 0.08222, 0.08334, 0.69556], 81: [0.09722, 0.68333, 0, 0.11111, 0.81667], 82: [0, 0.68333, 0, 0.08334, 0.8475], 83: [0, 0.68333, 0.075, 0.13889, 0.60556], 84: [0, 0.68333, 0.25417, 0, 0.54464], 85: [0, 0.68333, 0.09931, 0.08334, 0.62583], 86: [0, 0.68333, 0.08222, 0, 0.61278], 87: [0, 0.68333, 0.08222, 0.08334, 0.98778], 88: [0, 0.68333, 0.14643, 0.13889, 0.7133], 89: [0.09722, 0.68333, 0.08222, 0.08334, 0.66834], 90: [0, 0.68333, 0.07944, 0.13889, 0.72473], 160: Pe }, "Fraktur-Regular": { 32: Pe, 33: [0, 0.69141, 0, 0, 0.29574], 34: _p, 38: [0, 0.69141, 0, 0, 0.73786], 39: [0, 0.69141, 0, 0, 0.21201], 40: Mb, 41: Mb, 42: [0, 0.62119, 0, 0, 0.27764], 43: Cb, 44: Nb, 45: Cb, 46: Nb, 47: [0.24982, 0.74947, 0, 0, 0.50181], 48: xp, 49: xp, 50: xp, 51: zs, 52: zs, 53: zs, 54: Eb, 55: zs, 56: Eb, 57: zs, 58: [0, 0.47534, 0, 0, 0.21606], 59: [0.12604, 0.47534, 0, 0, 0.21606], 61: [-0.13099, 0.36866, 0, 0, 0.75623], 63: [0, 0.69141, 0, 0, 0.36245], 65: [0, 0.69141, 0, 0, 0.7176], 66: [0, 0.69141, 0, 0, 0.88397], 67: [0, 0.69141, 0, 0, 0.61254], 68: [0, 0.69141, 0, 0, 0.83158], 69: [0, 0.69141, 0, 0, 0.66278], 70: [0.12604, 0.69141, 0, 0, 0.61119], 71: [0, 0.69141, 0, 0, 0.78539], 72: [0.06302, 0.69141, 0, 0, 0.7203], 73: [0, 0.69141, 0, 0, 0.55448], 74: [0.12604, 0.69141, 0, 0, 0.55231], 75: [0, 0.69141, 0, 0, 0.66845], 76: [0, 0.69141, 0, 0, 0.66602], 77: [0, 0.69141, 0, 0, 1.04953], 78: [0, 0.69141, 0, 0, 0.83212], 79: [0, 0.69141, 0, 0, 0.82699], 80: [0.18906, 0.69141, 0, 0, 0.82753], 81: [0.03781, 0.69141, 0, 0, 0.82699], 82: [0, 0.69141, 0, 0, 0.82807], 83: [0, 0.69141, 0, 0, 0.82861], 84: [0, 0.69141, 0, 0, 0.66899], 85: [0, 0.69141, 0, 0, 0.64576], 86: [0, 0.69141, 0, 0, 0.83131], 87: [0, 0.69141, 0, 0, 1.04602], 88: [0, 0.69141, 0, 0, 0.71922], 89: [0.18906, 0.69141, 0, 0, 0.83293], 90: [0.12604, 0.69141, 0, 0, 0.60201], 91: Ab, 93: Ab, 94: [0, 0.69141, 0, 0, 0.49965], 97: [0, 0.47534, 0, 0, 0.50046], 98: [0, 0.69141, 0, 0, 0.51315], 99: [0, 0.47534, 0, 0, 0.38946], 100: [0, 0.62119, 0, 0, 0.49857], 101: [0, 0.47534, 0, 0, 0.40053], 102: [0.18906, 0.69141, 0, 0, 0.32626], 103: [0.18906, 0.47534, 0, 0, 0.5037], 104: [0.18906, 0.69141, 0, 0, 0.52126], 105: [0, 0.69141, 0, 0, 0.27899], 106: [0, 0.69141, 0, 0, 0.28088], 107: [0, 0.69141, 0, 0, 0.38946], 108: [0, 0.69141, 0, 0, 0.27953], 109: [0, 0.47534, 0, 0, 0.76676], 110: [0, 0.47534, 0, 0, 0.52666], 111: [0, 0.47534, 0, 0, 0.48885], 112: [0.18906, 0.52396, 0, 0, 0.50046], 113: [0.18906, 0.47534, 0, 0, 0.48912], 114: [0, 0.47534, 0, 0, 0.38919], 115: [0, 0.47534, 0, 0, 0.44266], 116: [0, 0.62119, 0, 0, 0.33301], 117: [0, 0.47534, 0, 0, 0.5172], 118: [0, 0.52396, 0, 0, 0.5118], 119: [0, 0.52396, 0, 0, 0.77351], 120: [0.18906, 0.47534, 0, 0, 0.38865], 121: [0.18906, 0.47534, 0, 0, 0.49884], 122: [0.18906, 0.47534, 0, 0, 0.39054], 160: Pe, 8216: _p, 8217: _p, 58112: [0, 0.62119, 0, 0, 0.49749], 58113: [0, 0.62119, 0, 0, 0.4983], 58114: [0.18906, 0.69141, 0, 0, 0.33328], 58115: [0.18906, 0.69141, 0, 0, 0.32923], 58116: [0.18906, 0.47534, 0, 0, 0.50343], 58117: [0, 0.69141, 0, 0, 0.33301], 58118: [0, 0.62119, 0, 0, 0.33409], 58119: [0, 0.47534, 0, 0, 0.50073] }, "Main-Bold": { 32: Pe, 33: [0, 0.69444, 0, 0, 0.35], 34: Sp, 35: [0.19444, 0.69444, 0, 0, 0.95833], 36: Pb, 37: [0.05556, 0.75, 0, 0, 0.95833], 38: Hu, 39: fo, 40: Zu, 41: Zu, 42: [0, 0.75, 0, 0, 0.575], 43: ir, 44: [0.19444, 0.15556, 0, 0, 0.31944], 45: uv, 46: [0, 0.15556, 0, 0, 0.31944], 47: Sn, 48: $i, 49: $i, 50: $i, 51: $i, 52: $i, 53: $i, 54: $i, 55: $i, 56: $i, 57: $i, 58: Tb, 59: [0.19444, 0.44444, 0, 0, 0.31944], 60: mo, 61: Kb, 62: mo, 63: [0, 0.69444, 0, 0, 0.54305], 64: Hu, 65: wp, 66: [0, 0.68611, 0, 0, 0.81805], 67: Xu, 68: [0, 0.68611, 0, 0, 0.88194], 69: Ay, 70: [0, 0.68611, 0, 0, 0.72361], 71: [0, 0.68611, 0, 0, 0.90416], 72: Gu, 73: [0, 0.68611, 0, 0, 0.43611], 74: [0, 0.68611, 0, 0, 0.59444], 75: [0, 0.68611, 0, 0, 0.90138], 76: $b, 77: [0, 0.68611, 0, 0, 1.09166], 78: Gu, 79: [0, 0.68611, 0, 0, 0.86388], 80: [0, 0.68611, 0, 0, 0.78611], 81: [0.19444, 0.68611, 0, 0, 0.86388], 82: [0, 0.68611, 0, 0, 0.8625], 83: [0, 0.68611, 0, 0, 0.63889], 84: [0, 0.68611, 0, 0, 0.8], 85: [0, 0.68611, 0, 0, 0.88472], 86: [0, 0.68611, 0.01597, 0, 0.86944], 87: [0, 0.68611, 0.01597, 0, 1.18888], 88: wp, 89: [0, 0.68611, 0.02875, 0, 0.86944], 90: [0, 0.68611, 0, 0, 0.70277], 91: Ju, 92: Sn, 93: Ju, 94: Mn, 95: [0.31, 0.13444, 0.03194, 0, 0.575], 97: [0, 0.44444, 0, 0, 0.55902], 98: ua, 99: Db, 100: ua, 101: [0, 0.44444, 0, 0, 0.52708], 102: [0, 0.69444, 0.10903, 0, 0.35139], 103: [0.19444, 0.44444, 0.01597, 0, 0.575], 104: ua, 105: fo, 106: [0.19444, 0.69444, 0, 0, 0.35139], 107: [0, 0.69444, 0, 0, 0.60694], 108: fo, 109: [0, 0.44444, 0, 0, 0.95833], 110: Lb, 111: cc, 112: [0.19444, 0.44444, 0, 0, 0.63889], 113: [0.19444, 0.44444, 0, 0, 0.60694], 114: [0, 0.44444, 0, 0, 0.47361], 115: [0, 0.44444, 0, 0, 0.45361], 116: [0, 0.63492, 0, 0, 0.44722], 117: Lb, 118: [0, 0.44444, 0.01597, 0, 0.60694], 119: [0, 0.44444, 0.01597, 0, 0.83055], 120: [0, 0.44444, 0, 0, 0.60694], 121: [0.19444, 0.44444, 0.01597, 0, 0.60694], 122: Db, 123: Sn, 124: Ju, 125: Sn, 126: [0.35, 0.34444, 0, 0, 0.575], 160: Pe, 163: [0, 0.69444, 0, 0, 0.86853], 168: Mn, 172: [0, 0.44444, 0, 0, 0.76666], 176: Bb, 177: ir, 184: [0.17014, 0, 0, 0, 0.51111], 198: [0, 0.68611, 0, 0, 1.04166], 215: ir, 216: [0.04861, 0.73472, 0, 0, 0.89444], 223: av, 230: [0, 0.44444, 0, 0, 0.83055], 247: ir, 248: [0.09722, 0.54167, 0, 0, 0.575], 305: Tb, 338: [0, 0.68611, 0, 0, 1.16944], 339: Rb, 567: [0.19444, 0.44444, 0, 0, 0.35139], 710: Mn, 711: [0, 0.63194, 0, 0, 0.575], 713: [0, 0.59611, 0, 0, 0.575], 714: Mn, 715: Mn, 728: Mn, 729: fo, 730: Bb, 732: Mn, 733: Mn, 915: $b, 916: Mp, 920: kp, 923: Dy, 926: By, 928: Gu, 931: Xu, 933: kp, 934: Xu, 936: kp, 937: Xu, 8211: [0, 0.44444, 0.03194, 0, 0.575], 8212: [0, 0.44444, 0.03194, 0, 1.14999], 8216: fo, 8217: fo, 8220: Sp, 8221: Sp, 8224: Ib, 8225: Ib, 8242: [0, 0.55556, 0, 0, 0.34444], 8407: [0, 0.72444, 0.15486, 0, 0.575], 8463: Ly, 8465: zb, 8467: [0, 0.69444, 0, 0, 0.47361], 8472: [0.19444, 0.44444, 0, 0, 0.74027], 8476: zb, 8501: Ep, 8592: yr, 8593: Fb, 8594: yr, 8595: Fb, 8596: yr, 8597: Sn, 8598: Fs, 8599: Fs, 8600: Fs, 8601: Fs, 8636: yr, 8637: yr, 8640: yr, 8641: yr, 8656: yr, 8657: qb, 8658: yr, 8659: qb, 8660: yr, 8661: [0.25, 0.75, 0, 0, 0.70277], 8704: ua, 8706: [0, 0.69444, 0.06389, 0, 0.62847], 8707: ua, 8709: Pb, 8711: Mp, 8712: Ob, 8715: Ob, 8722: ir, 8723: ir, 8725: Sn, 8726: Sn, 8727: Yu, 8728: Cp, 8729: Cp, 8730: [0.18, 0.82, 0, 0, 0.95833], 8733: Rb, 8734: [0, 0.44444, 0, 0, 1.14999], 8736: $s, 8739: Ju, 8741: Sn, 8743: ca, 8744: ca, 8745: ca, 8746: ca, 8747: [0.19444, 0.69444, 0.12778, 0, 0.56875], 8764: Kb, 8768: [0.19444, 0.69444, 0, 0, 0.31944], 8771: Np, 8776: [0.02444, 0.52444, 0, 0, 0.89444], 8781: Np, 8801: Np, 8804: Cn, 8805: Cn, 8810: Vb, 8811: Vb, 8826: mo, 8827: mo, 8834: mo, 8835: mo, 8838: Cn, 8839: Cn, 8846: ca, 8849: Cn, 8850: Cn, 8851: ca, 8852: ca, 8853: ir, 8854: ir, 8855: ir, 8856: ir, 8857: ir, 8866: Ep, 8867: Ep, 8868: Hu, 8869: Hu, 8900: Cp, 8901: [-0.02639, 0.47361, 0, 0, 0.31944], 8902: Yu, 8968: Qu, 8969: Qu, 8970: Qu, 8971: Qu, 8994: jb, 8995: jb, 9651: Ub, 9657: Yu, 9661: Ub, 9667: Yu, 9711: Fs, 9824: ec, 9825: ec, 9826: ec, 9827: ec, 9837: [0, 0.75, 0, 0, 0.44722], 9838: Wb, 9839: Wb, 10216: Zu, 10217: Zu, 10815: Gu, 10927: Cn, 10928: Cn, 57376: Ey }, "Main-BoldItalic": { 32: Pe, 33: [0, 0.69444, 0.11417, 0, 0.38611], 34: Qb, 35: [0.19444, 0.69444, 0.06833, 0, 0.94444], 37: [0.05556, 0.75, 0.12861, 0, 0.94444], 38: [0, 0.69444, 0.08528, 0, 0.88555], 39: tc, 40: [0.25, 0.75, 0.15806, 0, 0.47333], 41: [0.25, 0.75, 0.03306, 0, 0.47333], 42: [0, 0.75, 0.14333, 0, 0.59111], 43: [0.10333, 0.60333, 0.03306, 0, 0.88555], 44: [0.19444, 0.14722, 0, 0, 0.35555], 45: [0, 0.44444, 0.02611, 0, 0.41444], 46: [0, 0.14722, 0, 0, 0.35555], 47: [0.25, 0.75, 0.15806, 0, 0.59111], 48: Nn, 49: Nn, 50: Nn, 51: Nn, 52: Zb, 53: Nn, 54: Nn, 55: Zb, 56: Nn, 57: Nn, 58: [0, 0.44444, 0.06695, 0, 0.35555], 59: [0.19444, 0.44444, 0.06695, 0, 0.35555], 61: [-0.10889, 0.39111, 0.06833, 0, 0.88555], 63: Lp, 64: [0, 0.69444, 0.09208, 0, 0.88555], 65: [0, 0.68611, 0, 0, 0.86555], 66: [0, 0.68611, 0.0992, 0, 0.81666], 67: [0, 0.68611, 0.14208, 0, 0.82666], 68: [0, 0.68611, 0.09062, 0, 0.87555], 69: [0, 0.68611, 0.11431, 0, 0.75666], 70: [0, 0.68611, 0.12903, 0, 0.72722], 71: [0, 0.68611, 0.07347, 0, 0.89527], 72: Ap, 73: [0, 0.68611, 0.15681, 0, 0.47166], 74: [0, 0.68611, 0.145, 0, 0.61055], 75: [0, 0.68611, 0.14208, 0, 0.89499], 76: [0, 0.68611, 0, 0, 0.69777], 77: [0, 0.68611, 0.17208, 0, 1.07277], 78: Ap, 79: [0, 0.68611, 0.09062, 0, 0.85499], 80: [0, 0.68611, 0.0992, 0, 0.78721], 81: [0.19444, 0.68611, 0.09062, 0, 0.85499], 82: [0, 0.68611, 0.02559, 0, 0.85944], 83: [0, 0.68611, 0.11264, 0, 0.64999], 84: [0, 0.68611, 0.12903, 0, 0.7961], 85: [0, 0.68611, 0.17208, 0, 0.88083], 86: [0, 0.68611, 0.18625, 0, 0.86555], 87: [0, 0.68611, 0.18625, 0, 1.15999], 88: [0, 0.68611, 0.15681, 0, 0.86555], 89: [0, 0.68611, 0.19803, 0, 0.86555], 90: [0, 0.68611, 0.14208, 0, 0.70888], 91: [0.25, 0.75, 0.1875, 0, 0.35611], 93: [0.25, 0.75, 0.09972, 0, 0.35611], 94: Jb, 95: [0.31, 0.13444, 0.09811, 0, 0.59111], 97: [0, 0.44444, 0.09426, 0, 0.59111], 98: [0, 0.69444, 0.07861, 0, 0.53222], 99: [0, 0.44444, 0.05222, 0, 0.53222], 100: [0, 0.69444, 0.10861, 0, 0.59111], 101: [0, 0.44444, 0.085, 0, 0.53222], 102: [0.19444, 0.69444, 0.21778, 0, 0.4], 103: Hb, 104: [0, 0.69444, 0.09426, 0, 0.59111], 105: [0, 0.69326, 0.11387, 0, 0.35555], 106: [0.19444, 0.69326, 0.1672, 0, 0.35555], 107: [0, 0.69444, 0.11111, 0, 0.53222], 108: [0, 0.69444, 0.10861, 0, 0.29666], 109: [0, 0.44444, 0.09426, 0, 0.94444], 110: [0, 0.44444, 0.09426, 0, 0.64999], 111: [0, 0.44444, 0.07861, 0, 0.59111], 112: [0.19444, 0.44444, 0.07861, 0, 0.59111], 113: Hb, 114: [0, 0.44444, 0.11111, 0, 0.50167], 115: [0, 0.44444, 0.08167, 0, 0.48694], 116: [0, 0.63492, 0.09639, 0, 0.385], 117: [0, 0.44444, 0.09426, 0, 0.62055], 118: [0, 0.44444, 0.11111, 0, 0.53222], 119: [0, 0.44444, 0.11111, 0, 0.76777], 120: [0, 0.44444, 0.12583, 0, 0.56055], 121: [0.19444, 0.44444, 0.105, 0, 0.56166], 122: [0, 0.44444, 0.13889, 0, 0.49055], 126: [0.35, 0.34444, 0.11472, 0, 0.59111], 160: Pe, 168: [0, 0.69444, 0.11473, 0, 0.59111], 176: Xb, 184: [0.17014, 0, 0, 0, 0.53222], 198: [0, 0.68611, 0.11431, 0, 1.02277], 216: [0.04861, 0.73472, 0.09062, 0, 0.88555], 223: [0.19444, 0.69444, 0.09736, 0, 0.665], 230: Gb, 248: [0.09722, 0.54167, 0.09458, 0, 0.59111], 305: [0, 0.44444, 0.09426, 0, 0.35555], 338: [0, 0.68611, 0.11431, 0, 1.14054], 339: Gb, 567: [0.19444, 0.44444, 0.04611, 0, 0.385], 710: Jb, 711: [0, 0.63194, 0.08271, 0, 0.59111], 713: [0, 0.59444, 0.10444, 0, 0.59111], 714: [0, 0.69444, 0.08528, 0, 0.59111], 715: [0, 0.69444, 0, 0, 0.59111], 728: [0, 0.69444, 0.10333, 0, 0.59111], 729: tc, 730: Xb, 732: Lp, 733: Lp, 915: [0, 0.68611, 0.12903, 0, 0.69777], 916: [0, 0.68611, 0, 0, 0.94444], 920: [0, 0.68611, 0.09062, 0, 0.88555], 923: [0, 0.68611, 0, 0, 0.80666], 926: [0, 0.68611, 0.15092, 0, 0.76777], 928: Ap, 931: [0, 0.68611, 0.11431, 0, 0.82666], 933: Yb, 934: [0, 0.68611, 0.05632, 0, 0.82666], 936: Yb, 937: [0, 0.68611, 0.0992, 0, 0.82666], 8211: [0, 0.44444, 0.09811, 0, 0.59111], 8212: [0, 0.44444, 0.09811, 0, 1.18221], 8216: tc, 8217: tc, 8220: [0, 0.69444, 0.16772, 0, 0.62055], 8221: Qb }, "Main-Italic": { 32: Pe, 33: ic, 34: ly, 35: [0.19444, 0.69444, 0.06616, 0, 0.81777], 37: [0.05556, 0.75, 0.13639, 0, 0.81777], 38: [0, 0.69444, 0.09694, 0, 0.76666], 39: ic, 40: [0.25, 0.75, 0.16194, 0, 0.40889], 41: [0.25, 0.75, 0.03694, 0, 0.40889], 42: [0, 0.75, 0.14917, 0, 0.51111], 43: [0.05667, 0.56167, 0.03694, 0, 0.76666], 44: [0.19444, 0.10556, 0, 0, 0.30667], 45: [0, 0.43056, 0.02826, 0, 0.35778], 46: [0, 0.10556, 0, 0, 0.30667], 47: [0.25, 0.75, 0.16194, 0, 0.51111], 48: En, 49: En, 50: En, 51: En, 52: ey, 53: En, 54: En, 55: ey, 56: En, 57: En, 58: [0, 0.43056, 0.0582, 0, 0.30667], 59: [0.19444, 0.43056, 0.0582, 0, 0.30667], 61: [-0.13313, 0.36687, 0.06616, 0, 0.76666], 63: ay, 64: [0, 0.69444, 0.09597, 0, 0.76666], 65: [0, 0.68333, 0, 0, 0.74333], 66: [0, 0.68333, 0.10257, 0, 0.70389], 67: [0, 0.68333, 0.14528, 0, 0.71555], 68: [0, 0.68333, 0.09403, 0, 0.755], 69: [0, 0.68333, 0.12028, 0, 0.67833], 70: [0, 0.68333, 0.13305, 0, 0.65277], 71: [0, 0.68333, 0.08722, 0, 0.77361], 72: rc, 73: [0, 0.68333, 0.15806, 0, 0.38555], 74: [0, 0.68333, 0.14028, 0, 0.525], 75: [0, 0.68333, 0.14528, 0, 0.76888], 76: [0, 0.68333, 0, 0, 0.62722], 77: [0, 0.68333, 0.16389, 0, 0.89666], 78: rc, 79: oy, 80: [0, 0.68333, 0.10257, 0, 0.67833], 81: [0.19444, 0.68333, 0.09403, 0, 0.76666], 82: [0, 0.68333, 0.03868, 0, 0.72944], 83: [0, 0.68333, 0.11972, 0, 0.56222], 84: [0, 0.68333, 0.13305, 0, 0.71555], 85: rc, 86: [0, 0.68333, 0.18361, 0, 0.74333], 87: [0, 0.68333, 0.18361, 0, 0.99888], 88: [0, 0.68333, 0.15806, 0, 0.74333], 89: [0, 0.68333, 0.19383, 0, 0.74333], 90: [0, 0.68333, 0.14528, 0, 0.61333], 91: [0.25, 0.75, 0.1875, 0, 0.30667], 93: [0.25, 0.75, 0.10528, 0, 0.30667], 94: ry, 95: [0.31, 0.12056, 0.09208, 0, 0.51111], 97: [0, 0.43056, 0.07671, 0, 0.51111], 98: [0, 0.69444, 0.06312, 0, 0.46], 99: [0, 0.43056, 0.05653, 0, 0.46], 100: [0, 0.69444, 0.10333, 0, 0.51111], 101: [0, 0.43056, 0.07514, 0, 0.46], 102: [0.19444, 0.69444, 0.21194, 0, 0.30667], 103: ty, 104: [0, 0.69444, 0.07671, 0, 0.51111], 105: [0, 0.65536, 0.1019, 0, 0.30667], 106: [0.19444, 0.65536, 0.14467, 0, 0.30667], 107: [0, 0.69444, 0.10764, 0, 0.46], 108: [0, 0.69444, 0.10333, 0, 0.25555], 109: [0, 0.43056, 0.07671, 0, 0.81777], 110: [0, 0.43056, 0.07671, 0, 0.56222], 111: [0, 0.43056, 0.06312, 0, 0.51111], 112: [0.19444, 0.43056, 0.06312, 0, 0.51111], 113: ty, 114: [0, 0.43056, 0.10764, 0, 0.42166], 115: [0, 0.43056, 0.08208, 0, 0.40889], 116: [0, 0.61508, 0.09486, 0, 0.33222], 117: [0, 0.43056, 0.07671, 0, 0.53666], 118: [0, 0.43056, 0.10764, 0, 0.46], 119: [0, 0.43056, 0.10764, 0, 0.66444], 120: [0, 0.43056, 0.12042, 0, 0.46389], 121: [0.19444, 0.43056, 0.08847, 0, 0.48555], 122: [0, 0.43056, 0.12292, 0, 0.40889], 126: [0.35, 0.31786, 0.11585, 0, 0.51111], 160: Pe, 168: [0, 0.66786, 0.10474, 0, 0.51111], 176: ny, 184: [0.17014, 0, 0, 0, 0.46], 198: [0, 0.68333, 0.12028, 0, 0.88277], 216: [0.04861, 0.73194, 0.09403, 0, 0.76666], 223: [0.19444, 0.69444, 0.10514, 0, 0.53666], 230: iy, 248: [0.09722, 0.52778, 0.09194, 0, 0.51111], 338: [0, 0.68333, 0.12028, 0, 0.98499], 339: iy, 710: ry, 711: [0, 0.62847, 0.08295, 0, 0.51111], 713: [0, 0.56167, 0.10333, 0, 0.51111], 714: [0, 0.69444, 0.09694, 0, 0.51111], 715: [0, 0.69444, 0, 0, 0.51111], 728: [0, 0.69444, 0.10806, 0, 0.51111], 729: [0, 0.66786, 0.11752, 0, 0.30667], 730: ny, 732: [0, 0.66786, 0.11585, 0, 0.51111], 733: ay, 915: [0, 0.68333, 0.13305, 0, 0.62722], 916: [0, 0.68333, 0, 0, 0.81777], 920: oy, 923: [0, 0.68333, 0, 0, 0.69222], 926: [0, 0.68333, 0.15294, 0, 0.66444], 928: rc, 931: [0, 0.68333, 0.12028, 0, 0.71555], 933: sy, 934: [0, 0.68333, 0.05986, 0, 0.71555], 936: sy, 937: [0, 0.68333, 0.10257, 0, 0.71555], 8211: [0, 0.43056, 0.09208, 0, 0.51111], 8212: [0, 0.43056, 0.09208, 0, 1.02222], 8216: ic, 8217: ic, 8220: [0, 0.69444, 0.1685, 0, 0.51444], 8221: ly, 8463: qu }, "Main-Regular": { 32: Pe, 33: jr, 34: St, 35: ev, 36: $p, 37: tv, 38: ha, 39: jr, 40: go, 41: go, 42: iv, 43: zi, 44: [0.19444, 0.10556, 0, 0, 0.27778], 45: [0, 0.43056, 0, 0, 0.33333], 46: [0, 0.10556, 0, 0, 0.27778], 47: Ur, 48: Ii, 49: Ii, 50: Ii, 51: Ii, 52: Ii, 53: Ii, 54: Ii, 55: Ii, 56: Ii, 57: Ii, 58: dy, 59: [0.19444, 0.43056, 0, 0, 0.27778], 60: kn, 61: Vu, 62: kn, 63: Vp, 64: ha, 65: da, 66: [0, 0.68333, 0, 0, 0.70834], 67: Ps, 68: [0, 0.68333, 0, 0, 0.76389], 69: uy, 70: [0, 0.68333, 0, 0, 0.65278], 71: [0, 0.68333, 0, 0, 0.78472], 72: da, 73: [0, 0.68333, 0, 0, 0.36111], 74: [0, 0.68333, 0, 0, 0.51389], 75: qs, 76: gy, 77: [0, 0.68333, 0, 0, 0.91667], 78: da, 79: qs, 80: uy, 81: [0.19444, 0.68333, 0, 0, 0.77778], 82: [0, 0.68333, 0, 0, 0.73611], 83: [0, 0.68333, 0, 0, 0.55556], 84: Ps, 85: da, 86: [0, 0.68333, 0.01389, 0, 0.75], 87: [0, 0.68333, 0.01389, 0, 1.02778], 88: da, 89: [0, 0.68333, 0.025, 0, 0.75], 90: [0, 0.68333, 0, 0, 0.61111], 91: nc, 92: Ur, 93: nc, 94: St, 95: [0.31, 0.12056, 0.02778, 0, 0.5], 97: Os, 98: bo, 99: Dp, 100: bo, 101: Dp, 102: [0, 0.69444, 0.07778, 0, 0.30556], 103: [0.19444, 0.43056, 0.01389, 0, 0.5], 104: bo, 105: py, 106: [0.19444, 0.66786, 0, 0, 0.30556], 107: [0, 0.69444, 0, 0, 0.52778], 108: jr, 109: [0, 0.43056, 0, 0, 0.83334], 110: hy, 111: Os, 112: cy, 113: [0.19444, 0.43056, 0, 0, 0.52778], 114: [0, 0.43056, 0, 0, 0.39167], 115: [0, 0.43056, 0, 0, 0.39445], 116: [0, 0.61508, 0, 0, 0.38889], 117: hy, 118: [0, 0.43056, 0.01389, 0, 0.52778], 119: [0, 0.43056, 0.01389, 0, 0.72222], 120: [0, 0.43056, 0, 0, 0.52778], 121: [0.19444, 0.43056, 0.01389, 0, 0.52778], 122: Dp, 123: Ur, 124: nc, 125: Ur, 126: [0.35, 0.31786, 0, 0, 0.5], 160: Pe, 163: [0, 0.69444, 0, 0, 0.76909], 167: Tp, 168: fy, 172: [0, 0.43056, 0, 0, 0.66667], 176: my, 177: zi, 182: Bp, 184: Rp, 198: [0, 0.68333, 0, 0, 0.90278], 215: zi, 216: [0.04861, 0.73194, 0, 0, 0.77778], 223: St, 230: [0, 0.43056, 0, 0, 0.72222], 247: zi, 248: [0.09722, 0.52778, 0, 0, 0.5], 305: dy, 338: [0, 0.68333, 0, 0, 1.01389], 339: _y, 567: [0.19444, 0.43056, 0, 0, 0.30556], 710: St, 711: [0, 0.62847, 0, 0, 0.5], 713: [0, 0.56778, 0, 0, 0.5], 714: St, 715: St, 728: St, 729: py, 730: my, 732: fy, 733: St, 915: gy, 916: vy, 920: qs, 923: [0, 0.68333, 0, 0, 0.69445], 926: [0, 0.68333, 0, 0, 0.66667], 928: da, 931: Ps, 933: qs, 934: Ps, 936: qs, 937: Ps, 8211: [0, 0.43056, 0.02778, 0, 0.5], 8212: [0, 0.43056, 0.02778, 0, 1], 8216: jr, 8217: jr, 8220: St, 8221: St, 8224: Tp, 8225: Tp, 8230: [0, 0.12, 0, 0, 1.172], 8242: [0, 0.55556, 0, 0, 0.275], 8407: [0, 0.71444, 0.15382, 0, 0.5], 8463: qu, 8465: Rs, 8467: [0, 0.69444, 0, 0.11111, 0.41667], 8472: [0.19444, 0.43056, 0, 0.11111, 0.63646], 8476: Rs, 8501: An, 8592: Yt, 8593: by, 8594: Yt, 8595: by, 8596: Yt, 8597: Ur, 8598: Ks, 8599: Ks, 8600: Ks, 8601: Ks, 8614: [0.011, 0.511, 0, 0, 1], 8617: yy, 8618: yy, 8636: Yt, 8637: Yt, 8640: Yt, 8641: Yt, 8652: [0.011, 0.671, 0, 0, 1], 8656: Yt, 8657: Bp, 8658: Yt, 8659: Bp, 8660: Yt, 8661: [0.25, 0.75, 0, 0, 0.61111], 8704: bo, 8706: [0, 0.69444, 0.05556, 0.08334, 0.5309], 8707: bo, 8709: $p, 8711: vy, 8712: xy, 8715: xy, 8722: zi, 8723: zi, 8725: Ur, 8726: Ur, 8727: oc, 8728: Ip, 8729: Ip, 8730: [0.2, 0.8, 0, 0, 0.83334], 8733: _y, 8734: yp, 8736: $s, 8739: nc, 8741: Ur, 8743: pa, 8744: pa, 8745: pa, 8746: pa, 8747: [0.19444, 0.69444, 0.11111, 0, 0.41667], 8764: Vu, 8768: [0.19444, 0.69444, 0, 0, 0.27778], 8771: ac, 8773: [-0.022, 0.589, 0, 0, 1], 8776: wy, 8781: ac, 8784: [-0.133, 0.67, 0, 0, 0.778], 8801: ac, 8804: pi, 8805: pi, 8810: ky, 8811: ky, 8826: kn, 8827: kn, 8834: kn, 8835: kn, 8838: pi, 8839: pi, 8846: pa, 8849: pi, 8850: pi, 8851: pa, 8852: pa, 8853: zi, 8854: zi, 8855: zi, 8856: zi, 8857: zi, 8866: An, 8867: An, 8868: ha, 8869: ha, 8872: [0.249, 0.75, 0, 0, 0.867], 8900: Ip, 8901: [-0.05555, 0.44445, 0, 0, 0.27778], 8902: oc, 8904: [5e-3, 0.505, 0, 0, 0.9], 8942: [0.03, 0.9, 0, 0, 0.278], 8943: [-0.19, 0.31, 0, 0, 1.172], 8945: [-0.1, 0.82, 0, 0, 1.282], 8968: sc, 8969: sc, 8970: sc, 8971: sc, 8994: Sy, 8995: Sy, 9136: lc, 9137: lc, 9651: My, 9657: oc, 9661: My, 9667: oc, 9711: Ks, 9824: uc, 9825: uc, 9826: uc, 9827: uc, 9837: [0, 0.75, 0, 0, 0.38889], 9838: Cy, 9839: Cy, 10216: go, 10217: go, 10222: lc, 10223: lc, 10229: [0.011, 0.511, 0, 0, 1.609], 10230: Ny, 10231: [0.011, 0.511, 0, 0, 1.859], 10232: [0.024, 0.525, 0, 0, 1.609], 10233: [0.024, 0.525, 0, 0, 1.638], 10234: [0.024, 0.525, 0, 0, 1.858], 10236: Ny, 10815: da, 10927: pi, 10928: pi, 57376: Ey }, "Math-BoldItalic": { 32: Pe, 48: cc, 49: cc, 50: cc, 51: Vs, 52: Vs, 53: Vs, 54: $i, 55: Vs, 56: $i, 57: Vs, 65: wp, 66: [0, 0.68611, 0.04835, 0, 0.8664], 67: [0, 0.68611, 0.06979, 0, 0.81694], 68: [0, 0.68611, 0.03194, 0, 0.93812], 69: [0, 0.68611, 0.05451, 0, 0.81007], 70: [0, 0.68611, 0.15972, 0, 0.68889], 71: [0, 0.68611, 0, 0, 0.88673], 72: Ty, 73: [0, 0.68611, 0.07778, 0, 0.51111], 74: [0, 0.68611, 0.10069, 0, 0.63125], 75: [0, 0.68611, 0.06979, 0, 0.97118], 76: Ay, 77: [0, 0.68611, 0.11424, 0, 1.14201], 78: [0, 0.68611, 0.11424, 0, 0.95034], 79: [0, 0.68611, 0.03194, 0, 0.83666], 80: [0, 0.68611, 0.15972, 0, 0.72309], 81: [0.19444, 0.68611, 0, 0, 0.86861], 82: [0, 0.68611, 421e-5, 0, 0.87235], 83: [0, 0.68611, 0.05382, 0, 0.69271], 84: [0, 0.68611, 0.15972, 0, 0.63663], 85: [0, 0.68611, 0.11424, 0, 0.80027], 86: [0, 0.68611, 0.25555, 0, 0.67778], 87: [0, 0.68611, 0.15972, 0, 1.09305], 88: [0, 0.68611, 0.07778, 0, 0.94722], 89: [0, 0.68611, 0.25555, 0, 0.67458], 90: [0, 0.68611, 0.06979, 0, 0.77257], 97: [0, 0.44444, 0, 0, 0.63287], 98: [0, 0.69444, 0, 0, 0.52083], 99: [0, 0.44444, 0, 0, 0.51342], 100: [0, 0.69444, 0, 0, 0.60972], 101: [0, 0.44444, 0, 0, 0.55361], 102: [0.19444, 0.69444, 0.11042, 0, 0.56806], 103: [0.19444, 0.44444, 0.03704, 0, 0.5449], 104: Ly, 105: [0, 0.69326, 0, 0, 0.4048], 106: [0.19444, 0.69326, 0.0622, 0, 0.47083], 107: [0, 0.69444, 0.01852, 0, 0.6037], 108: [0, 0.69444, 88e-4, 0, 0.34815], 109: [0, 0.44444, 0, 0, 1.0324], 110: [0, 0.44444, 0, 0, 0.71296], 111: $y, 112: [0.19444, 0.44444, 0, 0, 0.60092], 113: [0.19444, 0.44444, 0.03704, 0, 0.54213], 114: [0, 0.44444, 0.03194, 0, 0.5287], 115: [0, 0.44444, 0, 0, 0.53125], 116: [0, 0.63492, 0, 0, 0.41528], 117: [0, 0.44444, 0, 0, 0.68102], 118: [0, 0.44444, 0.03704, 0, 0.56666], 119: [0, 0.44444, 0.02778, 0, 0.83148], 120: [0, 0.44444, 0, 0, 0.65903], 121: [0.19444, 0.44444, 0.03704, 0, 0.59028], 122: [0, 0.44444, 0.04213, 0, 0.55509], 160: Pe, 915: [0, 0.68611, 0.15972, 0, 0.65694], 916: Mp, 920: [0, 0.68611, 0.03194, 0, 0.86722], 923: Dy, 926: [0, 0.68611, 0.07458, 0, 0.84125], 928: Ty, 931: [0, 0.68611, 0.05451, 0, 0.88507], 933: [0, 0.68611, 0.15972, 0, 0.67083], 934: By, 936: [0, 0.68611, 0.11653, 0, 0.71402], 937: [0, 0.68611, 0.04835, 0, 0.8789], 945: [0, 0.44444, 0, 0, 0.76064], 946: [0.19444, 0.69444, 0.03403, 0, 0.65972], 947: [0.19444, 0.44444, 0.06389, 0, 0.59003], 948: [0, 0.69444, 0.03819, 0, 0.52222], 949: [0, 0.44444, 0, 0, 0.52882], 950: [0.19444, 0.69444, 0.06215, 0, 0.50833], 951: [0.19444, 0.44444, 0.03704, 0, 0.6], 952: [0, 0.69444, 0.03194, 0, 0.5618], 953: [0, 0.44444, 0, 0, 0.41204], 954: [0, 0.44444, 0, 0, 0.66759], 955: [0, 0.69444, 0, 0, 0.67083], 956: [0.19444, 0.44444, 0, 0, 0.70787], 957: [0, 0.44444, 0.06898, 0, 0.57685], 958: [0.19444, 0.69444, 0.03021, 0, 0.50833], 959: $y, 960: [0, 0.44444, 0.03704, 0, 0.68241], 961: Iy, 962: [0.09722, 0.44444, 0.07917, 0, 0.42361], 963: [0, 0.44444, 0.03704, 0, 0.68588], 964: [0, 0.44444, 0.13472, 0, 0.52083], 965: [0, 0.44444, 0.03704, 0, 0.63055], 966: [0.19444, 0.44444, 0, 0, 0.74722], 967: [0.19444, 0.44444, 0, 0, 0.71805], 968: [0.19444, 0.69444, 0.03704, 0, 0.75833], 969: [0, 0.44444, 0.03704, 0, 0.71782], 977: [0, 0.69444, 0, 0, 0.69155], 981: [0.19444, 0.69444, 0, 0, 0.7125], 982: [0, 0.44444, 0.03194, 0, 0.975], 1009: Iy, 1013: [0, 0.44444, 0, 0, 0.48333], 57649: [0, 0.44444, 0, 0, 0.39352], 57911: [0.19444, 0.44444, 0, 0, 0.43889] }, "Math-Italic": { 32: Pe, 48: Os, 49: Os, 50: Os, 51: js, 52: js, 53: js, 54: Ii, 55: js, 56: Ii, 57: js, 65: [0, 0.68333, 0, 0.13889, 0.75], 66: [0, 0.68333, 0.05017, 0.08334, 0.75851], 67: [0, 0.68333, 0.07153, 0.08334, 0.71472], 68: [0, 0.68333, 0.02778, 0.05556, 0.82792], 69: [0, 0.68333, 0.05764, 0.08334, 0.7382], 70: [0, 0.68333, 0.13889, 0.08334, 0.64306], 71: [0, 0.68333, 0, 0.08334, 0.78625], 72: Fy, 73: [0, 0.68333, 0.07847, 0.11111, 0.43958], 74: [0, 0.68333, 0.09618, 0.16667, 0.55451], 75: [0, 0.68333, 0.07153, 0.05556, 0.84931], 76: [0, 0.68333, 0, 0.02778, 0.68056], 77: [0, 0.68333, 0.10903, 0.08334, 0.97014], 78: [0, 0.68333, 0.10903, 0.08334, 0.80347], 79: zy, 80: [0, 0.68333, 0.13889, 0.08334, 0.64201], 81: [0.19444, 0.68333, 0, 0.08334, 0.79056], 82: [0, 0.68333, 773e-5, 0.08334, 0.75929], 83: [0, 0.68333, 0.05764, 0.08334, 0.6132], 84: [0, 0.68333, 0.13889, 0.08334, 0.58438], 85: [0, 0.68333, 0.10903, 0.02778, 0.68278], 86: [0, 0.68333, 0.22222, 0, 0.58333], 87: [0, 0.68333, 0.13889, 0, 0.94445], 88: [0, 0.68333, 0.07847, 0.08334, 0.82847], 89: [0, 0.68333, 0.22222, 0, 0.58056], 90: [0, 0.68333, 0.07153, 0.08334, 0.68264], 97: [0, 0.43056, 0, 0, 0.52859], 98: [0, 0.69444, 0, 0, 0.42917], 99: [0, 0.43056, 0, 0.05556, 0.43276], 100: [0, 0.69444, 0, 0.16667, 0.52049], 101: [0, 0.43056, 0, 0.05556, 0.46563], 102: [0.19444, 0.69444, 0.10764, 0.16667, 0.48959], 103: [0.19444, 0.43056, 0.03588, 0.02778, 0.47697], 104: [0, 0.69444, 0, 0, 0.57616], 105: [0, 0.65952, 0, 0, 0.34451], 106: [0.19444, 0.65952, 0.05724, 0, 0.41181], 107: [0, 0.69444, 0.03148, 0, 0.5206], 108: [0, 0.69444, 0.01968, 0.08334, 0.29838], 109: [0, 0.43056, 0, 0, 0.87801], 110: [0, 0.43056, 0, 0, 0.60023], 111: qy, 112: [0.19444, 0.43056, 0, 0.08334, 0.50313], 113: [0.19444, 0.43056, 0.03588, 0.08334, 0.44641], 114: [0, 0.43056, 0.02778, 0.05556, 0.45116], 115: [0, 0.43056, 0, 0.05556, 0.46875], 116: [0, 0.61508, 0, 0.08334, 0.36111], 117: [0, 0.43056, 0, 0.02778, 0.57246], 118: [0, 0.43056, 0.03588, 0.02778, 0.48472], 119: [0, 0.43056, 0.02691, 0.08334, 0.71592], 120: [0, 0.43056, 0, 0.02778, 0.57153], 121: [0.19444, 0.43056, 0.03588, 0.05556, 0.49028], 122: [0, 0.43056, 0.04398, 0.05556, 0.46505], 160: Pe, 915: [0, 0.68333, 0.13889, 0.08334, 0.61528], 916: [0, 0.68333, 0, 0.16667, 0.83334], 920: zy, 923: [0, 0.68333, 0, 0.16667, 0.69445], 926: [0, 0.68333, 0.07569, 0.08334, 0.74236], 928: Fy, 931: [0, 0.68333, 0.05764, 0.08334, 0.77986], 933: [0, 0.68333, 0.13889, 0.05556, 0.58333], 934: [0, 0.68333, 0, 0.08334, 0.66667], 936: [0, 0.68333, 0.11, 0.05556, 0.61222], 937: [0, 0.68333, 0.05017, 0.08334, 0.7724], 945: [0, 0.43056, 37e-4, 0.02778, 0.6397], 946: [0.19444, 0.69444, 0.05278, 0.08334, 0.56563], 947: [0.19444, 0.43056, 0.05556, 0, 0.51773], 948: [0, 0.69444, 0.03785, 0.05556, 0.44444], 949: [0, 0.43056, 0, 0.08334, 0.46632], 950: [0.19444, 0.69444, 0.07378, 0.08334, 0.4375], 951: [0.19444, 0.43056, 0.03588, 0.05556, 0.49653], 952: [0, 0.69444, 0.02778, 0.08334, 0.46944], 953: [0, 0.43056, 0, 0.05556, 0.35394], 954: [0, 0.43056, 0, 0, 0.57616], 955: [0, 0.69444, 0, 0, 0.58334], 956: [0.19444, 0.43056, 0, 0.02778, 0.60255], 957: [0, 0.43056, 0.06366, 0.02778, 0.49398], 958: [0.19444, 0.69444, 0.04601, 0.11111, 0.4375], 959: qy, 960: [0, 0.43056, 0.03588, 0, 0.57003], 961: Py, 962: [0.09722, 0.43056, 0.07986, 0.08334, 0.36285], 963: [0, 0.43056, 0.03588, 0, 0.57141], 964: [0, 0.43056, 0.1132, 0.02778, 0.43715], 965: [0, 0.43056, 0.03588, 0.02778, 0.54028], 966: [0.19444, 0.43056, 0, 0.08334, 0.65417], 967: [0.19444, 0.43056, 0, 0.05556, 0.62569], 968: [0.19444, 0.69444, 0.03588, 0.11111, 0.65139], 969: [0, 0.43056, 0.03588, 0, 0.62245], 977: [0, 0.69444, 0, 0.08334, 0.59144], 981: [0.19444, 0.69444, 0, 0.08334, 0.59583], 982: [0, 0.43056, 0.02778, 0, 0.82813], 1009: Py, 1013: [0, 0.43056, 0, 0.05556, 0.4059], 57649: [0, 0.43056, 0, 0.02778, 0.32246], 57911: [0.19444, 0.43056, 0, 0.08334, 0.38403] }, "SansSerif-Bold": { 32: Pe, 33: [0, 0.69444, 0, 0, 0.36667], 34: Pp, 35: [0.19444, 0.69444, 0, 0, 0.91667], 36: [0.05556, 0.75, 0, 0, 0.55], 37: [0.05556, 0.75, 0, 0, 1.02912], 38: [0, 0.69444, 0, 0, 0.83056], 39: hc, 40: Oy, 41: Oy, 42: [0, 0.75, 0, 0, 0.55], 43: [0.11667, 0.61667, 0, 0, 0.85556], 44: [0.10556, 0.13056, 0, 0, 0.30556], 45: [0, 0.45833, 0, 0, 0.36667], 46: [0, 0.13056, 0, 0, 0.30556], 47: [0.25, 0.75, 0, 0, 0.55], 48: Wt, 49: Wt, 50: Wt, 51: Wt, 52: Wt, 53: Wt, 54: Wt, 55: Wt, 56: Wt, 57: Wt, 58: [0, 0.45833, 0, 0, 0.30556], 59: [0.10556, 0.45833, 0, 0, 0.30556], 61: [-0.09375, 0.40625, 0, 0, 0.85556], 63: Ry, 64: Wr, 65: Wr, 66: Wr, 67: zp, 68: Ln, 69: [0, 0.69444, 0, 0, 0.64167], 70: An, 71: Wr, 72: Ln, 73: [0, 0.69444, 0, 0, 0.33056], 74: Ry, 75: Ky, 76: Zy, 77: [0, 0.69444, 0, 0, 0.97778], 78: Ln, 79: Ln, 80: zp, 81: [0.10556, 0.69444, 0, 0, 0.79445], 82: zp, 83: An, 84: Wr, 85: Ky, 86: [0, 0.69444, 0.01528, 0, 0.73334], 87: [0, 0.69444, 0.01528, 0, 1.03889], 88: Wr, 89: [0, 0.69444, 0.0275, 0, 0.73334], 90: Hy, 91: Vy, 93: Vy, 94: Wt, 95: [0.35, 0.10833, 0.03056, 0, 0.55], 97: [0, 0.45833, 0, 0, 0.525], 98: Fp, 99: [0, 0.45833, 0, 0, 0.48889], 100: Fp, 101: [0, 0.45833, 0, 0, 0.51111], 102: [0, 0.69444, 0.07639, 0, 0.33611], 103: [0.19444, 0.45833, 0.01528, 0, 0.55], 104: Fp, 105: jy, 106: [0.19444, 0.69444, 0, 0, 0.28611], 107: [0, 0.69444, 0, 0, 0.53056], 108: jy, 109: [0, 0.45833, 0, 0, 0.86667], 110: Wy, 111: [0, 0.45833, 0, 0, 0.55], 112: Uy, 113: Uy, 114: [0, 0.45833, 0.01528, 0, 0.37222], 115: [0, 0.45833, 0, 0, 0.42167], 116: [0, 0.58929, 0, 0, 0.40417], 117: Wy, 118: [0, 0.45833, 0.01528, 0, 0.5], 119: [0, 0.45833, 0.01528, 0, 0.74445], 120: [0, 0.45833, 0, 0, 0.5], 121: [0.19444, 0.45833, 0.01528, 0, 0.5], 122: [0, 0.45833, 0, 0, 0.47639], 126: [0.35, 0.34444, 0, 0, 0.55], 160: Pe, 168: Wt, 176: Wr, 180: Wt, 184: [0.17014, 0, 0, 0, 0.48889], 305: [0, 0.45833, 0, 0, 0.25556], 567: [0.19444, 0.45833, 0, 0, 0.28611], 710: Wt, 711: [0, 0.63542, 0, 0, 0.55], 713: [0, 0.63778, 0, 0, 0.55], 728: Wt, 729: hc, 730: Wr, 732: Wt, 733: Wt, 915: Zy, 916: [0, 0.69444, 0, 0, 0.91667], 920: qp, 923: Hy, 926: Wr, 928: Ln, 931: Ln, 933: qp, 934: Ln, 936: qp, 937: Ln, 8211: [0, 0.45833, 0.03056, 0, 0.55], 8212: [0, 0.45833, 0.03056, 0, 1.10001], 8216: hc, 8217: hc, 8220: Pp, 8221: Pp }, "SansSerif-Italic": { 32: Pe, 33: [0, 0.69444, 0.05733, 0, 0.31945], 34: Qy, 35: [0.19444, 0.69444, 0.05087, 0, 0.83334], 36: [0.05556, 0.75, 0.11156, 0, 0.5], 37: [0.05556, 0.75, 0.03126, 0, 0.83334], 38: [0, 0.69444, 0.03058, 0, 0.75834], 39: Kp, 40: [0.25, 0.75, 0.13164, 0, 0.38889], 41: [0.25, 0.75, 0.02536, 0, 0.38889], 42: [0, 0.75, 0.11775, 0, 0.5], 43: [0.08333, 0.58333, 0.02536, 0, 0.77778], 44: rv, 45: [0, 0.44444, 0.01946, 0, 0.33333], 46: nv, 47: [0.25, 0.75, 0.13164, 0, 0.5], 48: vr, 49: vr, 50: vr, 51: vr, 52: vr, 53: vr, 54: vr, 55: vr, 56: vr, 57: vr, 58: [0, 0.44444, 0.02502, 0, 0.27778], 59: [0.125, 0.44444, 0.02502, 0, 0.27778], 61: [-0.13, 0.37, 0.05087, 0, 0.77778], 63: [0, 0.69444, 0.11809, 0, 0.47222], 64: [0, 0.69444, 0.07555, 0, 0.66667], 65: Zr, 66: [0, 0.69444, 0.08293, 0, 0.66667], 67: [0, 0.69444, 0.11983, 0, 0.63889], 68: [0, 0.69444, 0.07555, 0, 0.72223], 69: [0, 0.69444, 0.11983, 0, 0.59722], 70: [0, 0.69444, 0.13372, 0, 0.56945], 71: [0, 0.69444, 0.11983, 0, 0.66667], 72: Op, 73: [0, 0.69444, 0.13372, 0, 0.27778], 74: [0, 0.69444, 0.08094, 0, 0.47222], 75: [0, 0.69444, 0.11983, 0, 0.69445], 76: jp, 77: [0, 0.69444, 0.08094, 0, 0.875], 78: Op, 79: [0, 0.69444, 0.07555, 0, 0.73611], 80: [0, 0.69444, 0.08293, 0, 0.63889], 81: [0.125, 0.69444, 0.07555, 0, 0.73611], 82: [0, 0.69444, 0.08293, 0, 0.64584], 83: [0, 0.69444, 0.09205, 0, 0.55556], 84: [0, 0.69444, 0.13372, 0, 0.68056], 85: [0, 0.69444, 0.08094, 0, 0.6875], 86: [0, 0.69444, 0.1615, 0, 0.66667], 87: [0, 0.69444, 0.1615, 0, 0.94445], 88: [0, 0.69444, 0.13372, 0, 0.66667], 89: [0, 0.69444, 0.17261, 0, 0.66667], 90: [0, 0.69444, 0.11983, 0, 0.61111], 91: [0.25, 0.75, 0.15942, 0, 0.28889], 93: [0.25, 0.75, 0.08719, 0, 0.28889], 94: Gy, 95: [0.35, 0.09444, 0.08616, 0, 0.5], 97: [0, 0.44444, 981e-5, 0, 0.48056], 98: [0, 0.69444, 0.03057, 0, 0.51667], 99: [0, 0.44444, 0.08336, 0, 0.44445], 100: [0, 0.69444, 0.09483, 0, 0.51667], 101: [0, 0.44444, 0.06778, 0, 0.44445], 102: [0, 0.69444, 0.21705, 0, 0.30556], 103: [0.19444, 0.44444, 0.10836, 0, 0.5], 104: [0, 0.69444, 0.01778, 0, 0.51667], 105: [0, 0.67937, 0.09718, 0, 0.23889], 106: [0.19444, 0.67937, 0.09162, 0, 0.26667], 107: [0, 0.69444, 0.08336, 0, 0.48889], 108: [0, 0.69444, 0.09483, 0, 0.23889], 109: [0, 0.44444, 0.01778, 0, 0.79445], 110: [0, 0.44444, 0.01778, 0, 0.51667], 111: [0, 0.44444, 0.06613, 0, 0.5], 112: [0.19444, 0.44444, 0.0389, 0, 0.51667], 113: [0.19444, 0.44444, 0.04169, 0, 0.51667], 114: [0, 0.44444, 0.10836, 0, 0.34167], 115: [0, 0.44444, 0.0778, 0, 0.38333], 116: [0, 0.57143, 0.07225, 0, 0.36111], 117: [0, 0.44444, 0.04169, 0, 0.51667], 118: [0, 0.44444, 0.10836, 0, 0.46111], 119: [0, 0.44444, 0.10836, 0, 0.68334], 120: [0, 0.44444, 0.09169, 0, 0.46111], 121: [0.19444, 0.44444, 0.10836, 0, 0.46111], 122: [0, 0.44444, 0.08752, 0, 0.43472], 126: [0.35, 0.32659, 0.08826, 0, 0.5], 160: Pe, 168: [0, 0.67937, 0.06385, 0, 0.5], 176: Jy, 184: Rp, 305: [0, 0.44444, 0.04169, 0, 0.23889], 567: [0.19444, 0.44444, 0.04169, 0, 0.26667], 710: Gy, 711: [0, 0.63194, 0.08432, 0, 0.5], 713: [0, 0.60889, 0.08776, 0, 0.5], 714: Xy, 715: St, 728: [0, 0.69444, 0.09483, 0, 0.5], 729: [0, 0.67937, 0.07774, 0, 0.27778], 730: Jy, 732: [0, 0.67659, 0.08826, 0, 0.5], 733: Xy, 915: [0, 0.69444, 0.13372, 0, 0.54167], 916: hv, 920: [0, 0.69444, 0.07555, 0, 0.77778], 923: An, 926: [0, 0.69444, 0.12816, 0, 0.66667], 928: Op, 931: [0, 0.69444, 0.11983, 0, 0.72222], 933: Yy, 934: [0, 0.69444, 0.04603, 0, 0.72222], 936: Yy, 937: [0, 0.69444, 0.08293, 0, 0.72222], 8211: [0, 0.44444, 0.08616, 0, 0.5], 8212: [0, 0.44444, 0.08616, 0, 1], 8216: Kp, 8217: Kp, 8220: [0, 0.69444, 0.14205, 0, 0.5], 8221: Qy }, "SansSerif-Regular": { 32: Pe, 33: [0, 0.69444, 0, 0, 0.31945], 34: St, 35: ev, 36: $p, 37: tv, 38: [0, 0.69444, 0, 0, 0.75834], 39: jr, 40: go, 41: go, 42: iv, 43: zi, 44: rv, 45: [0, 0.44444, 0, 0, 0.33333], 46: nv, 47: Ur, 48: xr, 49: xr, 50: xr, 51: xr, 52: xr, 53: xr, 54: xr, 55: xr, 56: xr, 57: xr, 58: [0, 0.44444, 0, 0, 0.27778], 59: [0.125, 0.44444, 0, 0, 0.27778], 61: [-0.13, 0.37, 0, 0, 0.77778], 63: Vp, 64: Zr, 65: Zr, 66: Zr, 67: ua, 68: [0, 0.69444, 0, 0, 0.72223], 69: av, 70: [0, 0.69444, 0, 0, 0.56945], 71: Zr, 72: Up, 73: jr, 74: Vp, 75: [0, 0.69444, 0, 0, 0.69445], 76: jp, 77: [0, 0.69444, 0, 0, 0.875], 78: Up, 79: [0, 0.69444, 0, 0, 0.73611], 80: ua, 81: [0.125, 0.69444, 0, 0, 0.73611], 82: [0, 0.69444, 0, 0, 0.64584], 83: bo, 84: [0, 0.69444, 0, 0, 0.68056], 85: [0, 0.69444, 0, 0, 0.6875], 86: [0, 0.69444, 0.01389, 0, 0.66667], 87: [0, 0.69444, 0.01389, 0, 0.94445], 88: Zr, 89: [0, 0.69444, 0.025, 0, 0.66667], 90: An, 91: ov, 93: ov, 94: St, 95: [0.35, 0.09444, 0.02778, 0, 0.5], 97: [0, 0.44444, 0, 0, 0.48056], 98: Wp, 99: sv, 100: Wp, 101: sv, 102: [0, 0.69444, 0.06944, 0, 0.30556], 103: [0.19444, 0.44444, 0.01389, 0, 0.5], 104: Wp, 105: [0, 0.67937, 0, 0, 0.23889], 106: [0.19444, 0.67937, 0, 0, 0.26667], 107: [0, 0.69444, 0, 0, 0.48889], 108: [0, 0.69444, 0, 0, 0.23889], 109: [0, 0.44444, 0, 0, 0.79445], 110: cv, 111: [0, 0.44444, 0, 0, 0.5], 112: lv, 113: lv, 114: [0, 0.44444, 0.01389, 0, 0.34167], 115: uv, 116: [0, 0.57143, 0, 0, 0.36111], 117: cv, 118: [0, 0.44444, 0.01389, 0, 0.46111], 119: [0, 0.44444, 0.01389, 0, 0.68334], 120: [0, 0.44444, 0, 0, 0.46111], 121: [0.19444, 0.44444, 0.01389, 0, 0.46111], 122: [0, 0.44444, 0, 0, 0.43472], 126: [0.35, 0.32659, 0, 0, 0.5], 160: Pe, 168: [0, 0.67937, 0, 0, 0.5], 176: Zr, 184: Rp, 305: [0, 0.44444, 0, 0, 0.23889], 567: [0.19444, 0.44444, 0, 0, 0.26667], 710: St, 711: [0, 0.63194, 0, 0, 0.5], 713: [0, 0.60889, 0, 0, 0.5], 714: St, 715: St, 728: St, 729: [0, 0.67937, 0, 0, 0.27778], 730: Zr, 732: [0, 0.67659, 0, 0, 0.5], 733: St, 915: jp, 916: hv, 920: ha, 923: An, 926: Zr, 928: Up, 931: Rs, 933: ha, 934: Rs, 936: ha, 937: Rs, 8211: [0, 0.44444, 0.02778, 0, 0.5], 8212: [0, 0.44444, 0.02778, 0, 1], 8216: jr, 8217: jr, 8220: St, 8221: St }, "Script-Regular": { 32: Pe, 65: [0, 0.7, 0.22925, 0, 0.80253], 66: [0, 0.7, 0.04087, 0, 0.90757], 67: [0, 0.7, 0.1689, 0, 0.66619], 68: [0, 0.7, 0.09371, 0, 0.77443], 69: [0, 0.7, 0.18583, 0, 0.56162], 70: [0, 0.7, 0.13634, 0, 0.89544], 71: [0, 0.7, 0.17322, 0, 0.60961], 72: [0, 0.7, 0.29694, 0, 0.96919], 73: [0, 0.7, 0.19189, 0, 0.80907], 74: [0.27778, 0.7, 0.19189, 0, 1.05159], 75: [0, 0.7, 0.31259, 0, 0.91364], 76: [0, 0.7, 0.19189, 0, 0.87373], 77: [0, 0.7, 0.15981, 0, 1.08031], 78: [0, 0.7, 0.3525, 0, 0.9015], 79: [0, 0.7, 0.08078, 0, 0.73787], 80: [0, 0.7, 0.08078, 0, 1.01262], 81: [0, 0.7, 0.03305, 0, 0.88282], 82: [0, 0.7, 0.06259, 0, 0.85], 83: [0, 0.7, 0.19189, 0, 0.86767], 84: [0, 0.7, 0.29087, 0, 0.74697], 85: [0, 0.7, 0.25815, 0, 0.79996], 86: [0, 0.7, 0.27523, 0, 0.62204], 87: [0, 0.7, 0.27523, 0, 0.80532], 88: [0, 0.7, 0.26006, 0, 0.94445], 89: [0, 0.7, 0.2939, 0, 0.70961], 90: [0, 0.7, 0.24037, 0, 0.8212], 160: Pe }, "Size1-Regular": { 32: Pe, 40: dv, 41: dv, 47: pv, 91: mv, 92: pv, 93: mv, 123: fv, 125: fv, 160: Pe, 710: dc, 732: dc, 770: dc, 771: dc, 8214: [-99e-5, 0.601, 0, 0, 0.77778], 8593: gv, 8595: gv, 8657: bv, 8659: bv, 8719: yv, 8720: yv, 8721: [0.25001, 0.75, 0, 0, 1.05556], 8730: [0.35001, 0.85, 0, 0, 1], 8739: [-599e-5, 0.606, 0, 0, 0.33333], 8741: [-599e-5, 0.606, 0, 0, 0.55556], 8747: xv, 8748: vv, 8749: vv, 8750: xv, 8896: yo, 8897: yo, 8898: yo, 8899: yo, 8968: vo, 8969: vo, 8970: vo, 8971: vo, 9168: Gp, 10216: vo, 10217: vo, 10752: Zp, 10753: Zp, 10754: Zp, 10756: yo, 10758: yo }, "Size2-Regular": { 32: Pe, 40: _v, 41: _v, 47: wv, 91: kv, 92: wv, 93: kv, 123: Sv, 125: Sv, 160: Pe, 710: pc, 732: pc, 770: pc, 771: pc, 8719: Mv, 8720: Mv, 8721: [0.55001, 1.05, 0, 0, 1.44445], 8730: [0.65002, 1.15, 0, 0, 1], 8747: Nv, 8748: Cv, 8749: Cv, 8750: Nv, 8896: xo, 8897: xo, 8898: xo, 8899: xo, 8968: mc, 8969: mc, 8970: mc, 8971: mc, 10216: Ev, 10217: Ev, 10752: Hp, 10753: Hp, 10754: Hp, 10756: xo, 10758: xo }, "Size3-Regular": { 32: Pe, 40: Av, 41: Av, 47: Lv, 91: Dv, 92: Lv, 93: Dv, 123: fc, 125: fc, 160: Pe, 710: gc, 732: gc, 770: gc, 771: gc, 8730: [0.95003, 1.45, 0, 0, 1], 8968: bc, 8969: bc, 8970: bc, 8971: bc, 10216: fc, 10217: fc }, "Size4-Regular": { 32: Pe, 40: Tv, 41: Tv, 47: Bv, 91: $v, 92: Bv, 93: $v, 123: yc, 125: yc, 160: Pe, 710: vc, 732: vc, 770: vc, 771: vc, 8730: [1.25003, 1.75, 0, 0, 1], 8968: xc, 8969: xc, 8970: xc, 8971: xc, 9115: _c, 9116: Iv, 9117: _c, 9118: _c, 9119: Iv, 9120: _c, 9121: wc, 9122: Gp, 9123: wc, 9124: wc, 9125: Gp, 9126: wc, 9127: zv, 9128: Fv, 9129: qv, 9130: [0, 0.3, 0, 0, 0.88889], 9131: zv, 9132: Fv, 9133: qv, 9143: [0.88502, 0.915, 0, 0, 1.05556], 10216: yc, 10217: yc, 57344: Pv, 57345: Pv, 57680: kc, 57681: kc, 57682: kc, 57683: kc }, "Typewriter-Regular": { 32: Kv, 33: ne, 34: ne, 35: ne, 36: rr, 37: rr, 38: ne, 39: ne, 40: rr, 41: rr, 42: [0, 0.52083, 0, 0, 0.525], 43: Ov, 44: [0.13889, 0.125, 0, 0, 0.525], 45: Ov, 46: [0, 0.125, 0, 0, 0.525], 47: rr, 48: ne, 49: ne, 50: ne, 51: ne, 52: ne, 53: ne, 54: ne, 55: ne, 56: ne, 57: ne, 58: oi, 59: [0.13889, 0.43056, 0, 0, 0.525], 60: Rv, 61: [-0.19549, 0.41562, 0, 0, 0.525], 62: Rv, 63: ne, 64: ne, 65: ne, 66: ne, 67: ne, 68: ne, 69: ne, 70: ne, 71: ne, 72: ne, 73: ne, 74: ne, 75: ne, 76: ne, 77: ne, 78: ne, 79: ne, 80: ne, 81: [0.13889, 0.61111, 0, 0, 0.525], 82: ne, 83: ne, 84: ne, 85: ne, 86: ne, 87: ne, 88: ne, 89: ne, 90: ne, 91: rr, 92: rr, 93: rr, 94: ne, 95: [0.09514, 0, 0, 0, 0.525], 96: ne, 97: oi, 98: ne, 99: oi, 100: ne, 101: oi, 102: ne, 103: Us, 104: ne, 105: ne, 106: [0.22222, 0.61111, 0, 0, 0.525], 107: ne, 108: ne, 109: oi, 110: oi, 111: oi, 112: Us, 113: Us, 114: oi, 115: oi, 116: [0, 0.55358, 0, 0, 0.525], 117: oi, 118: oi, 119: oi, 120: oi, 121: Us, 122: oi, 123: rr, 124: rr, 125: rr, 126: ne, 127: ne, 160: Kv, 176: ne, 184: [0.19445, 0, 0, 0, 0.525], 305: oi, 567: Us, 711: [0, 0.56597, 0, 0, 0.525], 713: [0, 0.56555, 0, 0, 0.525], 714: ne, 715: ne, 728: ne, 730: ne, 770: ne, 771: ne, 776: ne, 915: ne, 916: ne, 920: ne, 923: ne, 926: ne, 928: ne, 931: ne, 933: ne, 934: ne, 936: ne, 937: ne, 8216: ne, 8217: ne, 8242: ne, 9251: [0.11111, 0.21944, 0, 0, 0.525] } }, Mw = /[\u3040-\u309F]|[\u30A0-\u30FF]|[\u4E00-\u9FAF]|[\uAC00-\uD7AF]/, Zo = 10, sr = 0.25, Cw = 1.2, jn = 0.431, Vv = { slant: [0.25, 0.25, 0.25], space: [0, 0, 0], stretch: [0, 0, 0], shrink: [0, 0, 0], xHeight: [jn, jn, jn], quad: [1, 1.171, 1.472], extraSpace: [0, 0, 0], num1: [0.5, 0.732, 0.925], num2: [0.394, 0.384, 0.5], num3: [0.444, 0.471, 0.504], denom1: [0.686, 0.752, 1.025], denom2: [0.345, 0.344, 0.532], sup1: [0.413, 0.503, 0.504], sup2: [0.363, 0.431, 0.404], sup3: [0.289, 0.286, 0.294], sub1: [0.15, 0.143, 0.2], sub2: [0.247, 0.286, 0.4], supDrop: [0.386, 0.353, 0.494], subDrop: [0.05, 0.071, 0.1], delim1: [2.39, 1.7, 1.98], delim2: [1.01, 1.157, 1.42], axisHeight: [sr, sr, sr], defaultRuleThickness: [0.04, 0.049, 0.049], bigOpSpacing1: [0.111, 0.111, 0.111], bigOpSpacing2: [0.166, 0.166, 0.166], bigOpSpacing3: [0.2, 0.2, 0.2], bigOpSpacing4: [0.6, 0.611, 0.611], bigOpSpacing5: [0.1, 0.143, 0.143], sqrtRuleThickness: [0.04, 0.04, 0.04] }, km = [0, 0.5, 0.7, 0.8, 0.9, 1, 1.2, 1.44, 1.728, 2.074, 2.488], lf = 5, jv = { " ": " ", "​": " ", Å: "A", Ç: "C", Ð: "D", Þ: "o", å: "a", ç: "c", ð: "d", þ: "o", А: "A", Б: "B", В: "B", Г: "F", Д: "A", Е: "E", Ж: "K", З: "3", И: "N", Й: "N", К: "K", Л: "N", М: "M", Н: "H", О: "O", П: "N", Р: "P", С: "C", Т: "T", У: "y", Ф: "O", Х: "X", Ц: "U", Ч: "h", Ш: "W", Щ: "W", Ъ: "B", Ы: "X", Ь: "B", Э: "3", Ю: "X", Я: "R", а: "a", б: "b", в: "a", г: "r", д: "y", е: "e", ж: "m", з: "e", и: "n", й: "n", к: "n", л: "n", м: "m", н: "n", о: "o", п: "n", р: "p", с: "c", т: "o", у: "y", ф: "b", х: "x", ц: "n", ч: "n", ш: "w", щ: "w", ъ: "a", ы: "m", ь: "a", э: "e", ю: "m", я: "r" };
 function Bo(r, n) {
   r === void 0 && (r = 77);
-  let o = kw[n][r];
+  let o = Sw[n][r];
   if (o) return { defaultMetrics: !1, depth: o[0], height: o[1], italic: o[2], skew: o[3], width: o[4] };
   if (r === 11034) return { defaultMetrics: !0, depth: 0.2, height: 0.8, italic: 0, skew: 0, width: 0.8 };
   let l = String.fromCodePoint(r);
   if (l in jv) r = jv[l].codePointAt(0);
-  else if (Sw.test(l)) return r = 77, { defaultMetrics: !0, depth: 0.2, height: 0.9, italic: 0, skew: 0, width: 1 };
+  else if (Mw.test(l)) return r = 77, { defaultMetrics: !0, depth: 0.2, height: 0.9, italic: 0, skew: 0, width: 1 };
   return { defaultMetrics: !0, depth: 0.2, height: 0.7, italic: 0, skew: 0, width: 0.8 };
 }
 var Sm = { overrightarrow: [["rightarrow"], 0.888, 522, "xMaxYMin"], overleftarrow: [["leftarrow"], 0.888, 522, "xMinYMin"], underrightarrow: [["rightarrow"], 0.888, 522, "xMaxYMin"], underleftarrow: [["leftarrow"], 0.888, 522, "xMinYMin"], xrightarrow: [["rightarrow"], 1.469, 522, "xMaxYMin"], longrightarrow: [["rightarrow"], 1.469, 522, "xMaxYMin"], xleftarrow: [["leftarrow"], 1.469, 522, "xMinYMin"], longleftarrow: [["leftarrow"], 1.469, 522, "xMinYMin"], Overrightarrow: [["doublerightarrow"], 0.888, 560, "xMaxYMin"], xRightarrow: [["doublerightarrow"], 1.526, 560, "xMaxYMin"], xLeftarrow: [["doubleleftarrow"], 1.526, 560, "xMinYMin"], overleftharpoon: [["leftharpoon"], 0.888, 522, "xMinYMin"], xleftharpoonup: [["leftharpoon"], 0.888, 522, "xMinYMin"], xleftharpoondown: [["leftharpoondown"], 0.888, 522, "xMinYMin"], overrightharpoon: [["rightharpoon"], 0.888, 522, "xMaxYMin"], xrightharpoonup: [["rightharpoon"], 0.888, 522, "xMaxYMin"], xrightharpoondown: [["rightharpoondown"], 0.888, 522, "xMaxYMin"], xlongequal: [["longequal"], 0.888, 334, "xMinYMin"], xtwoheadleftarrow: [["twoheadleftarrow"], 0.888, 334, "xMinYMin"], xtwoheadrightarrow: [["twoheadrightarrow"], 0.888, 334, "xMaxYMin"], overleftrightarrow: [["leftarrow", "rightarrow"], 0.888, 522], overbrace: [["leftbrace", "midbrace", "rightbrace"], 1.6, 548], underbrace: [["leftbraceunder", "midbraceunder", "rightbraceunder"], 1.6, 548], underleftrightarrow: [["leftarrow", "rightarrow"], 0.888, 522], xleftrightarrow: [["leftarrow", "rightarrow"], 1.75, 522], longleftrightarrow: [["leftarrow", "rightarrow"], 1.75, 522], xLeftrightarrow: [["doubleleftarrow", "doublerightarrow"], 1.75, 560], xrightleftharpoons: [["leftharpoondownplus", "rightharpoonplus"], 1.75, 716], longrightleftharpoons: [["leftharpoondownplus", "rightharpoonplus"], 1.75, 716], xleftrightharpoons: [["leftharpoonplus", "rightharpoondownplus"], 1.75, 716], longleftrightharpoons: [["leftharpoonplus", "rightharpoondownplus"], 1.75, 716], xhookleftarrow: [["leftarrow", "righthook"], 1.08, 522], xhookrightarrow: [["lefthook", "rightarrow"], 1.08, 522], overlinesegment: [["leftlinesegment", "rightlinesegment"], 0.888, 522], underlinesegment: [["leftlinesegment", "rightlinesegment"], 0.888, 522], overgroup: [["leftgroup", "rightgroup"], 0.888, 342], undergroup: [["leftgroupunder", "rightgroupunder"], 0.888, 342], xmapsto: [["leftmapsto", "rightarrow"], 1.5, 522], xtofrom: [["leftToFrom", "rightToFrom"], 1.75, 528], xleftrightarrows: [["baraboveleftarrow", "rightarrowabovebar"], 1.75, 901], longleftrightarrows: [["baraboveleftarrow", "rightarrowabovebar"], 1.75, 901], xRightleftharpoons: [["baraboveshortleftharpoon", "rightharpoonaboveshortbar"], 1.75, 716], longRightleftharpoons: [["baraboveshortleftharpoon", "rightharpoonaboveshortbar"], 1.75, 716], xLeftrightharpoons: [["shortbaraboveleftharpoon", "shortrightharpoonabovebar"], 1.75, 716], longLeftrightharpoons: [["shortbaraboveleftharpoon", "shortrightharpoonabovebar"], 1.75, 716] }, Mm = { widehat1: [1062, 239, 0.24], widehat2: [2364, 300, 0.3], widehat3: [2364, 360, 0.36], widehat4: [2364, 420, 0.42], widecheck1: [1062, 239, 0.24], widecheck2: [2364, 300, 0.3], widecheck3: [2364, 360, 0.36], widecheck4: [2364, 420, 0.42], widetilde1: [600, 260, 0.26], widetilde2: [1033, 286, 0.286], widetilde3: [2339, 306, 0.306], widetilde4: [2340, 312, 0.34], overarc: [1061, 159, 0.3], underarc: [1061, 159, 0.3] }, Uv = { doubleleftarrow: `M262 157
@@ -559,7 +559,7 @@ c4.7,-4.7,7,-9.3,7,-14c0,-9.3,-3.7,-15.3,-11,-18c-92.7,-56.7,-159,-133.7,-199,
 -231c-3.3,-9.3,-6,-14.7,-8,-16c-2,-1.3,-7,-2,-15,-2c-10.7,0,-16.7,2,-18,6
 c-2,2.7,-1,9.7,3,21c15.3,42,36.7,81.8,64,119.5c27.3,37.7,58,69.2,92,94.5z
 M500 241 v40 H399408 v-40z M500 435 v40 H400000 v-40z` };
-function Cw(r) {
+function Nw(r) {
   if (Mm[r]) {
     let [v, x, _] = Mm[r], k = `<span class="ML__stretchy" style="height:${_}em"><svg width="100%" height="${_}em" viewBox="0 0 ${v} ${x}" preserveAspectRatio="none" ><path fill="currentcolor" d="${Uv[r]}"></path></svg></span>`;
     return `<span style="display:inline-block;height:${Math.floor(100 * _ / 2) / 100}em;min-width:0">${k}</span>`;
@@ -569,10 +569,10 @@ function Cw(r) {
   let b = n.map((v, x) => `<span class="${d[x]}" style=height:${f}em><svg width=400em height=${f}em viewBox="0 0 400000 ${l}" preserveAspectRatio="${p[x]} slice"><path fill="currentcolor" d="${Uv[v]}"></path></svg></span>`).join("");
   return `<span style="display:inline-block;height:${f}em;min-width:${o}em;">${b}</span>`;
 }
-function Nw(r) {
+function Ew(r) {
   return Sm[r] ? Sm[r][2] / 1e3 : Mm[r][2];
 }
-function Ew(r) {
+function Aw(r) {
   let n = [];
   for (let o = 0; o < r.length; o++) {
     let l = r.charCodeAt(o);
@@ -587,21 +587,21 @@ function Ew(r) {
   }
   return n;
 }
-var Rc = 8205, Aw = [[Rc, 1], [65038, 2], [127995, 5], [129456, 4], [917536, 96]], Sc, Wv = [127462, 127487];
+var Rc = 8205, Lw = [[Rc, 1], [65038, 2], [127995, 5], [129456, 4], [917536, 96]], Sc, Wv = [127462, 127487];
 function Zv(r) {
   var n;
   if (Sc === void 0) {
     Sc = {};
-    for (let o of Aw) for (let l = o[0]; l <= o[0] + o[1] - 1; l++) Sc[l] = !0;
+    for (let o of Lw) for (let l = o[0]; l <= o[0] + o[1] - 1; l++) Sc[l] = !0;
   }
   return (n = Sc[r]) != null ? n : !1;
 }
-function Lw(r) {
+function Dw(r) {
   return r >= Wv[0] && r <= Wv[1];
 }
-function n3(r) {
+function a3(r) {
   if (/^[\u0020-\u00FF]*$/.test(r)) return r;
-  let n = [], o = Ew(r), l = 0;
+  let n = [], o = Aw(r), l = 0;
   for (; l < o.length; ) {
     let u = o[l++], d = o[l];
     if (d === Rc) {
@@ -612,13 +612,13 @@ function n3(r) {
       let p = l - 1;
       for (; Zv(o[l]); ) l += o[l] === Rc ? 2 : 1;
       n.push(String.fromCodePoint(...o.slice(p, 2 * l - p - 1)));
-    } else Lw(u) ? (l += 1, n.push(String.fromCodePoint(...o.slice(l - 2, 2)))) : n.push(String.fromCodePoint(u));
+    } else Dw(u) ? (l += 1, n.push(String.fromCodePoint(...o.slice(l - 2, 2)))) : n.push(String.fromCodePoint(u));
   }
   return n;
 }
-var Dw = class {
+var Tw = class {
   constructor(r) {
-    this.obeyspaces = !1, this.pos = 0, this.s = n3(r);
+    this.obeyspaces = !1, this.pos = 0, this.s = a3(r);
   }
   end() {
     return this.pos >= this.s.length;
@@ -666,7 +666,7 @@ var Dw = class {
     return r;
   }
 };
-function Tw(r, n) {
+function Bw(r, n) {
   var o, l, u, d;
   let p = [], f = r.next();
   if (f && f !== "\\relax") {
@@ -703,9 +703,9 @@ function ml(r, n = null) {
     let f = p.match(/((?:\\%)|[^%])*/);
     f !== null && o.push(f[0]);
   }
-  let u = new Dw(o.join("")), d = [];
+  let u = new Tw(o.join("")), d = [];
   do
-    d.push(...Tw(u, n));
+    d.push(...Bw(u, n));
   while (!u.end());
   return d;
 }
@@ -723,7 +723,7 @@ function ma(r) {
     return (o = { "<space>": " ", "<$$>": "$$", "<$>": "$", "<{>": "{", "<}>": "}" }[n]) != null ? o : n;
   }));
 }
-var a3 = class il {
+var o3 = class il {
   constructor(n) {
     il._registry[n] = this;
   }
@@ -735,21 +735,21 @@ var a3 = class il {
     if (!n || n.length === 0) return "";
     if ((l = o.skipStyles) != null && l) {
       let u = [];
-      for (let d of o3(n)) {
+      for (let d of s3(n)) {
         let p = il._registry[d[0].mode];
         u.push(...p.serialize(d, o));
       }
       return Me(u);
     }
-    return Me($w(n, o));
+    return Me(Iw(n, o));
   }
   static getFont(n, o, l) {
     return il._registry[n].getFont(o, l);
   }
 };
-a3._registry = {};
-var Ci = a3;
-function o3(r) {
+o3._registry = {};
+var Ci = o3;
+function s3(r) {
   let n = [], o = [], l = "NONE";
   for (let u of r) u.type !== "first" && (u.mode !== l ? (o.length > 0 && n.push(o), o = [u], l = u.mode) : o.push(u));
   return o.length > 0 && n.push(o), n;
@@ -778,7 +778,7 @@ function an(r, n) {
 function Hv(r, n) {
   var o;
   let { parent: l } = r[0], u = l == null ? void 0 : l.style.color, d = [];
-  for (let p of o3(r)) {
+  for (let p of s3(r)) {
     let f = n.defaultMode;
     for (let b of an(p, "color")) {
       let v = b[0].style, x = Ci._registry[b[0].mode].serialize(b, F(A({}, n), { defaultMode: f === "text" ? "text" : "math" }));
@@ -787,7 +787,7 @@ function Hv(r, n) {
   }
   return d;
 }
-function Bw(r, n) {
+function $w(r, n) {
   let { parent: o } = r[0], l = o == null ? void 0 : o.style.backgroundColor;
   return an(r, "backgroundColor").map((u) => {
     var d;
@@ -798,11 +798,11 @@ function Bw(r, n) {
     return Me(Hv(u, n));
   });
 }
-function $w(r, n) {
+function Iw(r, n) {
   if (r.length === 0) return [];
   let { parent: o } = r[0], l = o == null ? void 0 : o.style.fontSize, u = [];
   for (let d of an(r, "fontSize")) {
-    let p = d[0].style.fontSize, f = Bw(d, n);
+    let p = d[0].style.fontSize, f = $w(d, n);
     f && (p && p !== "auto" && (!o || l !== p) ? u.push(["", "\\tiny", "\\scriptsize", "\\footnotesize", "\\small", "\\normalsize", "\\large", "\\Large", "\\LARGE", "\\huge", "\\Huge"][p], ...f) : u.push(...f));
   }
   return u;
@@ -823,13 +823,13 @@ function Ws(r, n) {
   }
   return "";
 }
-var Y = class s3 {
+var Y = class l3 {
   constructor(n, o) {
     var l, u, d, p, f;
-    if (typeof n == "number" ? this.value = String.fromCodePoint(n) : typeof n == "string" ? this.value = n : Rt(n) ? this.children = n.filter((v) => v !== null) : n && n instanceof s3 && (this.children = [n]), this.children) for (let v of this.children) v.parent = this;
+    if (typeof n == "number" ? this.value = String.fromCodePoint(n) : typeof n == "string" ? this.value = n : Rt(n) ? this.children = n.filter((v) => v !== null) : n && n instanceof l3 && (this.children = [n]), this.children) for (let v of this.children) v.parent = this;
     this.type = (l = o == null ? void 0 : o.type) != null ? l : "ignore", this.isSelected = (o == null ? void 0 : o.isSelected) === !0, o != null && o.caret && (this.caret = o.caret), this.classes = (u = o == null ? void 0 : o.classes) != null ? u : "", this.isTight = (d = o == null ? void 0 : o.isTight) != null ? d : !1, o != null && o.attributes && (this.attributes = o.attributes);
     let b = o == null ? void 0 : o.fontFamily;
-    o != null && o.style && this.value && (b = (f = Ci.getFont((p = o.mode) != null ? p : "math", this, F(A({ variant: "normal" }, o.style), { letterShapeStyle: o.letterShapeStyle }))) != null ? f : void 0), b || (b = "Main-Regular"), this._height = 0, this._depth = 0, this._width = 0, this.hasExplicitWidth = !1, this.skew = 0, this.italic = 0, this.maxFontSize = 0, this.scale = 1, (o == null ? void 0 : o.maxFontSize) !== void 0 && (this.maxFontSize = o.maxFontSize), Iw(this, b);
+    o != null && o.style && this.value && (b = (f = Ci.getFont((p = o.mode) != null ? p : "math", this, F(A({ variant: "normal" }, o.style), { letterShapeStyle: o.letterShapeStyle }))) != null ? f : void 0), b || (b = "Main-Regular"), this._height = 0, this._depth = 0, this._width = 0, this.hasExplicitWidth = !1, this.skew = 0, this.italic = 0, this.maxFontSize = 0, this.scale = 1, (o == null ? void 0 : o.maxFontSize) !== void 0 && (this.maxFontSize = o.maxFontSize), zw(this, b);
   }
   set atomID(n) {
     n === void 0 || n.length === 0 || (this.id = n);
@@ -885,7 +885,7 @@ var Y = class s3 {
     let l = n.color;
     l && l !== o.color && this.setStyle("color", l);
     let u = n.backgroundColor;
-    this.isSelected && (u = pw(u)), u && u !== o.backgroundColor && (this.setStyle("background-color", u), this.setStyle("display", "inline-block"));
+    this.isSelected && (u = mw(u)), u && u !== o.backgroundColor && (this.setStyle("background-color", u), this.setStyle("display", "inline-block"));
     let d = n.scalingFactor;
     return this.scale = d, this.skew *= d, this.italic *= d, this;
   }
@@ -894,7 +894,7 @@ var Y = class s3 {
     let d = (n = this.value) != null ? n : "";
     if (this.children) for (let S of this.children) d += S.toMarkup();
     let p = "";
-    if (this.svgBody) p = Cw(this.svgBody);
+    if (this.svgBody) p = Nw(this.svgBody);
     else if (this.svgOverlay) {
       p = '<span style="', p += "display: inline-block;", p += `height:${Math.floor(100 * (this.height + this.depth)) / 100}em;`, p += `vertical-align:${Math.floor(100 * this.depth) / 100}em;`, p += '">', p += d, p += "</span>", p += '<svg style="position:absolute;overflow:visible;', p += `height:${Math.floor(100 * (this.height + this.depth)) / 100}em;`;
       let S = (o = this.cssProperties) == null ? void 0 : o.padding;
@@ -975,10 +975,10 @@ function wh(r, n) {
   return l.push(r), new Y(l, F(A({}, n), { type: "lift" }));
 }
 function Kc(r) {
-  let n = Nw(r) / 2, o = new Y(null, { maxFontSize: 0 });
+  let n = Ew(r) / 2, o = new Y(null, { maxFontSize: 0 });
   return o.height = n + 0.166, o.depth = n - 0.166, o.svgBody = r, o;
 }
-function Iw(r, n) {
+function zw(r, n) {
   var o;
   if (r.type === "latex") {
     r.height = 0.9, r.depth = 0.2, r._width = 1;
@@ -1015,7 +1015,7 @@ function _o(r) {
   if (r.length === 0) throw new Error("Invalid empty attribute value");
   return `"${r.replace(/"/g, "&quot;")}"`;
 }
-function zw(r) {
+function Fw(r) {
   if ("individualShift" in r) {
     let n = r.individualShift, o = n[0];
     if (o == null) return [null, 0];
@@ -1044,9 +1044,9 @@ function zw(r) {
   }
   return [null, 0];
 }
-function Fw(r) {
+function qw(r) {
   var n;
-  let [o, l] = zw(r);
+  let [o, l] = Fw(r);
   if (!o) return [[], 0, 0];
   let u = new Y(null, { classes: "ML__pstrut" }), d = 0;
   for (let N of o) if (typeof N != "number") {
@@ -1076,11 +1076,11 @@ function Fw(r) {
 var yt = class extends Y {
   constructor(r, n) {
     var o;
-    let [l, u, d] = Fw(r);
+    let [l, u, d] = qw(r);
     super(l.length === 1 ? l[0] : l, { type: n == null ? void 0 : n.type, classes: ((o = n == null ? void 0 : n.classes) != null ? o : "") + " ML__vlist-t" + (l.length === 2 ? " ML__vlist-t2" : "") }), this.height = u, this.depth = d, this.softWidth = l.reduce((p, f) => Math.max(p, f.width), 0);
   }
 };
-function qw(r, n) {
+function Pw(r, n) {
   var o, l, u, d, p;
   let f = r.metrics, b = new Y(n.base), v = (o = n.baseShift) != null ? o : 0, x = (l = n.slant) != null ? l : 0, _ = 0, k = 0;
   n.above && (_ = (u = n.aboveShift) != null ? u : Math.max(f.bigOpSpacing1, f.bigOpSpacing3 - n.above.depth)), n.below && (k = (d = n.belowShift) != null ? d : Math.max(f.bigOpSpacing2, f.bigOpSpacing4 - n.below.height));
@@ -1126,7 +1126,7 @@ var uf = 7, nh = 6, kh = 5, Sa = 4, Ro = 3, Si = 2, Na = 1, Qt = 0, Dn = class {
     return this.sizeDelta < 0;
   }
 }, Zs = { 7: new Dn(uf, 0, !1), 6: new Dn(nh, 0, !0), 5: new Dn(kh, 0, !1), 4: new Dn(Sa, 0, !0), 3: new Dn(Ro, -3, !1), 2: new Dn(Si, -3, !0), 1: new Dn(Na, -4, !1), 0: new Dn(Qt, -4, !0) }, Sr = F(A({}, Zs), { displaystyle: Zs[uf], textstyle: Zs[kh], scriptstyle: Zs[Ro], scriptscriptstyle: Zs[Na] });
-function l3(r, n) {
+function u3(r, n) {
   var o;
   if (!r) return 0;
   let l = { pt: 1, mm: 7227 / 2540, cm: 7227 / 254, ex: 35271 / 8192, px: 3 / 4, em: Zo, bp: 803 / 800, dd: 1238 / 1157, pc: 12, in: 72.27, mu: 10 / 18 }[(o = r.unit) != null ? o : "pt"];
@@ -1136,9 +1136,9 @@ function l3(r, n) {
   }
   return r.dimension * l;
 }
-function u3(r, n) {
+function c3(r, n) {
   if (r === null) return 0;
-  let o = l3(r) / Zo;
+  let o = u3(r) / Zo;
   if (Number.isFinite(n)) {
     let l = 10 ** n;
     return Math.round(o * l) / l;
@@ -1149,7 +1149,7 @@ function Xp(r) {
   var n;
   return `${r.dimension}${(n = r.unit) != null ? n : "pt"}`;
 }
-function Pw(r) {
+function Ow(r) {
   let n = Xp(r.glue);
   return r.grow && r.grow.dimension !== 0 && (n += ` plus ${Xp(r.grow)}`), r.shrink && r.shrink.dimension !== 0 && (n += ` minus ${Xp(r.shrink)}`), n;
 }
@@ -1157,7 +1157,7 @@ function Ot(r) {
   var n, o;
   if (r == null) return null;
   let l = "";
-  if ("dimension" in r && (l = `${r.dimension}${(n = r.unit) != null ? n : "pt"}`), "glue" in r && (l = Pw(r)), "number" in r) if (!("base" in r) || r.base === "decimal") l = Number(r.number).toString();
+  if ("dimension" in r && (l = `${r.dimension}${(n = r.unit) != null ? n : "pt"}`), "glue" in r && (l = Ow(r)), "number" in r) if (!("base" in r) || r.base === "decimal") l = Number(r.number).toString();
   else if (r.base === "alpha") l = `\`${String.fromCodePoint(r.number)}`;
   else {
     let u = Math.round(r.number) >>> 0;
@@ -1168,21 +1168,21 @@ function Ot(r) {
 function wr(r, n) {
   return r == null ? null : "number" in r ? F(A({}, r), { number: r.number * n }) : "register" in r ? "factor" in r && r.factor ? F(A({}, r), { factor: r.factor * n }) : F(A({}, r), { factor: n }) : "dimension" in r ? F(A({}, r), { dimension: r.dimension * n }) : "glue" in r ? r.shrink && r.grow ? { glue: wr(r.glue, n), shrink: wr(r.shrink, n), grow: wr(r.grow, n) } : r.shrink ? { glue: wr(r.glue, n), shrink: wr(r.shrink, n) } : r.grow ? { glue: wr(r.glue, n), grow: wr(r.grow, n) } : { glue: wr(r.glue, n) } : null;
 }
-var Ow = { "p@": { dimension: 1 }, "z@": { dimension: 0 }, maxdimen: { dimension: 16383.99999 }, hfuzz: { dimension: 0.1 }, vfuzz: { dimension: 0.1 }, overfullrule: { dimension: 5 }, hsize: { dimension: 6.5, unit: "in" }, vsize: { dimension: 8.9, unit: "in" }, parindent: { dimension: 20 }, maxdepth: { dimension: 4 }, splitmaxdepth: { register: "maxdimen" }, boxmaxdepth: { register: "maxdimen" }, delimitershortfall: { dimension: 5 }, nulldelimiterspace: { dimension: 1.2, unit: "pt" }, scriptspace: { dimension: 0.5 }, topskip: { dimension: 10 }, splittopskip: { dimension: 10 }, normalbaselineskip: { dimension: 12 }, normallineskip: { dimension: 1 }, normallineskiplimit: { dimension: 0 }, jot: { dimension: 3 }, doublerulesep: { dimension: 2 }, arrayrulewidth: { dimension: 0.4 }, arraycolsep: { dimension: 5 }, fboxsep: { dimension: 3 }, fboxrule: { dimension: 0.4 }, "z@skip": { glue: { dimension: 0 }, shrink: { dimension: 0 }, grow: { dimension: 0 } }, hideskip: { glue: { dimension: -1e3 }, grow: { dimension: 1, unit: "fill" } }, "@flushglue": { glue: { dimension: 0 }, grow: { dimension: 1, unit: "fill" } }, parskip: { glue: { dimension: 0 }, grow: { dimension: 1 } }, abovedisplayskip: { glue: { dimension: 12 }, grow: { dimension: 3 }, shrink: { dimension: 9 } }, abovedisplayshortskip: { glue: { dimension: 0 }, grow: { dimension: 3 } }, belowdisplayskip: { glue: { dimension: 12 }, grow: { dimension: 3 }, shrink: { dimension: 9 } }, belowdisplayshortskip: { glue: { dimension: 7 }, grow: { dimension: 3 }, shrink: { dimension: 4 } }, parfillskip: { glue: { dimension: 0 }, grow: { dimension: 1, unit: "fil" } }, thinmuskip: { glue: { dimension: 3, unit: "mu" } }, medmuskip: { glue: { dimension: 4, unit: "mu" }, grow: { dimension: 2, unit: "mu" }, shrink: { dimension: 4, unit: "mu" } }, thickmuskip: { glue: { dimension: 5, unit: "mu" }, grow: { dimension: 5, unit: "mu" } }, smallskipamount: { glue: { dimension: 3 }, grow: { dimension: 1 }, shrink: { dimension: 1 } }, medskipamount: { glue: { dimension: 6 }, grow: { dimension: 2 }, shrink: { dimension: 3 } }, bigskipamount: { glue: { dimension: 12 }, grow: { dimension: 2 }, shrink: { dimension: 4 } }, pretolerance: 100, tolerance: 200, hbadness: 1e3, vbadness: 1e3, linepenalty: 10, hyphenpenalty: 50, exhyphenpenalty: 50, binoppenalty: 700, relpenalty: 500, clubpenalty: 150, widowpenalty: 150, displaywidowpenalty: 50, brokenpenalty: 100, predisplaypenalty: 1e4, doublehyphendemerits: 1e4, finalhyphendemerits: 5e3, adjdemerits: 1e4, tracinglostchars: 1, uchyph: 1, delimiterfactor: 901, defaulthyphenchar: "\\-", defaultskewchar: -1, newlinechar: -1, showboxbreadth: 5, showboxdepth: 3, errorcontextlines: 5, interdisplaylinepenalty: 100, interfootnotelinepenalty: 100, baselineSkip: 1.2, arraystretch: 1, month: (/* @__PURE__ */ new Date()).getMonth() + 1, day: (/* @__PURE__ */ new Date()).getDate(), year: (/* @__PURE__ */ new Date()).getFullYear() };
-function c3() {
-  return A({}, Ow);
-}
+var Rw = { "p@": { dimension: 1 }, "z@": { dimension: 0 }, maxdimen: { dimension: 16383.99999 }, hfuzz: { dimension: 0.1 }, vfuzz: { dimension: 0.1 }, overfullrule: { dimension: 5 }, hsize: { dimension: 6.5, unit: "in" }, vsize: { dimension: 8.9, unit: "in" }, parindent: { dimension: 20 }, maxdepth: { dimension: 4 }, splitmaxdepth: { register: "maxdimen" }, boxmaxdepth: { register: "maxdimen" }, delimitershortfall: { dimension: 5 }, nulldelimiterspace: { dimension: 1.2, unit: "pt" }, scriptspace: { dimension: 0.5 }, topskip: { dimension: 10 }, splittopskip: { dimension: 10 }, normalbaselineskip: { dimension: 12 }, normallineskip: { dimension: 1 }, normallineskiplimit: { dimension: 0 }, jot: { dimension: 3 }, doublerulesep: { dimension: 2 }, arrayrulewidth: { dimension: 0.4 }, arraycolsep: { dimension: 5 }, fboxsep: { dimension: 3 }, fboxrule: { dimension: 0.4 }, "z@skip": { glue: { dimension: 0 }, shrink: { dimension: 0 }, grow: { dimension: 0 } }, hideskip: { glue: { dimension: -1e3 }, grow: { dimension: 1, unit: "fill" } }, "@flushglue": { glue: { dimension: 0 }, grow: { dimension: 1, unit: "fill" } }, parskip: { glue: { dimension: 0 }, grow: { dimension: 1 } }, abovedisplayskip: { glue: { dimension: 12 }, grow: { dimension: 3 }, shrink: { dimension: 9 } }, abovedisplayshortskip: { glue: { dimension: 0 }, grow: { dimension: 3 } }, belowdisplayskip: { glue: { dimension: 12 }, grow: { dimension: 3 }, shrink: { dimension: 9 } }, belowdisplayshortskip: { glue: { dimension: 7 }, grow: { dimension: 3 }, shrink: { dimension: 4 } }, parfillskip: { glue: { dimension: 0 }, grow: { dimension: 1, unit: "fil" } }, thinmuskip: { glue: { dimension: 3, unit: "mu" } }, medmuskip: { glue: { dimension: 4, unit: "mu" }, grow: { dimension: 2, unit: "mu" }, shrink: { dimension: 4, unit: "mu" } }, thickmuskip: { glue: { dimension: 5, unit: "mu" }, grow: { dimension: 5, unit: "mu" } }, smallskipamount: { glue: { dimension: 3 }, grow: { dimension: 1 }, shrink: { dimension: 1 } }, medskipamount: { glue: { dimension: 6 }, grow: { dimension: 2 }, shrink: { dimension: 3 } }, bigskipamount: { glue: { dimension: 12 }, grow: { dimension: 2 }, shrink: { dimension: 4 } }, pretolerance: 100, tolerance: 200, hbadness: 1e3, vbadness: 1e3, linepenalty: 10, hyphenpenalty: 50, exhyphenpenalty: 50, binoppenalty: 700, relpenalty: 500, clubpenalty: 150, widowpenalty: 150, displaywidowpenalty: 50, brokenpenalty: 100, predisplaypenalty: 1e4, doublehyphendemerits: 1e4, finalhyphendemerits: 5e3, adjdemerits: 1e4, tracinglostchars: 1, uchyph: 1, delimiterfactor: 901, defaulthyphenchar: "\\-", defaultskewchar: -1, newlinechar: -1, showboxbreadth: 5, showboxdepth: 3, errorcontextlines: 5, interdisplaylinepenalty: 100, interfootnotelinepenalty: 100, baselineSkip: 1.2, arraystretch: 1, month: (/* @__PURE__ */ new Date()).getMonth() + 1, day: (/* @__PURE__ */ new Date()).getDate(), year: (/* @__PURE__ */ new Date()).getFullYear() };
 function h3() {
-  return { registers: c3(), smartFence: !1, renderPlaceholder: void 0, placeholderSymbol: "▢", letterShapeStyle: Se.locale.startsWith("fr") ? "french" : "tex", minFontScale: 0, maxMatrixCols: 10, colorMap: xh, backgroundColorMap: nf, getMacro: (r) => i3(r, sf()) };
+  return A({}, Rw);
 }
-var Be = class d3 {
+function d3() {
+  return { registers: h3(), smartFence: !1, renderPlaceholder: void 0, placeholderSymbol: "▢", letterShapeStyle: Se.locale.startsWith("fr") ? "french" : "tex", minFontScale: 0, maxMatrixCols: 10, colorMap: xh, backgroundColorMap: nf, getMacro: (r) => r3(r, sf()) };
+}
+var Be = class p3 {
   constructor(n, o) {
     var l, u, d, p, f, b, v, x, _, k, S, N, $, L, E;
     let z;
-    n != null && n.parent ? (this.parent = n.parent, z = n.parent, this.registers = {}) : (z = A(A({}, h3()), (l = n == null ? void 0 : n.from) != null ? l : {}), this.registers = z.registers), z.atomIdsSettings && (this.atomIdsSettings = A({}, z.atomIdsSettings)), this.renderPlaceholder = z.renderPlaceholder, this.isPhantom = (p = (d = n == null ? void 0 : n.isPhantom) != null ? d : (u = this.parent) == null ? void 0 : u.isPhantom) != null ? p : !1, this.letterShapeStyle = z.letterShapeStyle, this.minFontScale = z.minFontScale, this.maxMatrixCols = z.maxMatrixCols, o != null && o.color && o.color !== "none" ? this.color = o.color : this.color = (b = (f = this.parent) == null ? void 0 : f.color) != null ? b : "", o != null && o.backgroundColor && o.backgroundColor !== "none" ? this.backgroundColor = o.backgroundColor : this.backgroundColor = (x = (v = this.parent) == null ? void 0 : v.backgroundColor) != null ? x : "", o != null && o.fontSize && o.fontSize !== "auto" && o.fontSize !== ((_ = this.parent) == null ? void 0 : _.size) ? this.size = o.fontSize : this.size = (S = (k = this.parent) == null ? void 0 : k.size) != null ? S : lf;
+    n != null && n.parent ? (this.parent = n.parent, z = n.parent, this.registers = {}) : (z = A(A({}, d3()), (l = n == null ? void 0 : n.from) != null ? l : {}), this.registers = z.registers), z.atomIdsSettings && (this.atomIdsSettings = A({}, z.atomIdsSettings)), this.renderPlaceholder = z.renderPlaceholder, this.isPhantom = (p = (d = n == null ? void 0 : n.isPhantom) != null ? d : (u = this.parent) == null ? void 0 : u.isPhantom) != null ? p : !1, this.letterShapeStyle = z.letterShapeStyle, this.minFontScale = z.minFontScale, this.maxMatrixCols = z.maxMatrixCols, o != null && o.color && o.color !== "none" ? this.color = o.color : this.color = (b = (f = this.parent) == null ? void 0 : f.color) != null ? b : "", o != null && o.backgroundColor && o.backgroundColor !== "none" ? this.backgroundColor = o.backgroundColor : this.backgroundColor = (x = (v = this.parent) == null ? void 0 : v.backgroundColor) != null ? x : "", o != null && o.fontSize && o.fontSize !== "auto" && o.fontSize !== ((_ = this.parent) == null ? void 0 : _.size) ? this.size = o.fontSize : this.size = (S = (k = this.parent) == null ? void 0 : k.size) != null ? S : lf;
     let B = ($ = (N = this.parent) == null ? void 0 : N.mathstyle) != null ? $ : Sr.displaystyle;
     if (typeof (n == null ? void 0 : n.mathstyle) == "string") {
-      if (z instanceof d3) switch (n.mathstyle) {
+      if (z instanceof p3) switch (n.mathstyle) {
         case "cramp":
           B = B.cramp;
           break;
@@ -1263,7 +1263,7 @@ var Be = class d3 {
     if (this.parent) return this.parent.getRegisterAsGlue(n);
   }
   getRegisterAsEm(n, o) {
-    return u3(this.getRegisterAsDimension(n), o);
+    return c3(this.getRegisterAsDimension(n), o);
   }
   getRegisterAsDimension(n) {
     var o;
@@ -1308,7 +1308,7 @@ var Be = class d3 {
   toEm(n, o) {
     if (n === null) return 0;
     let l = this.toDimension(n);
-    return l === null ? 0 : l3(l, o) / Zo;
+    return l === null ? 0 : u3(l, o) / Zo;
   }
   toNumber(n) {
     if (n === null) return null;
@@ -1343,9 +1343,9 @@ var O = class Hr {
   static createBox(n, o, l) {
     var u;
     if (!o) return null;
-    let d = Rw(o), p = [];
+    let d = Kw(o), p = [];
     for (let b of d) {
-      let v = b[0].style, x = Kw(n, b, { style: { color: v.color, backgroundColor: v.backgroundColor, fontSize: v.fontSize } });
+      let v = b[0].style, x = Vw(n, b, { style: { color: v.color, backgroundColor: v.backgroundColor, fontSize: v.fontSize } });
       x && p.push(x);
     }
     if (p.length === 0) return null;
@@ -1370,7 +1370,7 @@ var O = class Hr {
   toJson() {
     if (this._json) return this._json;
     let n = {};
-    if (this.type && (n.type = this.type), this.mode !== "math" && (n.mode = this.mode), this.command && this.command !== this.value && (n.command = this.command), this.value !== void 0 && (n.value = this.value), this.style && Object.keys(this.style).length > 0 && (n.style = A({}, this.style)), this.verbatimLatex !== void 0 && (n.verbatimLatex = this.verbatimLatex), this.subsupPlacement && (n.subsupPlacement = this.subsupPlacement), this.explicitSubsupPlacement && (n.explicitSubsupPlacement = !0), this.isFunction && (n.isFunction = !0), this.displayContainsHighlight && (n.displayContainsHighlight = !0), this.skipBoundary && (n.skipBoundary = !0), this.captureSelection && (n.captureSelection = !0), this.args && (n.args = Vw(this.args)), this._branches) for (let o of Object.keys(this._branches)) this._branches[o] && (n[o] = this._branches[o].filter((l) => l.type !== "first").map((l) => l.toJson()));
+    if (this.type && (n.type = this.type), this.mode !== "math" && (n.mode = this.mode), this.command && this.command !== this.value && (n.command = this.command), this.value !== void 0 && (n.value = this.value), this.style && Object.keys(this.style).length > 0 && (n.style = A({}, this.style)), this.verbatimLatex !== void 0 && (n.verbatimLatex = this.verbatimLatex), this.subsupPlacement && (n.subsupPlacement = this.subsupPlacement), this.explicitSubsupPlacement && (n.explicitSubsupPlacement = !0), this.isFunction && (n.isFunction = !0), this.displayContainsHighlight && (n.displayContainsHighlight = !0), this.skipBoundary && (n.skipBoundary = !0), this.captureSelection && (n.captureSelection = !0), this.args && (n.args = jw(this.args)), this._branches) for (let o of Object.keys(this._branches)) this._branches[o] && (n[o] = this._branches[o].filter((l) => l.type !== "first").map((l) => l.toJson()));
     return n.type === "mord" && Object.keys(n).length === 2 && "value" in n ? n.value : (this._json = n, n);
   }
   get changeCounter() {
@@ -1635,7 +1635,7 @@ var O = class Hr {
   }
   attachLimits(n, o) {
     let l = this.superscript ? Hr.createBox(new Be({ parent: n, mathstyle: "superscript" }, this.style), this.superscript) : null, u = this.subscript ? Hr.createBox(new Be({ parent: n, mathstyle: "subscript" }, this.style), this.subscript) : null;
-    return !l && !u ? o.base.wrap(n) : qw(n, F(A({}, o), { above: l, below: u }));
+    return !l && !u ? o.base.wrap(n) : Pw(n, F(A({}, o), { above: l, below: u }));
   }
   bind(n, o) {
     if (!o || n.isPhantom || this.value === "​") return o;
@@ -1659,7 +1659,7 @@ var O = class Hr {
     return this.type === "mord" && this.value && /^[\d,\.]$/.test(this.value) ? this.value : this.type === "group" && ((n = this.body) == null ? void 0 : n.length) === 2 && this.body[0].type === "first" && this.body[1].value === "," ? "." : "";
   }
 };
-function Rw(r) {
+function Kw(r) {
   let n, o = [], l = [];
   for (let u of r) if (u.type === "first" && l.push(u), !n && !u.style) l.push(u);
   else {
@@ -1668,7 +1668,7 @@ function Rw(r) {
   }
   return l.length > 0 && o.push(l), o;
 }
-function Kw(r, n, o) {
+function Vw(r, n, o) {
   var l, u, d, p, f;
   if (!n || n.length === 0) return null;
   let b = new Be({ parent: r }, o.style), v = !((l = b.atomIdsSettings) != null && l.groupNumbers), x = [];
@@ -1690,15 +1690,15 @@ function Kw(r, n, o) {
 function Yp(r) {
   return r.mode === "text";
 }
-function Vw(r) {
+function jw(r) {
   return r.map((n) => n === null ? "<null>" : Array.isArray(n) && n[0] instanceof O ? { atoms: n.map((o) => o.toJson()) } : typeof n == "object" && "group" in n ? { group: n.group.map((o) => o.toJson()) } : n);
 }
-var Qo = class p3 extends O {
+var Qo = class m3 extends O {
   constructor(n, o, l) {
     super({ type: "text", command: n, mode: "text", displayContainsHighlight: !0 }), this.value = o, this.verbatimLatex = o, this.applyStyle(l);
   }
   static fromJson(n) {
-    return new p3(n.command, n.value, n.style);
+    return new m3(n.command, n.value, n.style);
   }
   render(n) {
     let o = this.createBox(n);
@@ -1706,21 +1706,21 @@ var Qo = class p3 extends O {
   }
   _serialize(n) {
     var o;
-    return (o = this.verbatimLatex) != null ? o : r3("text", this.value.codePointAt(0));
+    return (o = this.verbatimLatex) != null ? o : n3("text", this.value.codePointAt(0));
   }
 };
-function jw(r, n) {
+function Uw(r, n) {
   if (r.direction === n.direction) {
     let o = r.ranges.length;
     if (n.ranges.length === o) {
       let l = 0;
-      for (; l < o && Uw(r.ranges[l], n.ranges[l]) === "equal"; ) l++;
+      for (; l < o && Ww(r.ranges[l], n.ranges[l]) === "equal"; ) l++;
       return l === o ? "equal" : "different";
     }
   }
   return "different";
 }
-function Uw(r, n) {
+function Ww(r, n) {
   return r[0] === n[0] && r[1] === n[1] ? "equal" : "different";
 }
 function Ht(r) {
@@ -1737,7 +1737,7 @@ function ah(r) {
 function Vc(r) {
   return r != null && typeof r == "object" && "ranges" in r && Array.isArray(r.ranges);
 }
-function Ww(r, n) {
+function Zw(r, n) {
   let o = r.at(n), l;
   if (o) {
     l = o.mode;
@@ -1746,7 +1746,7 @@ function Ww(r, n) {
   }
   return l;
 }
-function Zw(r, n) {
+function Hw(r, n) {
   if (!n) return "";
   if (typeof n == "string") return n;
   if (!r || n.after === void 0) return n.value;
@@ -1755,18 +1755,18 @@ function Zw(r, n) {
   return o = !E || E.type === "first", E && ($ = E.mode === "text", l = !$ && E.type === "mord" && xm.test(E.value), u = !$ && E.type === "mord" && /\d+$/.test(E.value), d = !$ && E.isFunction, p = E.type === "genfrac", f = E.type === "surd", b = E.type === "mbin", v = E.type === "mrel", x = E.type === "mop" || E.type === "operator" || E.type === "extensible-symbol", _ = E.type === "mpunct" || E.type === "minner", k = E.type === "array", S = E.type === "mopen", N = E.type === "mclose" || E.type === "leftright", L = E.type === "space"), n.after.includes("nothing") && o || n.after.includes("letter") && l || n.after.includes("digit") && u || n.after.includes("function") && d || n.after.includes("frac") && p || n.after.includes("surd") && f || n.after.includes("binop") && b || n.after.includes("relop") && v || n.after.includes("operator") && x || n.after.includes("punct") && _ || n.after.includes("array") && k || n.after.includes("openfence") && S || n.after.includes("closefence") && N || n.after.includes("text") && $ || n.after.includes("space") && L ? n.value : "";
 }
 function cf(r, n, o) {
-  return o ? Zw(r, o[n]) : "";
+  return o ? Hw(r, o[n]) : "";
 }
-var m3 = { "&": "\\&", "%": "\\%", $: "\\$", "''": "^{\\doubleprime}", "'''": "^{\\prime\\prime\\prime}", "''''": "^{\\prime\\prime\\prime\\prime}", alpha: "\\alpha", delta: "\\delta", Delta: "\\Delta", pi: "\\pi", Pi: "\\Pi", theta: "\\theta", Theta: "\\Theta", ii: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\imaginaryI" }, jj: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\imaginaryJ" }, ee: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\exponentialE" }, nabla: "\\nabla", grad: "\\nabla", del: "\\partial", deg: { after: "digit+space", value: "\\degree" }, infty: "\\infty", "∞": "\\infty", oo: { after: "nothing+digit+frac+surd+binop+relop+punct+array+openfence+closefence+space", value: "\\infty" }, "∑": "\\sum", sum: "\\sum_{#?}^{#?}", int: "\\int_{#?}^{#?}", prod: "\\prod_{#?}^{#?}", sqrt: "\\sqrt{#?}", "∆": "\\differentialD", "∂": "\\differentialD", sin: "\\sin", cos: "\\cos", tan: "\\tan", arccos: "\\arccos", arcsin: "\\arcsin", arctan: "\\arctan", arctg: "\\operatorname{arctg}", arcsec: "\\operatorname{arcsec}", arccsc: "\\operatorname{arccsc}", arsinh: "\\operatorname{arsinh}", arccosh: "\\operatorname{arccosh}", arcosh: "\\operatorname{arcosh}", artanh: "\\operatorname{artanh}", arctanh: "\\operatorname{arctanh}", arcsech: "\\operatorname{arcsech}", arccsch: "\\operatorname{arccsch}", ch: "\\operatorname{ch}", cosec: "\\operatorname{cosec}", cosh: "\\cosh", cot: "\\cot", cotg: "\\operatorname{cotg}", coth: "\\coth", csc: "\\csc", ctg: "\\operatorname{ctg}", cth: "\\operatorname{cth}", sec: "\\sec", sech: "\\operatorname{sech}", sinh: "\\sinh", sh: "\\operatorname{sh}", tanh: "\\tanh", tg: "\\operatorname{tg}", th: "\\operatorname{th}", arg: "\\arg", lg: "\\lg", lb: "\\operatorname{lb}", log: "\\log_{#?}", ln: "\\ln", exp: "\\exp", lim: "\\lim_{#?\\to#?}", dx: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\differentialD x" }, dy: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\differentialD y" }, dt: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\differentialD t" }, AA: "\\forall", EE: "\\exists", "!EE": "\\nexists", "&&": "\\land", xin: { after: "nothing+text+relop+punct+openfence+space", value: "x \\in" }, sint: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\sin t" }, in: { after: "nothing+letter+closefence", value: "\\in" }, "!in": "\\notin", NN: "\\mathbb{N}", ZZ: "\\mathbb{Z}", QQ: "\\mathbb{Q}", RR: "\\mathbb{R}", CC: "\\mathbb{C}", xx: "\\times", "+-": "\\pm", "≠": "\\ne", "!=": "\\ne", "≥": "\\ge", ">=": "\\ge", "≤": "\\le", "<=": "\\le", "<<": "\\ll", ">>": "\\gg", "~~": "\\approx", "≈": "\\approx", "?=": "\\questeq", "÷": "\\div", "¬": "\\neg", ":=": "\\coloneq", "::": "\\Colon", "(:": "\\langle", ":)": "\\rangle", beta: "\\beta", chi: "\\chi", epsilon: "\\epsilon", varepsilon: "\\varepsilon", eta: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\eta" }, gamma: "\\gamma", Gamma: "\\Gamma", iota: "\\iota", kappa: "\\kappa", lambda: "\\lambda", Lambda: "\\Lambda", mu: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\mu" }, nu: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\nu" }, µ: "\\mu", phi: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\phi" }, Phi: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\Phi" }, varphi: "\\varphi", psi: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\psi" }, Psi: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\Psi" }, rho: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\rho" }, sigma: "\\sigma", Sigma: "\\Sigma", tau: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\tau" }, vartheta: "\\vartheta", upsilon: "\\upsilon", xi: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space", value: "\\xi" }, Xi: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\Xi" }, zeta: "\\zeta", omega: "\\omega", Omega: "\\Omega", Ω: "\\omega", forall: "\\forall", exists: "\\exists", "!exists": "\\nexists", ":.": "\\therefore", liminf: "\\liminf_{#?}", limsup: "\\limsup_{#?}", argmin: "\\operatorname*{arg~min}_{#?}", argmax: "\\operatorname*{arg~max}_{#?}", det: "\\det", mod: "\\bmod{#?}", "(mod": "\\pmod{#?}", max: "\\max", min: "\\min", erf: "\\operatorname{erf}", erfc: "\\operatorname{erfc}", bessel: "\\operatorname{bessel}", mean: "\\operatorname{mean}", median: "\\operatorname{median}", fft: "\\operatorname{fft}", lcm: "\\operatorname{lcm}", gcd: "\\gcd", randomReal: "\\operatorname{randomReal}", randomInteger: "\\operatorname{randomInteger}", Re: "\\operatorname{Re}", Im: "\\operatorname{Im}", mm: { after: "nothing+digit+operator", value: "\\operatorname{mm}" }, cm: { after: "nothing+digit+operator", value: "\\operatorname{cm}" }, km: { after: "nothing+digit+operator", value: "\\operatorname{km}" }, kg: { after: "nothing+digit+operator", value: "\\operatorname{kg}" }, ft: { after: "nothing+digit+operator", value: "\\operatorname{ft}" }, inch: { after: "nothing+digit+operator", value: "\\operatorname{inch}" }, mi: { after: "nothing+digit+operator", value: "\\operatorname{mi}" }, "...": "\\ldots", "+...": "+\\cdots", "-...": "-\\cdots", "->...": "\\to\\cdots", "-->...": "\\longrightarrow\\cdots", "->": "\\to", "|->": "\\mapsto", "-->": "\\longrightarrow", "<--": "\\longleftarrow", "=>": "\\Rightarrow", "==>": "\\Longrightarrow", "<=>": "\\iff", "<->": "\\leftrightarrow", "(.)": "\\odot", "(+)": "\\oplus", "(/)": "\\oslash", "(*)": "\\otimes", "(-)": "\\ominus", "||": "\\Vert", "*": "\\cdot", "**": "\\star", "***": "\\ast", "//": "\\slash", "\\\\": "\\backslash", setminus: "\\backslash", "|><": "\\ltimes", "><|": "\\rtimes", "|><|": "\\bowtie", "-:": "\\div", divide: "\\div", "@": "\\circ", "^^": "\\wedge", "^^^": "\\bigwedge", vv: "\\vee", vvv: "\\bigvee", nn: "\\cap", nnn: "\\bigcap", uu: "\\cup", uuu: "\\bigcup", "-=": "\\equiv", "~=": "\\cong", lt: "<", "lt=": "\\leq", gt: ">", "gt=": "\\geq", "-<": "\\prec", "-lt": "\\prec", "-<=": "\\preceq", ">-=": "\\succeq", prop: "\\propto", diamond: "\\diamond", square: "\\square", iff: "\\iff", sub: "\\subset", sup: "\\supset", sube: "\\subseteq", supe: "\\supseteq", uarr: "\\uparrow", darr: "\\downarrow", rarr: "\\rightarrow", rArr: "\\Rightarrow", larr: "\\leftarrow", lArr: "\\Leftarrow", harr: "\\leftrightarrow", hArr: "\\Leftrightarrow", aleph: "\\aleph", and: "\\land", or: "\\lor", not: "\\neg", "_|_": "\\bot", TT: "\\top", "|--": "\\vdash", "|==": "\\models", "|__": "\\lfloor", "__|": "\\rfloor", "|~": "\\lceil", "~|": "\\rceil", ">->": "\\rightarrowtail", "->>": "\\twoheadrightarrow", ">->>": "\\twoheadrightarrowtail", times: "\\times", of: "\\circ", infinity: "\\infty", defint: "\\int_{#?}^{#?}", approaches: "\\to", ceil: "\\left\\lceil#?\\right\\rceil", floor: "\\left\\lfloor#?\\right\\rfloor", union: "\\cup", asterisk: "\\ast", frac: "\\frac{#?}{#?}", cbrt: "\\sqrt[3]{#?}", nthroot: "\\sqrt[#?]{#?}" };
+var f3 = { "&": "\\&", "%": "\\%", $: "\\$", "''": "^{\\doubleprime}", "'''": "^{\\prime\\prime\\prime}", "''''": "^{\\prime\\prime\\prime\\prime}", alpha: "\\alpha", delta: "\\delta", Delta: "\\Delta", pi: "\\pi", Pi: "\\Pi", theta: "\\theta", Theta: "\\Theta", ii: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\imaginaryI" }, jj: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\imaginaryJ" }, ee: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\exponentialE" }, nabla: "\\nabla", grad: "\\nabla", del: "\\partial", deg: { after: "digit+space", value: "\\degree" }, infty: "\\infty", "∞": "\\infty", oo: { after: "nothing+digit+frac+surd+binop+relop+punct+array+openfence+closefence+space", value: "\\infty" }, "∑": "\\sum", sum: "\\sum_{#?}^{#?}", int: "\\int_{#?}^{#?}", prod: "\\prod_{#?}^{#?}", sqrt: "\\sqrt{#?}", "∆": "\\differentialD", "∂": "\\differentialD", sin: "\\sin", cos: "\\cos", tan: "\\tan", arccos: "\\arccos", arcsin: "\\arcsin", arctan: "\\arctan", arctg: "\\operatorname{arctg}", arcsec: "\\operatorname{arcsec}", arccsc: "\\operatorname{arccsc}", arsinh: "\\operatorname{arsinh}", arccosh: "\\operatorname{arccosh}", arcosh: "\\operatorname{arcosh}", artanh: "\\operatorname{artanh}", arctanh: "\\operatorname{arctanh}", arcsech: "\\operatorname{arcsech}", arccsch: "\\operatorname{arccsch}", ch: "\\operatorname{ch}", cosec: "\\operatorname{cosec}", cosh: "\\cosh", cot: "\\cot", cotg: "\\operatorname{cotg}", coth: "\\coth", csc: "\\csc", ctg: "\\operatorname{ctg}", cth: "\\operatorname{cth}", sec: "\\sec", sech: "\\operatorname{sech}", sinh: "\\sinh", sh: "\\operatorname{sh}", tanh: "\\tanh", tg: "\\operatorname{tg}", th: "\\operatorname{th}", arg: "\\arg", lg: "\\lg", lb: "\\operatorname{lb}", log: "\\log_{#?}", ln: "\\ln", exp: "\\exp", lim: "\\lim_{#?\\to#?}", dx: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\differentialD x" }, dy: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\differentialD y" }, dt: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\differentialD t" }, AA: "\\forall", EE: "\\exists", "!EE": "\\nexists", "&&": "\\land", xin: { after: "nothing+text+relop+punct+openfence+space", value: "x \\in" }, sint: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\sin t" }, in: { after: "nothing+letter+closefence", value: "\\in" }, "!in": "\\notin", NN: "\\mathbb{N}", ZZ: "\\mathbb{Z}", QQ: "\\mathbb{Q}", RR: "\\mathbb{R}", CC: "\\mathbb{C}", xx: "\\times", "+-": "\\pm", "≠": "\\ne", "!=": "\\ne", "≥": "\\ge", ">=": "\\ge", "≤": "\\le", "<=": "\\le", "<<": "\\ll", ">>": "\\gg", "~~": "\\approx", "≈": "\\approx", "?=": "\\questeq", "÷": "\\div", "¬": "\\neg", ":=": "\\coloneq", "::": "\\Colon", "(:": "\\langle", ":)": "\\rangle", beta: "\\beta", chi: "\\chi", epsilon: "\\epsilon", varepsilon: "\\varepsilon", eta: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\eta" }, gamma: "\\gamma", Gamma: "\\Gamma", iota: "\\iota", kappa: "\\kappa", lambda: "\\lambda", Lambda: "\\Lambda", mu: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\mu" }, nu: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\nu" }, µ: "\\mu", phi: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\phi" }, Phi: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\Phi" }, varphi: "\\varphi", psi: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\psi" }, Psi: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\Psi" }, rho: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\rho" }, sigma: "\\sigma", Sigma: "\\Sigma", tau: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\tau" }, vartheta: "\\vartheta", upsilon: "\\upsilon", xi: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space", value: "\\xi" }, Xi: { after: "nothing+digit+function+frac+surd+binop+relop+punct+array+openfence+closefence+space+text", value: "\\Xi" }, zeta: "\\zeta", omega: "\\omega", Omega: "\\Omega", Ω: "\\omega", forall: "\\forall", exists: "\\exists", "!exists": "\\nexists", ":.": "\\therefore", liminf: "\\liminf_{#?}", limsup: "\\limsup_{#?}", argmin: "\\operatorname*{arg~min}_{#?}", argmax: "\\operatorname*{arg~max}_{#?}", det: "\\det", mod: "\\bmod{#?}", "(mod": "\\pmod{#?}", max: "\\max", min: "\\min", erf: "\\operatorname{erf}", erfc: "\\operatorname{erfc}", bessel: "\\operatorname{bessel}", mean: "\\operatorname{mean}", median: "\\operatorname{median}", fft: "\\operatorname{fft}", lcm: "\\operatorname{lcm}", gcd: "\\gcd", randomReal: "\\operatorname{randomReal}", randomInteger: "\\operatorname{randomInteger}", Re: "\\operatorname{Re}", Im: "\\operatorname{Im}", mm: { after: "nothing+digit+operator", value: "\\operatorname{mm}" }, cm: { after: "nothing+digit+operator", value: "\\operatorname{cm}" }, km: { after: "nothing+digit+operator", value: "\\operatorname{km}" }, kg: { after: "nothing+digit+operator", value: "\\operatorname{kg}" }, ft: { after: "nothing+digit+operator", value: "\\operatorname{ft}" }, inch: { after: "nothing+digit+operator", value: "\\operatorname{inch}" }, mi: { after: "nothing+digit+operator", value: "\\operatorname{mi}" }, "...": "\\ldots", "+...": "+\\cdots", "-...": "-\\cdots", "->...": "\\to\\cdots", "-->...": "\\longrightarrow\\cdots", "->": "\\to", "|->": "\\mapsto", "-->": "\\longrightarrow", "<--": "\\longleftarrow", "=>": "\\Rightarrow", "==>": "\\Longrightarrow", "<=>": "\\iff", "<->": "\\leftrightarrow", "(.)": "\\odot", "(+)": "\\oplus", "(/)": "\\oslash", "(*)": "\\otimes", "(-)": "\\ominus", "||": "\\Vert", "*": "\\cdot", "**": "\\star", "***": "\\ast", "//": "\\slash", "\\\\": "\\backslash", setminus: "\\backslash", "|><": "\\ltimes", "><|": "\\rtimes", "|><|": "\\bowtie", "-:": "\\div", divide: "\\div", "@": "\\circ", "^^": "\\wedge", "^^^": "\\bigwedge", vv: "\\vee", vvv: "\\bigvee", nn: "\\cap", nnn: "\\bigcap", uu: "\\cup", uuu: "\\bigcup", "-=": "\\equiv", "~=": "\\cong", lt: "<", "lt=": "\\leq", gt: ">", "gt=": "\\geq", "-<": "\\prec", "-lt": "\\prec", "-<=": "\\preceq", ">-=": "\\succeq", prop: "\\propto", diamond: "\\diamond", square: "\\square", iff: "\\iff", sub: "\\subset", sup: "\\supset", sube: "\\subseteq", supe: "\\supseteq", uarr: "\\uparrow", darr: "\\downarrow", rarr: "\\rightarrow", rArr: "\\Rightarrow", larr: "\\leftarrow", lArr: "\\Leftarrow", harr: "\\leftrightarrow", hArr: "\\Leftrightarrow", aleph: "\\aleph", and: "\\land", or: "\\lor", not: "\\neg", "_|_": "\\bot", TT: "\\top", "|--": "\\vdash", "|==": "\\models", "|__": "\\lfloor", "__|": "\\rfloor", "|~": "\\lceil", "~|": "\\rceil", ">->": "\\rightarrowtail", "->>": "\\twoheadrightarrow", ">->>": "\\twoheadrightarrowtail", times: "\\times", of: "\\circ", infinity: "\\infty", defint: "\\int_{#?}^{#?}", approaches: "\\to", ceil: "\\left\\lceil#?\\right\\rceil", floor: "\\left\\lfloor#?\\right\\rfloor", union: "\\cup", asterisk: "\\ast", frac: "\\frac{#?}{#?}", cbrt: "\\sqrt[3]{#?}", nthroot: "\\sqrt[#?]{#?}" };
 function Lm(r, n) {
   var o;
   let l = (o = n == null ? void 0 : n.format) != null ? o : "auto";
-  return l === "auto" && ([l, r] = Hw(r)), l === "ascii-math" ? (r = r.replace(/\u2061/gu, ""), r = r.replace(/\u3016/gu, "{"), r = r.replace(/\u3017/gu, "}"), r = r.replace(/([^\\])sinx/g, "$1\\sin x"), r = r.replace(/([^\\])cosx/g, "$1\\cos x "), r = r.replace(/\u2013/g, "-"), ["ascii-math", mi(r, { inlineShortcuts: n == null ? void 0 : n.inlineShortcuts })]) : ["latex", r];
+  return l === "auto" && ([l, r] = Gw(r)), l === "ascii-math" ? (r = r.replace(/\u2061/gu, ""), r = r.replace(/\u3016/gu, "{"), r = r.replace(/\u3017/gu, "}"), r = r.replace(/([^\\])sinx/g, "$1\\sin x"), r = r.replace(/([^\\])cosx/g, "$1\\cos x "), r = r.replace(/\u2013/g, "-"), ["ascii-math", mi(r, { inlineShortcuts: n == null ? void 0 : n.inlineShortcuts })]) : ["latex", r];
 }
 function mi(r, n) {
   var o;
   if (r = r.trim(), !r) return "";
-  let l = (o = n.inlineShortcuts) != null ? o : m3;
+  let l = (o = n.inlineShortcuts) != null ? o : f3;
   if (r.startsWith("^") || r.startsWith("_")) {
     let { match: f, rest: b } = fa(r.slice(1), { inlineShortcuts: l, noWrap: !0 });
     return `${r[0]}{${f}}${mi(b, n)}`;
@@ -1827,18 +1827,18 @@ function Jv(r, n) {
   let o = cf(null, r, n);
   return o ? (o = o.replace("_{#?}", ""), o = o.replace("^{#?}", ""), o += " ") : o = r, o;
 }
-var f3 = [["\\[", "\\]"], ["\\(", "\\)"], ["$$", "$$"], ["$", "$"], ["\\begin{math}", "\\end{math}"], ["\\begin{displaymath}", "\\end{displaymath}"], ["\\begin{equation}", "\\end{equation}"], ["\\begin{equation*}", "\\end{equation*}"]];
+var g3 = [["\\[", "\\]"], ["\\(", "\\)"], ["$$", "$$"], ["$", "$"], ["\\begin{math}", "\\end{math}"], ["\\begin{displaymath}", "\\end{displaymath}"], ["\\begin{equation}", "\\end{equation}"], ["\\begin{equation*}", "\\end{equation*}"]];
 function hf(r) {
   let n = r.trim();
-  for (let o of f3) if (n.startsWith(o[0]) && n.endsWith(o[1])) return [!0, n.substring(o[0].length, n.length - o[1].length)];
+  for (let o of g3) if (n.startsWith(o[0]) && n.endsWith(o[1])) return [!0, n.substring(o[0].length, n.length - o[1].length)];
   return [!1, r];
 }
-function Hw(r) {
+function Gw(r) {
   if (r = r.trim(), r.length <= 1) return ["latex", r];
   let n;
   return [n, r] = hf(r), n ? ["latex", r] : r.startsWith("`") && r.endsWith("`") ? (r = r.substring(1, r.length - 1), ["ascii-math", r]) : r.includes("\\") ? ["latex", r] : /\$.+\$/.test(r) ? ["latex", `\\text{${r}}`] : [void 0, r];
 }
-var Gw = "$$", Jw = "$$", Xw = (r, n, o) => (f3.some((l) => n.startsWith(l[0]) && n.endsWith(l[1])) || (n = `${Gw} ${n} ${Jw}`), n), g3 = class jc {
+var Jw = "$$", Xw = "$$", Yw = (r, n, o) => (g3.some((l) => n.startsWith(l[0]) && n.endsWith(l[1])) || (n = `${Jw} ${n} ${Xw}`), n), b3 = class jc {
   constructor(n) {
     jc._modes[n] = this;
   }
@@ -1916,38 +1916,38 @@ var Gw = "$$", Jw = "$$", Xw = (r, n, o) => (f3.some((l) => n.startsWith(l[0]) &
     return !1;
   }
 };
-g3._modes = {};
-var He = g3, Yw = [{ key: "left", command: "moveToPreviousChar" }, { key: "right", command: "moveToNextChar" }, { key: "up", command: "moveUp" }, { key: "down", command: "moveDown" }, { key: "shift+[ArrowLeft]", command: "extendSelectionBackward" }, { key: "shift+[ArrowRight]", command: "extendSelectionForward" }, { key: "shift+[ArrowUp]", command: "extendSelectionUpward" }, { key: "shift+[ArrowDown]", command: "extendSelectionDownward" }, { key: "[Backspace]", command: "deleteBackward" }, { key: "alt+[Delete]", command: "deleteBackward" }, { key: "[Delete]", command: "deleteForward" }, { key: "alt+[Backspace]", command: "deleteForward" }, { key: "alt+[ArrowLeft]", command: "moveToPreviousWord" }, { key: "alt+[ArrowRight]", command: "moveToNextWord" }, { key: "shift+alt+[ArrowLeft]", command: "extendToPreviousWord" }, { key: "shift+alt+[ArrowRight]", command: "extendToNextWord" }, { key: "ctrl+[ArrowLeft]", command: "moveToGroupStart" }, { key: "ctrl+[ArrowRight]", command: "moveToGroupEnd" }, { key: "shift+ctrl+[ArrowLeft]", command: "extendToGroupStart" }, { key: "shift+ctrl+[ArrowRight]", command: "extendToGroupEnd" }, { key: "[Home]", command: "moveToMathfieldStart" }, { key: "cmd+[ArrowLeft]", command: "moveToMathfieldStart" }, { key: "shift+[Home]", command: "extendToMathFieldStart" }, { key: "shift+cmd+[ArrowLeft]", command: "extendToMathFieldStart" }, { key: "[End]", command: "moveToMathfieldEnd" }, { key: "cmd+[ArrowRight]", command: "moveToMathfieldEnd" }, { key: "shift+[End]", command: "extendToMathFieldEnd" }, { key: "shift+cmd+[ArrowRight]", command: "extendToMathFieldEnd" }, { key: "[Pageup]", command: "moveToGroupStart" }, { key: "[Pagedown]", command: "moveToGroupEnd" }, { key: "[Tab]", command: "moveToNextGroup" }, { key: "shift+[Tab]", command: "moveToPreviousGroup" }, { key: "[Escape]", ifMode: "math", command: ["switchMode", "latex"] }, { key: "[Escape]", ifMode: "text", command: ["switchMode", "latex"] }, { key: "[Escape]", ifMode: "latex", command: ["complete", "complete", { selectItem: "true" }] }, { key: "\\", ifMode: "math", command: ["switchMode", "latex", "", "\\"] }, { key: "[IntlBackslash]", ifMode: "math", command: ["switchMode", "latex", "", "\\"] }, { key: "[Tab]", ifMode: "latex", command: ["complete", "accept-suggestion"] }, { key: "[Return]", ifMode: "latex", command: ["complete", "accept-all"] }, { key: "[Enter]", ifMode: "latex", command: ["complete", "accept-all"] }, { key: "shift+[Escape]", ifMode: "latex", command: ["complete", "reject"] }, { key: "[ArrowDown]", ifMode: "latex", command: "nextSuggestion" }, { key: "[ArrowUp]", ifMode: "latex", command: "previousSuggestion" }, { key: "ctrl+a", ifPlatform: "!macos", command: "selectAll" }, { key: "cmd+a", command: "selectAll" }, { key: "[Cut]", command: "cutToClipboard" }, { key: "[Copy]", command: "copyToClipboard" }, { key: "[Paste]", command: "pasteFromClipboard" }, { key: "[Clear]", command: "deleteBackward" }, { key: "[Undo]", command: "undo" }, { key: "[Redo]", command: "redo" }, { key: "[EraseEof]", command: "deleteToGroupEnd" }, { key: "ctrl+x", ifPlatform: "ios", command: "cutToClipboard" }, { key: "cmd+x", ifPlatform: "ios", command: "cutToClipboard" }, { key: "ctrl+c", ifPlatform: "ios", command: "copyToClipboard" }, { key: "cmd+c", ifPlatform: "ios", command: "copyToClipboard" }, { key: "ctrl+v", ifPlatform: "ios", command: "pasteFromClipboard" }, { key: "cmd+v", ifPlatform: "ios", command: "pasteFromClipboard" }, { key: "ctrl+z", ifPlatform: "!macos", command: "undo" }, { key: "cmd+z", command: "undo" }, { key: "ctrl+y", ifPlatform: "!macos", command: "redo" }, { key: "shift+cmd+y", command: "redo" }, { key: "shift+ctrl+z", ifPlatform: "!macos", command: "redo" }, { key: "shift+cmd+z", command: "redo" }, { key: "ctrl+b", ifPlatform: "macos", command: "moveToPreviousChar" }, { key: "ctrl+f", ifPlatform: "macos", command: "moveToNextChar" }, { key: "ctrl+p", ifPlatform: "macos", command: "moveUp" }, { key: "ctrl+n", ifPlatform: "macos", command: "moveDown" }, { key: "ctrl+a", ifPlatform: "macos", command: "moveToMathfieldStart" }, { key: "ctrl+e", ifPlatform: "macos", command: "moveToMathfieldEnd" }, { key: "shift+ctrl+b", ifPlatform: "macos", command: "extendSelectionBackward" }, { key: "shift+ctrl+f", ifPlatform: "macos", command: "extendSelectionForward" }, { key: "shift+ctrl+p", ifPlatform: "macos", command: "extendSelectionUpward" }, { key: "shift+ctrl+n", ifPlatform: "macos", command: "extendSelectionDownward" }, { key: "shift+ctrl+a", ifPlatform: "macos", command: "extendToMathFieldStart" }, { key: "shift+ctrl+e", ifPlatform: "macos", command: "extendToMathFieldEnd" }, { key: "alt+ctrl+b", ifPlatform: "macos", command: "moveToPreviousWord" }, { key: "alt+ctrl+f", ifPlatform: "macos", command: "moveToNextWord" }, { key: "shift+alt+ctrl+b", ifPlatform: "macos", command: "extendToPreviousWord" }, { key: "shift+alt+ctrl+f", ifPlatform: "macos", command: "extendToNextWord" }, { key: "ctrl+h", ifPlatform: "macos", command: "deleteBackward" }, { key: "ctrl+d", ifPlatform: "macos", command: "deleteForward" }, { key: "ctrl+l", ifPlatform: "macos", command: "scrollIntoView" }, { key: "ctrl+[Digit2]", ifMode: "math", command: ["insert", "\\sqrt{#0}"] }, { key: "ctrl+[Digit5]", ifMode: "math", command: "moveToOpposite" }, { key: "ctrl+[Digit6]", ifMode: "math", command: "moveToSuperscript" }, { key: "ctrl+[Return]", ifMode: "math", command: "addRowAfter" }, { key: "ctrl+[Enter]", ifMode: "math", command: "addRowAfter" }, { key: "cmd+[Return]", ifMode: "math", command: "addRowAfter" }, { key: "cmd+[Enter]", ifMode: "math", command: "addRowAfter" }, { key: "alt+p", ifMode: "math", command: ["insert", "\\pi"] }, { key: "alt+v", ifMode: "math", command: ["insert", "\\sqrt{#0}"] }, { key: "alt+o", ifMode: "math", command: ["insert", "\\emptyset"] }, { key: "alt+d", ifMode: "math", command: ["insert", "\\differentialD"] }, { key: "shift+alt+o", ifMode: "math", command: ["insert", "\\varnothing"] }, { key: "shift+alt+d", ifMode: "math", command: ["insert", "\\partial"] }, { key: "alt+[Backslash]", ifMode: "math", command: ["insert", "\\backslash"] }, { key: "[NumpadDivide]", ifMode: "math", command: ["insert", "\\frac{#@}{#?}"] }, { key: "alt+[NumpadDivide]", ifMode: "math", command: ["insert", "\\frac{#?}{#@}"] }, { key: "shift+alt+k", command: "toggleKeystrokeCaption" }, { key: "alt+[Space]", command: "toggleContextMenu" }, { key: "alt+shift+[Space]", command: "toggleVirtualKeyboard" }, { key: "alt+ctrl+[ArrowUp]", command: ["speak", "all", { withHighlighting: !1 }] }, { key: "alt+ctrl+[ArrowDown]", command: ["speak", "selection", { withHighlighting: !1 }] }, { key: "shift+[Quote]", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: ["switchMode", "text", "", ""] }, { key: "shift+[Quote]", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "text", command: ["switchMode", "math", "", ""] }, { key: "shift+alt+[KeyT]", ifMode: "math", command: ["switchMode", "text"] }, { key: "shift+alt+[KeyT]", ifMode: "text", command: ["switchMode", "math"] }, { key: "/", ifMode: "math", command: ["insert", "\\frac{#@}{#?}"] }, { key: "alt+/", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: ["insert", "/"] }, { key: "alt+shift+/", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: ["insert", "/"] }, { key: "alt+[BracketLeft]", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: ["insert", "\\left\\lbrack #0 \\right\\rbrack"] }, { key: "ctrl+[Minus]", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: "moveToSubscript" }, { key: "shift+alt+[BracketLeft]", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: ["insert", "\\left\\lbrace #0 \\right\\rbrace"] }, { key: "ctrl+;", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: "addRowAfter" }, { key: "cmd+;", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: "addRowAfter" }, { key: "shift+ctrl+;", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: "addRowBefore" }, { key: "shift+cmd+;", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: "addRowBefore" }, { key: "ctrl+[Backspace]", ifMode: "math", command: "removeRow" }, { key: "cmd+[Backspace]", ifMode: "math", command: "removeRow" }, { key: "alt+[Tab]", ifMode: "math", command: "addColumnAfter" }, { key: "shift+alt+[Tab]", ifMode: "math", command: "addColumnBefore" }, { key: "alt+[Enter]", ifMode: "math", command: "addRowAfter" }, { key: "shift+alt+[Enter]", ifMode: "math", command: "addRowBefore" }, { key: "alt+[Return]", ifMode: "math", command: "addRowAfter" }, { key: "shift+alt+[Return]", ifMode: "math", command: "addRowBefore" }, { key: "shift+[Backspace]", ifMode: "math", command: "removeColumn" }, { key: "alt+[Digit5]", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: ["insert", "$\\infty"] }, { key: "alt+[Digit9]", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: ["insert", "("] }, { key: "alt+[Digit0]", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: ["insert", ")"] }, { key: "alt+|", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: ["insert", "|"] }, { key: "shift+[Backquote]", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: ["insert", "\\~"] }, { key: "[Backquote]", ifLayout: ["windows.french", "linux.french"], ifMode: "math", command: ["insert", "^2"] }, { key: "[Backquote]", ifLayout: ["windows.german", "linux.german"], ifMode: "math", command: ["insert", "^"] }, { key: "[IntlBackslash]", ifLayout: ["apple.german"], ifMode: "math", command: ["insert", "^"] }], Qw = { "\\sqrt": ["alt+v", "ctrl+[Digit2]"], "\\pi": "alt+p", "\\infty": "alt+[Digit5]", "\\differentialD": "alt+d", "\\partial": "shift+alt+d", "\\frac": "Slash", "\\emptyset": "alt+o", "\\varnothing": "shift+alt+o", "\\~": "~" };
+b3._modes = {};
+var He = b3, Qw = [{ key: "left", command: "moveToPreviousChar" }, { key: "right", command: "moveToNextChar" }, { key: "up", command: "moveUp" }, { key: "down", command: "moveDown" }, { key: "shift+[ArrowLeft]", command: "extendSelectionBackward" }, { key: "shift+[ArrowRight]", command: "extendSelectionForward" }, { key: "shift+[ArrowUp]", command: "extendSelectionUpward" }, { key: "shift+[ArrowDown]", command: "extendSelectionDownward" }, { key: "[Backspace]", command: "deleteBackward" }, { key: "alt+[Delete]", command: "deleteBackward" }, { key: "[Delete]", command: "deleteForward" }, { key: "alt+[Backspace]", command: "deleteForward" }, { key: "alt+[ArrowLeft]", command: "moveToPreviousWord" }, { key: "alt+[ArrowRight]", command: "moveToNextWord" }, { key: "shift+alt+[ArrowLeft]", command: "extendToPreviousWord" }, { key: "shift+alt+[ArrowRight]", command: "extendToNextWord" }, { key: "ctrl+[ArrowLeft]", command: "moveToGroupStart" }, { key: "ctrl+[ArrowRight]", command: "moveToGroupEnd" }, { key: "shift+ctrl+[ArrowLeft]", command: "extendToGroupStart" }, { key: "shift+ctrl+[ArrowRight]", command: "extendToGroupEnd" }, { key: "[Home]", command: "moveToMathfieldStart" }, { key: "cmd+[ArrowLeft]", command: "moveToMathfieldStart" }, { key: "shift+[Home]", command: "extendToMathFieldStart" }, { key: "shift+cmd+[ArrowLeft]", command: "extendToMathFieldStart" }, { key: "[End]", command: "moveToMathfieldEnd" }, { key: "cmd+[ArrowRight]", command: "moveToMathfieldEnd" }, { key: "shift+[End]", command: "extendToMathFieldEnd" }, { key: "shift+cmd+[ArrowRight]", command: "extendToMathFieldEnd" }, { key: "[Pageup]", command: "moveToGroupStart" }, { key: "[Pagedown]", command: "moveToGroupEnd" }, { key: "[Tab]", command: "moveToNextGroup" }, { key: "shift+[Tab]", command: "moveToPreviousGroup" }, { key: "[Escape]", ifMode: "math", command: ["switchMode", "latex"] }, { key: "[Escape]", ifMode: "text", command: ["switchMode", "latex"] }, { key: "[Escape]", ifMode: "latex", command: ["complete", "complete", { selectItem: "true" }] }, { key: "\\", ifMode: "math", command: ["switchMode", "latex", "", "\\"] }, { key: "[IntlBackslash]", ifMode: "math", command: ["switchMode", "latex", "", "\\"] }, { key: "[Tab]", ifMode: "latex", command: ["complete", "accept-suggestion"] }, { key: "[Return]", ifMode: "latex", command: ["complete", "accept-all"] }, { key: "[Enter]", ifMode: "latex", command: ["complete", "accept-all"] }, { key: "shift+[Escape]", ifMode: "latex", command: ["complete", "reject"] }, { key: "[ArrowDown]", ifMode: "latex", command: "nextSuggestion" }, { key: "[ArrowUp]", ifMode: "latex", command: "previousSuggestion" }, { key: "ctrl+a", ifPlatform: "!macos", command: "selectAll" }, { key: "cmd+a", command: "selectAll" }, { key: "[Cut]", command: "cutToClipboard" }, { key: "[Copy]", command: "copyToClipboard" }, { key: "[Paste]", command: "pasteFromClipboard" }, { key: "[Clear]", command: "deleteBackward" }, { key: "[Undo]", command: "undo" }, { key: "[Redo]", command: "redo" }, { key: "[EraseEof]", command: "deleteToGroupEnd" }, { key: "ctrl+x", ifPlatform: "ios", command: "cutToClipboard" }, { key: "cmd+x", ifPlatform: "ios", command: "cutToClipboard" }, { key: "ctrl+c", ifPlatform: "ios", command: "copyToClipboard" }, { key: "cmd+c", ifPlatform: "ios", command: "copyToClipboard" }, { key: "ctrl+v", ifPlatform: "ios", command: "pasteFromClipboard" }, { key: "cmd+v", ifPlatform: "ios", command: "pasteFromClipboard" }, { key: "ctrl+z", ifPlatform: "!macos", command: "undo" }, { key: "cmd+z", command: "undo" }, { key: "ctrl+y", ifPlatform: "!macos", command: "redo" }, { key: "shift+cmd+y", command: "redo" }, { key: "shift+ctrl+z", ifPlatform: "!macos", command: "redo" }, { key: "shift+cmd+z", command: "redo" }, { key: "ctrl+b", ifPlatform: "macos", command: "moveToPreviousChar" }, { key: "ctrl+f", ifPlatform: "macos", command: "moveToNextChar" }, { key: "ctrl+p", ifPlatform: "macos", command: "moveUp" }, { key: "ctrl+n", ifPlatform: "macos", command: "moveDown" }, { key: "ctrl+a", ifPlatform: "macos", command: "moveToMathfieldStart" }, { key: "ctrl+e", ifPlatform: "macos", command: "moveToMathfieldEnd" }, { key: "shift+ctrl+b", ifPlatform: "macos", command: "extendSelectionBackward" }, { key: "shift+ctrl+f", ifPlatform: "macos", command: "extendSelectionForward" }, { key: "shift+ctrl+p", ifPlatform: "macos", command: "extendSelectionUpward" }, { key: "shift+ctrl+n", ifPlatform: "macos", command: "extendSelectionDownward" }, { key: "shift+ctrl+a", ifPlatform: "macos", command: "extendToMathFieldStart" }, { key: "shift+ctrl+e", ifPlatform: "macos", command: "extendToMathFieldEnd" }, { key: "alt+ctrl+b", ifPlatform: "macos", command: "moveToPreviousWord" }, { key: "alt+ctrl+f", ifPlatform: "macos", command: "moveToNextWord" }, { key: "shift+alt+ctrl+b", ifPlatform: "macos", command: "extendToPreviousWord" }, { key: "shift+alt+ctrl+f", ifPlatform: "macos", command: "extendToNextWord" }, { key: "ctrl+h", ifPlatform: "macos", command: "deleteBackward" }, { key: "ctrl+d", ifPlatform: "macos", command: "deleteForward" }, { key: "ctrl+l", ifPlatform: "macos", command: "scrollIntoView" }, { key: "ctrl+[Digit2]", ifMode: "math", command: ["insert", "\\sqrt{#0}"] }, { key: "ctrl+[Digit5]", ifMode: "math", command: "moveToOpposite" }, { key: "ctrl+[Digit6]", ifMode: "math", command: "moveToSuperscript" }, { key: "ctrl+[Return]", ifMode: "math", command: "addRowAfter" }, { key: "ctrl+[Enter]", ifMode: "math", command: "addRowAfter" }, { key: "cmd+[Return]", ifMode: "math", command: "addRowAfter" }, { key: "cmd+[Enter]", ifMode: "math", command: "addRowAfter" }, { key: "alt+p", ifMode: "math", command: ["insert", "\\pi"] }, { key: "alt+v", ifMode: "math", command: ["insert", "\\sqrt{#0}"] }, { key: "alt+o", ifMode: "math", command: ["insert", "\\emptyset"] }, { key: "alt+d", ifMode: "math", command: ["insert", "\\differentialD"] }, { key: "shift+alt+o", ifMode: "math", command: ["insert", "\\varnothing"] }, { key: "shift+alt+d", ifMode: "math", command: ["insert", "\\partial"] }, { key: "alt+[Backslash]", ifMode: "math", command: ["insert", "\\backslash"] }, { key: "[NumpadDivide]", ifMode: "math", command: ["insert", "\\frac{#@}{#?}"] }, { key: "alt+[NumpadDivide]", ifMode: "math", command: ["insert", "\\frac{#?}{#@}"] }, { key: "shift+alt+k", command: "toggleKeystrokeCaption" }, { key: "alt+[Space]", command: "toggleContextMenu" }, { key: "alt+shift+[Space]", command: "toggleVirtualKeyboard" }, { key: "alt+ctrl+[ArrowUp]", command: ["speak", "all", { withHighlighting: !1 }] }, { key: "alt+ctrl+[ArrowDown]", command: ["speak", "selection", { withHighlighting: !1 }] }, { key: "shift+[Quote]", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: ["switchMode", "text", "", ""] }, { key: "shift+[Quote]", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "text", command: ["switchMode", "math", "", ""] }, { key: "shift+alt+[KeyT]", ifMode: "math", command: ["switchMode", "text"] }, { key: "shift+alt+[KeyT]", ifMode: "text", command: ["switchMode", "math"] }, { key: "/", ifMode: "math", command: ["insert", "\\frac{#@}{#?}"] }, { key: "alt+/", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: ["insert", "/"] }, { key: "alt+shift+/", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: ["insert", "/"] }, { key: "alt+[BracketLeft]", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: ["insert", "\\left\\lbrack #0 \\right\\rbrack"] }, { key: "ctrl+[Minus]", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: "moveToSubscript" }, { key: "shift+alt+[BracketLeft]", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: ["insert", "\\left\\lbrace #0 \\right\\rbrace"] }, { key: "ctrl+;", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: "addRowAfter" }, { key: "cmd+;", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: "addRowAfter" }, { key: "shift+ctrl+;", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: "addRowBefore" }, { key: "shift+cmd+;", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: "addRowBefore" }, { key: "ctrl+[Backspace]", ifMode: "math", command: "removeRow" }, { key: "cmd+[Backspace]", ifMode: "math", command: "removeRow" }, { key: "alt+[Tab]", ifMode: "math", command: "addColumnAfter" }, { key: "shift+alt+[Tab]", ifMode: "math", command: "addColumnBefore" }, { key: "alt+[Enter]", ifMode: "math", command: "addRowAfter" }, { key: "shift+alt+[Enter]", ifMode: "math", command: "addRowBefore" }, { key: "alt+[Return]", ifMode: "math", command: "addRowAfter" }, { key: "shift+alt+[Return]", ifMode: "math", command: "addRowBefore" }, { key: "shift+[Backspace]", ifMode: "math", command: "removeColumn" }, { key: "alt+[Digit5]", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: ["insert", "$\\infty"] }, { key: "alt+[Digit9]", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: ["insert", "("] }, { key: "alt+[Digit0]", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: ["insert", ")"] }, { key: "alt+|", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: ["insert", "|"] }, { key: "shift+[Backquote]", ifLayout: ["apple.en-intl", "windows.en-intl", "linux.en"], ifMode: "math", command: ["insert", "\\~"] }, { key: "[Backquote]", ifLayout: ["windows.french", "linux.french"], ifMode: "math", command: ["insert", "^2"] }, { key: "[Backquote]", ifLayout: ["windows.german", "linux.german"], ifMode: "math", command: ["insert", "^"] }, { key: "[IntlBackslash]", ifLayout: ["apple.german"], ifMode: "math", command: ["insert", "^"] }], e9 = { "\\sqrt": ["alt+v", "ctrl+[Digit2]"], "\\pi": "alt+p", "\\infty": "alt+[Digit5]", "\\differentialD": "alt+d", "\\partial": "shift+alt+d", "\\frac": "Slash", "\\emptyset": "alt+o", "\\varnothing": "shift+alt+o", "\\~": "~" };
 function Qr(r) {
   var n;
   return ((n = r.element) == null ? void 0 : n.mathfield) === r;
 }
-function e9(r) {
+function t9(r) {
   var n, o;
   return (o = (n = r.querySelector(".ML__caret")) != null ? n : r.querySelector(".ML__text-caret")) != null ? o : r.querySelector(".ML__latex-caret");
 }
 function Uc(r) {
-  let n = e9(r);
+  let n = t9(r);
   if (!n) return null;
   let o = n.getBoundingClientRect();
   return { x: o.right, y: o.bottom, height: o.height };
 }
-function t9(r) {
+function i9(r) {
   var n;
   if (!r.parent) return "root";
   let o = (n = r.parent.id) != null ? n : "";
   return o += typeof r.parentBranch == "string" ? "-" + r.parentBranch : `-${r.parentBranch[0]}/${r.parentBranch[0]}`, o;
 }
-function b3(r, n, o) {
+function y3(r, n, o) {
   if (!n) return null;
   let l = r.field.getBoundingClientRect(), u = n.right - n.left, d = n.bottom - n.top, p = Math.ceil(n.left - l.left + r.field.scrollLeft * o), f = Math.ceil(n.top - l.top);
   return { left: p, right: p + u, top: f, bottom: f + d };
 }
-function y3(r) {
+function v3(r) {
   let n = r.getBoundingClientRect(), o = parseInt(getComputedStyle(r).marginRight), l = { top: n.top - 1, bottom: n.bottom, left: n.left, right: n.right - 1 + o };
   if (r.children.length === 0 || r.tagName.toUpperCase() === "SVG") return l;
   for (let u of r.children) if (u.nodeType === 1 && "atomId" in u.dataset && !u.classList.contains("ML__pstrut")) {
-    let d = y3(u);
+    let d = v3(u);
     l.left = Math.min(l.left, d.left), l.right = Math.max(l.right, d.right), l.top = Math.min(l.top, d.top), l.bottom = Math.max(l.bottom, d.bottom);
   }
   return l;
@@ -1958,9 +1958,9 @@ function es(r, n) {
   let u = (l = (o = r.atomBoundsCache) == null ? void 0 : o.get(n.id)) != null ? l : null;
   if (u !== null) return u;
   let d = r.field.querySelector(`[data-atom-id="${n.id}"]`);
-  return u = d ? y3(d) : null, r.atomBoundsCache && (u ? r.atomBoundsCache.set(n.id, u) : r.atomBoundsCache.delete(n.id)), u ?? null;
+  return u = d ? v3(d) : null, r.atomBoundsCache && (u ? r.atomBoundsCache.set(n.id, u) : r.atomBoundsCache.delete(n.id)), u ?? null;
 }
-function i9(r, n) {
+function r9(r, n) {
   let [o, l] = n, u = null;
   for (let d = o; d <= l; d++) {
     let p = es(r, r.model.at(d));
@@ -1968,14 +1968,14 @@ function i9(r, n) {
   }
   return u ?? { top: 0, bottom: 0, left: 0, right: 0 };
 }
-function r9(r, n, o) {
+function n9(r, n, o) {
   let l = /* @__PURE__ */ new Map(), u = r.field, d = u.offsetWidth, p = Math.floor(u.getBoundingClientRect().width) / d;
   p = isNaN(p) ? 1 : p;
   for (let f of r.model.getAtoms(n, { includeChildren: !0 })) {
     if (o != null && o.excludeAtomsWithBackground && f.style.backgroundColor) continue;
-    let b = b3(r, es(r, f), p);
+    let b = y3(r, es(r, f), p);
     if (b) {
-      let v = t9(f);
+      let v = i9(f);
       if (l.has(v)) {
         let x = l.get(v);
         l.set(v, { left: Math.min(x.left, b.left), right: Math.max(x.right, b.right), top: Math.min(x.top, b.top), bottom: Math.max(x.bottom, b.bottom) });
@@ -1984,18 +1984,18 @@ function r9(r, n, o) {
   }
   return [...l.values()];
 }
-function v3(r, n) {
-  return r.model.selection.ranges.reduce((o, l) => o.concat(...r9(r, l, n)), []);
+function x3(r, n) {
+  return r.model.selection.ranges.reduce((o, l) => o.concat(...n9(r, l, n)), []);
 }
 function df(r, n) {
   return r === "*" || n === "none" ? !0 : n === "same-origin" ? !window.origin || r === window.origin : typeof n == "function" ? n(r) : !1;
 }
-function x3(r) {
+function _3(r) {
   let n = 0, o = 0, l = r.offsetWidth, u = r.offsetHeight;
   for (; r instanceof HTMLElement; ) n += r.offsetTop, o += r.offsetLeft, r = r.offsetParent;
   return new DOMRect(o, n, l, u);
 }
-function _3(r, n) {
+function w3(r, n) {
   if (!r) return;
   let o = r.model.at(n);
   if (!o) return;
@@ -2020,7 +2020,7 @@ function _3(r, n) {
   }
   return (o.mode === "math" || o.mode === "text") && (l.latex = O.serialize([o], { defaultMode: "math" })), l;
 }
-function n9(r, n) {
+function a9(r, n) {
   let o = r.model.at(n);
   for (; o; ) {
     if (o.command === "\\href") {
@@ -2031,7 +2031,7 @@ function n9(r, n) {
   }
   return "";
 }
-var a9 = `@keyframes ML__caret-blink {
+var o9 = `@keyframes ML__caret-blink {
   0%,
   100% {
     opacity: 1;
@@ -2474,7 +2474,7 @@ menu .ML__base {
   opacity: 0.5;
   margin-left: 2ex;
 }
-`, o9 = `.ML__container {
+`, s9 = `.ML__container {
   min-height: auto !important;
   --_hue: var(--hue, 212);
   --_placeholder-color: var(--placeholder-color, hsl(var(--_hue), 40%, 49%));
@@ -3107,7 +3107,7 @@ menu .ML__base {
   font-size: 0.75em;
   transform: scale(1) translate(0, 3em);
 }
-`, s9 = `#mathlive-environment-popover.is-visible {
+`, l9 = `#mathlive-environment-popover.is-visible {
   visibility: visible;
 }
 #mathlive-environment-popover {
@@ -3205,7 +3205,7 @@ menu .ML__base {
 #mathlive-environment-popover .MLEP__environment-delimiter-controls .MLEP__array-delimiter-options svg.active circle {
   fill: var(--_accent-color);
 }
-`, l9 = `/* The element that display info while in latex mode */
+`, u9 = `/* The element that display info while in latex mode */
 #mathlive-suggestion-popover {
   --_suggestion-zindex: var(--suggestion-zindex, 100);
   background-color: rgba(97, 97, 97);
@@ -3320,7 +3320,7 @@ menu .ML__base {
 .ML__shortcut-join {
   opacity: 0.5;
 }
-`, u9 = `/* The element that displays the keys as the user type them */
+`, c9 = `/* The element that displays the keys as the user type them */
 #mathlive-keystroke-caption-panel {
   visibility: hidden;
   /*min-width: 160px;*/
@@ -3366,7 +3366,7 @@ body[theme='dark'] #mathlive-keystroke-caption-panel {
   border: 2px solid var(--keystroke-border);
   /*box-shadow: 0 7px 14px rgba(0,0,0,0.25), 0 5px 5px rgba(0,0,0,0.22);*/
 }
-`, c9 = `.ML__keyboard {
+`, h9 = `.ML__keyboard {
   --_keyboard-height: 0;
   --_keyboard-zindex: var(--keyboard-zindex, 105);
   --_accent-color: var(--keyboard-accent-color, #0c75d8);
@@ -4242,7 +4242,7 @@ Note there are a different set of tooltip rules for the keyboard toggle
   --_variant-keycap-text-active: var(--variant-keycap-text-active, var(--_keycap-text-active));
   --_variant-keycap-background-active: var(--variant-keycap-background-active, var(--_accent-color));
 }
-`, h9 = `:host {
+`, d9 = `:host {
   --primary-color: #5898ff;
   --primary-color-dimmed: #c0c0f0;
   --primary-color-dark: var(--blue-500);
@@ -4564,7 +4564,7 @@ Note there are a different set of tooltip rules for the keyboard toggle
   --ui-line-height: auto;
   --ui-letter-spacing: 0;
 }
-`, d9 = `.ui-menu *,
+`, p9 = `.ui-menu *,
 .ui-menu ::before,
 .ui-menu ::after {
   box-sizing: border-box;
@@ -4753,28 +4753,28 @@ function Ma(r) {
     }`;
       break;
     case "core":
-      n = o9;
-      break;
-    case "mathfield":
-      n = a9;
-      break;
-    case "environment-popover":
       n = s9;
       break;
-    case "suggestion-popover":
+    case "mathfield":
+      n = o9;
+      break;
+    case "environment-popover":
       n = l9;
       break;
-    case "keystroke-caption":
+    case "suggestion-popover":
       n = u9;
       break;
-    case "virtual-keyboard":
+    case "keystroke-caption":
       n = c9;
       break;
-    case "ui":
+    case "virtual-keyboard":
       n = h9;
       break;
-    case "menu":
+    case "ui":
       n = d9;
+      break;
+    case "menu":
+      n = p9;
       break;
   }
   return n;
@@ -4807,13 +4807,13 @@ function Zn(r) {
     document.adoptedStyleSheets = document.adoptedStyleSheets.filter((o) => o !== n);
   }
 }
-var Sh = class w3 extends O {
+var Sh = class k3 extends O {
   constructor(n) {
     var o;
     super(F(A({}, n), { type: "accent", body: (o = n.body) != null ? o : void 0 })), n.accentChar ? this.accent = n.accentChar : this.svgAccent = n == null ? void 0 : n.svgAccent, this.skipBoundary = !0, this.captureSelection = !0;
   }
   static fromJson(n) {
-    return new w3(n);
+    return new k3(n);
   }
   toJson() {
     return F(A({}, super.toJson()), { accentChar: this.accent, svgAccent: this.svgAccent });
@@ -4839,17 +4839,17 @@ function Ch(r) {
   var n;
   return (n = { "[": 91, "]": 93, "(": 40, ")": 41, "\\mid": 8739, "|": 8739, "∣": 8739, "∥": 8741, "\\|": 8739, "\\{": 123, "\\}": 125, "\\lbrace": 123, "\\rbrace": 125, "\\lparen": 40, "\\rparen": 41, "\\lbrack": 91, "\\rbrack": 93, "\\vert": 8739, "\\lvert": 8739, "\\mvert": 8739, "\\rvert": 8739, "\\Vert": 8741, "\\lVert": 8741, "\\mVert": 8741, "\\rVert": 8741, "\\parallel": 8741, "\\shortparallel": 8741, "\\langle": 10216, "\\rangle": 10217, "\\lfloor": 8970, "\\rfloor": 8971, "\\lceil": 8968, "\\rceil": 8969, "\\ulcorner": 9484, "\\urcorner": 9488, "\\llcorner": 9492, "\\lrcorner": 9496, "\\lgroup": 10222, "\\rgroup": 10223, "\\lmoustache": 9136, "\\rmoustache": 9137, "\\surd": 8730 }[r]) != null ? n : r.codePointAt(0);
 }
-function p9(r, n, o, l) {
+function m9(r, n, o, l) {
   var u;
   let d = new Y(Ch(r), { fontFamily: "Main-Regular", isSelected: l.isSelected, classes: "ML__small-delim " + ((u = l.classes) != null ? u : "") }).wrap(n);
   return o && d.setTop((1 - n.scalingFactor) * sr), d;
 }
-function k3(r, n, o, l, u) {
+function S3(r, n, o, l, u) {
   var d, p;
   let f = new Be({ parent: l, mathstyle: "textstyle" }, u == null ? void 0 : u.style), b = new Y(Ch(r), { fontFamily: `Size${n}-Regular`, isSelected: u.isSelected, classes: ((d = u.classes) != null ? d : "") + ` ML__delim-size${n}`, type: (p = u.type) != null ? p : "ignore" }).wrap(f);
   return o && b.setTop((1 - f.scalingFactor) * sr), b;
 }
-function S3(r, n, o, l, u) {
+function M3(r, n, o, l, u) {
   var d;
   let p, f, b, v;
   p = b = v = Ch(r), f = null;
@@ -4877,18 +4877,18 @@ function S3(r, n, o, l, u) {
   let re = new yt({ bottom: W, children: K }, { classes: q });
   return new Y(re, F(A({}, u ?? {}), { classes: ((d = u == null ? void 0 : u.classes) != null ? d : "") + " ML__delim-mult" }));
 }
-var M3 = /* @__PURE__ */ new Set(["(", ")", "\\lparen", "\\rparen", "[", "]", "\\lbrack", "\\rbrack", "\\{", "\\}", "\\lbrace", "\\rbrace", "\\lfloor", "\\rfloor", "\\lceil", "\\rceil", "\\surd", "⌊", "⌋", "⌈", "⌉"]), m9 = /* @__PURE__ */ new Set(["\\uparrow", "\\downarrow", "\\updownarrow", "\\Uparrow", "\\Downarrow", "\\Updownarrow", "|", "\\|", "\\vert", "\\Vert", "\\lvert", "\\rvert", "\\lVert", "\\rVert", "\\mvert", "\\mid", "\\lgroup", "\\rgroup", "\\lmoustache", "\\rmoustache", "⟮", "⟯", "⎰", "⎱"]), C3 = /* @__PURE__ */ new Set(["<", ">", "\\langle", "\\rangle", "/", "\\backslash", "\\lt", "\\gt"]), f9 = [0, 1.2, 1.8, 2.4, 3];
-function g9(r, n, o, l) {
-  return r === void 0 || r === "." ? Ba(o, l.classes) : (r === "<" || r === "\\lt" || r === "⟨" ? r = "\\langle" : (r === ">" || r === "\\gt" || r === "⟩") && (r = "\\rangle"), M3.has(r) || C3.has(r) ? k3(r, n, !1, o, l) : m9.has(r) ? S3(r, f9[n], !1, o, l) : null);
+var C3 = /* @__PURE__ */ new Set(["(", ")", "\\lparen", "\\rparen", "[", "]", "\\lbrack", "\\rbrack", "\\{", "\\}", "\\lbrace", "\\rbrace", "\\lfloor", "\\rfloor", "\\lceil", "\\rceil", "\\surd", "⌊", "⌋", "⌈", "⌉"]), f9 = /* @__PURE__ */ new Set(["\\uparrow", "\\downarrow", "\\updownarrow", "\\Uparrow", "\\Downarrow", "\\Updownarrow", "|", "\\|", "\\vert", "\\Vert", "\\lvert", "\\rvert", "\\lVert", "\\rVert", "\\mvert", "\\mid", "\\lgroup", "\\rgroup", "\\lmoustache", "\\rmoustache", "⟮", "⟯", "⎰", "⎱"]), N3 = /* @__PURE__ */ new Set(["<", ">", "\\langle", "\\rangle", "/", "\\backslash", "\\lt", "\\gt"]), g9 = [0, 1.2, 1.8, 2.4, 3];
+function b9(r, n, o, l) {
+  return r === void 0 || r === "." ? Ba(o, l.classes) : (r === "<" || r === "\\lt" || r === "⟨" ? r = "\\langle" : (r === ">" || r === "\\gt" || r === "⟩") && (r = "\\rangle"), C3.has(r) || N3.has(r) ? S3(r, n, !1, o, l) : f9.has(r) ? M3(r, g9[n], !1, o, l) : null);
 }
-var b9 = [{ type: "small", mathstyle: "scriptscriptstyle" }, { type: "small", mathstyle: "scriptstyle" }, { type: "small", mathstyle: "textstyle" }, { type: "large", size: 1 }, { type: "large", size: 2 }, { type: "large", size: 3 }, { type: "large", size: 4 }], y9 = [{ type: "small", mathstyle: "scriptscriptstyle" }, { type: "small", mathstyle: "scriptscriptstyle" }, { type: "small", mathstyle: "textstyle" }, { type: "stack" }], v9 = [{ type: "small", mathstyle: "scriptscriptstyle" }, { type: "small", mathstyle: "scriptstyle" }, { type: "small", mathstyle: "textstyle" }, { type: "large", size: 1 }, { type: "large", size: 2 }, { type: "large", size: 3 }, { type: "large", size: 4 }, { type: "stack" }];
-function x9(r) {
+var y9 = [{ type: "small", mathstyle: "scriptscriptstyle" }, { type: "small", mathstyle: "scriptstyle" }, { type: "small", mathstyle: "textstyle" }, { type: "large", size: 1 }, { type: "large", size: 2 }, { type: "large", size: 3 }, { type: "large", size: 4 }], v9 = [{ type: "small", mathstyle: "scriptscriptstyle" }, { type: "small", mathstyle: "scriptscriptstyle" }, { type: "small", mathstyle: "textstyle" }, { type: "stack" }], x9 = [{ type: "small", mathstyle: "scriptscriptstyle" }, { type: "small", mathstyle: "scriptstyle" }, { type: "small", mathstyle: "textstyle" }, { type: "large", size: 1 }, { type: "large", size: 2 }, { type: "large", size: 3 }, { type: "large", size: 4 }, { type: "stack" }];
+function _9(r) {
   return r.type === "small" ? "Main-Regular" : r.type === "large" ? "Size" + r.size + "-Regular" : (r.type, "Size4-Regular");
 }
-function _9(r, n, o, l) {
+function w9(r, n, o, l) {
   let u = { "-4": 0, "-3": 1, 0: 2 }[l.mathstyle.sizeDelta];
   for (let d = u; d < o.length && o[d].type !== "stack"; d++) {
-    let p = Bo(r, x9(o[d]));
+    let p = Bo(r, _9(o[d]));
     if (p.defaultMetrics) return { type: "small", mathstyle: "scriptstyle" };
     let f = p.height + p.depth;
     if (o[d].type === "small" && (o[d].mathstyle === "scriptscriptstyle" ? f *= Math.max(km[Math.max(1, l.size - 2)], l.minFontScale) : o[d].mathstyle === "scriptstyle" && (f *= Math.max(km[Math.max(1, l.size - 1)], l.minFontScale))), f > n) return o[d];
@@ -4899,9 +4899,9 @@ function sh(r, n, o, l, u, d) {
   if (!n || n.length === 0 || n === ".") return Ba(u);
   n === "<" || n === "\\lt" ? n = "\\langle" : (n === ">" || n === "\\gt") && (n = "\\rangle");
   let p;
-  C3.has(n) ? p = b9 : M3.has(n) ? p = v9 : p = y9;
-  let f = _9(Ch(n), o, p, u), b = new Be({ parent: u, mathstyle: f.mathstyle }, d == null ? void 0 : d.style);
-  return f.type === "small" ? p9(n, b, l, F(A({}, d), { type: r })) : f.type === "large" ? k3(n, f.size, l, b, F(A({}, d), { type: r })) : (f.type, S3(n, o, l, b, F(A({}, d), { type: r })));
+  N3.has(n) ? p = y9 : C3.has(n) ? p = x9 : p = v9;
+  let f = w9(Ch(n), o, p, u), b = new Be({ parent: u, mathstyle: f.mathstyle }, d == null ? void 0 : d.style);
+  return f.type === "small" ? m9(n, b, l, F(A({}, d), { type: r })) : f.type === "large" ? S3(n, f.size, l, b, F(A({}, d), { type: r })) : (f.type, M3(n, o, l, b, F(A({}, d), { type: r })));
 }
 function fl(r, n, o, l, u, d) {
   if (n === ".") return Ba(u, d == null ? void 0 : d.classes);
@@ -4912,13 +4912,13 @@ function Ba(r, n) {
   let o = new Y(null, { classes: " ML__nulldelimiter " + (n ?? ""), type: "ignore" });
   return o.width = r.getRegisterAsEm("nulldelimiterspace"), o.wrap(new Be({ parent: r, mathstyle: "textstyle" }));
 }
-var Ar = class N3 extends O {
+var Ar = class E3 extends O {
   constructor(n) {
     var o;
     super({ type: "placeholder", command: "\\placeholder", mode: (o = n == null ? void 0 : n.mode) != null ? o : "math", style: n == null ? void 0 : n.style }), this.captureSelection = !0;
   }
   static fromJson(n) {
-    return new N3(n);
+    return new E3(n);
   }
   toJson() {
     return super.toJson();
@@ -4930,20 +4930,20 @@ var Ar = class N3 extends O {
   _serialize(n) {
     return n.skipPlaceholders ? "" : "\\placeholder{}";
   }
-}, E3 = ["matrix", "matrix*", "pmatrix", "pmatrix*", "bmatrix", "bmatrix*", "Bmatrix", "Bmatrix*", "vmatrix", "vmatrix*", "Vmatrix", "Vmatrix*"], Dm = ["cases", "dcases", "rcases"], A3 = ["align", "align*", "aligned", "gather", "gather*", "gathered", "split"], w9 = ["array", "subequations", "eqnarray"];
-function k9(r) {
-  return A3.includes(r) || Dm.includes(r) || Dm.includes(r) || E3.includes(r) || w9.includes(r);
-}
-function L3(r) {
-  return E3.includes(r);
-}
+}, A3 = ["matrix", "matrix*", "pmatrix", "pmatrix*", "bmatrix", "bmatrix*", "Bmatrix", "Bmatrix*", "vmatrix", "vmatrix*", "Vmatrix", "Vmatrix*"], Dm = ["cases", "dcases", "rcases"], L3 = ["align", "align*", "aligned", "gather", "gather*", "gathered", "split"], k9 = ["array", "subequations", "eqnarray"];
 function S9(r) {
-  return Dm.includes(r);
+  return L3.includes(r) || Dm.includes(r) || Dm.includes(r) || A3.includes(r) || k9.includes(r);
 }
-function M9(r) {
+function D3(r) {
   return A3.includes(r);
 }
-function C9(r, n, o) {
+function M9(r) {
+  return Dm.includes(r);
+}
+function C9(r) {
+  return L3.includes(r);
+}
+function N9(r, n, o) {
   let l = 0;
   for (let v of o.columns) "align" in v && (l += 1);
   l = Math.max(l, o.minColumns);
@@ -4953,12 +4953,12 @@ function C9(r, n, o) {
     let x = 0;
     for (; x < v.length; ) {
       let _ = [], k = Math.min(v.length, x + l);
-      for (; x < k; ) _.push(N9(v[x], r.mode)), x += 1;
+      for (; x < k; ) _.push(E9(v[x], r.mode)), x += 1;
       if (_.length < o.minColumns) for (; _.length < o.minColumns; ) _.push([new O({ type: "first", mode: r.mode })]);
       d.push(_);
     }
   }
-  !r.isMultiline && d.length > 0 && d[d.length - 1].length === 1 && E9(d[d.length - 1][0]) && d.pop();
+  !r.isMultiline && d.length > 0 && d[d.length - 1].length === 1 && A9(d[d.length - 1][0]) && d.pop();
   let p = [];
   for (let v of d) {
     if (v.length !== u) for (let x = v.length; x < u; x++) r.isMultiline ? v.push([new O({ type: "first", mode: r.mode })]) : v.push([new O({ type: "first", mode: r.mode }), new Ar()]);
@@ -4975,13 +4975,13 @@ function C9(r, n, o) {
   }
   return r.isDirty = !0, p;
 }
-function N9(r, n) {
+function E9(r, n) {
   return r.length === 0 ? [new O({ type: "first", mode: n })] : r[0].type !== "first" ? [new O({ type: "first", mode: n }), ...r] : (r.slice(1).some((o) => o.type === "first"), r);
 }
-function E9(r) {
+function A9(r) {
   return r.length === 1 && r[0].type === "first";
 }
-var Ce = class D3 extends O {
+var Ce = class T3 extends O {
   get isMultiline() {
     let n = this.environmentName;
     return ["lines", "multline", "multline*", "align", "split", "gather", "gathered"].includes(n);
@@ -4994,10 +4994,10 @@ var Ce = class D3 extends O {
       for (let x = 0; x < u.minColumns; x++) v.push({ align: "l" });
       this.colFormat = v;
     } else this.colFormat = [{ align: "l" }, { align: "l" }, { align: "l" }, { align: "l" }, { align: "l" }, { align: "l" }, { align: "l" }, { align: "l" }, { align: "l" }, { align: "l" }];
-    this.minColumns = (d = u.minColumns) != null ? d : 1, this.minRows = (p = u.minRows) != null ? p : 1, this.maxRows = (f = u.maxRows) != null ? f : 1 / 0, this._rows = C9(this, o, { columns: this.colFormat, minColumns: this.minColumns, minRows: this.minRows, maxRows: this.maxRows }), this.rowGaps = l, u.arraycolsep !== void 0 && (this.arraycolsep = u.arraycolsep), this.colSeparationType = u.colSeparationType, u.arraystretch !== void 0 && (this.arraystretch = u.arraystretch), u.mathstyleName && (this.mathstyleName = u.mathstyleName), u.leftDelim && (this.leftDelim = u.leftDelim), u.rightDelim && (this.rightDelim = u.rightDelim), this.classes = (b = u.classes) != null ? b : [];
+    this.minColumns = (d = u.minColumns) != null ? d : 1, this.minRows = (p = u.minRows) != null ? p : 1, this.maxRows = (f = u.maxRows) != null ? f : 1 / 0, this._rows = N9(this, o, { columns: this.colFormat, minColumns: this.minColumns, minRows: this.minRows, maxRows: this.maxRows }), this.rowGaps = l, u.arraycolsep !== void 0 && (this.arraycolsep = u.arraycolsep), this.colSeparationType = u.colSeparationType, u.arraystretch !== void 0 && (this.arraystretch = u.arraystretch), u.mathstyleName && (this.mathstyleName = u.mathstyleName), u.leftDelim && (this.leftDelim = u.leftDelim), u.rightDelim && (this.rightDelim = u.rightDelim), this.classes = (b = u.classes) != null ? b : [];
   }
   static fromJson(n) {
-    return new D3(n.environmentName, n.array, n.rowGaps, n);
+    return new T3(n.environmentName, n.array, n.rowGaps, n);
   }
   toJson() {
     let n = F(A({}, super.toJson()), { environmentName: this.environmentName, array: this._rows.map((o) => o.map((l) => l.map((u) => u.toJson()))), rowGaps: this.rowGaps, columns: this.colFormat, colSeparationType: this.colSeparationType, minColumns: this.minColumns, minRows: this.minRows, maxRows: this.maxRows });
@@ -5039,7 +5039,7 @@ var Ce = class D3 extends O {
     var o, l, u, d, p, f;
     let b = new Be({ parent: n, mathstyle: this.mathstyleName }, this.style), v = b.getRegisterAsEm("arrayrulewidth"), x = b.getRegisterAsEm("arraycolsep"), _ = b.getRegisterAsEm("doublerulesep"), k = (l = (o = this.arraystretch) != null ? o : b.getRegisterAsNumber("arraystretch")) != null ? l : 1, S = typeof this.arraycolsep == "number" ? this.arraycolsep : x;
     this.colSeparationType === "small" && (S = 0.2778 * (new Be({ parent: n, mathstyle: "scriptstyle" }).scalingFactor / n.scalingFactor));
-    let N = k * Mw, $ = 0.7 * N, L = 0.3 * N, E = 0, z = [], B = 0, P = this._rows.length;
+    let N = k * Cw, $ = 0.7 * N, L = 0.3 * N, E = 0, z = [], B = 0, P = this._rows.length;
     for (let be = 0; be < P; ++be) {
       let xe = this._rows[be];
       B = Math.max(B, xe.length);
@@ -5048,8 +5048,8 @@ var Ce = class D3 extends O {
         let ce = (u = O.createBox(Ee, $t, { type: "ignore" })) != null ? u : new Y(null, { type: "ignore" });
         Ke = Math.max(Ke, ce.depth), gi = Math.max(gi, ce.height), pt.cells.push(ce);
       }
-      let Vi = (d = u3(this.rowGaps[be])) != null ? d : 0;
-      Vi > 0 && (Vi += L, Ke = Math.max(Ke, Vi), Vi = 0), be < P - 1 && !L3(this.environmentName) && this.environmentName !== "cases" && this.environmentName !== "array" && (Ke += b.getRegisterAsEm("jot")), pt.height = gi, pt.depth = Ke, E += gi, pt.pos = E, E += Ke + Vi, z.push(pt);
+      let Vi = (d = c3(this.rowGaps[be])) != null ? d : 0;
+      Vi > 0 && (Vi += L, Ke = Math.max(Ke, Vi), Vi = 0), be < P - 1 && !D3(this.environmentName) && this.environmentName !== "cases" && this.environmentName !== "array" && (Ke += b.getRegisterAsEm("jot")), pt.height = gi, pt.depth = Ke, E += gi, pt.pos = E, E += Ke + Vi, z.push(pt);
     }
     let te = E / 2 + sr, G = [];
     for (let be = 0; be < B; be++) {
@@ -5067,7 +5067,7 @@ var Ce = class D3 extends O {
       else if ("gap" in be) {
         if (typeof be.gap == "number") W.push(Cc(be.gap));
         else {
-          let xe = A9(n, z, te, be.gap);
+          let xe = L9(n, z, te, be.gap);
           xe && W.push(xe);
         }
         K = !1, U = !1, re = !1;
@@ -5175,7 +5175,7 @@ function Cc(r) {
   let n = new Y(null, { classes: "ML__arraycolsep" });
   return n.width = r, n;
 }
-function A9(r, n, o, l) {
+function L9(r, n, o, l) {
   if (!l) return null;
   let u = [];
   for (let d of n) {
@@ -5184,12 +5184,12 @@ function A9(r, n, o, l) {
   }
   return new yt({ individualShift: u }).wrap(r);
 }
-var Hn = class T3 extends O {
+var Hn = class B3 extends O {
   constructor(n) {
     super({ mode: n.mode, command: n.command, style: n.style, body: n.body, type: "box" }), this.framecolor = n.framecolor, this.backgroundcolor = n.backgroundcolor, this.padding = n.padding, this.offset = n.offset, this.border = n.border;
   }
   static fromJson(n) {
-    return new T3(n);
+    return new B3(n);
   }
   toJson() {
     return F(A({}, super.toJson()), { framecolor: this.framecolor, backgroundcolor: this.backgroundcolor, padding: this.padding, offset: this.offset, border: this.border });
@@ -5208,13 +5208,13 @@ var Hn = class T3 extends O {
   _serialize(n) {
     return n.skipStyles ? Me([this.bodyToLatex(n), this.supsubToLatex(n)]) : super._serialize(n);
   }
-}, B3 = class $3 extends O {
+}, $3 = class I3 extends O {
   constructor(n, o) {
     var l;
     super({ type: "composition", mode: (l = o == null ? void 0 : o.mode) != null ? l : "math", value: n });
   }
   static fromJson(n) {
-    return new $3(n.value, n);
+    return new I3(n.value, n);
   }
   toJson() {
     return super.toJson();
@@ -5226,12 +5226,12 @@ var Hn = class T3 extends O {
   _serialize(n) {
     return "";
   }
-}, ka = class I3 extends O {
+}, ka = class z3 extends O {
   constructor(n) {
     super({ type: "error", value: n, command: n, mode: "math" }), this.verbatimLatex = n;
   }
   static fromJson(n) {
-    return new I3(n.command);
+    return new z3(n.command);
   }
   toJson() {
     return super.toJson();
@@ -5240,12 +5240,12 @@ var Hn = class T3 extends O {
     let o = this.createBox(n, { classes: "ML__error" });
     return this.caret && (o.caret = this.caret), o;
   }
-}, z3 = class F3 extends O {
+}, F3 = class q3 extends O {
   constructor(n, o) {
     super({ type: "group", mode: o }), this.body = n, this.boxType = n.length > 1 ? "ord" : "ignore", this.skipBoundary = !0, this.displayContainsHighlight = !1, n && n.length === 1 && n[0].command === "," && (this.captureSelection = !0);
   }
   static fromJson(n) {
-    return new F3(n.body, n.mode);
+    return new q3(n.body, n.mode);
   }
   render(n) {
     let o = O.createBox(n, this.body, { type: this.boxType });
@@ -5256,13 +5256,13 @@ var Hn = class T3 extends O {
     let o = Zt(this.command, this.mode);
     return o != null && o.serialize ? o.serialize(this, n) : `{${this.bodyToLatex(n)}}`;
   }
-}, at = class q3 extends O {
+}, at = class P3 extends O {
   constructor(n, o, l) {
     super({ type: "leftright", style: l.style, displayContainsHighlight: !0 }), this.variant = n, this.body = o, this.leftDelim = l.leftDelim, this.rightDelim = l.rightDelim;
   }
   static fromJson(n) {
     var o;
-    return new q3((o = n.variant) != null ? o : "", n.body, n);
+    return new P3((o = n.variant) != null ? o : "", n.body, n);
   }
   toJson() {
     let n = super.toJson();
@@ -5284,7 +5284,7 @@ var Hn = class T3 extends O {
     let u = new Be({ parent: n }, this.style);
     this.body;
     let d = new Be({ parent: n, mathstyle: "textstyle" }, this.style), p = (o = O.createBox(u, this.body, { type: "inner" })) != null ? o : new Y(null, { type: "inner" }), f = p.height / d.scalingFactor, b = p.depth / d.scalingFactor, v = [];
-    if (this.leftDelim && v.push(this.bind(d, fl("open", this.leftDelim, f, b, d, { isSelected: this.isSelected, classes: "ML__open" + (this.containsCaret ? " ML__contains-caret" : ""), mode: this.mode, style: this.style }))), p && (P3(p.children, this, u, f, b), v.push(p)), this.rightDelim) {
+    if (this.leftDelim && v.push(this.bind(d, fl("open", this.leftDelim, f, b, d, { isSelected: this.isSelected, classes: "ML__open" + (this.containsCaret ? " ML__contains-caret" : ""), mode: this.mode, style: this.style }))), p && (O3(p.children, this, u, f, b), v.push(p)), this.rightDelim) {
       let S = this.containsCaret ? " ML__contains-caret" : "", N = this.rightDelim;
       N === "?" && (u.smartFence ? (N = this.matchingRightDelim(), S += " ML__smart-fence__close") : N = "."), v.push(this.bind(d, fl("close", N, f, b, d, { isSelected: this.isSelected, classes: S + " ML__close", mode: this.mode, style: this.style })));
     }
@@ -5294,19 +5294,19 @@ var Hn = class T3 extends O {
     return k.setStyle("margin-top", `${-p.depth}em`), k.setStyle("height", `${p.height + p.depth}em`), this.caret && (k.caret = this.caret), this.bind(u, k.wrap(u));
   }
 };
-function P3(r, n, o, l, u) {
+function O3(r, n, o, l, u) {
   if (r) for (let d = 0; d < r.length; d++) {
     let p = r[d];
-    p.type === "middle" ? (r[d] = n.bind(o, fl("inner", p.value, l, u, o, { isSelected: n.isSelected })), r[d].caret = p.caret, r[d].isSelected = p.isSelected, r[d].cssId = p.cssId, r[d].htmlData = p.htmlData, r[d].htmlStyle = p.htmlStyle, r[d].attributes = p.attributes, r[d].cssProperties = p.cssProperties) : p.children && P3(p.children, n, o, l, u);
+    p.type === "middle" ? (r[d] = n.bind(o, fl("inner", p.value, l, u, o, { isSelected: n.isSelected })), r[d].caret = p.caret, r[d].isSelected = p.isSelected, r[d].cssId = p.cssId, r[d].htmlData = p.htmlData, r[d].htmlStyle = p.htmlStyle, r[d].attributes = p.attributes, r[d].cssProperties = p.cssProperties) : p.children && O3(p.children, n, o, l, u);
   }
 }
-var O3 = class R3 extends O {
+var R3 = class K3 extends O {
   constructor(n, o) {
     var l;
     super({ type: "macro", command: n, style: o.style }), this.body = o.body, o.captureSelection === void 0 ? o.args ? this.captureSelection = !1 : this.captureSelection = !0 : this.captureSelection = o.captureSelection, this.macroArgs = o.args, this.expand = (l = o.expand) != null ? l : !1;
   }
   static fromJson(n) {
-    return new R3(n.command, n);
+    return new K3(n.command, n);
   }
   toJson() {
     let n = super.toJson();
@@ -5324,12 +5324,12 @@ var O3 = class R3 extends O {
     let o = O.createBox(n, this.body, { type: "lift" });
     return o ? (this.caret && (o.caret = this.caret), this.bind(n, o)) : null;
   }
-}, L9 = class K3 extends O {
+}, D9 = class V3 extends O {
   constructor() {
     super({ type: "macro-argument" });
   }
   static fromJson(n) {
-    return new K3();
+    return new V3();
   }
   toJson() {
     return super.toJson();
@@ -5340,13 +5340,13 @@ var O3 = class R3 extends O {
   render(n) {
     return null;
   }
-}, V3 = class j3 extends O {
+}, j3 = class U3 extends O {
   constructor(n, o, l = !1, u, d) {
     var p;
     super({ type: "prompt", mode: (p = d == null ? void 0 : d.mode) != null ? p : "math", style: d == null ? void 0 : d.style, command: "\\placeholder" }), this.body = u, this.correctness = o, this.placeholderId = n, this.locked = l, this.captureSelection = this.locked;
   }
   static fromJson(n) {
-    return new j3(n.placeholderId, n.correctness, n.locked, n.body, n);
+    return new U3(n.placeholderId, n.correctness, n.locked, n.body, n);
   }
   toJson() {
     let n = super.toJson();
@@ -5374,7 +5374,7 @@ var O3 = class R3 extends O {
     let u = "\\placeholder";
     return this.placeholderId && (u += `[${this.placeholderId}]`), this.correctness === "correct" ? u += "[correct]" : this.correctness === "incorrect" && (u += "[incorrect]"), this.locked && (u += "[locked]"), Ge(u, l);
   }
-}, Nh = class U3 extends O {
+}, Nh = class W3 extends O {
   constructor(n) {
     super({ type: "subsup", style: n == null ? void 0 : n.style }), this.subsupPlacement = "auto";
   }
@@ -5389,7 +5389,7 @@ var O3 = class R3 extends O {
     return this._children;
   }
   static fromJson(n) {
-    let o = new U3(n);
+    let o = new W3(n);
     for (let l of Ho) n[l] && o.setChildren(n[l], l);
     return o;
   }
@@ -5405,7 +5405,7 @@ var O3 = class R3 extends O {
 function wo(r) {
   return r ? !/^(<$$>|<$>|<space>|<{>|<}>|#[0-9\?]|\\.+)$/.test(r) : !1;
 }
-var W3 = class {
+var Z3 = class {
   constructor(r, n, o) {
     this.errors = [], this.index = 0, this.endCount = 0;
     var l, u, d, p;
@@ -5466,7 +5466,7 @@ var W3 = class {
   }
   expandUnicode() {
     if (!this.peek() || this.parseMode !== "math") return;
-    let r = fw(this.peek());
+    let r = gw(this.peek());
     r && this.tokens.splice(this.index, 1, ...ml(r));
   }
   match(r) {
@@ -5652,7 +5652,7 @@ var W3 = class {
     if (!this.match("\\begin")) return null;
     let r = this.scanArgument("string");
     if (!r) return null;
-    let n = _w(r);
+    let n = ww(r);
     if (!n) return this.onError({ code: "unknown-environment", arg: r }), null;
     let o = [];
     if (n.params) for (let f of n.params) if (f.isOptional) o.push(this.scanOptionalArgument(f.type));
@@ -5692,7 +5692,7 @@ var W3 = class {
     if (!this.match("<{>")) return null;
     let n = this.scan((l) => l === "<}>");
     if (this.match("<}>") || this.onError({ code: "unbalanced-braces" }), n.length === 1 && n[0].type === "placeholder") return n[0];
-    let o = new z3(n, this.parseMode);
+    let o = new F3(n, this.parseMode);
     return o.verbatimLatex = ma(this.tokens.slice(r, this.index)), o;
   }
   scanSmartFence() {
@@ -5850,7 +5850,7 @@ var W3 = class {
       let f = this.scanOptionalArgument("string"), b = this.scanOptionalArgument("math"), v = O.serialize(b, { defaultMode: "math" }), x = [], _;
       !_ && v === "correct" ? _ = "correct" : !_ && v === "incorrect" ? _ = "incorrect" : v !== "" && (x = b);
       let k = this.scanOptionalArgument("string") === "locked", S = this.scanArgument("auto"), N;
-      return S && Array.isArray(S) && S.length > 0 ? N = S : S && typeof S == "object" && "group" in S ? N = S.group : N = x, f ? [new V3(f, _, k, N ?? x, { mode: this.parseMode, style: this.style })] : [new Ar({ mode: this.parseMode, style: this.style })];
+      return S && Array.isArray(S) && S.length > 0 ? N = S : S && typeof S == "object" && "group" in S ? N = S.group : N = x, f ? [new j3(f, _, k, N ?? x, { mode: this.parseMode, style: this.style })] : [new Ar({ mode: this.parseMode, style: this.style })];
     }
     if (r === "\\renewcommand" || r === "\\newcommand" || r === "\\providecommand" || r === "\\def") {
       let f = this.index, b = this.scanLiteralGroup() || this.next();
@@ -5928,7 +5928,7 @@ var W3 = class {
       }
       d[p] = f;
     }
-    return new O3(r, { expand: o.expand, captureSelection: o.captureSelection, args: l === this.index ? null : ma(this.tokens.slice(l, this.index)), style: this.parsingContext.style, body: Oi(o.def, { context: this.context, parseMode: this.parseMode, args: (p) => d[p], mathstyle: this.parsingContext.mathstyle, style: this.parsingContext.style }) });
+    return new R3(r, { expand: o.expand, captureSelection: o.captureSelection, args: l === this.index ? null : ma(this.tokens.slice(l, this.index)), style: this.parsingContext.style, body: Oi(o.def, { context: this.context, parseMode: this.parseMode, args: (p) => d[p], mathstyle: this.parsingContext.mathstyle, style: this.parsingContext.style }) });
   }
   parseExpression() {
     var r, n, o, l;
@@ -5942,24 +5942,24 @@ var W3 = class {
 };
 function Oi(r, n) {
   var o, l, u, d;
-  let p = (o = n == null ? void 0 : n.args) != null ? o : void 0, f = new W3(ml(r, p), n == null ? void 0 : n.context, { args: p, mathstyle: (l = n == null ? void 0 : n.mathstyle) != null ? l : "displaystyle", parseMode: (u = n == null ? void 0 : n.parseMode) != null ? u : "math", style: (d = n == null ? void 0 : n.style) != null ? d : {} }), b = [];
+  let p = (o = n == null ? void 0 : n.args) != null ? o : void 0, f = new Z3(ml(r, p), n == null ? void 0 : n.context, { args: p, mathstyle: (l = n == null ? void 0 : n.mathstyle) != null ? l : "displaystyle", parseMode: (u = n == null ? void 0 : n.parseMode) != null ? u : "math", style: (d = n == null ? void 0 : n.style) != null ? d : {} }), b = [];
   for (; !f.end(); ) b.push(...f.scan(() => !1));
   return b;
 }
-function D9(r, n) {
+function T9(r, n) {
   var o;
-  let l = new W3(ml(r, null), n == null ? void 0 : n.context, { mathstyle: "displaystyle", parseMode: (o = n == null ? void 0 : n.parseMode) != null ? o : "math" });
+  let l = new Z3(ml(r, null), n == null ? void 0 : n.context, { mathstyle: "displaystyle", parseMode: (o = n == null ? void 0 : n.parseMode) != null ? o : "math" });
   for (; !l.end(); ) l.scan();
   return l.errors;
 }
-var Z3 = class H3 extends O {
+var H3 = class G3 extends O {
   constructor(n, o) {
     super({ type: "chem" }, { command: n, mode: "math" });
     let l = tt.go(Z.go(o, n === "\\pu" ? "pu" : "ce"), !1);
     this.body = Oi(l), this._verbatimLatex = n + "{" + o + "}", this.arg = o, this.captureSelection = !0;
   }
   static fromJson(n) {
-    return new H3(n.command, n.arg);
+    return new G3(n.command, n.arg);
   }
   set verbatimLatex(n) {
   }
@@ -5979,7 +5979,7 @@ var Z3 = class H3 extends O {
 };
 V(["ce", "pu"], "{chemformula:balanced-string}", { createAtom: (r) => {
   var n;
-  return new Z3(r.command, (n = r.args[0]) != null ? n : "");
+  return new H3(r.command, (n = r.args[0]) != null ? n : "");
 } });
 var Z = { go: function(r, n) {
   if (!r) return [];
@@ -6585,12 +6585,12 @@ var tt = { go: function(r, n) {
     default:
       throw ["MhchemBugT", "mhchem bug T. Please report."];
   }
-} }, G3 = class J3 extends O {
+} }, J3 = class X3 extends O {
   constructor(n) {
     super(F(A({}, n), { type: "delim" })), this.value = n.delim, this.size = n.size;
   }
   static fromJson(n) {
-    return new J3(n);
+    return new X3(n);
   }
   toJson() {
     return F(A({}, super.toJson()), { delim: this.value, size: this.size });
@@ -6603,18 +6603,18 @@ var tt = { go: function(r, n) {
     let o = Zt(this.command, this.mode);
     return o != null && o.serialize ? o.serialize(this, n) : Ge(this.command, this.value);
   }
-}, X3 = class Y3 extends O {
+}, Y3 = class Q3 extends O {
   constructor(n) {
     super(F(A({}, n), { type: "sizeddelim", value: n.delim })), this.delimType = n.delimType, this.size = n.size;
   }
   static fromJson(n) {
-    return new Y3(n);
+    return new Q3(n);
   }
   toJson() {
     return F(A({}, super.toJson()), { delim: this.value, size: this.size, delimType: this.delimType });
   }
   render(n) {
-    let o = g9(this.value, this.size, n, { classes: { open: "ML__open", close: "ML__close" }[this.delimType], type: this.delimType, isSelected: this.isSelected });
+    let o = b9(this.value, this.size, n, { classes: { open: "ML__open", close: "ML__close" }[this.delimType], type: this.delimType, isSelected: this.isSelected });
     return o ? (o = this.bind(n, o), this.caret && (o.caret = this.caret), o) : null;
   }
   _serialize(n) {
@@ -6622,13 +6622,13 @@ var tt = { go: function(r, n) {
     let o = Zt(this.command, this.mode);
     return o != null && o.serialize ? o.serialize(this, n) : Ge(this.command, this.value);
   }
-}, xl = class Q3 extends O {
+}, xl = class e4 extends O {
   constructor(n, o, l, u) {
     var d, p;
     super({ type: "enclose", command: n, style: u.style }), this.body = o, this.backgroundcolor = u.backgroundcolor, l.updiagonalarrow && (l.updiagonalstrike = !1), l.box && (l.left = !1, l.right = !1, l.bottom = !1, l.top = !1), this.notation = l, this.shadow = (d = u.shadow) != null ? d : "none", this.strokeWidth = (p = u.strokeWidth) != null ? p : "0.06em", this.strokeWidth || (this.strokeWidth = "0.06em"), this.strokeStyle = u.strokeStyle, this.svgStrokeStyle = u.svgStrokeStyle, this.strokeColor = u.strokeColor, this.borderStyle = u.borderStyle, this.padding = u.padding, this.captureSelection = !1;
   }
   static fromJson(n) {
-    return new Q3(n.command, n.body, n.notation, n);
+    return new e4(n.command, n.body, n.notation, n);
   }
   toJson() {
     return F(A({}, super.toJson()), { notation: this.notation, shadow: this.shadow, strokeWidth: this.strokeWidth, strokeStyle: this.strokeStyle, svgStrokeStyle: this.svgStrokeStyle, strokeColor: this.strokeColor, borderStyle: this.borderStyle, padding: this.padding });
@@ -6649,7 +6649,7 @@ var tt = { go: function(r, n) {
   render(n) {
     let o = new Be({ parent: n }, this.style), l = O.createBox(o, this.body);
     if (!l) return null;
-    let u = T9(this.borderStyle), d = o.toEm(!this.padding || this.padding === "auto" ? { register: "fboxsep" } : { string: this.padding });
+    let u = B9(this.borderStyle), d = o.toEm(!this.padding || this.padding === "auto" ? { register: "fboxsep" } : { string: this.padding });
     l.setStyle("position", "relative"), l.setStyle("display", "inline-block"), l.setStyle("top", d - l.depth, "em"), l.setStyle("height", l.height + l.depth, "em"), l.setStyle("width", l.width, "em");
     let p = new Y(null, { classes: "ML__notation" }), f = l.height + l.depth + 2 * d, b = l.width + 2 * d, v = "";
     if (this.notation.horizontalstrike && (v += this.line(3, 50, 97, 50)), this.notation.verticalstrike && (v += this.line(50, 3, 50, 97)), this.notation.updiagonalstrike && (v += this.line(3, 97, 97, 3)), this.notation.downdiagonalstrike && (v += this.line(3, 3, 97, 97)), this.notation.updiagonalarrow) {
@@ -6666,7 +6666,7 @@ var tt = { go: function(r, n) {
       let k = Xv(o);
       f += k, v += this.line(d.toString(), d.toString(), (d + l.width).toString(), d.toString());
       let S = 0.3;
-      x = S + k, l.left += S + k, l.setTop(d + k), v += '<path d="', v += `M ${d} ${d}  a${S} ${(l.depth + l.height + 2 * k) / 2}, 0, 1, 1, 0 ${l.depth + l.height + 2 * k} "`, v += ` stroke-width="${B9(o)}" stroke="${this.strokeColor}" fill="none"`, v += "/>";
+      x = S + k, l.left += S + k, l.setTop(d + k), v += '<path d="', v += `M ${d} ${d}  a${S} ${(l.depth + l.height + 2 * k) / 2}, 0, 1, 1, 0 ${l.depth + l.height + 2 * k} "`, v += ` stroke-width="${$9(o)}" stroke="${this.strokeColor}" fill="none"`, v += "/>";
     }
     if (p.width = l.width + 2 * d + x, p.height = l.height + d, p.depth = l.depth + d, p.setStyle("box-sizing", "border-box"), p.setStyle("left", `calc(-${u} / 2 - ${(l.width + d) / 2}em)`), p.setStyle("height", `${Math.floor(100 * f) / 100}em`), p.setStyle("top", `calc(${u} / 2 + ${d / 2 - l.height}em)`), this.backgroundcolor && p.setStyle("background-color", this.backgroundcolor), this.notation.box && p.setStyle("border", "1px solid red"), this.notation.actuarial && (p.setStyle("border-top", this.borderStyle), p.setStyle("border-right", this.borderStyle)), this.notation.madruwb && (p.setStyle("border-bottom", this.borderStyle), p.setStyle("border-right", this.borderStyle)), this.notation.roundedbox && (p.setStyle("border-radius", "8px"), p.setStyle("border", this.borderStyle)), this.notation.circle && (p.setStyle("border-radius", "50%"), p.setStyle("border", this.borderStyle)), this.notation.top && p.setStyle("border-top", this.borderStyle), this.notation.left && p.setStyle("border-left", this.borderStyle), this.notation.right && p.setStyle("border-right", this.borderStyle), this.notation.bottom && p.setStyle("border-bottom", this.borderStyle), v) {
       let k = "";
@@ -6682,25 +6682,25 @@ var tt = { go: function(r, n) {
 function Nc(r) {
   return typeof r == "number" ? `${Math.floor(100 * r) / 100}%` : r;
 }
-function T9(r) {
+function B9(r) {
   if (!r) return "1px";
   let n = r.match(/([0-9][a-zA-Z\%]+)/);
   return n === null ? "1px" : n[1];
 }
-function B9(r) {
+function $9(r) {
   return (Math.floor(100 * r.metrics.sqrtRuleThickness / r.scalingFactor) / 100 / 10).toString() + "em";
 }
 function Xv(r) {
   let n = r.isDisplayStyle ? jn : r.metrics.defaultRuleThickness;
   return r.metrics.defaultRuleThickness + r.scalingFactor * n / 4;
 }
-var Wc = { fractionNavigationOrder: "numerator-denominator" }, $a = class e4 extends O {
+var Wc = { fractionNavigationOrder: "numerator-denominator" }, $a = class t4 extends O {
   constructor(n, o, l) {
     var u, d, p;
     super(F(A({}, l), { type: "genfrac", displayContainsHighlight: !0 })), this.above = n, this.below = o, this.hasBarLine = (u = l == null ? void 0 : l.hasBarLine) != null ? u : !0, this.continuousFraction = (d = l == null ? void 0 : l.continuousFraction) != null ? d : !1, this.align = (p = l == null ? void 0 : l.align) != null ? p : "center", this.numerPrefix = l == null ? void 0 : l.numerPrefix, this.denomPrefix = l == null ? void 0 : l.denomPrefix, this.mathstyleName = l == null ? void 0 : l.mathstyleName, this.leftDelim = l == null ? void 0 : l.leftDelim, this.rightDelim = l == null ? void 0 : l.rightDelim;
   }
   static fromJson(n) {
-    return new e4(n.above, n.below, n);
+    return new t4(n.above, n.below, n);
   }
   toJson() {
     let n = {};
@@ -6746,13 +6746,13 @@ function Ec(r) {
   var n;
   return (n = { left: "ML__left", right: "ML__right", center: "ML__center" }[r]) != null ? n : "ML__center";
 }
-var Tt = class t4 extends O {
+var Tt = class i4 extends O {
   constructor(n, o) {
     var l;
     super({ type: "latex", value: n, mode: "latex" }), this.isSuggestion = (l = o == null ? void 0 : o.isSuggestion) != null ? l : !1, this.isError = !1;
   }
   static fromJson(n) {
-    let o = new t4(n.value);
+    let o = new i4(n.value);
     return n.isSuggestion && (o.isSuggestion = !0), n.isError && (o.isError = !0), o;
   }
   toJson() {
@@ -6763,12 +6763,12 @@ var Tt = class t4 extends O {
     let o = new Y(this.value, { classes: this.isSuggestion ? "ML__suggestion" : this.isError ? "ML__error" : "", type: "latex", maxFontSize: 1 });
     return o ? (this.caret && (o.caret = this.caret), this.bind(n, o)) : null;
   }
-}, ol = class i4 extends O {
+}, ol = class r4 extends O {
   constructor(n = "") {
     super({ type: "latexgroup", mode: "latex" }), this.body = [...n].map((o) => new Tt(o)), this.skipBoundary = !0;
   }
   static fromJson(n) {
-    return new i4();
+    return new r4();
   }
   toJson() {
     return super.toJson();
@@ -6781,12 +6781,12 @@ var Tt = class t4 extends O {
     var o, l;
     return (l = (o = this.body) == null ? void 0 : o.map((u) => u.value).join("")) != null ? l : "";
   }
-}, pf = class r4 extends O {
+}, pf = class n4 extends O {
   constructor(n, o) {
     super(F(A({}, o), { type: "extensible-symbol", isFunction: o == null ? void 0 : o.isFunction })), this.value = n, this.variant = o == null ? void 0 : o.variant, this.subsupPlacement = o == null ? void 0 : o.limits;
   }
   static fromJson(n) {
-    return new r4(n.symbol, n);
+    return new n4(n.symbol, n);
   }
   toJson() {
     let n = super.toJson();
@@ -6813,13 +6813,13 @@ var Tt = class t4 extends O {
     let l = [];
     return l.push(this.command), this.explicitSubsupPlacement && (this.subsupPlacement === "over-under" && l.push("\\limits"), this.subsupPlacement === "adjacent" && l.push("\\nolimits"), this.subsupPlacement === "auto" && l.push("\\displaylimits")), l.push(this.supsubToLatex(n)), Me(l);
   }
-}, Ia = class n4 extends O {
+}, Ia = class a4 extends O {
   constructor(n) {
     let o = n.body;
     super(F(A({}, n), { type: "overlap", body: typeof o == "string" ? [new O({ value: o })] : o, style: n == null ? void 0 : n.style })), this.skipBoundary = !0, this.align = n == null ? void 0 : n.align, this.boxType = n == null ? void 0 : n.boxType;
   }
   static fromJson(n) {
-    return new n4(n);
+    return new a4(n);
   }
   toJson() {
     let n = {};
@@ -6829,13 +6829,13 @@ var Tt = class t4 extends O {
     let o = O.createBox(n, this.body, { classes: "ML__inner" });
     return o ? (this.caret && (o.caret = this.caret), this.bind(n, new Y([o, new Y(null, { classes: "ML__fix" })], { classes: this.align === "right" ? "ML__rlap" : "ML__llap", type: this.boxType }))) : null;
   }
-}, Ki = class a4 extends O {
+}, Ki = class o4 extends O {
   constructor(n) {
     var o, l, u, d;
     super({ type: "overunder", command: n.command, style: n.style, mode: n.mode, body: n.body, skipBoundary: (o = n.skipBoundary) != null ? o : !0 }), this.subsupPlacement = n.supsubPlacement, this.svgAbove = n.svgAbove, this.svgBelow = n.svgBelow, this.svgBody = n.svgBody, this.above = n.above, this.below = n.below, this.boxType = (l = n.boxType) != null ? l : "ord", this.paddedBody = (u = n.paddedBody) != null ? u : !1, this.paddedLabels = (d = n.paddedLabels) != null ? d : !1;
   }
   static fromJson(n) {
-    return new a4(n);
+    return new o4(n);
   }
   toJson() {
     let n = super.toJson();
@@ -6846,11 +6846,11 @@ var Tt = class t4 extends O {
     this.svgAbove ? u = Kc(this.svgAbove) : this.above && (u = O.createBox(l, this.above, { type: "ignore" }));
     let d = null;
     this.svgBelow ? d = Kc(this.svgBelow) : this.below && (d = O.createBox(l, this.below, { type: "ignore" })), this.paddedBody && (o = new Y([Ba(n, "ML__open"), o, Ba(n, "ML__close")], { type: "ignore" }));
-    let p = $9(n, { base: o, above: u, below: d, type: this.boxType === "bin" || this.boxType === "rel" ? this.boxType : "ord", paddedAboveBelow: this.paddedLabels });
+    let p = I9(n, { base: o, above: u, below: d, type: this.boxType === "bin" || this.boxType === "rel" ? this.boxType : "ord", paddedAboveBelow: this.paddedLabels });
     return p ? (this.subsupPlacement === "over-under" ? p = this.attachLimits(n, { base: p, type: p.type }) : p = this.attachSupsub(n, { base: p }), this.caret && (p.caret = this.caret), this.bind(n, p)) : null;
   }
 };
-function $9(r, n) {
+function I9(r, n) {
   if (!n.base) return null;
   if (!n.above && !n.below) {
     let f = new Y(n.base, { type: n.type });
@@ -6865,13 +6865,13 @@ function $9(r, n) {
   } else n.below ? l = new yt({ top: u.height - d, children: [r.metrics.bigOpSpacing5, { box: n.below, classes: p }, { box: u, classes: ["ML__center"] }] }) : n.above && (l = new yt({ bottom: u.depth + d, children: [{ box: u, classes: ["ML__center"] }, o, { box: n.above, classes: p }, r.metrics.bigOpSpacing5] }));
   return new Y(l, { type: n.type });
 }
-var ts = class o4 extends O {
+var ts = class s4 extends O {
   constructor(n) {
     var o, l, u, d;
     super(F(A({}, n), { type: "phantom" })), this.captureSelection = !0, this.isInvisible = (o = n.isInvisible) != null ? o : !1, this.smashDepth = (l = n.smashDepth) != null ? l : !1, this.smashHeight = (u = n.smashHeight) != null ? u : !1, this.smashWidth = (d = n.smashWidth) != null ? d : !1;
   }
   static fromJson(n) {
-    return new o4(n);
+    return new s4(n);
   }
   toJson() {
     let n = {};
@@ -6890,13 +6890,13 @@ var ts = class o4 extends O {
     if (this.smashHeight && (l.height = 0), this.smashDepth && (l.depth = 0), l.children) for (let u of l.children) this.smashHeight && (u.height = 0), this.smashDepth && (u.depth = 0);
     return new yt({ firstBaseline: [{ box: l }] }, { type: l.type }).wrap(n);
   }
-}, _l = class s4 extends O {
+}, _l = class l4 extends O {
   constructor(n) {
     var o;
     super(A({ type: "spacing" }, n)), this.width = n == null ? void 0 : n.width, this._braced = (o = n == null ? void 0 : n.braced) != null ? o : !1;
   }
   static fromJson(n) {
-    return new s4(n);
+    return new l4(n);
   }
   toJson() {
     let n = super.toJson();
@@ -6921,13 +6921,13 @@ var ts = class o4 extends O {
     let u = (o = this.command) != null ? o : "";
     return this.width === void 0 ? u : this._braced && !("register" in this.width) ? `${u}{${Ot(this.width)}}` : `${u}${Ot(this.width)}`;
   }
-}, l4 = class u4 extends O {
+}, u4 = class c4 extends O {
   constructor(n) {
     var o;
     super(F(A({}, n), { type: "surd", mode: (o = n.mode) != null ? o : "math", style: n.style, displayContainsHighlight: !0, body: n.body })), this.above = n.index;
   }
   static fromJson(n) {
-    return new u4(F(A({}, n), { index: n.above }));
+    return new c4(F(A({}, n), { index: n.above }));
   }
   _serialize(n) {
     if (!(n.expandMacro || n.skipStyles || n.skipPlaceholders) && typeof this.verbatimLatex == "string") return this.verbatimLatex;
@@ -6959,7 +6959,7 @@ var ts = class o4 extends O {
     let L = new yt({ shift: -0.6 * (Math.max(k.height, N.height) - Math.max(k.depth, N.depth)), children: [{ box: $ }] }), E = new Y([new Y(L, { classes: "ML__sqrt-index", type: "ignore" }), k, N], { type: "inner", classes: this.containsCaret ? "ML__contains-caret" : "" });
     return E.height = k.height, E.depth = k.depth, this.caret && (E.caret = this.caret), this.bind(n, E);
   }
-}, I9 = class extends Y {
+}, z9 = class extends Y {
   constructor(r) {
     super(null, { type: "skip" }), this._width = r;
   }
@@ -6975,10 +6975,10 @@ function Zc(r, n) {
     Zc(r.parent, n);
     return;
   }
-  l > 0 && o[l - 1].type === "skip" ? o[l - 1].width += n : o.splice(l, 0, new I9(n));
+  l > 0 && o[l - 1].type === "skip" ? o[l - 1].width += n : o.splice(l, 0, new z9(n));
 }
-var z9 = { ord: { op: 3, bin: 4, rel: 5, inner: 3 }, op: { ord: 3, op: 3, rel: 5, inner: 3 }, bin: { ord: 4, op: 4, open: 4, inner: 4 }, rel: { ord: 5, op: 5, open: 5, inner: 5 }, close: { op: 3, bin: 4, rel: 5, inner: 3 }, punct: { ord: 3, op: 3, rel: 3, open: 3, punct: 3, inner: 3 }, inner: { ord: 3, op: 3, bin: 4, rel: 5, open: 3, punct: 3, inner: 3 } }, F9 = { ord: { op: 3 }, op: { ord: 3, op: 3 }, close: { op: 3 }, inner: { op: 3 } };
-function q9(r) {
+var F9 = { ord: { op: 3, bin: 4, rel: 5, inner: 3 }, op: { ord: 3, op: 3, rel: 5, inner: 3 }, bin: { ord: 4, op: 4, open: 4, inner: 4 }, rel: { ord: 5, op: 5, open: 5, inner: 5 }, close: { op: 3, bin: 4, rel: 5, inner: 3 }, punct: { ord: 3, op: 3, rel: 3, open: 3, punct: 3, inner: 3 }, inner: { ord: 3, op: 3, bin: 4, rel: 5, open: 3, punct: 3, inner: 3 } }, q9 = { ord: { op: 3 }, op: { ord: 3, op: 3 }, close: { op: 3 }, inner: { op: 3 } };
+function P9(r) {
   sl(r, (n, o) => {
     o.type === "bin" && (!n || /^(middle|bin|op|rel|open|punct)$/.test(n.type)) && (o.type = "ord"), (n == null ? void 0 : n.type) === "bin" && /^(rel|close|punct)$/.test(o.type) && (n.type = "ord"), o.type !== "ignore" && (n = o);
   });
@@ -6986,12 +6986,12 @@ function q9(r) {
 function wl(r, n) {
   if (!r.children) return r;
   let o = r.children;
-  q9(o);
+  P9(o);
   let l = n.getRegisterAsEm("thinmuskip"), u = n.getRegisterAsEm("medmuskip"), d = n.getRegisterAsEm("thickmuskip");
   return sl(o, (p, f) => {
     var b, v, x;
     if (!p) return;
-    let _ = p.type, k = f.isTight ? (b = F9[_]) != null ? b : null : (v = z9[_]) != null ? v : null, S = (x = k == null ? void 0 : k[f.type]) != null ? x : null;
+    let _ = p.type, k = f.isTight ? (b = q9[_]) != null ? b : null : (v = F9[_]) != null ? v : null, S = (x = k == null ? void 0 : k[f.type]) != null ? x : null;
     S === 3 && Zc(f, l), S === 4 && Zc(f, u), S === 5 && Zc(f, d);
   }), r;
 }
@@ -7001,12 +7001,12 @@ function sl(r, n, o = void 0) {
   for (let l of r) l.type === "lift" ? o = sl(l.children, n, o) : l.type === "ignore" ? sl(l.children, n) : (n(o, l), sl(l.children, n), o = l);
   return o;
 }
-var mf = class c4 extends O {
+var mf = class h4 extends O {
   constructor(n) {
     super({ type: "tooltip", command: n.command, mode: n.mode, style: n.style, body: n.body, displayContainsHighlight: !0 }), this.tooltip = new O({ type: "root", mode: n.content, body: n.tooltip, style: {} }), this.skipBoundary = !0, this.captureSelection = !1;
   }
   static fromJson(n) {
-    return new c4(F(A({}, n), { tooltip: Un(n.tooltip) }));
+    return new h4(F(A({}, n), { tooltip: Un(n.tooltip) }));
   }
   toJson() {
     var n;
@@ -7019,12 +7019,12 @@ var mf = class c4 extends O {
     let l = new Be({ parent: n, mathstyle: "displaystyle" }, { fontSize: lf }), u = _h(wl(new Y(this.tooltip.render(l), { classes: "ML__tooltip-content" }), l)), d = new Y([u, o], { classes: "ML__tooltip-container" });
     return this.caret && (d.caret = this.caret), this.bind(n, d);
   }
-}, za = class h4 extends O {
+}, za = class d4 extends O {
   constructor(n, o) {
     super(F(A({}, o), { type: "operator", isFunction: o == null ? void 0 : o.isFunction })), this.value = n, this.variant = o == null ? void 0 : o.variant, this.variantStyle = o == null ? void 0 : o.variantStyle, this.subsupPlacement = o == null ? void 0 : o.limits;
   }
   static fromJson(n) {
-    return new h4(n.symbol, n);
+    return new d4(n.symbol, n);
   }
   toJson() {
     let n = super.toJson();
@@ -7052,13 +7052,13 @@ function Un(r) {
   if (typeof r == "string") return O.fromJson(r);
   r = A({}, r);
   for (let l of Ho) r[l] && (r[l] = Un(r[l]));
-  r.args && (r.args = P9(r.args)), r.array && (r.array = Un(r.array));
+  r.args && (r.args = O9(r.args)), r.array && (r.array = Un(r.array));
   let n = r.type, o;
-  n === "accent" && (o = Sh.fromJson(r)), n === "array" && (o = Ce.fromJson(r)), n === "box" && (o = Hn.fromJson(r)), n === "chem" && (o = Z3.fromJson(r)), n === "composition" && (o = B3.fromJson(r)), n === "delim" && (o = G3.fromJson(r)), n === "enclose" && (o = xl.fromJson(r)), n === "error" && (o = ka.fromJson(r)), n === "extensible-symbol" && (o = pf.fromJson(r)), n === "genfrac" && (o = $a.fromJson(r)), n === "group" && (o = z3.fromJson(r)), n === "latex" && (o = Tt.fromJson(r)), n === "latexgroup" && (o = ol.fromJson(r)), n === "leftright" && (o = at.fromJson(r)), n === "macro" && (o = O3.fromJson(r)), n === "macro-argument" && (o = L9.fromJson(r)), n === "operator" && (o = za.fromJson(r)), n === "overlap" && (o = Ia.fromJson(r)), n === "overunder" && (o = Ki.fromJson(r)), n === "placeholder" && (o = Ar.fromJson(r)), n === "prompt" && (o = V3.fromJson(r)), n === "phantom" && (o = ts.fromJson(r)), n === "sizeddelim" && (o = X3.fromJson(r)), n === "spacing" && (o = _l.fromJson(r)), n === "subsup" && (o = Nh.fromJson(r)), n === "surd" && (o = l4.fromJson(r)), n === "text" && (o = Qo.fromJson(r)), n === "tooltip" && (o = mf.fromJson(r)), o || (o = O.fromJson(r));
+  n === "accent" && (o = Sh.fromJson(r)), n === "array" && (o = Ce.fromJson(r)), n === "box" && (o = Hn.fromJson(r)), n === "chem" && (o = H3.fromJson(r)), n === "composition" && (o = $3.fromJson(r)), n === "delim" && (o = J3.fromJson(r)), n === "enclose" && (o = xl.fromJson(r)), n === "error" && (o = ka.fromJson(r)), n === "extensible-symbol" && (o = pf.fromJson(r)), n === "genfrac" && (o = $a.fromJson(r)), n === "group" && (o = F3.fromJson(r)), n === "latex" && (o = Tt.fromJson(r)), n === "latexgroup" && (o = ol.fromJson(r)), n === "leftright" && (o = at.fromJson(r)), n === "macro" && (o = R3.fromJson(r)), n === "macro-argument" && (o = D9.fromJson(r)), n === "operator" && (o = za.fromJson(r)), n === "overlap" && (o = Ia.fromJson(r)), n === "overunder" && (o = Ki.fromJson(r)), n === "placeholder" && (o = Ar.fromJson(r)), n === "prompt" && (o = j3.fromJson(r)), n === "phantom" && (o = ts.fromJson(r)), n === "sizeddelim" && (o = Y3.fromJson(r)), n === "spacing" && (o = _l.fromJson(r)), n === "subsup" && (o = Nh.fromJson(r)), n === "surd" && (o = u4.fromJson(r)), n === "text" && (o = Qo.fromJson(r)), n === "tooltip" && (o = mf.fromJson(r)), o || (o = O.fromJson(r));
   for (let l of Ho) r[l] && o.setChildren(r[l], l);
   return r.verbatimLatex !== void 0 && (o.verbatimLatex = r.verbatimLatex), r.subsupPlacement && (o.subsupPlacement = r.subsupPlacement), r.explicitSubsupPlacement && (o.explicitSubsupPlacement = !0), r.isFunction && (o.isFunction = !0), r.skipBoundary && (o.skipBoundary = !0), r.captureSelection && (o.captureSelection = !0), o;
 }
-function P9(r) {
+function O9(r) {
   if (r) {
     if (typeof r == "string") return r;
     if (Array.isArray(r)) return r.map((n) => n === "<null>" ? null : typeof n == "object" && "group" in n ? { group: n.group.map((o) => Un(o)) } : typeof n == "object" && "atoms" in n ? n.atoms.map((o) => Un(o)) : n);
@@ -7078,13 +7078,13 @@ function Tm(r, n, o, l) {
   for (let p of d) p.applyStyle(o);
   return !0;
 }
-function O9(r) {
+function R9(r) {
   return { up: "italic", bold: "bolditalic", italic: "italic", bolditalic: "bolditalic", "": "italic" }[r ?? ""];
 }
 function Eh(r) {
   return { up: "up", bold: "bold", italic: void 0, bolditalic: "bold", "": void 0 }[r ?? ""];
 }
-var Yv = { main: ["Main-Regular", "ML__cmr"], "main-italic": ["Main-Italic", "ML__cmr ML__it"], "main-bold": ["Main-Bold", "ML__cmr ML__bold"], "main-bolditalic": ["Main-BoldItalic", "ML__cmr ML__bold ML__it"], normal: ["Main-Regular", "ML__cmr"], "normal-bold": ["Main-Bold", "ML__mathbf"], "normal-italic": ["Math-Italic", "ML__mathit"], "normal-bolditalic": ["Math-BoldItalic", "ML__mathbfit"], ams: ["AMS-Regular", "ML__ams"], "ams-bold": ["AMS-Regular", "ML__ams ML__bold"], "ams-italic": ["AMS-Regular", "ML__ams ML__it"], "ams-bolditalic": ["AMS-Regular", "ML__ams ML__bold ML__it"], "sans-serif": ["SansSerif-Regular", "ML__sans"], "sans-serif-bold": ["SansSerif-Regular", "ML__sans ML__bold"], "sans-serif-italic": ["SansSerif-Regular", "ML__sans ML__it"], "sans-serif-bolditalic": ["SansSerif-Regular", "ML__sans ML__bold ML__it"], calligraphic: ["Caligraphic-Regular", "ML__cal"], "calligraphic-bold": ["Caligraphic-Regular", "ML__cal ML__bold"], "calligraphic-italic": ["Caligraphic-Regular", "ML__cal ML__it"], "calligraphic-bolditalic": ["Caligraphic-Regular", "ML__cal ML__bold ML__it"], script: ["Script-Regular", "ML__script"], "script-bold": ["Script-Regular", "ML__script ML__bold"], "script-italic": ["Script-Regular", "ML__script ML__it"], "script-bolditalic": ["Script-Regular", "ML__script ML__bold ML__it"], fraktur: ["Fraktur-Regular", "ML__frak"], "fraktur-bold": ["Fraktur-Regular", "ML__frak ML__bold"], "fraktur-italic": ["Fraktur-Regular", "ML__frak ML__it"], "fraktur-bolditalic": ["Fraktur-Regular", "ML__frak ML__bold ML__it"], monospace: ["Typewriter-Regular", "ML__tt"], "monospace-bold": ["Typewriter-Regular", "ML__tt ML__bold"], "monospace-italic": ["Typewriter-Regular", "ML__tt ML__it"], "monospace-bolditalic": ["Typewriter-Regular", "ML__tt ML__bold ML__it"], "double-struck": ["AMS-Regular", "ML__bb"], "double-struck-bold": ["AMS-Regular", "ML__bb ML__bold"], "double-struck-italic": ["AMS-Regular", "ML__bb ML_italic"], "double-struck-bolditalic": ["AMS-Regular", "ML__bb ML_bolditalic"] }, Bm = { "double-struck": /^[A-Z ]$/, script: /^[A-Z ]$/, calligraphic: /^[\dA-Z ]$/, fraktur: /^[\dA-Za-z ]$|^[!"#$%&'()*+,\-./:;=?[]^’‘]$/, monospace: /^[\dA-Za-z ]$|^[!"&'()*+,\-./:;=?@[\]^_~\u0131\u0237\u0393\u0394\u0398\u039B\u039E\u03A0\u03A3\u03A5\u03A8\u03A9]$/, "sans-serif": /^[\dA-Za-z ]$|^[!"&'()*+,\-./:;=?@[\]^_~\u0131\u0237\u0393\u0394\u0398\u039B\u039E\u03A0\u03A3\u03A5\u03A8\u03A9]$/ }, d4 = /^[\u03B1-\u03C9]|\u03D1|\u03D5|\u03D6|\u03F1|\u03F5]$/, R9 = /^[\u0393|\u0394\u0398\u039B\u039E\u03A0\u03A3\u03A5\u03A6\u03A8\u03A9]$/, K9 = [/^[a-z]$/, /^[A-Z]$/, d4, R9], V9 = { iso: ["it", "it", "it", "it"], tex: ["it", "it", "it", "up"], french: ["it", "up", "up", "up"], upright: ["up", "up", "up", "up"] }, j9 = class extends Ci {
+var Yv = { main: ["Main-Regular", "ML__cmr"], "main-italic": ["Main-Italic", "ML__cmr ML__it"], "main-bold": ["Main-Bold", "ML__cmr ML__bold"], "main-bolditalic": ["Main-BoldItalic", "ML__cmr ML__bold ML__it"], normal: ["Main-Regular", "ML__cmr"], "normal-bold": ["Main-Bold", "ML__mathbf"], "normal-italic": ["Math-Italic", "ML__mathit"], "normal-bolditalic": ["Math-BoldItalic", "ML__mathbfit"], ams: ["AMS-Regular", "ML__ams"], "ams-bold": ["AMS-Regular", "ML__ams ML__bold"], "ams-italic": ["AMS-Regular", "ML__ams ML__it"], "ams-bolditalic": ["AMS-Regular", "ML__ams ML__bold ML__it"], "sans-serif": ["SansSerif-Regular", "ML__sans"], "sans-serif-bold": ["SansSerif-Regular", "ML__sans ML__bold"], "sans-serif-italic": ["SansSerif-Regular", "ML__sans ML__it"], "sans-serif-bolditalic": ["SansSerif-Regular", "ML__sans ML__bold ML__it"], calligraphic: ["Caligraphic-Regular", "ML__cal"], "calligraphic-bold": ["Caligraphic-Regular", "ML__cal ML__bold"], "calligraphic-italic": ["Caligraphic-Regular", "ML__cal ML__it"], "calligraphic-bolditalic": ["Caligraphic-Regular", "ML__cal ML__bold ML__it"], script: ["Script-Regular", "ML__script"], "script-bold": ["Script-Regular", "ML__script ML__bold"], "script-italic": ["Script-Regular", "ML__script ML__it"], "script-bolditalic": ["Script-Regular", "ML__script ML__bold ML__it"], fraktur: ["Fraktur-Regular", "ML__frak"], "fraktur-bold": ["Fraktur-Regular", "ML__frak ML__bold"], "fraktur-italic": ["Fraktur-Regular", "ML__frak ML__it"], "fraktur-bolditalic": ["Fraktur-Regular", "ML__frak ML__bold ML__it"], monospace: ["Typewriter-Regular", "ML__tt"], "monospace-bold": ["Typewriter-Regular", "ML__tt ML__bold"], "monospace-italic": ["Typewriter-Regular", "ML__tt ML__it"], "monospace-bolditalic": ["Typewriter-Regular", "ML__tt ML__bold ML__it"], "double-struck": ["AMS-Regular", "ML__bb"], "double-struck-bold": ["AMS-Regular", "ML__bb ML__bold"], "double-struck-italic": ["AMS-Regular", "ML__bb ML_italic"], "double-struck-bolditalic": ["AMS-Regular", "ML__bb ML_bolditalic"] }, Bm = { "double-struck": /^[A-Z ]$/, script: /^[A-Z ]$/, calligraphic: /^[\dA-Z ]$/, fraktur: /^[\dA-Za-z ]$|^[!"#$%&'()*+,\-./:;=?[]^’‘]$/, monospace: /^[\dA-Za-z ]$|^[!"&'()*+,\-./:;=?@[\]^_~\u0131\u0237\u0393\u0394\u0398\u039B\u039E\u03A0\u03A3\u03A5\u03A8\u03A9]$/, "sans-serif": /^[\dA-Za-z ]$|^[!"&'()*+,\-./:;=?@[\]^_~\u0131\u0237\u0393\u0394\u0398\u039B\u039E\u03A0\u03A3\u03A5\u03A8\u03A9]$/ }, p4 = /^[\u03B1-\u03C9]|\u03D1|\u03D5|\u03D6|\u03F1|\u03F5]$/, K9 = /^[\u0393|\u0394\u0398\u039B\u039E\u03A0\u03A3\u03A5\u03A6\u03A8\u03A9]$/, V9 = [/^[a-z]$/, /^[A-Z]$/, p4, K9], j9 = { iso: ["it", "it", "it", "it"], tex: ["it", "it", "it", "up"], french: ["it", "up", "up", "up"], upright: ["up", "up", "up", "up"] }, U9 = class extends Ci {
   constructor() {
     super("math");
   }
@@ -7105,7 +7105,7 @@ var Yv = { main: ["Main-Regular", "ML__cmr"], "main-italic": ["Main-Italic", "ML
     return r.startsWith("\\") && (x.verbatimLatex = r), x;
   }
   serialize(r, n) {
-    let o = U9(r, F(A({}, n), { defaultMode: "math" }));
+    let o = W9(r, F(A({}, n), { defaultMode: "math" }));
     return o.length === 0 || n.defaultMode !== "text" ? o : ["$ ", ...o, " $"];
   }
   getFont(r, n) {
@@ -7117,10 +7117,10 @@ var Yv = { main: ["Main-Regular", "ML__cmr"], "main-italic": ["Main-Italic", "ML
     let { variant: u } = n, { variantStyle: d } = n;
     if (u === "normal" && !d && /[\u00A3\u0131\u0237]/.test(r.value) && (u = "main", d = "italic"), u === "normal" && !d && r.value.length === 1) {
       let v = !1;
-      K9.forEach((x, _) => {
+      V9.forEach((x, _) => {
         var k;
-        x.test(r.value) && V9[(k = n.letterShapeStyle) != null ? k : "tex"][_] === "it" && (v = !0);
-      }), v && (d = O9(d));
+        x.test(r.value) && j9[(k = n.letterShapeStyle) != null ? k : "tex"][_] === "it" && (v = !0);
+      }), v && (d = R9(d));
     }
     d === "up" && (d = void 0);
     let p = d ? u + "-" + d : u, [f, b] = Yv[p];
@@ -7128,10 +7128,10 @@ var Yv = { main: ["Main-Regular", "ML__cmr"], "main-italic": ["Main-Italic", "ML
       let v = vm(r.value, u, d);
       return v || (v = (o = vm(r.value, u)) != null ? o : r.value, r.classes += (l = { bold: " ML__bold", italic: " ML__it", "bold-italic": " ML__bold ML__it" }[d ?? ""]) != null ? l : ""), r.value = v, null;
     }
-    return d4.test(r.value) && (r.classes += " lcGreek"), b && (r.classes += " " + b), f;
+    return p4.test(r.value) && (r.classes += " lcGreek"), b && (r.classes += " " + b), f;
   }
 };
-function U9(r, n) {
+function W9(r, n) {
   return an(r, "bold").map((o) => {
     if (Cm(o[0]) !== "bold" || Cm(o[0].parent) === "bold") return Me(Ac(o, n));
     let l = Me(o.map((u) => {
@@ -7150,38 +7150,38 @@ function Ac(r, n) {
     return p ? Ge(p, f) : f;
   });
 }
-new j9();
-function W9(r, n) {
+new U9();
+function Z9(r, n) {
   return r.map((o) => o._serialize(n));
 }
-function Z9(r, n) {
+function H9(r, n) {
   return an(r, "fontShape").map((o) => {
-    let l = W9(o, n), { fontShape: u } = o[0].style, d = "";
+    let l = Z9(o, n), { fontShape: u } = o[0].style, d = "";
     return u === "it" && (d = "\\textit"), u === "sl" && (d = "\\textsl"), u === "sc" && (d = "\\textsc"), u === "n" && (d = "\\textup"), !d && u ? `{${Ge("\\fontshape", u)}${Me(l)}}` : d ? Ge(d, Me(l)) : Me(l);
   });
 }
-function H9(r, n) {
+function G9(r, n) {
   return an(r, "fontSeries").map((o) => {
-    let l = Z9(o, n), { fontSeries: u } = o[0].style, d = "";
+    let l = H9(o, n), { fontSeries: u } = o[0].style, d = "";
     return u === "b" && (d = "\\textbf"), u === "l" && (d = "\\textlf"), u === "m" && (d = "\\textmd"), u && !d ? `{${Ge("\\fontseries", u)}${Me(l)}}` : d ? Ge(d, Me(l)) : Me(l);
   });
 }
-function G9(r, n) {
+function J9(r, n) {
   return an(r, "fontSize").map((o) => {
     var l, u;
-    let d = H9(o, n), p = (u = ["", "\\tiny", "\\scriptsize", "\\footnotesize", "\\small", "\\normalsize", "\\large", "\\Large", "\\LARGE", "\\huge", "\\Huge"][(l = o[0].style.fontSize) != null ? l : ""]) != null ? u : "";
+    let d = G9(o, n), p = (u = ["", "\\tiny", "\\scriptsize", "\\footnotesize", "\\small", "\\normalsize", "\\large", "\\Large", "\\LARGE", "\\huge", "\\Huge"][(l = o[0].style.fontSize) != null ? l : ""]) != null ? u : "";
     return p ? `${p} ${Me(d)}` : Me(d);
   });
 }
-function J9(r, n, o) {
+function X9(r, n, o) {
   return an(r, "fontFamily").map((l) => {
     var u;
     o = o && !l.every((b) => b.style.fontFamily || b.style.fontShape || b.style.fontSeries || b.style.fontSize);
-    let d = G9(l, n), { fontFamily: p } = l[0].style, f = (u = { roman: "textrm", monospace: "texttt", "sans-serif": "textsf" }[p ?? ""]) != null ? u : "";
+    let d = J9(l, n), { fontFamily: p } = l[0].style, f = (u = { roman: "textrm", monospace: "texttt", "sans-serif": "textsf" }[p ?? ""]) != null ? u : "";
     return f ? `\\${f}{${Me(d)}}` : p ? `{\\fontfamily{${l[0].style.fontFamily}} ${Me(d)}}` : o ? `\\text{${Me(d)}}` : Me(d);
   });
 }
-var Qv = { roman: "", "sans-serif": "ML__sans", monospace: "ML__tt" }, X9 = class extends Ci {
+var Qv = { roman: "", "sans-serif": "ML__sans", monospace: "ML__tt" }, Y9 = class extends Ci {
   constructor() {
     super("text");
   }
@@ -7189,7 +7189,7 @@ var Qv = { roman: "", "sans-serif": "ML__sans", monospace: "ML__tt" }, X9 = clas
     return n && n.definitionType === "symbol" ? new Qo(r, String.fromCodePoint(n.codepoint), o ?? {}) : null;
   }
   serialize(r, n) {
-    return J9(r, F(A({}, n), { defaultMode: "text" }), n.defaultMode !== "text");
+    return X9(r, F(A({}, n), { defaultMode: "text" }), n.defaultMode !== "text");
   }
   getFont(r, n) {
     var o, l, u, d, p;
@@ -7201,8 +7201,8 @@ var Qv = { roman: "", "sans-serif": "ML__sans", monospace: "ML__tt" }, X9 = clas
     return "Main-Regular";
   }
 };
-new X9();
-var Y9 = class extends Ci {
+new Y9();
+var Q9 = class extends Ci {
   constructor() {
     super("latex");
   }
@@ -7216,9 +7216,9 @@ var Y9 = class extends Ci {
     return null;
   }
 };
-new Y9();
-var Q9 = { id: "dvorak", locale: "en", displayName: "Dvorak", virtualLayout: "dvorak", platform: "", score: 0, mapping: { KeyA: ["a", "A", "å", "Å"], KeyB: ["x", "X", "≈", "˛"], KeyC: ["j", "J", "∆", "Ô"], KeyD: ["e", "E", "´", "´"], KeyE: [".", ">", "≥", "˘"], KeyF: ["u", "U", "¨", "¨"], KeyG: ["i", "I", "ˆ", "ˆ"], KeyH: ["d", "D", "∂", "Î"], KeyI: ["c", "C", "ç", "Ç"], KeyJ: ["h", "H", "˙", "Ó"], KeyK: ["t", "T", "†", "ˇ"], KeyL: ["n", "N", "˜", "˜"], KeyM: ["m", "M", "µ", "Â"], KeyN: ["b", "B", "∫", "ı"], KeyO: ["r", "R", "®", "‰"], KeyP: ["l", "L", "¬", "Ò"], KeyQ: ["'", '"', "æ", "Æ"], KeyR: ["p", "P", "π", "∏"], KeyS: ["o", "O", "ø", "Ø"], KeyT: ["y", "Y", "¥", "Á"], KeyU: ["g", "G", "©", "˝"], KeyV: ["k", "K", "˚", ""], KeyW: [",", "<", "≤", "¯"], KeyX: ["q", "Q", "œ", "Œ"], KeyY: ["f", "F", "ƒ", "Ï"], KeyZ: [";", ":", "…", "Ú"], Digit1: ["1", "!", "¡", "⁄"], Digit2: ["2", "@", "™", "€"], Digit3: ["3", "#", "£", "‹"], Digit4: ["4", "$", "¢", "›"], Digit5: ["5", "%", "∞", "ﬁ"], Digit6: ["6", "^", "§", "ﬂ"], Digit7: ["7", "&", "¶", "‡"], Digit8: ["8", "*", "•", "°"], Digit9: ["9", "(", "ª", "·"], Digit0: ["0", ")", "º", "‚"], Space: [" ", " ", " ", " "], Minus: ["[", "{", "“", "”"], Equal: ["]", "}", "‘", "’"], BracketLeft: ["/", "?", "÷", "¿"], BracketRight: ["=", "+", "≠", "±"], Backslash: ["\\", "|", "«", "»"], Semicolon: ["s", "S", "ß", "Í"], Quote: ["-", "_", "–", "—"], Backquote: ["`", "~", "`", "`"], Comma: ["w", "W", "∑", "„"], Period: ["v", "V", "√", "◊"], Slash: ["z", "Z", "Ω", "¸"], NumpadDivide: ["/", "/", "/", "/"], NumpadMultiply: ["*", "*", "*", "*"], NumpadSubtract: ["-", "-", "-", "-"], NumpadAdd: ["+", "+", "+", "+"], Numpad1: ["1", "1", "1", "1"], Numpad2: ["2", "2", "2", "2"], Numpad3: ["3", "3", "3", "3"], Numpad4: ["4", "4", "4", "4"], Numpad5: ["5", "5", "5", "5"], Numpad6: ["6", "6", "6", "6"], Numpad7: ["7", "7", "7", "7"], Numpad8: ["8", "8", "8", "8"], Numpad9: ["9", "9", "9", "9"], Numpad0: ["0", "0", "0", "0"], NumpadDecimal: [".", ".", ".", "."], IntlBackslash: ["§", "±", "§", "±"], NumpadEqual: ["=", "=", "=", "="], AudioVolumeUp: ["", "=", "", "="] } }, $m = { id: "apple.en-intl", displayName: "English (international)", virtualLayout: "qwerty", platform: "apple", locale: "en", score: 0, mapping: { KeyA: ["a", "A", "å", "Å"], KeyB: ["b", "B", "∫", "ı"], KeyC: ["c", "C", "ç", "Ç"], KeyD: ["d", "D", "∂", "Î"], KeyE: ["e", "E", "´", "´"], KeyF: ["f", "F", "ƒ", "Ï"], KeyG: ["g", "G", "©", "˝"], KeyH: ["h", "H", "˙", "Ó"], KeyI: ["i", "I", "ˆ", "ˆ"], KeyJ: ["j", "J", "∆", "Ô"], KeyK: ["k", "K", "˚", ""], KeyL: ["l", "L", "¬", "Ò"], KeyM: ["m", "M", "µ", "Â"], KeyN: ["n", "N", "˜", "˜"], KeyO: ["o", "O", "ø", "Ø"], KeyP: ["p", "P", "π", "∏"], KeyQ: ["q", "Q", "œ", "Œ"], KeyR: ["r", "R", "®", "‰"], KeyS: ["s", "S", "ß", "Í"], KeyT: ["t", "T", "†", "ˇ"], KeyU: ["u", "U", "¨", "¨"], KeyV: ["v", "V", "√", "◊"], KeyW: ["w", "W", "∑", "„"], KeyX: ["x", "X", "≈", "˛"], KeyY: ["y", "Y", "¥", "Á"], KeyZ: ["z", "Z", "Ω", "¸"], Digit1: ["1", "!", "¡", "⁄"], Digit2: ["2", "@", "™", "€"], Digit3: ["3", "#", "£", "‹"], Digit4: ["4", "$", "¢", "›"], Digit5: ["5", "%", "∞", "ﬁ"], Digit6: ["6", "^", "§", "ﬂ"], Digit7: ["7", "&", "¶", "‡"], Digit8: ["8", "*", "•", "°"], Digit9: ["9", "(", "ª", "·"], Digit0: ["0", ")", "º", "‚"], Space: [" ", " ", " ", " "], Minus: ["-", "_", "–", "—"], Equal: ["=", "+", "≠", "±"], BracketLeft: ["[", "{", "“", "”"], BracketRight: ["]", "}", "‘", "’"], Backslash: ["\\", "|", "«", "»"], Semicolon: [";", ":", "…", "Ú"], Quote: ["'", '"', "æ", "Æ"], Backquote: ["`", "˜", "`", "`"], Comma: [",", "<", "≤", "¯"], Period: [".", ">", "≥", "˘"], Slash: ["/", "?", "÷", "¿"], NumpadDivide: ["/", "/", "/", "/"], NumpadMultiply: ["*", "*", "*", "*"], NumpadSubtract: ["-", "-", "-", "-"], NumpadAdd: ["+", "+", "+", "+"], Numpad1: ["1", "1", "1", "1"], Numpad2: ["2", "2", "2", "2"], Numpad3: ["3", "3", "3", "3"], Numpad4: ["4", "4", "4", "4"], Numpad5: ["5", "5", "5", "5"], Numpad6: ["6", "6", "6", "6"], Numpad7: ["7", "7", "7", "7"], Numpad8: ["8", "8", "8", "8"], Numpad9: ["9", "9", "9", "9"], Numpad0: ["0", "0", "0", "0"], NumpadDecimal: [".", ".", ".", "."], IntlBackslash: ["§", "±", "§", "±"], NumpadEqual: ["=", "=", "=", "="], AudioVolumeUp: ["", "=", "", "="] } }, p4 = { id: "windows.en-intl", displayName: "English (international)", platform: "windows", virtualLayout: "qwerty", locale: "en", score: 0, mapping: { KeyA: ["a", "A", "á", "Á"], KeyB: ["b", "B", "", ""], KeyC: ["c", "C", "©", "¢"], KeyD: ["d", "D", "ð", "Ð"], KeyE: ["e", "E", "é", "É"], KeyF: ["f", "F", "", ""], KeyG: ["g", "G", "", ""], KeyH: ["h", "H", "", ""], KeyI: ["i", "I", "í", "Í"], KeyJ: ["j", "J", "", ""], KeyK: ["k", "K", "", ""], KeyL: ["l", "L", "ø", "Ø"], KeyM: ["m", "M", "µ", ""], KeyN: ["n", "N", "ñ", "Ñ"], KeyO: ["o", "O", "ó", "Ó"], KeyP: ["p", "P", "ö", "Ö"], KeyQ: ["q", "Q", "ä", "Ä"], KeyR: ["r", "R", "®", ""], KeyS: ["s", "S", "ß", "§"], KeyT: ["t", "T", "þ", "Þ"], KeyU: ["u", "U", "ú", "Ú"], KeyV: ["v", "V", "", ""], KeyW: ["w", "W", "å", "Å"], KeyX: ["x", "X", "", ""], KeyY: ["y", "Y", "ü", "Ü"], KeyZ: ["z", "Z", "æ", "Æ"], Digit1: ["1", "!", "¡", "¹"], Digit2: ["2", "@", "²", ""], Digit3: ["3", "#", "³", ""], Digit4: ["4", "$", "¤", "£"], Digit5: ["5", "%", "€", ""], Digit6: ["6", "^", "¼", ""], Digit7: ["7", "&", "½", ""], Digit8: ["8", "*", "¾", ""], Digit9: ["9", "(", "‘", ""], Digit0: ["0", ")", "’", ""], Space: [" ", " ", "", ""], Minus: ["-", "_", "¥", ""], Equal: ["=", "+", "×", "÷"], BracketLeft: ["[", "{", "«", ""], BracketRight: ["]", "}", "»", ""], Backslash: ["\\", "|", "¬", "¦"], Semicolon: [";", ":", "¶", "°"], Quote: ["'", '"', "´", "¨"], Backquote: ["`", "~", "", ""], Comma: [",", "<", "ç", "Ç"], Period: [".", ">", "", ""], Slash: ["/", "?", "¿", ""], NumpadDivide: ["/", "/", "", ""], NumpadMultiply: ["*", "*", "", ""], NumpadSubtract: ["-", "-", "", ""], NumpadAdd: ["+", "+", "", ""], IntlBackslash: ["\\", "|", "", ""] } }, m4 = { id: "linux.en", displayName: "English", platform: "linux", virtualLayout: "qwerty", locale: "en", score: 0, mapping: { KeyA: ["a", "A", "a", "A"], KeyB: ["b", "B", "b", "B"], KeyC: ["c", "C", "c", "C"], KeyD: ["d", "D", "d", "D"], KeyE: ["e", "E", "e", "E"], KeyF: ["f", "F", "f", "F"], KeyG: ["g", "G", "g", "G"], KeyH: ["h", "H", "h", "H"], KeyI: ["i", "I", "i", "I"], KeyJ: ["j", "J", "j", "J"], KeyK: ["k", "K", "k", "K"], KeyL: ["l", "L", "l", "L"], KeyM: ["m", "M", "m", "M"], KeyN: ["n", "N", "n", "N"], KeyO: ["o", "O", "o", "O"], KeyP: ["p", "P", "p", "P"], KeyQ: ["q", "Q", "q", "Q"], KeyR: ["r", "R", "r", "R"], KeyS: ["s", "S", "s", "S"], KeyT: ["t", "T", "t", "T"], KeyU: ["u", "U", "u", "U"], KeyV: ["v", "V", "v", "V"], KeyW: ["w", "W", "w", "W"], KeyX: ["x", "X", "x", "X"], KeyY: ["y", "Y", "y", "Y"], KeyZ: ["z", "Z", "z", "Z"], Digit1: ["1", "!", "1", "!"], Digit2: ["2", "@", "2", "@"], Digit3: ["3", "#", "3", "#"], Digit4: ["4", "$", "4", "$"], Digit5: ["5", "%", "5", "%"], Digit6: ["6", "^", "6", "^"], Digit7: ["7", "&", "7", "&"], Digit8: ["8", "*", "8", "*"], Digit9: ["9", "(", "9", "("], Digit0: ["0", ")", "0", ")"], Space: [" ", " ", " ", " "], Minus: ["-", "_", "-", "_"], Equal: ["=", "+", "=", "+"], BracketLeft: ["[", "{", "[", "{"], BracketRight: ["]", "}", "]", "}"], Backslash: ["\\", "|", "\\", "|"], Semicolon: [";", ":", ";", ":"], Quote: ["'", '"', "'", '"'], Backquote: ["`", "~", "`", "~"], Comma: [",", "<", ",", "<"], Period: [".", ">", ".", ">"], Slash: ["/", "?", "/", "?"], NumpadDivide: ["/", "/", "/", "/"], NumpadMultiply: ["*", "*", "*", "*"], NumpadSubtract: ["-", "-", "-", "-"], NumpadAdd: ["+", "+", "+", "+"], Numpad1: ["1", "1", "1", "1"], Numpad2: ["2", "2", "2", "2"], Numpad3: ["3", "3", "3", "3"], Numpad4: ["4", "4", "4", "4"], Numpad5: ["5", "5", "5", "5"], Numpad6: ["6", "6", "6", "6"], Numpad7: ["7", "7", "7", "7"], Numpad8: ["8", "8", "8", "8"], Numpad9: ["9", "9", "9", "9"], Numpad0: ["0", "0", "0", "0"], NumpadDecimal: ["", ".", "", "."], IntlBackslash: ["<", ">", "|", "¦"], NumpadEqual: ["=", "=", "=", "="], NumpadComma: [".", ".", ".", "."], NumpadParenLeft: ["(", "(", "(", "("], NumpadParenRight: [")", ")", ")", ")"] } }, ek = { id: "apple.french", locale: "fr", displayName: "French", platform: "apple", virtualLayout: "azerty", score: 0, mapping: { KeyA: ["q", "Q", "‡", "Ω"], KeyB: ["b", "B", "ß", "∫"], KeyC: ["c", "C", "©", "¢"], KeyD: ["d", "D", "∂", "∆"], KeyE: ["e", "E", "ê", "Ê"], KeyF: ["f", "F", "ƒ", "·"], KeyG: ["g", "G", "ﬁ", "ﬂ"], KeyH: ["h", "H", "Ì", "Î"], KeyI: ["i", "I", "î", "ï"], KeyJ: ["j", "J", "Ï", "Í"], KeyK: ["k", "K", "È", "Ë"], KeyL: ["l", "L", "¬", "|"], KeyM: [",", "?", "∞", "¿"], KeyN: ["n", "N", "~", "ı"], KeyO: ["o", "O", "œ", "Œ"], KeyP: ["p", "P", "π", "∏"], KeyQ: ["a", "A", "æ", "Æ"], KeyR: ["r", "R", "®", "‚"], KeyS: ["s", "S", "Ò", "∑"], KeyT: ["t", "T", "†", "™"], KeyU: ["u", "U", "º", "ª"], KeyV: ["v", "V", "◊", "√"], KeyW: ["z", "Z", "Â", "Å"], KeyX: ["x", "X", "≈", "⁄"], KeyY: ["y", "Y", "Ú", "Ÿ"], KeyZ: ["w", "W", "‹", "›"], Digit1: ["&", "1", "", "´"], Digit2: ["é", "2", "ë", "„"], Digit3: ['"', "3", "“", "”"], Digit4: ["'", "4", "‘", "’"], Digit5: ["(", "5", "{", "["], Digit6: ["§", "6", "¶", "å"], Digit7: ["è", "7", "«", "»"], Digit8: ["!", "8", "¡", "Û"], Digit9: ["ç", "9", "Ç", "Á"], Digit0: ["à", "0", "ø", "Ø"], Space: [" ", " ", " ", " "], Minus: [")", "°", "}", "]"], Equal: ["-", "_", "—", "–"], BracketLeft: ["^", "¨", "ô", "Ô"], BracketRight: ["$", "*", "€", "¥"], Backslash: ["`", "£", "@", "#"], Semicolon: ["m", "M", "µ", "Ó"], Quote: ["ù", "%", "Ù", "‰"], Backquote: ["<", ">", "≤", "≥"], Comma: [";", ".", "…", "•"], Period: [":", "/", "÷", "\\"], Slash: ["=", "+", "≠", "±"], NumpadDivide: ["/", "/", "/", "/"], NumpadMultiply: ["*", "*", "*", "*"], NumpadSubtract: ["-", "-", "-", "-"], NumpadAdd: ["+", "+", "+", "+"], NumpadDecimal: [",", ".", ",", "."], IntlBackslash: ["@", "#", "•", "Ÿ"], NumpadEqual: ["=", "=", "=", "="] } }, tk = { id: "windows.french", locale: "fr", displayName: "French", virtualLayout: "azerty", platform: "windows", score: 0, mapping: { KeyA: ["q", "Q", "", ""], KeyB: ["b", "B", "", ""], KeyC: ["c", "C", "", ""], KeyD: ["d", "D", "", ""], KeyE: ["e", "E", "€", ""], KeyF: ["f", "F", "", ""], KeyG: ["g", "G", "", ""], KeyH: ["h", "H", "", ""], KeyI: ["i", "I", "", ""], KeyJ: ["j", "J", "", ""], KeyK: ["k", "K", "", ""], KeyL: ["l", "L", "", ""], KeyM: [",", "?", "", ""], KeyN: ["n", "N", "", ""], KeyO: ["o", "O", "", ""], KeyP: ["p", "P", "", ""], KeyQ: ["a", "A", "", ""], KeyR: ["r", "R", "", ""], KeyS: ["s", "S", "", ""], KeyT: ["t", "T", "", ""], KeyU: ["u", "U", "", ""], KeyV: ["v", "V", "", ""], KeyW: ["z", "Z", "", ""], KeyX: ["x", "X", "", ""], KeyY: ["y", "Y", "", ""], KeyZ: ["w", "W", "", ""], Digit1: ["&", "1", "", ""], Digit2: ["é", "2", "~", ""], Digit3: ['"', "3", "#", ""], Digit4: ["'", "4", "{", ""], Digit5: ["(", "5", "[", ""], Digit6: ["-", "6", "|", ""], Digit7: ["è", "7", "`", ""], Digit8: ["_", "8", "\\", ""], Digit9: ["ç", "9", "^", ""], Digit0: ["à", "0", "@", ""], Space: [" ", " ", "", ""], Minus: [")", "°", "]", ""], Equal: ["=", "+", "}", ""], BracketLeft: ["^", "¨", "", ""], BracketRight: ["$", "£", "¤", ""], Backslash: ["*", "µ", "", ""], Semicolon: ["m", "M", "", ""], Quote: ["ù", "%", "", ""], Backquote: ["²", "", "", ""], Comma: [";", ".", "", ""], Period: [":", "/", "", ""], Slash: ["!", "§", "", ""], NumpadDivide: ["/", "/", "", ""], NumpadMultiply: ["*", "*", "", ""], NumpadSubtract: ["-", "-", "", ""], NumpadAdd: ["+", "+", "", ""], IntlBackslash: ["<", ">", "", ""] } }, ik = { id: "linux.french", locale: "fr", displayName: "French", virtualLayout: "azerty", platform: "linux", score: 0, mapping: { KeyA: ["q", "Q", "@", "Ω"], KeyB: ["b", "B", "”", "’"], KeyC: ["c", "C", "¢", "©"], KeyD: ["d", "D", "ð", "Ð"], KeyE: ["e", "E", "€", "¢"], KeyF: ["f", "F", "đ", "ª"], KeyG: ["g", "G", "ŋ", "Ŋ"], KeyH: ["h", "H", "ħ", "Ħ"], KeyI: ["i", "I", "→", "ı"], KeyJ: ["j", "J", "̉", "̛"], KeyK: ["k", "K", "ĸ", "&"], KeyL: ["l", "L", "ł", "Ł"], KeyM: [",", "?", "́", "̋"], KeyN: ["n", "N", "n", "N"], KeyO: ["o", "O", "ø", "Ø"], KeyP: ["p", "P", "þ", "Þ"], KeyQ: ["a", "A", "æ", "Æ"], KeyR: ["r", "R", "¶", "®"], KeyS: ["s", "S", "ß", "§"], KeyT: ["t", "T", "ŧ", "Ŧ"], KeyU: ["u", "U", "↓", "↑"], KeyV: ["v", "V", "“", "‘"], KeyW: ["z", "Z", "«", "<"], KeyX: ["x", "X", "»", ">"], KeyY: ["y", "Y", "←", "¥"], KeyZ: ["w", "W", "ł", "Ł"], Digit1: ["&", "1", "¹", "¡"], Digit2: ["é", "2", "~", "⅛"], Digit3: ['"', "3", "#", "£"], Digit4: ["'", "4", "{", "$"], Digit5: ["(", "5", "[", "⅜"], Digit6: ["-", "6", "|", "⅝"], Digit7: ["è", "7", "`", "⅞"], Digit8: ["_", "8", "\\", "™"], Digit9: ["ç", "9", "^", "±"], Digit0: ["à", "0", "@", "°"], Enter: ["\r", "\r", "\r", "\r"], Escape: ["\x1B", "\x1B", "\x1B", "\x1B"], Backspace: ["\b", "\b", "\b", "\b"], Tab: ["	", "", "	", ""], Space: [" ", " ", " ", " "], Minus: [")", "°", "]", "¿"], Equal: ["=", "+", "}", "̨"], BracketLeft: ["̂", "̈", "̈", "̊"], BracketRight: ["$", "£", "¤", "̄"], Backslash: ["*", "µ", "̀", "̆"], Semicolon: ["m", "M", "µ", "º"], Quote: ["ù", "%", "̂", "̌"], Backquote: ["²", "~", "¬", "¬"], Comma: [";", ".", "─", "×"], Period: [":", "/", "·", "÷"], Slash: ["!", "§", "̣", "̇"], NumpadMultiply: ["*", "*", "*", "*"], NumpadSubtract: ["-", "-", "-", "-"], NumpadAdd: ["+", "+", "+", "+"], NumpadDecimal: ["", ".", "", "."], IntlBackslash: ["<", ">", "|", "¦"] } }, rk = { id: "apple.german", locale: "de", displayName: "German", virtualLayout: "qwertz", platform: "apple", score: 0, mapping: { KeyA: ["a", "A", "å", "Å"], KeyB: ["b", "B", "∫", "‹"], KeyC: ["c", "C", "ç", "Ç"], KeyD: ["d", "D", "∂", "™"], KeyE: ["e", "E", "€", "‰"], KeyF: ["f", "F", "ƒ", "Ï"], KeyG: ["g", "G", "©", "Ì"], KeyH: ["h", "H", "ª", "Ó"], KeyI: ["i", "I", "⁄", "Û"], KeyJ: ["j", "J", "º", "ı"], KeyK: ["k", "K", "∆", "ˆ"], KeyL: ["l", "L", "@", "ﬂ"], KeyM: ["m", "M", "µ", "˘"], KeyN: ["n", "N", "~", "›"], KeyO: ["o", "O", "ø", "Ø"], KeyP: ["p", "P", "π", "∏"], KeyQ: ["q", "Q", "«", "»"], KeyR: ["r", "R", "®", "¸"], KeyS: ["s", "S", "‚", "Í"], KeyT: ["t", "T", "†", "˝"], KeyU: ["u", "U", "¨", "Á"], KeyV: ["v", "V", "√", "◊"], KeyW: ["w", "W", "∑", "„"], KeyX: ["x", "X", "≈", "Ù"], KeyY: ["z", "Z", "Ω", "ˇ"], KeyZ: ["y", "Y", "¥", "‡"], Digit1: ["1", "!", "¡", "¬"], Digit2: ["2", '"', "“", "”"], Digit3: ["3", "§", "¶", "#"], Digit4: ["4", "$", "¢", "£"], Digit5: ["5", "%", "[", "ﬁ"], Digit6: ["6", "&", "]", "^"], Digit7: ["7", "/", "|", "\\"], Digit8: ["8", "(", "{", "˜"], Digit9: ["9", ")", "}", "·"], Digit0: ["0", "=", "≠", "¯"], Space: [" ", " ", " ", " "], Minus: ["ß", "?", "¿", "˙"], Equal: ["´", "`", "'", "˚"], BracketLeft: ["ü", "Ü", "•", "°"], BracketRight: ["+", "*", "±", ""], Backslash: ["#", "'", "‘", "’"], Semicolon: ["ö", "Ö", "œ", "Œ"], Quote: ["ä", "Ä", "æ", "Æ"], Backquote: ["<", ">", "≤", "≥"], Comma: [",", ";", "∞", "˛"], Period: [".", ":", "…", "÷"], Slash: ["-", "_", "–", "—"], NumpadDivide: ["/", "/", "/", "/"], NumpadMultiply: ["*", "*", "*", "*"], NumpadSubtract: ["-", "-", "-", "-"], NumpadAdd: ["+", "+", "+", "+"], NumpadDecimal: [",", ",", ".", "."], IntlBackslash: ["^", "°", "„", "“"], NumpadEqual: ["=", "=", "=", "="] } }, nk = { id: "windows.german", locale: "de", displayName: "German", platform: "windows", virtualLayout: "qwertz", score: 0, mapping: { KeyA: ["a", "A", "", ""], KeyB: ["b", "B", "", ""], KeyC: ["c", "C", "", ""], KeyD: ["d", "D", "", ""], KeyE: ["e", "E", "€", ""], KeyF: ["f", "F", "", ""], KeyG: ["g", "G", "", ""], KeyH: ["h", "H", "", ""], KeyI: ["i", "I", "", ""], KeyJ: ["j", "J", "", ""], KeyK: ["k", "K", "", ""], KeyL: ["l", "L", "", ""], KeyM: ["m", "M", "µ", ""], KeyN: ["n", "N", "", ""], KeyO: ["o", "O", "", ""], KeyP: ["p", "P", "", ""], KeyQ: ["q", "Q", "@", ""], KeyR: ["r", "R", "", ""], KeyS: ["s", "S", "", ""], KeyT: ["t", "T", "", ""], KeyU: ["u", "U", "", ""], KeyV: ["v", "V", "", ""], KeyW: ["w", "W", "", ""], KeyX: ["x", "X", "", ""], KeyY: ["z", "Z", "", ""], KeyZ: ["y", "Y", "", ""], Digit1: ["1", "!", "", ""], Digit2: ["2", '"', "²", ""], Digit3: ["3", "§", "³", ""], Digit4: ["4", "$", "", ""], Digit5: ["5", "%", "", ""], Digit6: ["6", "&", "", ""], Digit7: ["7", "/", "{", ""], Digit8: ["8", "(", "[", ""], Digit9: ["9", ")", "]", ""], Digit0: ["0", "=", "}", ""], Space: [" ", " ", "", ""], Minus: ["ß", "?", "\\", "ẞ"], Equal: ["´", "`", "", ""], BracketLeft: ["ü", "Ü", "", ""], BracketRight: ["+", "*", "~", ""], Backslash: ["#", "'", "", ""], Semicolon: ["ö", "Ö", "", ""], Quote: ["ä", "Ä", "", ""], Backquote: ["^", "°", "", ""], Comma: [",", ";", "", ""], Period: [".", ":", "", ""], Slash: ["-", "_", "", ""], NumpadDivide: ["/", "/", "", ""], NumpadMultiply: ["*", "*", "", ""], NumpadSubtract: ["-", "-", "", ""], NumpadAdd: ["+", "+", "", ""], IntlBackslash: ["<", ">", "|", ""] } }, ak = { id: "linux.german", locale: "de", displayName: "German", platform: "windows", virtualLayout: "qwertz", score: 0, mapping: { KeyA: ["a", "A", "æ", "Æ"], KeyB: ["b", "B", "“", "‘"], KeyC: ["c", "C", "¢", "©"], KeyD: ["d", "D", "ð", "Ð"], KeyE: ["e", "E", "€", "€"], KeyF: ["f", "F", "đ", "ª"], KeyG: ["g", "G", "ŋ", "Ŋ"], KeyH: ["h", "H", "ħ", "Ħ"], KeyI: ["i", "I", "→", "ı"], KeyJ: ["j", "J", "̣", "̇"], KeyK: ["k", "K", "ĸ", "&"], KeyL: ["l", "L", "ł", "Ł"], KeyM: ["m", "M", "µ", "º"], KeyN: ["n", "N", "”", "’"], KeyO: ["o", "O", "ø", "Ø"], KeyP: ["p", "P", "þ", "Þ"], KeyQ: ["q", "Q", "@", "Ω"], KeyR: ["r", "R", "¶", "®"], KeyS: ["s", "S", "ſ", "ẞ"], KeyT: ["t", "T", "ŧ", "Ŧ"], KeyU: ["u", "U", "↓", "↑"], KeyV: ["v", "V", "„", "‚"], KeyW: ["w", "W", "ł", "Ł"], KeyX: ["x", "X", "«", "‹"], KeyY: ["z", "Z", "←", "¥"], KeyZ: ["y", "Y", "»", "›"], Digit1: ["1", "!", "¹", "¡"], Digit2: ["2", '"', "²", "⅛"], Digit3: ["3", "§", "³", "£"], Digit4: ["4", "$", "¼", "¤"], Digit5: ["5", "%", "½", "⅜"], Digit6: ["6", "&", "¬", "⅝"], Digit7: ["7", "/", "{", "⅞"], Digit8: ["8", "(", "[", "™"], Digit9: ["9", ")", "]", "±"], Digit0: ["0", "=", "}", "°"], Enter: ["\r", "\r", "\r", "\r"], Escape: ["\x1B", "\x1B", "\x1B", "\x1B"], Backspace: ["\b", "\b", "\b", "\b"], Tab: ["	", "", "	", ""], Space: [" ", " ", " ", " "], Minus: ["ß", "?", "\\", "¿"], Equal: ["́", "̀", "̧", "̨"], BracketLeft: ["ü", "Ü", "̈", "̊"], BracketRight: ["+", "*", "~", "¯"], Backslash: ["#", "'", "’", "̆"], Semicolon: ["ö", "Ö", "̋", "̣"], Quote: ["ä", "Ä", "̂", "̌"], Backquote: ["̂", "°", "′", "″"], Comma: [",", ";", "·", "×"], Period: [".", ":", "…", "÷"], Slash: ["-", "_", "–", "—"], PrintScreen: ["", "", "", ""], PageUp: ["/", "/", "/", "/"], NumpadMultiply: ["*", "*", "*", "*"], NumpadSubtract: ["-", "-", "-", "-"], NumpadAdd: ["+", "+", "+", "+"], Numpad1: ["", "1", "", "1"], Numpad2: ["", "2", "", "2"], Numpad3: ["", "3", "", "3"], Numpad4: ["", "4", "", "4"], Numpad5: ["", "5", "", "5"], Numpad6: ["", "6", "", "6"], Numpad7: ["", "7", "", "7"], Numpad8: ["", "8", "", "8"], Numpad9: ["", "9", "", "9"], Numpad0: ["", "0", "", "0"], NumpadDecimal: ["", ",", "", ","], IntlBackslash: ["<", ">", "|", "̱"], AltRight: ["\r", "\r", "\r", "\r"], MetaRight: [".", ".", ".", "."] } }, ok = { id: "apple.spanish", locale: "es", displayName: "Spanish ISO", platform: "apple", virtualLayout: "qwerty", score: 0, mapping: { KeyA: ["a", "A", "å", "Å"], KeyB: ["b", "B", "ß", ""], KeyC: ["c", "C", "©", " "], KeyD: ["d", "D", "∂", "∆"], KeyE: ["e", "E", "€", "€"], KeyF: ["f", "F", "ƒ", "ﬁ"], KeyG: ["g", "G", "", "ﬂ"], KeyH: ["h", "H", "™", " "], KeyI: ["i", "I", " ", " "], KeyJ: ["j", "J", "¶", "¯"], KeyK: ["k", "K", "§", "ˇ"], KeyL: ["l", "L", " ", "˘"], KeyM: ["m", "M", "µ", "˚"], KeyN: ["n", "N", " ", "˙"], KeyO: ["o", "O", "ø", "Ø"], KeyP: ["p", "P", "π", "∏"], KeyQ: ["q", "Q", "œ", "Œ"], KeyR: ["r", "R", "®", " "], KeyS: ["s", "S", "∫", " "], KeyT: ["t", "T", "†", "‡"], KeyU: ["u", "U", " ", " "], KeyV: ["v", "V", "√", "◊"], KeyW: ["w", "W", "æ", "Æ"], KeyX: ["x", "X", "∑", "›"], KeyY: ["y", "Y", "¥", " "], KeyZ: ["z", "Z", "Ω", "‹"], Digit1: ["1", "!", "|", "ı"], Digit2: ["2", '"', "@", "˝"], Digit3: ["3", "·", "#", "•"], Digit4: ["4", "$", "¢", "£"], Digit5: ["5", "%", "∞", "‰"], Digit6: ["6", "&", "¬", " "], Digit7: ["7", "/", "÷", "⁄"], Digit8: ["8", "(", "“", "‘"], Digit9: ["9", ")", "”", "’"], Digit0: ["0", "=", "≠", "≈"], Space: [" ", " ", " ", " "], Minus: ["'", "?", "´", "¸"], Equal: ["¡", "¿", "‚", "˛"], BracketLeft: ["`", "^", "[", "ˆ"], BracketRight: ["+", "*", "]", "±"], Backslash: ["ç", "Ç", "}", "»"], Semicolon: ["ñ", "Ñ", "~", "˜"], Quote: ["´", "¨", "{", "«"], Backquote: ["<", ">", "≤", "≥"], Comma: [",", ";", "„", ""], Period: [".", ":", "…", "…"], Slash: ["-", "_", "–", "—"], NumpadDivide: ["/", "/", "/", "/"], NumpadMultiply: ["*", "*", "*", "*"], NumpadSubtract: ["-", "-", "-", "-"], NumpadAdd: ["+", "+", "+", "+"], Numpad1: ["1", "1", "1", "1"], Numpad2: ["2", "2", "2", "2"], Numpad3: ["3", "3", "3", "3"], Numpad4: ["4", "4", "4", "4"], Numpad5: ["5", "5", "5", "5"], Numpad6: ["6", "6", "6", "6"], Numpad7: ["7", "7", "7", "7"], Numpad8: ["8", "8", "8", "8"], Numpad9: ["9", "9", "9", "9"], Numpad0: ["0", "0", "0", "0"], NumpadDecimal: [",", ",", ",", ","], IntlBackslash: ["º", "ª", "\\", "°"] } }, sk = { id: "windows.spanish", locale: "es", displayName: "Spanish", platform: "windows", virtualLayout: "qwerty", score: 0, mapping: { KeyA: ["a", "A", "", ""], KeyB: ["b", "B", "", ""], KeyC: ["c", "C", "", ""], KeyD: ["d", "D", "", ""], KeyE: ["e", "E", "€", ""], KeyF: ["f", "F", "", ""], KeyG: ["g", "G", "", ""], KeyH: ["h", "H", "", ""], KeyI: ["i", "I", "", ""], KeyJ: ["j", "J", "", ""], KeyK: ["k", "K", "", ""], KeyL: ["l", "L", "", ""], KeyM: ["m", "M", "", ""], KeyN: ["n", "N", "", ""], KeyO: ["o", "O", "", ""], KeyP: ["p", "P", "", ""], KeyQ: ["q", "Q", "", ""], KeyR: ["r", "R", "", ""], KeyS: ["s", "S", "", ""], KeyT: ["t", "T", "", ""], KeyU: ["u", "U", "", ""], KeyV: ["v", "V", "", ""], KeyW: ["w", "W", "", ""], KeyX: ["x", "X", "", ""], KeyY: ["y", "Y", "", ""], KeyZ: ["z", "Z", "", ""], Digit1: ["1", "!", "|", ""], Digit2: ["2", '"', "@", ""], Digit3: ["3", "·", "#", ""], Digit4: ["4", "$", "~", ""], Digit5: ["5", "%", "€", ""], Digit6: ["6", "&", "¬", ""], Digit7: ["7", "/", "", ""], Digit8: ["8", "(", "", ""], Digit9: ["9", ")", "", ""], Digit0: ["0", "=", "", ""], Space: [" ", " ", "", ""], Minus: ["'", "?", "", ""], Equal: ["¡", "¿", "", ""], BracketLeft: ["`", "^", "[", ""], BracketRight: ["+", "*", "]", ""], Backslash: ["ç", "Ç", "}", ""], Semicolon: ["ñ", "Ñ", "", ""], Quote: ["´", "¨", "{", ""], Backquote: ["º", "ª", "\\", ""], Comma: [",", ";", "", ""], Period: [".", ":", "", ""], Slash: ["-", "_", "", ""], NumpadDivide: ["/", "/", "", ""], NumpadMultiply: ["*", "*", "", ""], NumpadSubtract: ["-", "-", "", ""], NumpadAdd: ["+", "+", "", ""], IntlBackslash: ["<", ">", "", ""] } }, lk = { id: "linux.spanish", locale: "es", displayName: "Spanish", platform: "linux", virtualLayout: "qwerty", score: 0, mapping: { KeyA: ["a", "A", "æ", "Æ"], KeyB: ["b", "B", "”", "’"], KeyC: ["c", "C", "¢", "©"], KeyD: ["d", "D", "ð", "Ð"], KeyE: ["e", "E", "€", "¢"], KeyF: ["f", "F", "đ", "ª"], KeyG: ["g", "G", "ŋ", "Ŋ"], KeyH: ["h", "H", "ħ", "Ħ"], KeyI: ["i", "I", "→", "ı"], KeyJ: ["j", "J", "̉", "̛"], KeyK: ["k", "K", "ĸ", "&"], KeyL: ["l", "L", "ł", "Ł"], KeyM: ["m", "M", "µ", "º"], KeyN: ["n", "N", "n", "N"], KeyO: ["o", "O", "ø", "Ø"], KeyP: ["p", "P", "þ", "Þ"], KeyQ: ["q", "Q", "@", "Ω"], KeyR: ["r", "R", "¶", "®"], KeyS: ["s", "S", "ß", "§"], KeyT: ["t", "T", "ŧ", "Ŧ"], KeyU: ["u", "U", "↓", "↑"], KeyV: ["v", "V", "“", "‘"], KeyW: ["w", "W", "ł", "Ł"], KeyX: ["x", "X", "»", ">"], KeyY: ["y", "Y", "←", "¥"], KeyZ: ["z", "Z", "«", "<"], Digit1: ["1", "!", "|", "¡"], Digit2: ["2", '"', "@", "⅛"], Digit3: ["3", "·", "#", "£"], Digit4: ["4", "$", "~", "$"], Digit5: ["5", "%", "½", "⅜"], Digit6: ["6", "&", "¬", "⅝"], Digit7: ["7", "/", "{", "⅞"], Digit8: ["8", "(", "[", "™"], Digit9: ["9", ")", "]", "±"], Digit0: ["0", "=", "}", "°"], Enter: ["\r", "\r", "\r", "\r"], Escape: ["\x1B", "\x1B", "\x1B", "\x1B"], Backspace: ["\b", "\b", "\b", "\b"], Tab: ["	", "", "	", ""], Space: [" ", " ", " ", " "], Minus: ["'", "?", "\\", "¿"], Equal: ["¡", "¿", "̃", "~"], BracketLeft: ["̀", "̂", "[", "̊"], BracketRight: ["+", "*", "]", "̄"], Backslash: ["ç", "Ç", "}", "̆"], Semicolon: ["ñ", "Ñ", "~", "̋"], Quote: ["́", "̈", "{", "{"], Backquote: ["º", "ª", "\\", "\\"], Comma: [",", ";", "─", "×"], Period: [".", ":", "·", "÷"], Slash: ["-", "_", "̣", "̇"], NumpadDivide: ["/", "/", "/", "/"], NumpadMultiply: ["*", "*", "*", "*"], NumpadSubtract: ["-", "-", "-", "-"], NumpadAdd: ["+", "+", "+", "+"], NumpadEnter: ["\r", "\r", "\r", "\r"], Numpad1: ["", "1", "", "1"], Numpad2: ["", "2", "", "2"], Numpad3: ["", "3", "", "3"], Numpad4: ["", "4", "", "4"], Numpad5: ["", "5", "", "5"], Numpad6: ["", "6", "", "6"], Numpad7: ["", "7", "", "7"], Numpad8: ["", "8", "", "8"], Numpad9: ["", "9", "", "9"], Numpad0: ["", "0", "", "0"], NumpadDecimal: ["", ".", "", "."], IntlBackslash: ["<", ">", "|", "¦"], NumpadEqual: ["=", "=", "=", "="], NumpadComma: [".", ".", ".", "."], NumpadParenLeft: ["(", "(", "(", "("], NumpadParenRight: [")", ")", ")", ")"] } };
-function f4(r) {
+new Q9();
+var ek = { id: "dvorak", locale: "en", displayName: "Dvorak", virtualLayout: "dvorak", platform: "", score: 0, mapping: { KeyA: ["a", "A", "å", "Å"], KeyB: ["x", "X", "≈", "˛"], KeyC: ["j", "J", "∆", "Ô"], KeyD: ["e", "E", "´", "´"], KeyE: [".", ">", "≥", "˘"], KeyF: ["u", "U", "¨", "¨"], KeyG: ["i", "I", "ˆ", "ˆ"], KeyH: ["d", "D", "∂", "Î"], KeyI: ["c", "C", "ç", "Ç"], KeyJ: ["h", "H", "˙", "Ó"], KeyK: ["t", "T", "†", "ˇ"], KeyL: ["n", "N", "˜", "˜"], KeyM: ["m", "M", "µ", "Â"], KeyN: ["b", "B", "∫", "ı"], KeyO: ["r", "R", "®", "‰"], KeyP: ["l", "L", "¬", "Ò"], KeyQ: ["'", '"', "æ", "Æ"], KeyR: ["p", "P", "π", "∏"], KeyS: ["o", "O", "ø", "Ø"], KeyT: ["y", "Y", "¥", "Á"], KeyU: ["g", "G", "©", "˝"], KeyV: ["k", "K", "˚", ""], KeyW: [",", "<", "≤", "¯"], KeyX: ["q", "Q", "œ", "Œ"], KeyY: ["f", "F", "ƒ", "Ï"], KeyZ: [";", ":", "…", "Ú"], Digit1: ["1", "!", "¡", "⁄"], Digit2: ["2", "@", "™", "€"], Digit3: ["3", "#", "£", "‹"], Digit4: ["4", "$", "¢", "›"], Digit5: ["5", "%", "∞", "ﬁ"], Digit6: ["6", "^", "§", "ﬂ"], Digit7: ["7", "&", "¶", "‡"], Digit8: ["8", "*", "•", "°"], Digit9: ["9", "(", "ª", "·"], Digit0: ["0", ")", "º", "‚"], Space: [" ", " ", " ", " "], Minus: ["[", "{", "“", "”"], Equal: ["]", "}", "‘", "’"], BracketLeft: ["/", "?", "÷", "¿"], BracketRight: ["=", "+", "≠", "±"], Backslash: ["\\", "|", "«", "»"], Semicolon: ["s", "S", "ß", "Í"], Quote: ["-", "_", "–", "—"], Backquote: ["`", "~", "`", "`"], Comma: ["w", "W", "∑", "„"], Period: ["v", "V", "√", "◊"], Slash: ["z", "Z", "Ω", "¸"], NumpadDivide: ["/", "/", "/", "/"], NumpadMultiply: ["*", "*", "*", "*"], NumpadSubtract: ["-", "-", "-", "-"], NumpadAdd: ["+", "+", "+", "+"], Numpad1: ["1", "1", "1", "1"], Numpad2: ["2", "2", "2", "2"], Numpad3: ["3", "3", "3", "3"], Numpad4: ["4", "4", "4", "4"], Numpad5: ["5", "5", "5", "5"], Numpad6: ["6", "6", "6", "6"], Numpad7: ["7", "7", "7", "7"], Numpad8: ["8", "8", "8", "8"], Numpad9: ["9", "9", "9", "9"], Numpad0: ["0", "0", "0", "0"], NumpadDecimal: [".", ".", ".", "."], IntlBackslash: ["§", "±", "§", "±"], NumpadEqual: ["=", "=", "=", "="], AudioVolumeUp: ["", "=", "", "="] } }, $m = { id: "apple.en-intl", displayName: "English (international)", virtualLayout: "qwerty", platform: "apple", locale: "en", score: 0, mapping: { KeyA: ["a", "A", "å", "Å"], KeyB: ["b", "B", "∫", "ı"], KeyC: ["c", "C", "ç", "Ç"], KeyD: ["d", "D", "∂", "Î"], KeyE: ["e", "E", "´", "´"], KeyF: ["f", "F", "ƒ", "Ï"], KeyG: ["g", "G", "©", "˝"], KeyH: ["h", "H", "˙", "Ó"], KeyI: ["i", "I", "ˆ", "ˆ"], KeyJ: ["j", "J", "∆", "Ô"], KeyK: ["k", "K", "˚", ""], KeyL: ["l", "L", "¬", "Ò"], KeyM: ["m", "M", "µ", "Â"], KeyN: ["n", "N", "˜", "˜"], KeyO: ["o", "O", "ø", "Ø"], KeyP: ["p", "P", "π", "∏"], KeyQ: ["q", "Q", "œ", "Œ"], KeyR: ["r", "R", "®", "‰"], KeyS: ["s", "S", "ß", "Í"], KeyT: ["t", "T", "†", "ˇ"], KeyU: ["u", "U", "¨", "¨"], KeyV: ["v", "V", "√", "◊"], KeyW: ["w", "W", "∑", "„"], KeyX: ["x", "X", "≈", "˛"], KeyY: ["y", "Y", "¥", "Á"], KeyZ: ["z", "Z", "Ω", "¸"], Digit1: ["1", "!", "¡", "⁄"], Digit2: ["2", "@", "™", "€"], Digit3: ["3", "#", "£", "‹"], Digit4: ["4", "$", "¢", "›"], Digit5: ["5", "%", "∞", "ﬁ"], Digit6: ["6", "^", "§", "ﬂ"], Digit7: ["7", "&", "¶", "‡"], Digit8: ["8", "*", "•", "°"], Digit9: ["9", "(", "ª", "·"], Digit0: ["0", ")", "º", "‚"], Space: [" ", " ", " ", " "], Minus: ["-", "_", "–", "—"], Equal: ["=", "+", "≠", "±"], BracketLeft: ["[", "{", "“", "”"], BracketRight: ["]", "}", "‘", "’"], Backslash: ["\\", "|", "«", "»"], Semicolon: [";", ":", "…", "Ú"], Quote: ["'", '"', "æ", "Æ"], Backquote: ["`", "˜", "`", "`"], Comma: [",", "<", "≤", "¯"], Period: [".", ">", "≥", "˘"], Slash: ["/", "?", "÷", "¿"], NumpadDivide: ["/", "/", "/", "/"], NumpadMultiply: ["*", "*", "*", "*"], NumpadSubtract: ["-", "-", "-", "-"], NumpadAdd: ["+", "+", "+", "+"], Numpad1: ["1", "1", "1", "1"], Numpad2: ["2", "2", "2", "2"], Numpad3: ["3", "3", "3", "3"], Numpad4: ["4", "4", "4", "4"], Numpad5: ["5", "5", "5", "5"], Numpad6: ["6", "6", "6", "6"], Numpad7: ["7", "7", "7", "7"], Numpad8: ["8", "8", "8", "8"], Numpad9: ["9", "9", "9", "9"], Numpad0: ["0", "0", "0", "0"], NumpadDecimal: [".", ".", ".", "."], IntlBackslash: ["§", "±", "§", "±"], NumpadEqual: ["=", "=", "=", "="], AudioVolumeUp: ["", "=", "", "="] } }, m4 = { id: "windows.en-intl", displayName: "English (international)", platform: "windows", virtualLayout: "qwerty", locale: "en", score: 0, mapping: { KeyA: ["a", "A", "á", "Á"], KeyB: ["b", "B", "", ""], KeyC: ["c", "C", "©", "¢"], KeyD: ["d", "D", "ð", "Ð"], KeyE: ["e", "E", "é", "É"], KeyF: ["f", "F", "", ""], KeyG: ["g", "G", "", ""], KeyH: ["h", "H", "", ""], KeyI: ["i", "I", "í", "Í"], KeyJ: ["j", "J", "", ""], KeyK: ["k", "K", "", ""], KeyL: ["l", "L", "ø", "Ø"], KeyM: ["m", "M", "µ", ""], KeyN: ["n", "N", "ñ", "Ñ"], KeyO: ["o", "O", "ó", "Ó"], KeyP: ["p", "P", "ö", "Ö"], KeyQ: ["q", "Q", "ä", "Ä"], KeyR: ["r", "R", "®", ""], KeyS: ["s", "S", "ß", "§"], KeyT: ["t", "T", "þ", "Þ"], KeyU: ["u", "U", "ú", "Ú"], KeyV: ["v", "V", "", ""], KeyW: ["w", "W", "å", "Å"], KeyX: ["x", "X", "", ""], KeyY: ["y", "Y", "ü", "Ü"], KeyZ: ["z", "Z", "æ", "Æ"], Digit1: ["1", "!", "¡", "¹"], Digit2: ["2", "@", "²", ""], Digit3: ["3", "#", "³", ""], Digit4: ["4", "$", "¤", "£"], Digit5: ["5", "%", "€", ""], Digit6: ["6", "^", "¼", ""], Digit7: ["7", "&", "½", ""], Digit8: ["8", "*", "¾", ""], Digit9: ["9", "(", "‘", ""], Digit0: ["0", ")", "’", ""], Space: [" ", " ", "", ""], Minus: ["-", "_", "¥", ""], Equal: ["=", "+", "×", "÷"], BracketLeft: ["[", "{", "«", ""], BracketRight: ["]", "}", "»", ""], Backslash: ["\\", "|", "¬", "¦"], Semicolon: [";", ":", "¶", "°"], Quote: ["'", '"', "´", "¨"], Backquote: ["`", "~", "", ""], Comma: [",", "<", "ç", "Ç"], Period: [".", ">", "", ""], Slash: ["/", "?", "¿", ""], NumpadDivide: ["/", "/", "", ""], NumpadMultiply: ["*", "*", "", ""], NumpadSubtract: ["-", "-", "", ""], NumpadAdd: ["+", "+", "", ""], IntlBackslash: ["\\", "|", "", ""] } }, f4 = { id: "linux.en", displayName: "English", platform: "linux", virtualLayout: "qwerty", locale: "en", score: 0, mapping: { KeyA: ["a", "A", "a", "A"], KeyB: ["b", "B", "b", "B"], KeyC: ["c", "C", "c", "C"], KeyD: ["d", "D", "d", "D"], KeyE: ["e", "E", "e", "E"], KeyF: ["f", "F", "f", "F"], KeyG: ["g", "G", "g", "G"], KeyH: ["h", "H", "h", "H"], KeyI: ["i", "I", "i", "I"], KeyJ: ["j", "J", "j", "J"], KeyK: ["k", "K", "k", "K"], KeyL: ["l", "L", "l", "L"], KeyM: ["m", "M", "m", "M"], KeyN: ["n", "N", "n", "N"], KeyO: ["o", "O", "o", "O"], KeyP: ["p", "P", "p", "P"], KeyQ: ["q", "Q", "q", "Q"], KeyR: ["r", "R", "r", "R"], KeyS: ["s", "S", "s", "S"], KeyT: ["t", "T", "t", "T"], KeyU: ["u", "U", "u", "U"], KeyV: ["v", "V", "v", "V"], KeyW: ["w", "W", "w", "W"], KeyX: ["x", "X", "x", "X"], KeyY: ["y", "Y", "y", "Y"], KeyZ: ["z", "Z", "z", "Z"], Digit1: ["1", "!", "1", "!"], Digit2: ["2", "@", "2", "@"], Digit3: ["3", "#", "3", "#"], Digit4: ["4", "$", "4", "$"], Digit5: ["5", "%", "5", "%"], Digit6: ["6", "^", "6", "^"], Digit7: ["7", "&", "7", "&"], Digit8: ["8", "*", "8", "*"], Digit9: ["9", "(", "9", "("], Digit0: ["0", ")", "0", ")"], Space: [" ", " ", " ", " "], Minus: ["-", "_", "-", "_"], Equal: ["=", "+", "=", "+"], BracketLeft: ["[", "{", "[", "{"], BracketRight: ["]", "}", "]", "}"], Backslash: ["\\", "|", "\\", "|"], Semicolon: [";", ":", ";", ":"], Quote: ["'", '"', "'", '"'], Backquote: ["`", "~", "`", "~"], Comma: [",", "<", ",", "<"], Period: [".", ">", ".", ">"], Slash: ["/", "?", "/", "?"], NumpadDivide: ["/", "/", "/", "/"], NumpadMultiply: ["*", "*", "*", "*"], NumpadSubtract: ["-", "-", "-", "-"], NumpadAdd: ["+", "+", "+", "+"], Numpad1: ["1", "1", "1", "1"], Numpad2: ["2", "2", "2", "2"], Numpad3: ["3", "3", "3", "3"], Numpad4: ["4", "4", "4", "4"], Numpad5: ["5", "5", "5", "5"], Numpad6: ["6", "6", "6", "6"], Numpad7: ["7", "7", "7", "7"], Numpad8: ["8", "8", "8", "8"], Numpad9: ["9", "9", "9", "9"], Numpad0: ["0", "0", "0", "0"], NumpadDecimal: ["", ".", "", "."], IntlBackslash: ["<", ">", "|", "¦"], NumpadEqual: ["=", "=", "=", "="], NumpadComma: [".", ".", ".", "."], NumpadParenLeft: ["(", "(", "(", "("], NumpadParenRight: [")", ")", ")", ")"] } }, tk = { id: "apple.french", locale: "fr", displayName: "French", platform: "apple", virtualLayout: "azerty", score: 0, mapping: { KeyA: ["q", "Q", "‡", "Ω"], KeyB: ["b", "B", "ß", "∫"], KeyC: ["c", "C", "©", "¢"], KeyD: ["d", "D", "∂", "∆"], KeyE: ["e", "E", "ê", "Ê"], KeyF: ["f", "F", "ƒ", "·"], KeyG: ["g", "G", "ﬁ", "ﬂ"], KeyH: ["h", "H", "Ì", "Î"], KeyI: ["i", "I", "î", "ï"], KeyJ: ["j", "J", "Ï", "Í"], KeyK: ["k", "K", "È", "Ë"], KeyL: ["l", "L", "¬", "|"], KeyM: [",", "?", "∞", "¿"], KeyN: ["n", "N", "~", "ı"], KeyO: ["o", "O", "œ", "Œ"], KeyP: ["p", "P", "π", "∏"], KeyQ: ["a", "A", "æ", "Æ"], KeyR: ["r", "R", "®", "‚"], KeyS: ["s", "S", "Ò", "∑"], KeyT: ["t", "T", "†", "™"], KeyU: ["u", "U", "º", "ª"], KeyV: ["v", "V", "◊", "√"], KeyW: ["z", "Z", "Â", "Å"], KeyX: ["x", "X", "≈", "⁄"], KeyY: ["y", "Y", "Ú", "Ÿ"], KeyZ: ["w", "W", "‹", "›"], Digit1: ["&", "1", "", "´"], Digit2: ["é", "2", "ë", "„"], Digit3: ['"', "3", "“", "”"], Digit4: ["'", "4", "‘", "’"], Digit5: ["(", "5", "{", "["], Digit6: ["§", "6", "¶", "å"], Digit7: ["è", "7", "«", "»"], Digit8: ["!", "8", "¡", "Û"], Digit9: ["ç", "9", "Ç", "Á"], Digit0: ["à", "0", "ø", "Ø"], Space: [" ", " ", " ", " "], Minus: [")", "°", "}", "]"], Equal: ["-", "_", "—", "–"], BracketLeft: ["^", "¨", "ô", "Ô"], BracketRight: ["$", "*", "€", "¥"], Backslash: ["`", "£", "@", "#"], Semicolon: ["m", "M", "µ", "Ó"], Quote: ["ù", "%", "Ù", "‰"], Backquote: ["<", ">", "≤", "≥"], Comma: [";", ".", "…", "•"], Period: [":", "/", "÷", "\\"], Slash: ["=", "+", "≠", "±"], NumpadDivide: ["/", "/", "/", "/"], NumpadMultiply: ["*", "*", "*", "*"], NumpadSubtract: ["-", "-", "-", "-"], NumpadAdd: ["+", "+", "+", "+"], NumpadDecimal: [",", ".", ",", "."], IntlBackslash: ["@", "#", "•", "Ÿ"], NumpadEqual: ["=", "=", "=", "="] } }, ik = { id: "windows.french", locale: "fr", displayName: "French", virtualLayout: "azerty", platform: "windows", score: 0, mapping: { KeyA: ["q", "Q", "", ""], KeyB: ["b", "B", "", ""], KeyC: ["c", "C", "", ""], KeyD: ["d", "D", "", ""], KeyE: ["e", "E", "€", ""], KeyF: ["f", "F", "", ""], KeyG: ["g", "G", "", ""], KeyH: ["h", "H", "", ""], KeyI: ["i", "I", "", ""], KeyJ: ["j", "J", "", ""], KeyK: ["k", "K", "", ""], KeyL: ["l", "L", "", ""], KeyM: [",", "?", "", ""], KeyN: ["n", "N", "", ""], KeyO: ["o", "O", "", ""], KeyP: ["p", "P", "", ""], KeyQ: ["a", "A", "", ""], KeyR: ["r", "R", "", ""], KeyS: ["s", "S", "", ""], KeyT: ["t", "T", "", ""], KeyU: ["u", "U", "", ""], KeyV: ["v", "V", "", ""], KeyW: ["z", "Z", "", ""], KeyX: ["x", "X", "", ""], KeyY: ["y", "Y", "", ""], KeyZ: ["w", "W", "", ""], Digit1: ["&", "1", "", ""], Digit2: ["é", "2", "~", ""], Digit3: ['"', "3", "#", ""], Digit4: ["'", "4", "{", ""], Digit5: ["(", "5", "[", ""], Digit6: ["-", "6", "|", ""], Digit7: ["è", "7", "`", ""], Digit8: ["_", "8", "\\", ""], Digit9: ["ç", "9", "^", ""], Digit0: ["à", "0", "@", ""], Space: [" ", " ", "", ""], Minus: [")", "°", "]", ""], Equal: ["=", "+", "}", ""], BracketLeft: ["^", "¨", "", ""], BracketRight: ["$", "£", "¤", ""], Backslash: ["*", "µ", "", ""], Semicolon: ["m", "M", "", ""], Quote: ["ù", "%", "", ""], Backquote: ["²", "", "", ""], Comma: [";", ".", "", ""], Period: [":", "/", "", ""], Slash: ["!", "§", "", ""], NumpadDivide: ["/", "/", "", ""], NumpadMultiply: ["*", "*", "", ""], NumpadSubtract: ["-", "-", "", ""], NumpadAdd: ["+", "+", "", ""], IntlBackslash: ["<", ">", "", ""] } }, rk = { id: "linux.french", locale: "fr", displayName: "French", virtualLayout: "azerty", platform: "linux", score: 0, mapping: { KeyA: ["q", "Q", "@", "Ω"], KeyB: ["b", "B", "”", "’"], KeyC: ["c", "C", "¢", "©"], KeyD: ["d", "D", "ð", "Ð"], KeyE: ["e", "E", "€", "¢"], KeyF: ["f", "F", "đ", "ª"], KeyG: ["g", "G", "ŋ", "Ŋ"], KeyH: ["h", "H", "ħ", "Ħ"], KeyI: ["i", "I", "→", "ı"], KeyJ: ["j", "J", "̉", "̛"], KeyK: ["k", "K", "ĸ", "&"], KeyL: ["l", "L", "ł", "Ł"], KeyM: [",", "?", "́", "̋"], KeyN: ["n", "N", "n", "N"], KeyO: ["o", "O", "ø", "Ø"], KeyP: ["p", "P", "þ", "Þ"], KeyQ: ["a", "A", "æ", "Æ"], KeyR: ["r", "R", "¶", "®"], KeyS: ["s", "S", "ß", "§"], KeyT: ["t", "T", "ŧ", "Ŧ"], KeyU: ["u", "U", "↓", "↑"], KeyV: ["v", "V", "“", "‘"], KeyW: ["z", "Z", "«", "<"], KeyX: ["x", "X", "»", ">"], KeyY: ["y", "Y", "←", "¥"], KeyZ: ["w", "W", "ł", "Ł"], Digit1: ["&", "1", "¹", "¡"], Digit2: ["é", "2", "~", "⅛"], Digit3: ['"', "3", "#", "£"], Digit4: ["'", "4", "{", "$"], Digit5: ["(", "5", "[", "⅜"], Digit6: ["-", "6", "|", "⅝"], Digit7: ["è", "7", "`", "⅞"], Digit8: ["_", "8", "\\", "™"], Digit9: ["ç", "9", "^", "±"], Digit0: ["à", "0", "@", "°"], Enter: ["\r", "\r", "\r", "\r"], Escape: ["\x1B", "\x1B", "\x1B", "\x1B"], Backspace: ["\b", "\b", "\b", "\b"], Tab: ["	", "", "	", ""], Space: [" ", " ", " ", " "], Minus: [")", "°", "]", "¿"], Equal: ["=", "+", "}", "̨"], BracketLeft: ["̂", "̈", "̈", "̊"], BracketRight: ["$", "£", "¤", "̄"], Backslash: ["*", "µ", "̀", "̆"], Semicolon: ["m", "M", "µ", "º"], Quote: ["ù", "%", "̂", "̌"], Backquote: ["²", "~", "¬", "¬"], Comma: [";", ".", "─", "×"], Period: [":", "/", "·", "÷"], Slash: ["!", "§", "̣", "̇"], NumpadMultiply: ["*", "*", "*", "*"], NumpadSubtract: ["-", "-", "-", "-"], NumpadAdd: ["+", "+", "+", "+"], NumpadDecimal: ["", ".", "", "."], IntlBackslash: ["<", ">", "|", "¦"] } }, nk = { id: "apple.german", locale: "de", displayName: "German", virtualLayout: "qwertz", platform: "apple", score: 0, mapping: { KeyA: ["a", "A", "å", "Å"], KeyB: ["b", "B", "∫", "‹"], KeyC: ["c", "C", "ç", "Ç"], KeyD: ["d", "D", "∂", "™"], KeyE: ["e", "E", "€", "‰"], KeyF: ["f", "F", "ƒ", "Ï"], KeyG: ["g", "G", "©", "Ì"], KeyH: ["h", "H", "ª", "Ó"], KeyI: ["i", "I", "⁄", "Û"], KeyJ: ["j", "J", "º", "ı"], KeyK: ["k", "K", "∆", "ˆ"], KeyL: ["l", "L", "@", "ﬂ"], KeyM: ["m", "M", "µ", "˘"], KeyN: ["n", "N", "~", "›"], KeyO: ["o", "O", "ø", "Ø"], KeyP: ["p", "P", "π", "∏"], KeyQ: ["q", "Q", "«", "»"], KeyR: ["r", "R", "®", "¸"], KeyS: ["s", "S", "‚", "Í"], KeyT: ["t", "T", "†", "˝"], KeyU: ["u", "U", "¨", "Á"], KeyV: ["v", "V", "√", "◊"], KeyW: ["w", "W", "∑", "„"], KeyX: ["x", "X", "≈", "Ù"], KeyY: ["z", "Z", "Ω", "ˇ"], KeyZ: ["y", "Y", "¥", "‡"], Digit1: ["1", "!", "¡", "¬"], Digit2: ["2", '"', "“", "”"], Digit3: ["3", "§", "¶", "#"], Digit4: ["4", "$", "¢", "£"], Digit5: ["5", "%", "[", "ﬁ"], Digit6: ["6", "&", "]", "^"], Digit7: ["7", "/", "|", "\\"], Digit8: ["8", "(", "{", "˜"], Digit9: ["9", ")", "}", "·"], Digit0: ["0", "=", "≠", "¯"], Space: [" ", " ", " ", " "], Minus: ["ß", "?", "¿", "˙"], Equal: ["´", "`", "'", "˚"], BracketLeft: ["ü", "Ü", "•", "°"], BracketRight: ["+", "*", "±", ""], Backslash: ["#", "'", "‘", "’"], Semicolon: ["ö", "Ö", "œ", "Œ"], Quote: ["ä", "Ä", "æ", "Æ"], Backquote: ["<", ">", "≤", "≥"], Comma: [",", ";", "∞", "˛"], Period: [".", ":", "…", "÷"], Slash: ["-", "_", "–", "—"], NumpadDivide: ["/", "/", "/", "/"], NumpadMultiply: ["*", "*", "*", "*"], NumpadSubtract: ["-", "-", "-", "-"], NumpadAdd: ["+", "+", "+", "+"], NumpadDecimal: [",", ",", ".", "."], IntlBackslash: ["^", "°", "„", "“"], NumpadEqual: ["=", "=", "=", "="] } }, ak = { id: "windows.german", locale: "de", displayName: "German", platform: "windows", virtualLayout: "qwertz", score: 0, mapping: { KeyA: ["a", "A", "", ""], KeyB: ["b", "B", "", ""], KeyC: ["c", "C", "", ""], KeyD: ["d", "D", "", ""], KeyE: ["e", "E", "€", ""], KeyF: ["f", "F", "", ""], KeyG: ["g", "G", "", ""], KeyH: ["h", "H", "", ""], KeyI: ["i", "I", "", ""], KeyJ: ["j", "J", "", ""], KeyK: ["k", "K", "", ""], KeyL: ["l", "L", "", ""], KeyM: ["m", "M", "µ", ""], KeyN: ["n", "N", "", ""], KeyO: ["o", "O", "", ""], KeyP: ["p", "P", "", ""], KeyQ: ["q", "Q", "@", ""], KeyR: ["r", "R", "", ""], KeyS: ["s", "S", "", ""], KeyT: ["t", "T", "", ""], KeyU: ["u", "U", "", ""], KeyV: ["v", "V", "", ""], KeyW: ["w", "W", "", ""], KeyX: ["x", "X", "", ""], KeyY: ["z", "Z", "", ""], KeyZ: ["y", "Y", "", ""], Digit1: ["1", "!", "", ""], Digit2: ["2", '"', "²", ""], Digit3: ["3", "§", "³", ""], Digit4: ["4", "$", "", ""], Digit5: ["5", "%", "", ""], Digit6: ["6", "&", "", ""], Digit7: ["7", "/", "{", ""], Digit8: ["8", "(", "[", ""], Digit9: ["9", ")", "]", ""], Digit0: ["0", "=", "}", ""], Space: [" ", " ", "", ""], Minus: ["ß", "?", "\\", "ẞ"], Equal: ["´", "`", "", ""], BracketLeft: ["ü", "Ü", "", ""], BracketRight: ["+", "*", "~", ""], Backslash: ["#", "'", "", ""], Semicolon: ["ö", "Ö", "", ""], Quote: ["ä", "Ä", "", ""], Backquote: ["^", "°", "", ""], Comma: [",", ";", "", ""], Period: [".", ":", "", ""], Slash: ["-", "_", "", ""], NumpadDivide: ["/", "/", "", ""], NumpadMultiply: ["*", "*", "", ""], NumpadSubtract: ["-", "-", "", ""], NumpadAdd: ["+", "+", "", ""], IntlBackslash: ["<", ">", "|", ""] } }, ok = { id: "linux.german", locale: "de", displayName: "German", platform: "windows", virtualLayout: "qwertz", score: 0, mapping: { KeyA: ["a", "A", "æ", "Æ"], KeyB: ["b", "B", "“", "‘"], KeyC: ["c", "C", "¢", "©"], KeyD: ["d", "D", "ð", "Ð"], KeyE: ["e", "E", "€", "€"], KeyF: ["f", "F", "đ", "ª"], KeyG: ["g", "G", "ŋ", "Ŋ"], KeyH: ["h", "H", "ħ", "Ħ"], KeyI: ["i", "I", "→", "ı"], KeyJ: ["j", "J", "̣", "̇"], KeyK: ["k", "K", "ĸ", "&"], KeyL: ["l", "L", "ł", "Ł"], KeyM: ["m", "M", "µ", "º"], KeyN: ["n", "N", "”", "’"], KeyO: ["o", "O", "ø", "Ø"], KeyP: ["p", "P", "þ", "Þ"], KeyQ: ["q", "Q", "@", "Ω"], KeyR: ["r", "R", "¶", "®"], KeyS: ["s", "S", "ſ", "ẞ"], KeyT: ["t", "T", "ŧ", "Ŧ"], KeyU: ["u", "U", "↓", "↑"], KeyV: ["v", "V", "„", "‚"], KeyW: ["w", "W", "ł", "Ł"], KeyX: ["x", "X", "«", "‹"], KeyY: ["z", "Z", "←", "¥"], KeyZ: ["y", "Y", "»", "›"], Digit1: ["1", "!", "¹", "¡"], Digit2: ["2", '"', "²", "⅛"], Digit3: ["3", "§", "³", "£"], Digit4: ["4", "$", "¼", "¤"], Digit5: ["5", "%", "½", "⅜"], Digit6: ["6", "&", "¬", "⅝"], Digit7: ["7", "/", "{", "⅞"], Digit8: ["8", "(", "[", "™"], Digit9: ["9", ")", "]", "±"], Digit0: ["0", "=", "}", "°"], Enter: ["\r", "\r", "\r", "\r"], Escape: ["\x1B", "\x1B", "\x1B", "\x1B"], Backspace: ["\b", "\b", "\b", "\b"], Tab: ["	", "", "	", ""], Space: [" ", " ", " ", " "], Minus: ["ß", "?", "\\", "¿"], Equal: ["́", "̀", "̧", "̨"], BracketLeft: ["ü", "Ü", "̈", "̊"], BracketRight: ["+", "*", "~", "¯"], Backslash: ["#", "'", "’", "̆"], Semicolon: ["ö", "Ö", "̋", "̣"], Quote: ["ä", "Ä", "̂", "̌"], Backquote: ["̂", "°", "′", "″"], Comma: [",", ";", "·", "×"], Period: [".", ":", "…", "÷"], Slash: ["-", "_", "–", "—"], PrintScreen: ["", "", "", ""], PageUp: ["/", "/", "/", "/"], NumpadMultiply: ["*", "*", "*", "*"], NumpadSubtract: ["-", "-", "-", "-"], NumpadAdd: ["+", "+", "+", "+"], Numpad1: ["", "1", "", "1"], Numpad2: ["", "2", "", "2"], Numpad3: ["", "3", "", "3"], Numpad4: ["", "4", "", "4"], Numpad5: ["", "5", "", "5"], Numpad6: ["", "6", "", "6"], Numpad7: ["", "7", "", "7"], Numpad8: ["", "8", "", "8"], Numpad9: ["", "9", "", "9"], Numpad0: ["", "0", "", "0"], NumpadDecimal: ["", ",", "", ","], IntlBackslash: ["<", ">", "|", "̱"], AltRight: ["\r", "\r", "\r", "\r"], MetaRight: [".", ".", ".", "."] } }, sk = { id: "apple.spanish", locale: "es", displayName: "Spanish ISO", platform: "apple", virtualLayout: "qwerty", score: 0, mapping: { KeyA: ["a", "A", "å", "Å"], KeyB: ["b", "B", "ß", ""], KeyC: ["c", "C", "©", " "], KeyD: ["d", "D", "∂", "∆"], KeyE: ["e", "E", "€", "€"], KeyF: ["f", "F", "ƒ", "ﬁ"], KeyG: ["g", "G", "", "ﬂ"], KeyH: ["h", "H", "™", " "], KeyI: ["i", "I", " ", " "], KeyJ: ["j", "J", "¶", "¯"], KeyK: ["k", "K", "§", "ˇ"], KeyL: ["l", "L", " ", "˘"], KeyM: ["m", "M", "µ", "˚"], KeyN: ["n", "N", " ", "˙"], KeyO: ["o", "O", "ø", "Ø"], KeyP: ["p", "P", "π", "∏"], KeyQ: ["q", "Q", "œ", "Œ"], KeyR: ["r", "R", "®", " "], KeyS: ["s", "S", "∫", " "], KeyT: ["t", "T", "†", "‡"], KeyU: ["u", "U", " ", " "], KeyV: ["v", "V", "√", "◊"], KeyW: ["w", "W", "æ", "Æ"], KeyX: ["x", "X", "∑", "›"], KeyY: ["y", "Y", "¥", " "], KeyZ: ["z", "Z", "Ω", "‹"], Digit1: ["1", "!", "|", "ı"], Digit2: ["2", '"', "@", "˝"], Digit3: ["3", "·", "#", "•"], Digit4: ["4", "$", "¢", "£"], Digit5: ["5", "%", "∞", "‰"], Digit6: ["6", "&", "¬", " "], Digit7: ["7", "/", "÷", "⁄"], Digit8: ["8", "(", "“", "‘"], Digit9: ["9", ")", "”", "’"], Digit0: ["0", "=", "≠", "≈"], Space: [" ", " ", " ", " "], Minus: ["'", "?", "´", "¸"], Equal: ["¡", "¿", "‚", "˛"], BracketLeft: ["`", "^", "[", "ˆ"], BracketRight: ["+", "*", "]", "±"], Backslash: ["ç", "Ç", "}", "»"], Semicolon: ["ñ", "Ñ", "~", "˜"], Quote: ["´", "¨", "{", "«"], Backquote: ["<", ">", "≤", "≥"], Comma: [",", ";", "„", ""], Period: [".", ":", "…", "…"], Slash: ["-", "_", "–", "—"], NumpadDivide: ["/", "/", "/", "/"], NumpadMultiply: ["*", "*", "*", "*"], NumpadSubtract: ["-", "-", "-", "-"], NumpadAdd: ["+", "+", "+", "+"], Numpad1: ["1", "1", "1", "1"], Numpad2: ["2", "2", "2", "2"], Numpad3: ["3", "3", "3", "3"], Numpad4: ["4", "4", "4", "4"], Numpad5: ["5", "5", "5", "5"], Numpad6: ["6", "6", "6", "6"], Numpad7: ["7", "7", "7", "7"], Numpad8: ["8", "8", "8", "8"], Numpad9: ["9", "9", "9", "9"], Numpad0: ["0", "0", "0", "0"], NumpadDecimal: [",", ",", ",", ","], IntlBackslash: ["º", "ª", "\\", "°"] } }, lk = { id: "windows.spanish", locale: "es", displayName: "Spanish", platform: "windows", virtualLayout: "qwerty", score: 0, mapping: { KeyA: ["a", "A", "", ""], KeyB: ["b", "B", "", ""], KeyC: ["c", "C", "", ""], KeyD: ["d", "D", "", ""], KeyE: ["e", "E", "€", ""], KeyF: ["f", "F", "", ""], KeyG: ["g", "G", "", ""], KeyH: ["h", "H", "", ""], KeyI: ["i", "I", "", ""], KeyJ: ["j", "J", "", ""], KeyK: ["k", "K", "", ""], KeyL: ["l", "L", "", ""], KeyM: ["m", "M", "", ""], KeyN: ["n", "N", "", ""], KeyO: ["o", "O", "", ""], KeyP: ["p", "P", "", ""], KeyQ: ["q", "Q", "", ""], KeyR: ["r", "R", "", ""], KeyS: ["s", "S", "", ""], KeyT: ["t", "T", "", ""], KeyU: ["u", "U", "", ""], KeyV: ["v", "V", "", ""], KeyW: ["w", "W", "", ""], KeyX: ["x", "X", "", ""], KeyY: ["y", "Y", "", ""], KeyZ: ["z", "Z", "", ""], Digit1: ["1", "!", "|", ""], Digit2: ["2", '"', "@", ""], Digit3: ["3", "·", "#", ""], Digit4: ["4", "$", "~", ""], Digit5: ["5", "%", "€", ""], Digit6: ["6", "&", "¬", ""], Digit7: ["7", "/", "", ""], Digit8: ["8", "(", "", ""], Digit9: ["9", ")", "", ""], Digit0: ["0", "=", "", ""], Space: [" ", " ", "", ""], Minus: ["'", "?", "", ""], Equal: ["¡", "¿", "", ""], BracketLeft: ["`", "^", "[", ""], BracketRight: ["+", "*", "]", ""], Backslash: ["ç", "Ç", "}", ""], Semicolon: ["ñ", "Ñ", "", ""], Quote: ["´", "¨", "{", ""], Backquote: ["º", "ª", "\\", ""], Comma: [",", ";", "", ""], Period: [".", ":", "", ""], Slash: ["-", "_", "", ""], NumpadDivide: ["/", "/", "", ""], NumpadMultiply: ["*", "*", "", ""], NumpadSubtract: ["-", "-", "", ""], NumpadAdd: ["+", "+", "", ""], IntlBackslash: ["<", ">", "", ""] } }, uk = { id: "linux.spanish", locale: "es", displayName: "Spanish", platform: "linux", virtualLayout: "qwerty", score: 0, mapping: { KeyA: ["a", "A", "æ", "Æ"], KeyB: ["b", "B", "”", "’"], KeyC: ["c", "C", "¢", "©"], KeyD: ["d", "D", "ð", "Ð"], KeyE: ["e", "E", "€", "¢"], KeyF: ["f", "F", "đ", "ª"], KeyG: ["g", "G", "ŋ", "Ŋ"], KeyH: ["h", "H", "ħ", "Ħ"], KeyI: ["i", "I", "→", "ı"], KeyJ: ["j", "J", "̉", "̛"], KeyK: ["k", "K", "ĸ", "&"], KeyL: ["l", "L", "ł", "Ł"], KeyM: ["m", "M", "µ", "º"], KeyN: ["n", "N", "n", "N"], KeyO: ["o", "O", "ø", "Ø"], KeyP: ["p", "P", "þ", "Þ"], KeyQ: ["q", "Q", "@", "Ω"], KeyR: ["r", "R", "¶", "®"], KeyS: ["s", "S", "ß", "§"], KeyT: ["t", "T", "ŧ", "Ŧ"], KeyU: ["u", "U", "↓", "↑"], KeyV: ["v", "V", "“", "‘"], KeyW: ["w", "W", "ł", "Ł"], KeyX: ["x", "X", "»", ">"], KeyY: ["y", "Y", "←", "¥"], KeyZ: ["z", "Z", "«", "<"], Digit1: ["1", "!", "|", "¡"], Digit2: ["2", '"', "@", "⅛"], Digit3: ["3", "·", "#", "£"], Digit4: ["4", "$", "~", "$"], Digit5: ["5", "%", "½", "⅜"], Digit6: ["6", "&", "¬", "⅝"], Digit7: ["7", "/", "{", "⅞"], Digit8: ["8", "(", "[", "™"], Digit9: ["9", ")", "]", "±"], Digit0: ["0", "=", "}", "°"], Enter: ["\r", "\r", "\r", "\r"], Escape: ["\x1B", "\x1B", "\x1B", "\x1B"], Backspace: ["\b", "\b", "\b", "\b"], Tab: ["	", "", "	", ""], Space: [" ", " ", " ", " "], Minus: ["'", "?", "\\", "¿"], Equal: ["¡", "¿", "̃", "~"], BracketLeft: ["̀", "̂", "[", "̊"], BracketRight: ["+", "*", "]", "̄"], Backslash: ["ç", "Ç", "}", "̆"], Semicolon: ["ñ", "Ñ", "~", "̋"], Quote: ["́", "̈", "{", "{"], Backquote: ["º", "ª", "\\", "\\"], Comma: [",", ";", "─", "×"], Period: [".", ":", "·", "÷"], Slash: ["-", "_", "̣", "̇"], NumpadDivide: ["/", "/", "/", "/"], NumpadMultiply: ["*", "*", "*", "*"], NumpadSubtract: ["-", "-", "-", "-"], NumpadAdd: ["+", "+", "+", "+"], NumpadEnter: ["\r", "\r", "\r", "\r"], Numpad1: ["", "1", "", "1"], Numpad2: ["", "2", "", "2"], Numpad3: ["", "3", "", "3"], Numpad4: ["", "4", "", "4"], Numpad5: ["", "5", "", "5"], Numpad6: ["", "6", "", "6"], Numpad7: ["", "7", "", "7"], Numpad8: ["", "8", "", "8"], Numpad9: ["", "9", "", "9"], Numpad0: ["", "0", "", "0"], NumpadDecimal: ["", ".", "", "."], IntlBackslash: ["<", ">", "|", "¦"], NumpadEqual: ["=", "=", "=", "="], NumpadComma: [".", ".", ".", "."], NumpadParenLeft: ["(", "(", "(", "("], NumpadParenRight: [")", ")", ")", ")"] } };
+function g4(r) {
   let n = r.split("+"), o = { shift: !1, alt: !1, cmd: !1, win: !1, meta: !1, ctrl: !1, key: n.pop() };
   return n.includes("shift") && (o.shift = !0), n.includes("alt") && (o.alt = !0), n.includes("ctrl") && (o.ctrl = !0), n.includes("cmd") && (o.cmd = !0), n.includes("win") && (o.win = !0), n.includes("meta") && (o.meta = !0), o;
 }
@@ -7226,7 +7226,7 @@ function $o(r) {
   let n = "";
   return r.shift && (n += "shift+"), r.alt && (n += "alt+"), r.ctrl && (n += "ctrl+"), r.cmd && (n += "cmd+"), r.win && (n += "win+"), r.meta && (n += "meta+"), n + r.key;
 }
-var uk = { enter: "[Enter]", escape: "[Escape]", backspace: "[Backspace]", tab: "[Tab]", space: "[Space]", pausebreak: "[Pause]", insert: "[Insert]", home: "[Home]", pageup: "[PageUp]", delete: "[Delete]", end: "[End]", pagedown: "[PageDown]", right: "[ArrowRight]", left: "[ArrowLeft]", down: "[ArrowDown]", up: "[ArrowUp]", numpad0: "[Numpad0]", numpad1: "[Numpad1]", numpad2: "[Numpad2]", numpad3: "[Numpad3]", numpad4: "[Numpad4]", numpad5: "[Numpad5]", numpad6: "[Numpad6]", numpad7: "[Numpad7]", numpad8: "[Numpad8]", numpad9: "[Numpad9]", numpad_divide: "[NumpadDivide]", numpad_multiply: "[NumpadMultiply]", numpad_subtract: "[NumpadSubtract]", numpad_add: "[NumpadAdd]", numpad_decimal: "[NumpadDecimal]", numpad_separator: "[NumpadComma]", capslock: "[Capslock]", f1: "[F1]", f2: "[F2]", f3: "[F3]", f4: "[F4]", f5: "[F5]", f6: "[F6]", f7: "[F7]", f8: "[F8]", f9: "[F9]", f10: "[F10]", f11: "[F11]", f12: "[F12]", f13: "[F13]", f14: "[F14]", f15: "[F15]", f16: "[F16]", f17: "[F17]", f18: "[F18]", f19: "[F19]" }, lh = [];
+var ck = { enter: "[Enter]", escape: "[Escape]", backspace: "[Backspace]", tab: "[Tab]", space: "[Space]", pausebreak: "[Pause]", insert: "[Insert]", home: "[Home]", pageup: "[PageUp]", delete: "[Delete]", end: "[End]", pagedown: "[PageDown]", right: "[ArrowRight]", left: "[ArrowLeft]", down: "[ArrowDown]", up: "[ArrowUp]", numpad0: "[Numpad0]", numpad1: "[Numpad1]", numpad2: "[Numpad2]", numpad3: "[Numpad3]", numpad4: "[Numpad4]", numpad5: "[Numpad5]", numpad6: "[Numpad6]", numpad7: "[Numpad7]", numpad8: "[Numpad8]", numpad9: "[Numpad9]", numpad_divide: "[NumpadDivide]", numpad_multiply: "[NumpadMultiply]", numpad_subtract: "[NumpadSubtract]", numpad_add: "[NumpadAdd]", numpad_decimal: "[NumpadDecimal]", numpad_separator: "[NumpadComma]", capslock: "[Capslock]", f1: "[F1]", f2: "[F2]", f3: "[F3]", f4: "[F4]", f5: "[F5]", f6: "[F6]", f7: "[F7]", f8: "[F8]", f9: "[F9]", f10: "[F10]", f11: "[F11]", f12: "[F12]", f13: "[F13]", f14: "[F14]", f15: "[F15]", f16: "[F16]", f17: "[F17]", f18: "[F18]", f19: "[F19]" }, lh = [];
 function gf() {
   switch (Yo()) {
     case "macos":
@@ -7240,7 +7240,7 @@ function gf() {
 function wi(r) {
   (!r.platform || r.platform === gf()) && lh.push(r);
 }
-function ck(r, n) {
+function hk(r, n) {
   var o;
   let l = { shift: !1, alt: !1, cmd: !1, win: !1, meta: !1, ctrl: !1, key: "" };
   if (!r) return l;
@@ -7250,9 +7250,9 @@ function ck(r, n) {
     if (d[2] === r) return l.alt = !0, l.key = `[${u}]`, l;
     if (d[3] === r) return l.shift = !0, l.alt = !0, l.key = `[${u}]`, l;
   }
-  return l.key = (o = uk[r]) != null ? o : "", l;
+  return l.key = (o = ck[r]) != null ? o : "", l;
 }
-function hk(r) {
+function dk(r) {
   if (r.code) return r;
   let n = Object.entries(gl().mapping), o = !1, l = !1, u = "";
   for (let d = 0; d < 4; d++) {
@@ -7264,7 +7264,7 @@ function hk(r) {
   }
   return new KeyboardEvent(r.type, F(A({}, r), { altKey: o, shiftKey: l, code: u }));
 }
-function dk(r) {
+function pk(r) {
   var n, o;
   if (!r || r.key === "Unidentified" || r.key === "Dead") return;
   let l = r.shiftKey && r.altKey ? 3 : r.altKey ? 2 : r.shiftKey ? 1 : 0;
@@ -7274,29 +7274,29 @@ function dk(r) {
 function gl() {
   return lh[0];
 }
-function pk() {
+function mk() {
   switch (gf()) {
     case "apple":
       return $m;
     case "windows":
-      return p4;
-    case "linux":
       return m4;
+    case "linux":
+      return f4;
   }
   return $m;
 }
 switch (gf()) {
   case "apple":
-    wi($m), wi(ek), wi(ok), wi(rk);
+    wi($m), wi(tk), wi(sk), wi(nk);
     break;
   case "windows":
-    wi(p4), wi(tk), wi(sk), wi(nk);
-    break;
-  case "linux":
     wi(m4), wi(ik), wi(lk), wi(ak);
     break;
+  case "linux":
+    wi(f4), wi(rk), wi(uk), wi(ok);
+    break;
 }
-wi(Q9);
+wi(ek);
 function bf(r) {
   var n;
   let o = /macos|ios/.test(Yo()), l = r.split("+"), u = "";
@@ -7314,12 +7314,12 @@ function Ea(r) {
   let n = { alt: !1, control: !1, shift: !1, meta: !1 };
   return (r instanceof MouseEvent || r instanceof PointerEvent || typeof TouchEvent < "u" && r instanceof TouchEvent || r instanceof KeyboardEvent) && (r.altKey && (n.alt = !0), r.ctrlKey && (n.control = !0), r.metaKey && (n.meta = !0), r.shiftKey && (n.shift = !0)), n;
 }
-function mk(r, n) {
+function fk(r, n) {
   return !r && n || r && !n ? !1 : !r || !n ? !0 : r.alt === n.alt && r.control === n.control && r.shift === n.shift && r.meta === n.meta;
 }
-var fk = /* @__PURE__ */ new Set(["Backquote", "Digit0", "Digit1", "Digit2", "Digit3", "Digit4", "Digit5", "Digit6", "Digit7", "Digit8", "Digit9", "Minus", "Equal", "IntlYen", "KeyQ", "KeyW", "KeyE", "KeyR", "KeyT", "KeyY", "KeyU", "KeyI", "KeyO", "KeyP", "BracketLeft", "BracketRight", "Backslash", "KeyA", "KeyS", "KeyD", "KeyF", "KeyG", "KeyH", "KeyJ", "KeyK", "KeyL", "Semicolon", "Quote", "IntlBackslash", "KeyZ", "KeyX", "KeyC", "KeyV", "KeyB", "KeyN", "KeyM", "Comma", "Period", "Slash", "IntlRo", "Space", "Numpad0", "Numpad1", "Numpad2", "Numpad3", "Numpad4", "Numpad5", "Numpad6", "Numpad7", "Numpad8", "Numpad9", "NumpadAdd", "NumpadComma", "NumpadDecimal", "NumpadDivide", "NumpadEqual", "NumpadHash", "NumpadMultiply", "NumpadParenLeft", "NumpadParenRight", "NumpadStar", "NumpadSubstract"]);
+var gk = /* @__PURE__ */ new Set(["Backquote", "Digit0", "Digit1", "Digit2", "Digit3", "Digit4", "Digit5", "Digit6", "Digit7", "Digit8", "Digit9", "Minus", "Equal", "IntlYen", "KeyQ", "KeyW", "KeyE", "KeyR", "KeyT", "KeyY", "KeyU", "KeyI", "KeyO", "KeyP", "BracketLeft", "BracketRight", "Backslash", "KeyA", "KeyS", "KeyD", "KeyF", "KeyG", "KeyH", "KeyJ", "KeyK", "KeyL", "Semicolon", "Quote", "IntlBackslash", "KeyZ", "KeyX", "KeyC", "KeyV", "KeyB", "KeyN", "KeyM", "Comma", "Period", "Slash", "IntlRo", "Space", "Numpad0", "Numpad1", "Numpad2", "Numpad3", "Numpad4", "Numpad5", "Numpad6", "Numpad7", "Numpad8", "Numpad9", "NumpadAdd", "NumpadComma", "NumpadDecimal", "NumpadDivide", "NumpadEqual", "NumpadHash", "NumpadMultiply", "NumpadParenLeft", "NumpadParenRight", "NumpadStar", "NumpadSubstract"]);
 function Ah(r) {
-  return r.ctrlKey || r.metaKey || ["Dead", "Process"].includes(r.key) ? !1 : r.code === "" ? !0 : fk.has(r.code);
+  return r.ctrlKey || r.metaKey || ["Dead", "Process"].includes(r.key) ? !1 : r.code === "" ? !0 : gk.has(r.code);
 }
 function ch() {
   var r;
@@ -7386,7 +7386,7 @@ var or = class Gr {
     this.lightDismiss && (n.target === this._element && n.type === "click" ? (this.close(), n.preventDefault(), n.stopPropagation()) : n.target === document && (n.type === "touchmove" || n.type === "scroll") && (this.close(), n.preventDefault(), n.stopPropagation()));
   }
 };
-function gk(r, n, o) {
+function bk(r, n, o) {
   let l = null, u = null, d = !1, p = !1, f = !1, b = new AbortController(), v = b.signal;
   return r.addEventListener("keydown", (x) => {
     if (d || x.key === "Process" || x.code === "CapsLock" || /(Control|Meta|Alt|Shift)(Left|Right)/.test(x.code)) {
@@ -7462,21 +7462,21 @@ function Ao(r) {
   let o;
   return r.key === "Unidentified" && r.target && (o = r.target.value), o = (n = o ?? r.key) != null ? n : r.code, /^(Dead|Return|Enter|Tab|Escape|Delete|PageUp|PageDown|Home|End|Help|ArrowLeft|ArrowRight|ArrowUp|ArrowDown)$/.test(o) && (o = ""), o;
 }
-function g4(r) {
-  r = hk(r);
+function b4(r) {
+  r = dk(r);
   let n = [];
   return r.ctrlKey && n.push("ctrl"), r.metaKey && n.push("meta"), r.altKey && n.push("alt"), r.shiftKey && n.push("shift"), n.length === 0 ? `[${r.code}]` : (n.push(`[${r.code}]`), n.join("+"));
 }
-function bk(r) {
+function yk(r) {
   if (Ri()) {
     let n = Yo(), o = r.startsWith("!"), l = r.endsWith(n);
     if (o && !l || !o && l) return !0;
   }
   return r === "!other" ? !1 : r === "other";
 }
-function yk(r, n, o) {
+function vk(r, n, o) {
   if (r.length === 0) return "";
-  let l = $o(f4(g4(o))), u = $o({ key: o.key, shift: o.shiftKey, alt: o.altKey, ctrl: o.ctrlKey, meta: o.metaKey || o.ctrlKey && /macos|ios/.test(Yo()), cmd: !1, win: !1 });
+  let l = $o(g4(b4(o))), u = $o({ key: o.key, shift: o.shiftKey, alt: o.altKey, ctrl: o.ctrlKey, meta: o.metaKey || o.ctrlKey && /macos|ios/.test(Yo()), cmd: !1, win: !1 });
   for (let d = r.length - 1; d >= 0; d--) if ((r[d].key === l || r[d].key === u) && (!r[d].ifMode || r[d].ifMode === n)) return r[d].command;
   return "";
 }
@@ -7484,20 +7484,20 @@ function e2(r) {
   let n = r;
   return Rt(n) && (n = n.length > 0 ? n[0] + "(" + n.slice(1).join("") + ")" : ""), n;
 }
-function vk(r, n) {
+function xk(r, n) {
   let o = [];
   if (typeof n == "string") {
-    let d = Qw[n];
+    let d = e9[n];
     Rt(d) ? o = d.slice() : d && o.push(d);
   }
   let l = e2(n), u = new RegExp("^" + l.replace("\\", "\\\\").replace("|", "\\|").replace("*", "\\*").replace("$", "\\$").replace("^", "\\^") + "([^*a-zA-Z]|$)");
   for (let d of r) u.test(e2(d.command)) && o.push(d.key);
   return o.map(bf);
 }
-function xk(r, n) {
+function _k(r, n) {
   if (r.ifPlatform && !/^!?(macos|windows|android|ios|chromeos|other)$/.test(r.ifPlatform)) throw new Error(`Unexpected platform "${r.ifPlatform}" for keybinding ${r.key}`);
   if (r.ifLayout !== void 0 && (n.score === 0 || !r.ifLayout.includes(n.id))) return;
-  let o = f4(r.key), l = r.ifPlatform;
+  let o = g4(r.key), l = r.ifPlatform;
   if (o.cmd) {
     if (l && l !== "macos" && l !== "ios") throw new Error('Unexpected "cmd" modifier with platform "' + l + `"
 "cmd" modifier can only be used with macOS or iOS platform.`);
@@ -7508,9 +7508,9 @@ function xk(r, n) {
 "win" modifier can only be used with Windows platform.`);
     l = "windows", o.win = !1, o.cmd = !1, o.meta = !0;
   }
-  if (l && !bk(l)) return;
+  if (l && !yk(l)) return;
   if (/^\[.+\]$/.test(o.key)) return F(A({}, r), { key: $o(o) });
-  let u = ck(o.key, n);
+  let u = hk(o.key, n);
   if (!u) return F(A({}, r), { key: $o(o) });
   if (u.shift && o.shift || u.alt && o.alt) throw new Error(`The keybinding ${r.key} (${Im(r.command)}) is conflicting with the key combination ${$o(u)} using the ${n.displayName} keyboard layout`);
   return u.shift = u.shift || o.shift, u.alt = u.alt || o.alt, u.meta = o.meta, u.ctrl = o.ctrl, F(A({}, r), { key: $o(u) });
@@ -7522,10 +7522,10 @@ function Im(r) {
   }
   return r;
 }
-function _k(r, n) {
+function wk(r, n) {
   let o = [], l = [];
   for (let u of r) try {
-    let d = xk(u, n);
+    let d = _k(u, n);
     if (!d) continue;
     let p = l.find((f) => f.key === d.key && f.ifMode === d.ifMode);
     if (p) throw new Error(`Ambiguous key binding ${u.key} (${Im(u.command)}) matches ${p.key} (${Im(p.command)}) with the ${n.displayName} keyboard layout`);
@@ -7535,7 +7535,7 @@ function _k(r, n) {
   }
   return [l, o];
 }
-var wk = class extends He {
+var kk = class extends He {
   constructor() {
     super("latex");
   }
@@ -7555,7 +7555,7 @@ var wk = class extends He {
     let u = r.silenceNotifications;
     r.silenceNotifications = !0, o.insertionMode === "replaceSelection" && !r.selectionIsCollapsed ? r.deleteAtoms(Ht(r.selection)) : o.insertionMode === "replaceAll" ? (r.root.setChildren([], "body"), r.position = 0) : o.insertionMode === "insertBefore" ? r.collapseSelection("backward") : o.insertionMode === "insertAfter" && r.collapseSelection("forward");
     let d = [];
-    for (let b of n) xw.test(b) && d.push(new Tt(b));
+    for (let b of n) _w.test(b) && d.push(new Tt(b));
     let p = r.at(r.position);
     if (p instanceof ol && (p = p.lastChild), !(p.parent instanceof ol)) {
       let b = new ol();
@@ -7573,7 +7573,7 @@ function hh(r) {
   let l = yf(r);
   return (o = (n = l == null ? void 0 : l.body) == null ? void 0 : n.filter((u) => u.type === "latex")) != null ? o : [];
 }
-function b4(r, n) {
+function y4(r, n) {
   var o;
   let l = 0, u = !1, d = Number.isFinite(n == null ? void 0 : n.before) ? (o = n == null ? void 0 : n.before) != null ? o : 0 : r.lastOffset;
   for (; l <= d && !u; ) {
@@ -7588,15 +7588,15 @@ function b4(r, n) {
   }
   return [l - 1, p - 1];
 }
-new wk();
-function kk(r, n) {
+new kk();
+function Sk(r, n) {
   r.flushInlineShortcutBuffer(), r.stopCoalescingUndo();
   let o = zm(r, n), { model: l } = r;
   return l.selectionIsCollapsed ? (r.defaultStyle.fontSeries && o.fontSeries === r.defaultStyle.fontSeries && (o.fontSeries = "auto"), o.fontShape && o.fontShape === r.defaultStyle.fontShape && (o.fontShape = "auto"), o.color && o.color === r.defaultStyle.color && (o.color = "none"), o.backgroundColor && o.backgroundColor === r.defaultStyle.backgroundColor && (o.backgroundColor = "none"), o.fontSize && o.fontSize === r.defaultStyle.fontSize && (o.fontSize = "auto"), r.defaultStyle = A(A({}, r.defaultStyle), o)) : r.model.deferNotifications({ content: !0, type: "insertText" }, () => {
     l.selection.ranges.forEach((u) => Tm(l, u, o, { operation: "toggle" })), r.snapshot("style-change");
   }), !0;
 }
-li({ applyStyle: kk }, { target: "mathfield", canUndo: !0, changeContent: !0 });
+li({ applyStyle: Sk }, { target: "mathfield", canUndo: !0, changeContent: !0 });
 function zm(r, n) {
   var o, l, u, d, p, f, b, v, x, _;
   let k = {};
@@ -7655,7 +7655,7 @@ function kl(r, n) {
   let u = [], d = l.at(l.position);
   for (; d && d instanceof Tt && /^[a-zA-Z\*]$/.test(d.value); ) d = d.leftSibling;
   if (d && d instanceof Tt && d.value === "\\") for (u.push(d), d = d.rightSibling; d && d instanceof Tt && /^[a-zA-Z\*]$/.test(d.value); ) u.push(d), d = d.rightSibling;
-  let p = u.map((x) => x.value).join(""), f = ww(r, p);
+  let p = u.map((x) => x.value).join(""), f = kw(r, p);
   if (f.length === 0) {
     if (/^\\[a-zA-Z\*]+$/.test(p)) for (let x of u) x.isError = !0;
     Xo(r);
@@ -7668,10 +7668,10 @@ function kl(r, n) {
     let x = u[u.length - 1];
     x.parent.addChildrenAfter([...v.slice(p.length - v.length)].map((_) => new Tt(_, { isSuggestion: !0 })), x), Da(r, { interactive: !0 });
   }
-  Mk(r, f);
+  Ck(r, f);
 }
 function i2(r) {
-  let [n, o] = b4(r, { before: r.position });
+  let [n, o] = y4(r, { before: r.position });
   if (n === void 0 || o === void 0) return !1;
   let l = !1;
   return r.getAtoms([n, o]).forEach((u) => {
@@ -7708,11 +7708,11 @@ function Sl(r) {
   let l = Number.parseInt((n = o.getAttribute("data-refcount")) != null ? n : "0");
   l <= 1 ? o.remove() : o.dataset.refcount = Number(l - 1).toString();
 }
-function Sk(r, n) {
+function Mk(r, n) {
   let o = new Be({ from: r.context }), l = new O({ mode: "math", type: "root", body: Oi(n, { context: o }) }), u = _h(wl(new Y(l.render(o), { classes: "ML__base" }), o));
   return wh(u, { classes: "ML__latex" }).toMarkup();
 }
-function Mk(r, n) {
+function Ck(r, n) {
   var o;
   if (n.length === 0) {
     Xo(r);
@@ -7720,10 +7720,10 @@ function Mk(r, n) {
   }
   let l = "";
   for (let [d, p] of n.entries()) {
-    let f = p, b = Sk(r, p), v = vk(r.keybindings, f).join("<br>");
+    let f = p, b = Mk(r, p), v = xk(r.keybindings, f).join("<br>");
     l += `<li role="button" data-command="${f}" ${d === r.suggestionIndex ? "class=ML__popover__current" : ""}><span class="ML__popover__latex">${f}</span><span class="ML__popover__command">${b}</span>`, v && (l += `<span class="ML__popover__keybinding">${v}</span>`), l += "</li>";
   }
-  let u = Ck(r, `<ul>${l}</ul>`);
+  let u = Nk(r, `<ul>${l}</ul>`);
   Fm() && ((o = u.querySelector(".ML__popover__current")) == null || o.scrollIntoView({ block: "nearest", inline: "nearest" })), setTimeout(() => {
     var d;
     u && !Fm() && (u.classList.add("is-visible"), Th(r), (d = u.querySelector(".ML__popover__current")) == null || d.scrollIntoView({ block: "nearest", inline: "nearest" }));
@@ -7754,7 +7754,7 @@ function Th(r, n) {
 function Xo(r) {
   r.suggestionIndex = 0, document.getElementById("mathlive-suggestion-popover") && Sl("mathlive-suggestion-popover");
 }
-function Ck(r, n) {
+function Nk(r, n) {
   let o = document.getElementById("mathlive-suggestion-popover");
   return o ? Sl("mathlive-suggestion-popover") : (Wn("suggestion-popover"), Wn("core")), o = Dh("mathlive-suggestion-popover"), o.addEventListener("pointerdown", (l) => l.preventDefault()), o.addEventListener("click", (l) => {
     let u = l.target;
@@ -7762,18 +7762,18 @@ function Ck(r, n) {
     u && (Jo(r, "reject"), He.insert(r.model, u.dataset.command, { selectionMode: "placeholder", format: "latex", mode: "math" }), r.dirty = !0, r.focus());
   }), o.innerHTML = globalThis.MathfieldElement.createHTML(n), o;
 }
-function Nk() {
+function Ek() {
   document.getElementById("mathlive-suggestion-popover") && (Sl("mathlive-suggestion-popover"), Zn("suggestion-popover"), Zn("core"));
 }
-function Ek() {
+function Ak() {
   let r = String(new Error().stack).replace(/^Error.*\n/, "").split(`
 `);
   if (r.length === 0) return console.error(`Can't use relative paths to specify assets location because the sourcefile location could not be determined (unexpected stack trace format "${new Error().stack}").`), "";
   let n = r[1], o = n.match(/http.*\.ts[\?:]/);
   return o && (n = r[2]), o = n.match(/(https?:.*):[0-9]+:[0-9]+/), o || (o = n.match(/at (.*(\.ts))[\?:]/), o || (o = n.match(/at (.*(\.mjs|\.js))[\?:]/))), o ? o[1] : (console.error(r), console.error(`Can't use relative paths to specify assets location because the source file location could not be determined (unexpected location "${n}").`), "");
 }
-var Tn = null, r2, n2, Qp = ((n2 = (r2 = globalThis == null ? void 0 : globalThis.document) == null ? void 0 : r2.currentScript) == null ? void 0 : n2.src) || Ek();
-async function y4(r) {
+var Tn = null, r2, n2, Qp = ((n2 = (r2 = globalThis == null ? void 0 : globalThis.document) == null ? void 0 : r2.currentScript) == null ? void 0 : n2.src) || Ak();
+async function v4(r) {
   if (/^(?:[a-z+]+:)?\/\//i.test(r)) {
     try {
       return new URL(r).href;
@@ -7793,11 +7793,11 @@ async function y4(r) {
   }
   return new URL(r, Tn ?? Qp).href;
 }
-function Ak(r, n, o = {}) {
+function Lk(r, n, o = {}) {
   return new FontFace(r, `url(${n}.woff2) format('woff2')`, o);
 }
 var Mi = "not-loaded";
-async function Lk() {
+async function Dk() {
   return Mi = "not-loaded", xf();
 }
 async function xf() {
@@ -7817,13 +7817,13 @@ async function xf() {
         Mi = "not-loaded";
         return;
       }
-      let l = await y4(globalThis.MathfieldElement.fontsDirectory);
+      let l = await v4(globalThis.MathfieldElement.fontsDirectory);
       if (!l) {
         document.body.classList.add("ML__fonts-did-not-load"), Mi = "error";
         return;
       }
       l.endsWith("/") && (l = l.slice(0, -1));
-      let u = [["KaTeX_Main-Regular"], ["KaTeX_Main-BoldItalic", { style: "italic", weight: "bold" }], ["KaTeX_Main-Bold", { weight: "bold" }], ["KaTeX_Main-Italic", { style: "italic" }], ["KaTeX_Math-Italic", { style: "italic" }], ["KaTeX_Math-BoldItalic", { style: "italic", weight: "bold" }], ["KaTeX_AMS-Regular"], ["KaTeX_Caligraphic-Regular"], ["KaTeX_Caligraphic-Bold", { weight: "bold" }], ["KaTeX_Fraktur-Regular"], ["KaTeX_Fraktur-Bold", { weight: "bold" }], ["KaTeX_SansSerif-Regular"], ["KaTeX_SansSerif-Bold", { weight: "bold" }], ["KaTeX_SansSerif-Italic", { style: "italic" }], ["KaTeX_Script-Regular"], ["KaTeX_Typewriter-Regular"], ["KaTeX_Size1-Regular"], ["KaTeX_Size2-Regular"], ["KaTeX_Size3-Regular"], ["KaTeX_Size4-Regular"]].map((d) => Ak(d[0].replace(/-[a-zA-Z]+$/, ""), `${l}/${d[0]}`, d[1]));
+      let u = [["KaTeX_Main-Regular"], ["KaTeX_Main-BoldItalic", { style: "italic", weight: "bold" }], ["KaTeX_Main-Bold", { weight: "bold" }], ["KaTeX_Main-Italic", { style: "italic" }], ["KaTeX_Math-Italic", { style: "italic" }], ["KaTeX_Math-BoldItalic", { style: "italic", weight: "bold" }], ["KaTeX_AMS-Regular"], ["KaTeX_Caligraphic-Regular"], ["KaTeX_Caligraphic-Bold", { weight: "bold" }], ["KaTeX_Fraktur-Regular"], ["KaTeX_Fraktur-Bold", { weight: "bold" }], ["KaTeX_SansSerif-Regular"], ["KaTeX_SansSerif-Bold", { weight: "bold" }], ["KaTeX_SansSerif-Italic", { style: "italic" }], ["KaTeX_Script-Regular"], ["KaTeX_Typewriter-Regular"], ["KaTeX_Size1-Regular"], ["KaTeX_Size2-Regular"], ["KaTeX_Size3-Regular"], ["KaTeX_Size4-Regular"]].map((d) => Lk(d[0].replace(/-[a-zA-Z]+$/, ""), `${l}/${d[0]}`, d[1]));
       try {
         (await Promise.all(u.map((d) => {
           try {
@@ -7839,7 +7839,7 @@ async function xf() {
     }
   }
 }
-function Dk(r, n = 0) {
+function Tk(r, n = 0) {
   let o = 3735928559 ^ n, l = 1103547991 ^ n;
   for (let u = 0; u < r.length; u++) {
     let d = r.charCodeAt(u);
@@ -7852,13 +7852,13 @@ function nt(r, n) {
     Qr(r) && r.dirty && (r.atomBoundsCache = /* @__PURE__ */ new Map(), Da(r, n), r.atomBoundsCache = void 0, r.resizeObserver.observe(r.field), r.resizeObserverStarted = !0);
   }));
 }
-function Tk(r, n) {
+function Bk(r, n) {
   var o;
   n = n ?? {};
-  let l = new Be({ from: F(A({}, r.context), { atomIdsSettings: { seed: n.forHighlighting ? Dk(O.serialize([r.model.root], { expandMacro: !1, defaultMode: r.options.defaultMode })) : "random", groupNumbers: (o = n.forHighlighting) != null ? o : !1 }, letterShapeStyle: r.options.letterShapeStyle }), mathstyle: r.options.defaultMode === "inline-math" ? "textstyle" : "displaystyle" }), u = r.model.root.render(l);
+  let l = new Be({ from: F(A({}, r.context), { atomIdsSettings: { seed: n.forHighlighting ? Tk(O.serialize([r.model.root], { expandMacro: !1, defaultMode: r.options.defaultMode })) : "random", groupNumbers: (o = n.forHighlighting) != null ? o : !1 }, letterShapeStyle: r.options.letterShapeStyle }), mathstyle: r.options.defaultMode === "inline-math" ? "textstyle" : "displaystyle" }), u = r.model.root.render(l);
   return wh(wl(u, l), { classes: r.hasEditablePrompts ? "ML__latex ML__prompting" : "ML__latex", attributes: { translate: "no", "aria-hidden": "true" } });
 }
-function v4(r, n) {
+function x4(r, n) {
   try {
     let { model: o } = r;
     o.root.caret = void 0, o.root.isSelected = !1, o.root.containsCaret = !0;
@@ -7872,7 +7872,7 @@ function v4(r, n) {
       let l = o.getAtoms(o.selection, { includeChildren: !0 });
       for (let u of l) u.isSelected = !0;
     }
-    return Tk(r, n).toMarkup();
+    return Bk(r, n).toMarkup();
   } catch (o) {
     return console.error(o), '<span class="ML__latex" translate="no" aria-hidden="true">🚫</span>';
   }
@@ -7886,7 +7886,7 @@ function Da(r, n) {
   if (!l) return;
   let u = r.isSelectionEditable && r.hasFocus(), d = l.classList.contains("ML__focused");
   d && !u ? l.classList.remove("ML__focused") : !d && u && l.classList.add("ML__focused");
-  let p = v4(r, n), f = r.element.querySelector("[part=menu-toggle]");
+  let p = x4(r, n), f = r.element.querySelector("[part=menu-toggle]");
   if (f) {
     let b = !1;
     (r.disabled || r.readOnly && !r.hasEditableContent || r.userSelect === "none") && (b = !0), !b && l.offsetWidth < 50 && (b = !0), f.style.display = b ? "none" : "";
@@ -7917,7 +7917,7 @@ function dh(r, n) {
     let p = l.at(l.position);
     for (; p && p.type !== "prompt" && !(p.containsCaret && p.displayContainsHighlight); ) p = p.parent;
     if (p != null && p.containsCaret && p.displayContainsHighlight) {
-      let f = d(), b = b3(r, es(r, p), f);
+      let f = d(), b = y3(r, es(r, p), f);
       if (b) {
         b.left /= f, b.right /= f, b.top /= f, b.bottom /= f;
         let v = document.createElement("div");
@@ -7926,14 +7926,14 @@ function dh(r, n) {
     }
     return;
   }
-  for (let p of Bk(v3(r, { excludeAtomsWithBackground: !0 }))) {
+  for (let p of $k(x3(r, { excludeAtomsWithBackground: !0 }))) {
     let f = d();
     p.left /= f, p.right /= f, p.top /= f, p.bottom /= f;
     let b = document.createElement("div");
     b.classList.add("ML__selection"), b.style.position = "absolute", b.style.left = `${p.left}px`, b.style.top = `${p.top}px`, b.style.width = `${Math.ceil(p.right - p.left)}px`, b.style.height = `${Math.ceil(p.bottom - p.top - 1)}px`, o.insertBefore(b, o.childNodes[0]);
   }
 }
-function Bk(r) {
+function $k(r) {
   let n = [];
   for (let o of r) {
     let l = !1;
@@ -7951,7 +7951,7 @@ function Bk(r) {
   }
   return n;
 }
-function x4(r) {
+function _4(r) {
   if (!r) return;
   let n = r.model, o = n.selection, l = O.serialize([n.root], { expandMacro: !1, defaultMode: r.options.defaultMode });
   He.insert(n, l, { insertionMode: "replaceAll", selectionMode: "after", format: "latex", silenceNotifications: !0, mode: "math" });
@@ -7959,9 +7959,9 @@ function x4(r) {
   n.silenceNotifications = !0, n.selection = o, n.silenceNotifications = u, nt(r);
 }
 function a2() {
-  for (let r of document.querySelectorAll(".ML__mathfield")) "_mathfield" in r && x4(r._mathfield);
+  for (let r of document.querySelectorAll(".ML__mathfield")) "_mathfield" in r && _4(r._mathfield);
 }
-var _4 = 3, Cr;
+var w4 = 3, Cr;
 function li(r, n) {
   n = A({ target: "mathfield", canUndo: !1, audioFeedback: void 0, changeContent: !1, changeSelection: !1 }, n ?? {}), Cr || (Cr = {});
   for (let o of Object.keys(r)) Cr[o], Cr[o] = F(A({}, n), { fn: r[o] });
@@ -7978,7 +7978,7 @@ function Ko(r) {
   var n;
   return (n = _f(r)) == null ? void 0 : n.target;
 }
-function $k(r, n) {
+function Ik(r, n) {
   var o, l;
   if (n = bl(n), !n) return !1;
   let u, d = [], p = !1, f = !1;
@@ -7994,20 +7994,20 @@ function $k(r, n) {
   } else throw new Error(`Unknown command "${u}"`);
   return v !== "virtual-keyboard" && (!r.model.selectionIsCollapsed || b != null && b.changeSelection && u !== "deleteBackward") && (r.flushInlineShortcutBuffer(), b != null && b.changeContent || r.stopCoalescingUndo(), r.defaultStyle = {}), f && nt(r), p;
 }
-function Ik(r, n) {
+function zk(r, n) {
   var o;
   if (!r) return !1;
-  r.focus(), Mf.keypressVibration && J2() && navigator.vibrate(_4);
+  r.focus(), Mf.keypressVibration && X2() && navigator.vibrate(w4);
   let l = _f(n);
   globalThis.MathfieldElement.playSound((o = l == null ? void 0 : l.audioFeedback) != null ? o : "keypress");
   let u = r.executeCommand(n);
   return r.scrollIntoView(), u;
 }
-li({ performWithFeedback: (r, n) => Ik(r, n) });
-function zk(r) {
+li({ performWithFeedback: (r, n) => zk(r, n) });
+function Fk(r) {
   return kl(r, { atIndex: r.suggestionIndex + 1 }), !1;
 }
-function Fk(r) {
+function qk(r) {
   return kl(r, { atIndex: r.suggestionIndex - 1 }), !1;
 }
 li({ complete: Jo }, { target: "mathfield", audioFeedback: "return", canUndo: !0, changeContent: !0, changeSelection: !0 });
@@ -8015,7 +8015,7 @@ li({ dispatchEvent: (r, n, o) => {
   var l, u;
   return (u = (l = r.host) == null ? void 0 : l.dispatchEvent(new CustomEvent(n, { detail: o }))) != null ? u : !1;
 } }, { target: "mathfield" });
-li({ nextSuggestion: zk, previousSuggestion: Fk }, { target: "mathfield", audioFeedback: "keypress", changeSelection: !0 });
+li({ nextSuggestion: Fk, previousSuggestion: qk }, { target: "mathfield", audioFeedback: "keypress", changeSelection: !0 });
 function bl(r) {
   if (!r) return;
   if (Rt(r) && r.length > 0) {
@@ -8046,12 +8046,12 @@ function wf(r) {
   var n;
   return r.type !== "message" ? !1 : ((n = r.data) == null ? void 0 : n.type) === ph;
 }
-var qk = class w4 {
+var Pk = class k4 {
   constructor() {
     this.targetOrigin = window.origin, this.originValidator = "none", this._boundingRect = new DOMRect(0, 0, 0, 0), this._isShifted = !1, window.addEventListener("message", this), this.sendMessage("proxy-created"), this.listeners = {};
   }
   static get singleton() {
-    return this._singleton || (this._singleton = new w4()), this._singleton;
+    return this._singleton || (this._singleton = new k4()), this._singleton;
   }
   getKeycap(n) {
   }
@@ -8143,7 +8143,7 @@ var qk = class w4 {
     if (!window.top) throw new DOMException("A frame does not have access to the top window and can‘t communicate with the keyboard. Review virtualKeyboardTargetOrigin and originValidator on mathfields embedded in an iframe", "SecurityError");
     window.top.postMessage(A({ type: ph, action: n }, o), this.targetOrigin);
   }
-}, Pk = { numeric: { label: "123", labelClass: "MLK__tex-math", tooltip: "keyboard.tooltip.numeric", rows: [[{ latex: "x", shift: "y", variants: ["y", "z", "t", "r", "x^2", "x^n", "x^{#?}", "x_n", "x_i", "x_{#?}", { latex: "f(#?)", class: "small" }, { latex: "g(#?)", class: "small" }] }, { latex: "n", shift: "a", variants: ["i", "j", "p", "k", "a", "u"] }, "[separator-5]", "[7]", "[8]", "[9]", "[/]", "[separator-5]", { latex: "\\exponentialE", shift: "\\ln", variants: ["\\exp", "\\times 10^{#?}", "\\ln", "\\log_{10}", "\\log", "\\lg", "\\operatorname{lb}"] }, { latex: "\\imaginaryI", variants: ["\\Re", "\\Im", "\\imaginaryJ", "\\Vert #0 \\Vert"] }, { latex: "\\pi", shift: "\\sin", variants: ["\\prod", { latex: "\\theta", aside: "theta" }, { latex: "\\rho", aside: "rho" }, { latex: "\\tau", aside: "tau" }, "\\sin", "\\cos", "\\tan"] }], [{ label: "<", latex: "<", class: "hide-shift", shift: { latex: "\\le", label: "≤" } }, { label: ">", latex: ">", class: "hide-shift", shift: { latex: "\\ge", label: "≥" } }, "[separator-5]", "[4]", "[5]", "[6]", "[*]", "[separator-5]", { class: "hide-shift", latex: "#@^2}", shift: "#@^{\\prime}}" }, { latex: "#@^{#0}}", class: "hide-shift", shift: "#@_{#?}" }, { class: "hide-shift", latex: "\\sqrt{#0}", shift: { latex: "\\sqrt[#0]{#?}}" } }], ["[(]", "[)]", "[separator-5]", "[1]", "[2]", "[3]", "[-]", "[separator-5]", { latex: "\\int^{\\infty}_{0}\\!#?\\,\\mathrm{d}x", class: "small hide-shift", shift: "\\int", variants: [{ latex: "\\int_{#?}^{#?}", class: "small" }, { latex: "\\int", class: "small" }, { latex: "\\iint", class: "small" }, { latex: "\\iiint", class: "small" }, { latex: "\\oint", class: "small" }, "\\mathrm{d}x", { latex: "\\dfrac{\\mathrm{d}}{\\mathrm{d} x}", class: "small" }, { latex: "\\frac{\\partial}{\\partial x}", class: "small" }, "\\partial"] }, { class: "hide-shift", latex: "\\forall", shift: "\\exists" }, { label: "[backspace]", width: 1 }], [{ label: "[shift]", width: 2 }, "[separator-5]", "[0]", "[.]", "[=]", "[+]", "[separator-5]", "[left]", "[right]", { label: "[action]", width: 1 }]] }, greek: { label: "&alpha;&beta;&gamma;", labelClass: "MLK__tex-math", tooltip: "keyboard.tooltip.greek", rows: [[{ label: "<i>&#x03c6;</i>", class: "MLK__tex hide-shift", insert: "\\varphi", aside: "phi var.", shift: "\\Phi" }, { label: "<i>&#x03c2;</i>", class: "MLK__tex hide-shift", insert: "\\varsigma", aside: "sigma var.", shift: "\\Sigma" }, { label: "<i>&#x03f5;</i>", class: "MLK__tex hide-shift", insert: "\\epsilon", aside: "epsilon", shift: '\\char"0190' }, { label: "<i>&rho;</i>", class: "MLK__tex hide-shift", insert: "\\rho", aside: "rho", shift: '\\char"3A1' }, { label: "<i>&tau;</i>", class: "MLK__tex hide-shift", insert: "\\tau", aside: "tau", shift: '\\char"3A4' }, { label: "<i>&upsilon;</i>", class: "MLK__tex hide-shift", insert: "\\upsilon", aside: "upsilon", shift: "\\Upsilon" }, { label: "<i>&theta;</i>", class: "MLK__tex hide-shift", insert: "\\theta", aside: "theta", shift: "\\Theta" }, { label: "<i>&iota;</i>", class: "MLK__tex hide-shift", insert: "\\iota", aside: "iota", shift: '\\char"399' }, { label: "<i>&omicron;</i>", class: "MLK__tex hide-shift", insert: "\\omicron", aside: "omicron", shift: '\\char"39F' }, { label: "<i>&pi;</i>", class: "MLK__tex hide-shift", insert: "\\pi", aside: "pi", shift: "\\Pi" }], ["[separator-5]", { label: "<i>&alpha;</i>", class: "MLK__tex hide-shift", insert: "\\alpha", aside: "alpha", shift: '\\char"391' }, { label: "<i>&sigma;</i>", class: "MLK__tex hide-shift", insert: "\\sigma", aside: "sigma", shift: "\\Sigma" }, { label: "<i>&delta;</i>", class: "MLK__tex hide-shift", insert: "\\delta", aside: "delta", shift: "\\Delta" }, { latex: "\\phi", class: "MLK__tex hide-shift", insert: "\\phi", aside: "phi", shift: "\\Phi" }, { label: "<i>&gamma;</i>", class: "MLK__tex hide-shift", insert: "\\gamma", aside: "gamma", shift: "\\Gamma" }, { label: "<i>&eta;</i>", class: "MLK__tex hide-shift", insert: "\\eta", aside: "eta", shift: '\\char"397' }, { label: "<i>&xi;</i>", class: "MLK__tex hide-shift", insert: "\\xi", aside: "xi", shift: "\\Xi" }, { label: "<i>&kappa;</i>", class: "MLK__tex hide-shift", insert: "\\kappa", aside: "kappa", shift: "\\Kappa" }, { label: "<i>&lambda;</i>", class: "MLK__tex hide-shift", insert: "\\lambda", aside: "lambda", shift: "\\Lambda" }, "[separator-5]"], ["[shift]", { label: "<i>&zeta;</i>", class: "MLK__tex hide-shift", insert: "\\zeta", aside: "zeta", shift: '\\char"396' }, { label: "<i>&chi;</i>", class: "MLK__tex hide-shift", insert: "\\chi", aside: "chi", shift: '\\char"3A7' }, { label: "<i>&psi;</i>", class: "MLK__tex hide-shift", insert: "\\psi", aside: "psi", shift: "\\Psi" }, { label: "<i>&omega;</i>", class: "MLK__tex hide-shift", insert: "\\omega", aside: "omega", shift: "\\Omega" }, { label: "<i>&beta;</i>", class: "MLK__tex hide-shift", insert: "\\beta", aside: "beta", shift: '\\char"392' }, { label: "<i>&nu;</i>", class: "MLK__tex hide-shift", insert: "\\nu", aside: "nu", shift: '\\char"39D' }, { label: "<i>&mu;</i>", class: "MLK__tex hide-shift", insert: "\\mu", aside: "mu", shift: '\\char"39C' }, "[backspace]"], ["[separator]", { label: "<i>&#x03b5;</i>", class: "MLK__tex", insert: "\\varepsilon", aside: "epsilon var." }, { label: "<i>&#x03d1;</i>", class: "MLK__tex", insert: "\\vartheta", aside: "theta var." }, { label: "<i>&#x3f0;</i>", class: "MLK__tex", insert: "\\varkappa", aside: "kappa var." }, { label: "<i>&#x03d6;</i>", class: "MLK__tex", insert: "\\varpi", aside: "pi var." }, { label: "<i>&#x03f1;</i>", class: "MLK__tex", insert: "\\varrho", aside: "rho var." }, "[left]", "[right]", "[action]"]] }, symbols: { label: "&infin;≠∈", labelClass: "MLK__tex", tooltip: "keyboard.tooltip.symbols", rows: [[{ latex: "\\sin", shift: "\\sin^{-1}", variants: [{ class: "small", latex: "\\sinh" }, { class: "small", latex: "\\sin^{-1}" }, { class: "small", latex: "\\operatorname{arsinh}" }] }, "\\ln", { latex: "\\mathrm{abs}", insert: "\\mathrm{abs}\\left(#0\\right)" }, { latex: "\\rightarrow", shift: "\\Rightarrow", variants: [{ latex: "\\implies", aside: "implies" }, { latex: "\\to", aside: "to" }, "\\dashv", { latex: "\\roundimplies", aside: "round implies" }] }, { latex: "\\exists", variants: ["\\nexists"], shift: "\\nexists" }, { latex: "\\in", shift: "\\notin", variants: ["\\notin", "\\owns"] }, "\\cup", { latex: "\\overrightarrow{#@}", shift: "\\overleftarrow{#@}", variants: ["\\overleftarrow{#@}", "\\bar{#@}", "\\vec{#@}", "\\hat{#@}", "\\check{#@}", "\\dot{#@}", "\\ddot{#@}", "\\mathring{#@}", "\\breve{#@}", "\\acute{#@}", "\\tilde{#@}", "\\grave{#@}"] }, { class: "small hide-shift", latex: "\\lim_{#?}", shift: "\\lim_{x\\to\\infty}", variants: [{ class: "small", latex: "\\liminf_{#?}" }, { class: "small", latex: "\\limsup_{#?}" }] }, "\\exponentialE"], [{ latex: "\\cos", shift: "\\cos^{-1}", variants: [{ class: "small", latex: "\\cosh" }, { class: "small", latex: "\\cos^{-1}" }, { class: "small", latex: "\\operatorname{arcosh}" }] }, { latex: "\\log", shift: "\\log_{10}", variants: ["\\log_{#0}", "\\log_{10}"] }, "\\left\\vert#0\\right\\vert", { latex: "\\larr", shift: "\\lArr", variants: [{ latex: "\\impliedby", aside: "implied by" }, { latex: "\\gets", aside: "gets" }, "\\lArr", "\\vdash", { latex: "\\models", aside: "models" }] }, { latex: "\\forall", shift: "\\lnot", variants: [{ latex: "\\land", aside: "and" }, { latex: "\\lor", aside: "or" }, { latex: "\\oplus", aside: "xor" }, { latex: "\\lnot", aside: "not" }, { latex: "\\downarrow", aside: "nor" }, { latex: "\\uparrow", aside: "nand" }, { latex: "\\curlywedge", aside: "nor" }, { latex: "\\bar\\curlywedge", aside: "nand" }] }, { latex: "\\ni", shift: "\\not\\owns" }, "\\cap", { latex: "\\overline{#@}", shift: "\\underline{#@}", variants: ["\\overbrace{#@}", "\\overlinesegment{#@}", "\\overleftrightarrow{#@}", "\\overrightarrow{#@}", "\\overleftarrow{#@}", "\\overgroup{#@}", "\\underbrace{#@}", "\\underlinesegment{#@}", "\\underleftrightarrow{#@}", "\\underrightarrow{#@}", "\\underleftarrow{#@}", "\\undergroup{#@}"] }, { class: "hide-shift small", latex: "\\int", shift: "\\iint", variants: [{ latex: "\\int_{#?}^{#?}", class: "small" }, { latex: "\\int", class: "small" }, { latex: "\\smallint", class: "small" }, { latex: "\\iint", class: "small" }, { latex: "\\iiint", class: "small" }, { latex: "\\oint", class: "small" }, "\\intop", "\\iiint", "\\oiint", "\\oiiint", "\\intclockwise", "\\varointclockwise", "\\ointctrclockwise", "\\intctrclockwise"] }, { latex: "\\pi", shift: "\\tau", variants: ["\\tau"] }], [{ latex: "\\tan", shift: "\\tan^{-1}", variants: [{ class: "small", latex: "\\tanh" }, { class: "small", latex: "\\tan^{-1}" }, { class: "small", latex: "\\operatorname{artanh}" }, { class: "small", latex: "\\arctan" }, { class: "small", latex: "\\operatorname{arctg}" }, { class: "small", latex: "\\operatorname{tg}" }] }, { latex: "\\exp", insert: "\\exp\\left(#0\\right)", variants: ["\\exponentialE^{#0}"] }, "\\left\\Vert#0\\right\\Vert", { latex: "\\lrArr", shift: "\\leftrightarrow", variants: [{ latex: "\\iff", aside: "if and only if" }, "\\leftrightarrow", "\\leftrightarrows", "\\Leftrightarrow", { latex: "^\\biconditional", aside: "biconditional" }] }, { latex: "\\vert", shift: "!" }, { latex: "#@^{\\complement}", aside: "complement", variants: [{ latex: "\\setminus", aside: "set minus" }, { latex: "\\smallsetminus", aside: "small set minus" }] }, { latex: "\\subset", shift: "\\subseteq", variants: ["\\subset", "\\subseteq", "\\subsetneq", "\\varsubsetneq", "\\subsetneqq", "\\nsubset", "\\nsubseteq", "\\supset", "\\supseteq", "\\supsetneq", "\\supsetneqq", "\\nsupset", "\\nsupseteq"] }, { latex: "#@^{\\prime}", shift: "#@^{\\doubleprime}", variants: ["#@^{\\doubleprime}", "#@\\degree"] }, { latex: "\\mathrm{d}", shift: "\\partial", variants: ["\\mathrm{d}x", { latex: "\\dfrac{\\mathrm{d}}{\\mathrm{d} x}", class: "small" }, { latex: "\\frac{\\partial}{\\partial x}", class: "small" }, "\\partial"] }, { latex: "\\infty", variants: ["\\aleph_0", "\\aleph_1", "\\omega", "\\mathfrak{m}"] }], [{ label: "[shift]", width: 2 }, { class: "box", latex: ",", shift: ";", variants: [";", "?"] }, { class: "box", latex: "\\colon", shift: "\\Colon", variants: [{ latex: "\\Colon", aside: "such that", class: "box" }, { latex: ":", aside: "ratio", class: "box" }, { latex: "\\vdots", aside: "", class: "box" }, { latex: "\\ddots", aside: "", class: "box" }, { latex: "\\ldotp", aside: "low dot", class: "box" }, { latex: "\\cdotp", aside: "center dot", class: "box" }, { latex: "\\ldots", aside: "low ellipsis", class: "box" }, { latex: "\\cdots", aside: "center ellipsis", class: "box" }, { latex: "\\therefore", aside: "therefore", class: "box" }, { latex: "\\because", aside: "because", class: "box" }] }, { class: "box", latex: "\\cdot", aside: "centered dot", shift: "\\ast", variants: ["\\circ", "\\bigcirc", "\\bullet", "\\odot", "\\oslash", "\\circledcirc", "\\ast", "\\star", "\\times", "\\doteq", "\\doteqdot"] }, "[separator]", "[left]", "[right]", { label: "[backspace]", width: 1, class: "action hide-shift" }, { label: "[action]", width: 1 }]] }, compact: { label: "compact", rows: [["[+]", "[-]", "[*]", "[/]", "[=]", "[.]", "[(]", "[)]", "\\sqrt{#0}", "#@^{#?}"], ["[1]", "[2]", "[3]", "[4]", "[5]", "[6]", "[7]", "[8]", "[9]", "[0]"], ["[hr]"], ["[undo]", "[redo]", "[separator]", "[separator]", "[separator]", "[left]", "[right]", { label: "[backspace]", class: "action hide-shift" }, "[hide-keyboard]"]] }, minimalist: { label: "minimalist", layers: [{ style: `
+}, Ok = { numeric: { label: "123", labelClass: "MLK__tex-math", tooltip: "keyboard.tooltip.numeric", rows: [[{ latex: "x", shift: "y", variants: ["y", "z", "t", "r", "x^2", "x^n", "x^{#?}", "x_n", "x_i", "x_{#?}", { latex: "f(#?)", class: "small" }, { latex: "g(#?)", class: "small" }] }, { latex: "n", shift: "a", variants: ["i", "j", "p", "k", "a", "u"] }, "[separator-5]", "[7]", "[8]", "[9]", "[/]", "[separator-5]", { latex: "\\exponentialE", shift: "\\ln", variants: ["\\exp", "\\times 10^{#?}", "\\ln", "\\log_{10}", "\\log", "\\lg", "\\operatorname{lb}"] }, { latex: "\\imaginaryI", variants: ["\\Re", "\\Im", "\\imaginaryJ", "\\Vert #0 \\Vert"] }, { latex: "\\pi", shift: "\\sin", variants: ["\\prod", { latex: "\\theta", aside: "theta" }, { latex: "\\rho", aside: "rho" }, { latex: "\\tau", aside: "tau" }, "\\sin", "\\cos", "\\tan"] }], [{ label: "<", latex: "<", class: "hide-shift", shift: { latex: "\\le", label: "≤" } }, { label: ">", latex: ">", class: "hide-shift", shift: { latex: "\\ge", label: "≥" } }, "[separator-5]", "[4]", "[5]", "[6]", "[*]", "[separator-5]", { class: "hide-shift", latex: "#@^2}", shift: "#@^{\\prime}}" }, { latex: "#@^{#0}}", class: "hide-shift", shift: "#@_{#?}" }, { class: "hide-shift", latex: "\\sqrt{#0}", shift: { latex: "\\sqrt[#0]{#?}}" } }], ["[(]", "[)]", "[separator-5]", "[1]", "[2]", "[3]", "[-]", "[separator-5]", { latex: "\\int^{\\infty}_{0}\\!#?\\,\\mathrm{d}x", class: "small hide-shift", shift: "\\int", variants: [{ latex: "\\int_{#?}^{#?}", class: "small" }, { latex: "\\int", class: "small" }, { latex: "\\iint", class: "small" }, { latex: "\\iiint", class: "small" }, { latex: "\\oint", class: "small" }, "\\mathrm{d}x", { latex: "\\dfrac{\\mathrm{d}}{\\mathrm{d} x}", class: "small" }, { latex: "\\frac{\\partial}{\\partial x}", class: "small" }, "\\partial"] }, { class: "hide-shift", latex: "\\forall", shift: "\\exists" }, { label: "[backspace]", width: 1 }], [{ label: "[shift]", width: 2 }, "[separator-5]", "[0]", "[.]", "[=]", "[+]", "[separator-5]", "[left]", "[right]", { label: "[action]", width: 1 }]] }, greek: { label: "&alpha;&beta;&gamma;", labelClass: "MLK__tex-math", tooltip: "keyboard.tooltip.greek", rows: [[{ label: "<i>&#x03c6;</i>", class: "MLK__tex hide-shift", insert: "\\varphi", aside: "phi var.", shift: "\\Phi" }, { label: "<i>&#x03c2;</i>", class: "MLK__tex hide-shift", insert: "\\varsigma", aside: "sigma var.", shift: "\\Sigma" }, { label: "<i>&#x03f5;</i>", class: "MLK__tex hide-shift", insert: "\\epsilon", aside: "epsilon", shift: '\\char"0190' }, { label: "<i>&rho;</i>", class: "MLK__tex hide-shift", insert: "\\rho", aside: "rho", shift: '\\char"3A1' }, { label: "<i>&tau;</i>", class: "MLK__tex hide-shift", insert: "\\tau", aside: "tau", shift: '\\char"3A4' }, { label: "<i>&upsilon;</i>", class: "MLK__tex hide-shift", insert: "\\upsilon", aside: "upsilon", shift: "\\Upsilon" }, { label: "<i>&theta;</i>", class: "MLK__tex hide-shift", insert: "\\theta", aside: "theta", shift: "\\Theta" }, { label: "<i>&iota;</i>", class: "MLK__tex hide-shift", insert: "\\iota", aside: "iota", shift: '\\char"399' }, { label: "<i>&omicron;</i>", class: "MLK__tex hide-shift", insert: "\\omicron", aside: "omicron", shift: '\\char"39F' }, { label: "<i>&pi;</i>", class: "MLK__tex hide-shift", insert: "\\pi", aside: "pi", shift: "\\Pi" }], ["[separator-5]", { label: "<i>&alpha;</i>", class: "MLK__tex hide-shift", insert: "\\alpha", aside: "alpha", shift: '\\char"391' }, { label: "<i>&sigma;</i>", class: "MLK__tex hide-shift", insert: "\\sigma", aside: "sigma", shift: "\\Sigma" }, { label: "<i>&delta;</i>", class: "MLK__tex hide-shift", insert: "\\delta", aside: "delta", shift: "\\Delta" }, { latex: "\\phi", class: "MLK__tex hide-shift", insert: "\\phi", aside: "phi", shift: "\\Phi" }, { label: "<i>&gamma;</i>", class: "MLK__tex hide-shift", insert: "\\gamma", aside: "gamma", shift: "\\Gamma" }, { label: "<i>&eta;</i>", class: "MLK__tex hide-shift", insert: "\\eta", aside: "eta", shift: '\\char"397' }, { label: "<i>&xi;</i>", class: "MLK__tex hide-shift", insert: "\\xi", aside: "xi", shift: "\\Xi" }, { label: "<i>&kappa;</i>", class: "MLK__tex hide-shift", insert: "\\kappa", aside: "kappa", shift: "\\Kappa" }, { label: "<i>&lambda;</i>", class: "MLK__tex hide-shift", insert: "\\lambda", aside: "lambda", shift: "\\Lambda" }, "[separator-5]"], ["[shift]", { label: "<i>&zeta;</i>", class: "MLK__tex hide-shift", insert: "\\zeta", aside: "zeta", shift: '\\char"396' }, { label: "<i>&chi;</i>", class: "MLK__tex hide-shift", insert: "\\chi", aside: "chi", shift: '\\char"3A7' }, { label: "<i>&psi;</i>", class: "MLK__tex hide-shift", insert: "\\psi", aside: "psi", shift: "\\Psi" }, { label: "<i>&omega;</i>", class: "MLK__tex hide-shift", insert: "\\omega", aside: "omega", shift: "\\Omega" }, { label: "<i>&beta;</i>", class: "MLK__tex hide-shift", insert: "\\beta", aside: "beta", shift: '\\char"392' }, { label: "<i>&nu;</i>", class: "MLK__tex hide-shift", insert: "\\nu", aside: "nu", shift: '\\char"39D' }, { label: "<i>&mu;</i>", class: "MLK__tex hide-shift", insert: "\\mu", aside: "mu", shift: '\\char"39C' }, "[backspace]"], ["[separator]", { label: "<i>&#x03b5;</i>", class: "MLK__tex", insert: "\\varepsilon", aside: "epsilon var." }, { label: "<i>&#x03d1;</i>", class: "MLK__tex", insert: "\\vartheta", aside: "theta var." }, { label: "<i>&#x3f0;</i>", class: "MLK__tex", insert: "\\varkappa", aside: "kappa var." }, { label: "<i>&#x03d6;</i>", class: "MLK__tex", insert: "\\varpi", aside: "pi var." }, { label: "<i>&#x03f1;</i>", class: "MLK__tex", insert: "\\varrho", aside: "rho var." }, "[left]", "[right]", "[action]"]] }, symbols: { label: "&infin;≠∈", labelClass: "MLK__tex", tooltip: "keyboard.tooltip.symbols", rows: [[{ latex: "\\sin", shift: "\\sin^{-1}", variants: [{ class: "small", latex: "\\sinh" }, { class: "small", latex: "\\sin^{-1}" }, { class: "small", latex: "\\operatorname{arsinh}" }] }, "\\ln", { latex: "\\mathrm{abs}", insert: "\\mathrm{abs}\\left(#0\\right)" }, { latex: "\\rightarrow", shift: "\\Rightarrow", variants: [{ latex: "\\implies", aside: "implies" }, { latex: "\\to", aside: "to" }, "\\dashv", { latex: "\\roundimplies", aside: "round implies" }] }, { latex: "\\exists", variants: ["\\nexists"], shift: "\\nexists" }, { latex: "\\in", shift: "\\notin", variants: ["\\notin", "\\owns"] }, "\\cup", { latex: "\\overrightarrow{#@}", shift: "\\overleftarrow{#@}", variants: ["\\overleftarrow{#@}", "\\bar{#@}", "\\vec{#@}", "\\hat{#@}", "\\check{#@}", "\\dot{#@}", "\\ddot{#@}", "\\mathring{#@}", "\\breve{#@}", "\\acute{#@}", "\\tilde{#@}", "\\grave{#@}"] }, { class: "small hide-shift", latex: "\\lim_{#?}", shift: "\\lim_{x\\to\\infty}", variants: [{ class: "small", latex: "\\liminf_{#?}" }, { class: "small", latex: "\\limsup_{#?}" }] }, "\\exponentialE"], [{ latex: "\\cos", shift: "\\cos^{-1}", variants: [{ class: "small", latex: "\\cosh" }, { class: "small", latex: "\\cos^{-1}" }, { class: "small", latex: "\\operatorname{arcosh}" }] }, { latex: "\\log", shift: "\\log_{10}", variants: ["\\log_{#0}", "\\log_{10}"] }, "\\left\\vert#0\\right\\vert", { latex: "\\larr", shift: "\\lArr", variants: [{ latex: "\\impliedby", aside: "implied by" }, { latex: "\\gets", aside: "gets" }, "\\lArr", "\\vdash", { latex: "\\models", aside: "models" }] }, { latex: "\\forall", shift: "\\lnot", variants: [{ latex: "\\land", aside: "and" }, { latex: "\\lor", aside: "or" }, { latex: "\\oplus", aside: "xor" }, { latex: "\\lnot", aside: "not" }, { latex: "\\downarrow", aside: "nor" }, { latex: "\\uparrow", aside: "nand" }, { latex: "\\curlywedge", aside: "nor" }, { latex: "\\bar\\curlywedge", aside: "nand" }] }, { latex: "\\ni", shift: "\\not\\owns" }, "\\cap", { latex: "\\overline{#@}", shift: "\\underline{#@}", variants: ["\\overbrace{#@}", "\\overlinesegment{#@}", "\\overleftrightarrow{#@}", "\\overrightarrow{#@}", "\\overleftarrow{#@}", "\\overgroup{#@}", "\\underbrace{#@}", "\\underlinesegment{#@}", "\\underleftrightarrow{#@}", "\\underrightarrow{#@}", "\\underleftarrow{#@}", "\\undergroup{#@}"] }, { class: "hide-shift small", latex: "\\int", shift: "\\iint", variants: [{ latex: "\\int_{#?}^{#?}", class: "small" }, { latex: "\\int", class: "small" }, { latex: "\\smallint", class: "small" }, { latex: "\\iint", class: "small" }, { latex: "\\iiint", class: "small" }, { latex: "\\oint", class: "small" }, "\\intop", "\\iiint", "\\oiint", "\\oiiint", "\\intclockwise", "\\varointclockwise", "\\ointctrclockwise", "\\intctrclockwise"] }, { latex: "\\pi", shift: "\\tau", variants: ["\\tau"] }], [{ latex: "\\tan", shift: "\\tan^{-1}", variants: [{ class: "small", latex: "\\tanh" }, { class: "small", latex: "\\tan^{-1}" }, { class: "small", latex: "\\operatorname{artanh}" }, { class: "small", latex: "\\arctan" }, { class: "small", latex: "\\operatorname{arctg}" }, { class: "small", latex: "\\operatorname{tg}" }] }, { latex: "\\exp", insert: "\\exp\\left(#0\\right)", variants: ["\\exponentialE^{#0}"] }, "\\left\\Vert#0\\right\\Vert", { latex: "\\lrArr", shift: "\\leftrightarrow", variants: [{ latex: "\\iff", aside: "if and only if" }, "\\leftrightarrow", "\\leftrightarrows", "\\Leftrightarrow", { latex: "^\\biconditional", aside: "biconditional" }] }, { latex: "\\vert", shift: "!" }, { latex: "#@^{\\complement}", aside: "complement", variants: [{ latex: "\\setminus", aside: "set minus" }, { latex: "\\smallsetminus", aside: "small set minus" }] }, { latex: "\\subset", shift: "\\subseteq", variants: ["\\subset", "\\subseteq", "\\subsetneq", "\\varsubsetneq", "\\subsetneqq", "\\nsubset", "\\nsubseteq", "\\supset", "\\supseteq", "\\supsetneq", "\\supsetneqq", "\\nsupset", "\\nsupseteq"] }, { latex: "#@^{\\prime}", shift: "#@^{\\doubleprime}", variants: ["#@^{\\doubleprime}", "#@\\degree"] }, { latex: "\\mathrm{d}", shift: "\\partial", variants: ["\\mathrm{d}x", { latex: "\\dfrac{\\mathrm{d}}{\\mathrm{d} x}", class: "small" }, { latex: "\\frac{\\partial}{\\partial x}", class: "small" }, "\\partial"] }, { latex: "\\infty", variants: ["\\aleph_0", "\\aleph_1", "\\omega", "\\mathfrak{m}"] }], [{ label: "[shift]", width: 2 }, { class: "box", latex: ",", shift: ";", variants: [";", "?"] }, { class: "box", latex: "\\colon", shift: "\\Colon", variants: [{ latex: "\\Colon", aside: "such that", class: "box" }, { latex: ":", aside: "ratio", class: "box" }, { latex: "\\vdots", aside: "", class: "box" }, { latex: "\\ddots", aside: "", class: "box" }, { latex: "\\ldotp", aside: "low dot", class: "box" }, { latex: "\\cdotp", aside: "center dot", class: "box" }, { latex: "\\ldots", aside: "low ellipsis", class: "box" }, { latex: "\\cdots", aside: "center ellipsis", class: "box" }, { latex: "\\therefore", aside: "therefore", class: "box" }, { latex: "\\because", aside: "because", class: "box" }] }, { class: "box", latex: "\\cdot", aside: "centered dot", shift: "\\ast", variants: ["\\circ", "\\bigcirc", "\\bullet", "\\odot", "\\oslash", "\\circledcirc", "\\ast", "\\star", "\\times", "\\doteq", "\\doteqdot"] }, "[separator]", "[left]", "[right]", { label: "[backspace]", width: 1, class: "action hide-shift" }, { label: "[action]", width: 1 }]] }, compact: { label: "compact", rows: [["[+]", "[-]", "[*]", "[/]", "[=]", "[.]", "[(]", "[)]", "\\sqrt{#0}", "#@^{#?}"], ["[1]", "[2]", "[3]", "[4]", "[5]", "[6]", "[7]", "[8]", "[9]", "[0]"], ["[hr]"], ["[undo]", "[redo]", "[separator]", "[separator]", "[separator]", "[left]", "[right]", { label: "[backspace]", class: "action hide-shift" }, "[hide-keyboard]"]] }, minimalist: { label: "minimalist", layers: [{ style: `
           div.minimalist-backdrop {
             display: flex;
             justify-content: center;
@@ -8160,7 +8160,7 @@ var qk = class w4 {
             box-shadow: 0 0 32px rgb(0 0 0 / 30%);
           }        
         `, backdrop: "minimalist-backdrop", container: "minimalist-container", rows: [["+", "-", "\\times", { latex: "\\frac{#@}{#0}", class: "small" }, "=", "[.]", "(", ")", { latex: "\\sqrt{#0}", class: "small" }, { latex: "#@^{#?}", class: "small" }], ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"], ["[hr]"], ["[undo]", "[redo]", "[separator]", "[separator]", "[separator]", "[left]", "[right]", { label: "[backspace]", class: "action hide-shift" }, "[hide-keyboard]"]] }] }, "numeric-only": { label: "123", labelClass: "MLK__tex-math", tooltip: "keyboard.tooltip.numeric", id: "numeric-only", rows: [["7", "8", "9", "[separator]", { label: "[backspace]", width: 2 }], ["4", "5", "6", "[separator]", "[separator]", "[separator]"], ["1", "2", "3", "[separator]", "[separator]", "[separator]"], ["0", { label: "[.]", variants: [] }, "-", "[separator]", "[left]", "[right]"]] } }, Hc = { 0: ["\\varnothing", "\\infty"], 1: ["\\frac{1}{#@}", "#@^{-1}", "\\times 10^{#?}", "\\phi", "\\imaginaryI"], 2: ["\\frac{1}{2}", "#@^2", "\\sqrt2", "\\exponentialE"], 3: ["\\frac{1}{3}", "#@^3", "\\sqrt3", "\\pi"], 4: ["\\frac{1}{4}", "#@^4"], 5: ["\\frac{1}{5}", "#@^5", "\\sqrt5"], 6: ["\\frac{1}{6}", "#@^6"], 7: ["\\frac{1}{7}", "#@^7"], 8: ["\\frac{1}{8}", "#@^8"], 9: ["\\frac{1}{9}", "#@^9"], ".": [".", ",", ";", "\\colon"], ",": ["{,}", ".", ";", "\\colon"], a: [{ latex: "\\aleph", aside: "aleph" }, { latex: "\\forall", aside: "for all" }, "å", "à", "á", "â", "ä", "æ"], A: [{ latex: "\\aleph", aside: "aleph" }, { latex: "\\forall", aside: "for all" }, "Å", "À", "Á", "Â", "Ä", "Æ"], b: [{ latex: "\\beth", aside: "beth" }], c: [{ latex: "\\C", aside: "set of complex numbers" }, "ç"], d: [{ latex: "\\daleth", aside: "daleth" }], e: [{ latex: "\\exponentialE", aside: "exponential e" }, { latex: "\\exists", aside: "there is" }, { latex: "\\nexists", aside: "there isn’t" }, "è", "é", "ê", "ë"], E: [{ latex: "\\exponentialE", aside: "exponential e" }, { latex: "\\exists", aside: "there is" }, { latex: "\\nexists", aside: "there isn’t" }, "È", "É", "Ê", "Ë"], g: [{ latex: "\\gimel", aside: "gimel" }], h: [{ latex: "\\hbar", aside: "h bar" }, { latex: "\\hslash", aside: "h slash" }], i: [{ latex: "\\imaginaryI", aside: "imaginary i" }, "ì", "í", "î", "ï"], I: [{ latex: "\\imaginaryI", aside: "imaginary i" }, "Ì", "Í", "Î", "Ï"], j: [{ latex: "\\imaginaryJ", aside: "imaginary j" }], l: [{ latex: "\\ell", aside: "ell" }], n: [{ latex: "\\mathbb{N}", aside: "set of natural numbers" }, "ñ"], o: ["ø", "œ", "ò", "ó", "ô", "ö"], O: ["ø", "Œ", "Ò", "Ó", "Ô", "Ö"], p: [{ latex: "\\mathbb{P}", aside: "set of primes" }], q: [{ latex: "\\mathbb{Q}", aside: "set of rational numbers" }], r: [{ latex: "\\mathbb{R}", aside: "set of real numbers" }], u: ["ù", "ú", "û", "ü"], U: ["Ù", "Ú", "Û", "Ü"], z: [{ latex: "\\mathbb{Z}", aside: "set of integers" }], y: ["ý", "ÿ"], Y: ["Ÿ"], space: [{ latex: '\\char"203A\\!\\char"2039', insert: "\\!", aside: "negative thin space<br>⁻³⧸₁₈ em" }, { latex: '\\char"203A\\,\\char"2039', insert: "\\,", aside: "thin space<br>³⧸₁₈ em" }, { latex: '\\char"203A\\:\\char"2039', insert: "\\:", aside: "medium space<br>⁴⧸₁₈ em" }, { latex: '\\char"203A\\;\\char"2039', insert: "\\;", aside: "thick space<br>⁵⧸₁₈ em" }, { latex: '\\char"203A\\ \\char"2039', insert: "\\ ", aside: "⅓ em" }, { latex: '\\char"203A\\enspace\\char"2039', insert: "\\enspace", aside: "½ em" }, { latex: '\\char"203A\\quad\\char"2039', insert: "\\quad", aside: "1 em" }, { latex: '\\char"203A\\qquad\\char"2039', insert: "\\qquad", aside: "2 em" }] }, ll;
-function k4(r, n) {
+function S4(r, n) {
   var o, l, u, d, p;
   let f = Gn.singleton;
   if (!f) return;
@@ -8174,7 +8174,7 @@ function k4(r, n) {
     return;
   }
   let x = {}, _ = "";
-  for (let E of Rk(v)) {
+  for (let E of Kk(v)) {
     let z = kf(E), B = Date.now().toString(36).slice(-2) + Math.floor(Math.random() * 1e5).toString(36);
     x[B] = z;
     let [P, te] = Bh(z);
@@ -8214,7 +8214,7 @@ function k4(r, n) {
 function Io() {
   ll == null || ll.abort(), ll = null, or.state === "open" && or.close();
 }
-function Ok(r) {
+function Rk(r) {
   if (r === "foreground-color") {
     let n = [];
     for (let o of Object.keys(La)) n.push({ class: "swatch-button", label: '<span style="border: 3px solid ' + La[o] + '"></span>', command: ["applyStyle", { color: o }] });
@@ -8229,15 +8229,15 @@ function Ok(r) {
 function qm(r) {
   return Hc[r] !== void 0;
 }
-function Rk(r) {
-  var n;
-  return typeof r != "string" ? r : (Hc[r] || (Hc[r] = (n = Ok(r)) != null ? n : []), Hc[r]);
-}
 function Kk(r) {
-  return typeof r == "string" ? r : Object.entries(r).map(([n, o]) => `${n}:${o} !important`).join(";");
+  var n;
+  return typeof r != "string" ? r : (Hc[r] || (Hc[r] = (n = Rk(r)) != null ? n : []), Hc[r]);
 }
 function Vk(r) {
-  return Object.keys(r).map((n) => `${n} {${Kk(r[n])}}`).join("");
+  return typeof r == "string" ? r : Object.entries(r).map(([n, o]) => `${n}:${o} !important`).join(";");
+}
+function jk(r) {
+  return Object.keys(r).map((n) => `${n} {${Vk(r[n])}}`).join("");
 }
 function Hs(r) {
   if (!r) return "";
@@ -8249,7 +8249,7 @@ function ul(r) {
   let n = typeof r == "string" ? { markup: r } : r;
   return "rows" in n && Array.isArray(n.rows) && (n.rows = n.rows.map((o) => o.map((l) => kf(l)))), n.id != null || (n.id = "ML__layer_" + Date.now().toString(36).slice(-2) + Math.floor(Math.random() * 1e5).toString(36)), [n];
 }
-function jk() {
+function Uk() {
   var r, n;
   let o = window.mathVirtualKeyboard.alphabeticLayout;
   if (o === "auto") {
@@ -8264,9 +8264,9 @@ function jk() {
   }
   return d.push(["[-]", "[+]", "[=]", { label: " ", width: 1.5 }, { label: ",", shift: ";", variants: ".", class: "hide-shift" }, "[.]", "[left]", "[right]", { label: "[action]", width: 1.5 }]), { label: "abc", labelClass: "MLK__tex-math", tooltip: "keyboard.tooltip.alphabetic", layers: ul({ rows: d }) };
 }
-function S4(r) {
-  if (r === "alphabetic") return jk();
-  if (typeof r == "string") return S4(Pk[r]);
+function M4(r) {
+  if (r === "alphabetic") return Uk();
+  if (typeof r == "string") return M4(Ok[r]);
   let n;
   if ("rows" in r && Array.isArray(r.rows)) {
     let u = r, { rows: d } = u, p = th(u, ["rows"]);
@@ -8283,7 +8283,7 @@ function S4(r) {
   }
   return (!("displayShiftedKeycaps" in r) || r.displayShiftedKeycaps === void 0) && (n.displayShiftedKeycaps = o), (!("displayEditToolbar" in r) || r.displayEditToolbar === void 0) && (n.displayEditToolbar = !l), n;
 }
-function Uk(r, n) {
+function Wk(r, n) {
   var o, l;
   let u = '<div class="left">';
   if (r.normalizedLayouts.length > 1) for (let [d, p] of r.normalizedLayouts.entries()) {
@@ -8292,7 +8292,7 @@ function Uk(r, n) {
   }
   return u += "</div>", u;
 }
-function Wk(r, n) {
+function Zk(r, n) {
   let o = "";
   if (r.editToolbar === "none") return "";
   let l = [];
@@ -8326,10 +8326,10 @@ function Wk(r, n) {
     ` };
   return o += l.map((d) => u[d]).join(""), o;
 }
-function Zk(r) {
-  for (let n of r) Hk(n);
-}
 function Hk(r) {
+  for (let n of r) Gk(n);
+}
+function Gk(r) {
   let n = Gn.singleton;
   if (!n) return;
   let o = {};
@@ -8345,13 +8345,13 @@ function Hk(r) {
     r.innerHTML = globalThis.MathfieldElement.createHTML(l);
   }
 }
-function Gk() {
+function Jk() {
   Wn("virtual-keyboard"), Wn("core"), xf();
 }
-function Jk() {
+function Xk() {
   Zn("core"), Zn("virtual-keyboard");
 }
-var Xk = `<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+var Yk = `<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
 
 <symbol id="svg-delete-backward" viewBox="0 0 576 512">
   <path d="M432.1 208.1L385.9 256L432.1 303C442.3 312.4 442.3 327.6 432.1 336.1C423.6 346.3 408.4 346.3 399 336.1L352 289.9L304.1 336.1C295.6 346.3 280.4 346.3 271 336.1C261.7 327.6 261.7 312.4 271 303L318.1 256L271 208.1C261.7 199.6 261.7 184.4 271 175C280.4 165.7 295.6 165.7 304.1 175L352 222.1L399 175C408.4 165.7 423.6 165.7 432.1 175C442.3 184.4 442.3 199.6 432.1 208.1V208.1zM512 64C547.3 64 576 92.65 576 128V384C576 419.3 547.3 448 512 448H205.3C188.3 448 172 441.3 160 429.3L9.372 278.6C3.371 272.6 0 264.5 0 256C0 247.5 3.372 239.4 9.372 233.4L160 82.75C172 70.74 188.3 64 205.3 64L512 64zM528 128C528 119.2 520.8 112 512 112H205.3C201 112 196.9 113.7 193.9 116.7L54.63 256L193.9 395.3C196.9 398.3 201 400 205.3 400H512C520.8 400 528 392.8 528 384V128z"/>
@@ -8400,14 +8400,14 @@ var Xk = `<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
 </symbol>
 <symbol id="svg-keyboard-down" viewBox="0 0 576 512"><path d="M64 48c-8.8 0-16 7.2-16 16V240c0 8.8 7.2 16 16 16H512c8.8 0 16-7.2 16-16V64c0-8.8-7.2-16-16-16H64zM0 64C0 28.7 28.7 0 64 0H512c35.3 0 64 28.7 64 64V240c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V64zM159 359c9.4-9.4 24.6-9.4 33.9 0l95 95 95-95c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L305 505c-4.5 4.5-10.6 7-17 7s-12.5-2.5-17-7L159 393c-9.4-9.4-9.4-24.6 0-33.9zm1-167c0-8.8 7.2-16 16-16H400c8.8 0 16 7.2 16 16v16c0 8.8-7.2 16-16 16H176c-8.8 0-16-7.2-16-16V192zM120 88h16c8.8 0 16 7.2 16 16v16c0 8.8-7.2 16-16 16H120c-8.8 0-16-7.2-16-16V104c0-8.8 7.2-16 16-16zm64 16c0-8.8 7.2-16 16-16h16c8.8 0 16 7.2 16 16v16c0 8.8-7.2 16-16 16H200c-8.8 0-16-7.2-16-16V104zm96-16h16c8.8 0 16 7.2 16 16v16c0 8.8-7.2 16-16 16H280c-8.8 0-16-7.2-16-16V104c0-8.8 7.2-16 16-16zm64 16c0-8.8 7.2-16 16-16h16c8.8 0 16 7.2 16 16v16c0 8.8-7.2 16-16 16H360c-8.8 0-16-7.2-16-16V104zm96-16h16c8.8 0 16 7.2 16 16v16c0 8.8-7.2 16-16 16H440c-8.8 0-16-7.2-16-16V104c0-8.8 7.2-16 16-16z"/></symbol>
 </svg>`;
-function Yk(r) {
-  r.resetKeycapRegistry(), Gk();
+function Qk(r) {
+  r.resetKeycapRegistry(), Jk();
   let n = document.createElement("div");
   n.className = "ML__keyboard";
   let o = document.createElement("div");
-  o.className = "MLK__plate", o.innerHTML = globalThis.MathfieldElement.createHTML(Xk + r.normalizedLayouts.map((p, f) => Qk(r, p, f)).join(""));
+  o.className = "MLK__plate", o.innerHTML = globalThis.MathfieldElement.createHTML(Yk + r.normalizedLayouts.map((p, f) => eS(r, p, f)).join(""));
   let l = document.createElement("div");
-  l.className = "MLK__backdrop", l.appendChild(o), n.appendChild(l), n.addEventListener("pointerdown", tS, { passive: !1 });
+  l.className = "MLK__backdrop", l.appendChild(o), n.appendChild(l), n.addEventListener("pointerdown", iS, { passive: !1 });
   let u = n.querySelectorAll(".ML__edit-toolbar");
   if (u) for (let p of u) p.addEventListener("click", (f) => {
     var b, v;
@@ -8415,23 +8415,23 @@ function Yk(r) {
     for (; x && !_; ) _ = (b = x == null ? void 0 : x.getAttribute("data-command")) != null ? b : "", x = (v = x == null ? void 0 : x.parentElement) != null ? v : null;
     _ && r.executeCommand(JSON.parse(_));
   });
-  Zk(n.querySelectorAll(".MLK__keycap, .action, .fnbutton, .bigfnbutton"));
+  Hk(n.querySelectorAll(".MLK__keycap, .action, .fnbutton, .bigfnbutton"));
   let d = n.querySelectorAll(".MLK__layer");
   d.length > 0;
   for (let p of d) p.addEventListener("pointerdown", (f) => f.preventDefault());
   return r.currentLayer = r.latentLayer, n;
 }
-function Qk(r, n, o) {
+function eS(r, n, o) {
   var l;
   let u = [];
   if (!("layers" in n)) return "";
-  for (let d of n.layers) u.push(`<div tabindex="-1" class="MLK__layer" id="${d.id}">`), (r.normalizedLayouts.length > 1 || n.displayEditToolbar) && (u.push("<div class='MLK__toolbar' role='toolbar'>"), u.push(Uk(r, o)), ((l = n.displayEditToolbar) == null || l) && u.push('<div class="ML__edit-toolbar right"></div>'), u.push("</div>")), u.push(eS(r, d)), u.push("</div>");
+  for (let d of n.layers) u.push(`<div tabindex="-1" class="MLK__layer" id="${d.id}">`), (r.normalizedLayouts.length > 1 || n.displayEditToolbar) && (u.push("<div class='MLK__toolbar' role='toolbar'>"), u.push(Wk(r, o)), ((l = n.displayEditToolbar) == null || l) && u.push('<div class="ML__edit-toolbar right"></div>'), u.push("</div>")), u.push(tS(r, d)), u.push("</div>");
   return u.join("");
 }
-function eS(r, n) {
+function tS(r, n) {
   if (typeof n == "string") return n;
   let o = "";
-  if (typeof n.style == "string" ? o += `<style>${n.style}</style>` : typeof n.style == "object" && (o += `<style>${Vk(n.style)}</style>`), n.backdrop && (o += `<div class='${n.backdrop}'>`), n.container && (o += `<div class='${n.container}'>`), n.rows) {
+  if (typeof n.style == "string" ? o += `<style>${n.style}</style>` : typeof n.style == "object" && (o += `<style>${jk(n.style)}</style>`), n.backdrop && (o += `<div class='${n.backdrop}'>`), n.container && (o += `<div class='${n.container}'>`), n.rows) {
     o += "<div class=MLK__rows>";
     for (let l of n.rows) {
       o += '<div dir="ltr" class=MLK__row>';
@@ -8469,7 +8469,7 @@ function kf(r) {
   return "label" in r && r.label && Xr[r.label] && (o = F(A(A({}, Xr[r.label]), r), { label: Xr[r.label].label })), "key" in r && r.key && Xr[r.key] && (o = F(A(A({}, Xr[r.key]), r), { key: Xr[r.key].key })), o ? (o.command === "insertDecimalSeparator" && (o.label = (n = globalThis.MathfieldElement.decimalSeparator) != null ? n : "."), (o.tooltip === void 0 || o.tooltip === null || o.tooltip === !1) && delete o.tooltip, (o.tooltip === void 0 || o.tooltip === null || o.tooltip === !1) && delete o.tooltip, (o.aside === void 0 || o.aside === null || o.aside === !1) && delete o.aside, (o.variants === void 0 || o.variants === null || o.variants === !1) && delete o.variants, (o.shift === void 0 || o.shift === null || o.shift === !1) && delete o.shift, o) : r;
 }
 var cl;
-function tS(r) {
+function iS(r) {
   var n;
   if (r.button !== 0) return;
   let o = Gn.singleton;
@@ -8487,7 +8487,7 @@ function tS(r) {
   r.type;
   let p = new AbortController(), f = p.signal;
   u.classList.add("is-pressed"), u.addEventListener("pointerenter", Lc(p), { capture: !0, signal: f }), u.addEventListener("pointerleave", Lc(p), { capture: !0, signal: f }), u.addEventListener("pointercancel", Lc(p), { signal: f }), u.addEventListener("pointerup", Lc(p), { signal: f }), Vo(d) && (u.classList.add("is-active"), o.shiftPressCount++), d.variants && (cl && clearTimeout(cl), cl = setTimeout(() => {
-    u.classList.contains("is-pressed") && (u.classList.remove("is-pressed"), u.classList.add("is-active"), r.target && "releasePointerCapture" in r.target && r.target.releasePointerCapture(r.pointerId), k4(u, () => {
+    u.classList.contains("is-pressed") && (u.classList.remove("is-pressed"), u.classList.add("is-active"), r.target && "releasePointerCapture" in r.target && r.target.releasePointerCapture(r.pointerId), S4(u, () => {
       p.abort(), u == null || u.classList.remove("is-active");
     }));
   }, d.stickyVariantPanel ? 0 : 300)), r.preventDefault();
@@ -8520,7 +8520,7 @@ function Pm(r) {
   let o = r.command;
   !o && r.insert && (o = ["insert", r.insert, { focus: !0, feedback: !0, scrollIntoView: !0, mode: "math", format: "latex" }]), !o && r.key && (o = ["typedText", r.key, { focus: !0, feedback: !0, simulateKeystroke: !0 }]), !o && r.latex && (o = ["insert", r.latex, { focus: !0, feedback: !0, scrollIntoView: !0, mode: "math", format: "latex" }]), o || (o = ["typedText", r.label, { focus: !0, feedback: !0, simulateKeystroke: !0 }]), (n = Gn.singleton) == null || n.executeCommand(o);
 }
-function iS(r) {
+function rS(r) {
   if (r.nodeType !== 1) return !1;
   let n = r.classList;
   return n.contains("MLK__keycap") || n.contains("shift") || n.contains("action") || n.contains("fnbutton") || n.contains("bigfnbutton");
@@ -8528,13 +8528,13 @@ function iS(r) {
 function zo(r) {
   if (!r) return;
   let n = r;
-  for (; n && !iS(n); ) n = n.parentElement;
+  for (; n && !rS(n); ) n = n.parentElement;
   return n ?? void 0;
 }
 function Vo(r) {
   return !!r.class && /(^|\s)shift($|\s)/.test(r.class);
 }
-var Gn = class M4 {
+var Gn = class C4 {
   constructor() {
     this.originalContainerBottomPadding = null, this.keycapRegistry = {}, this._shiftPressCount = 0;
     var n;
@@ -8550,7 +8550,7 @@ var Gn = class M4 {
       let l = o.target;
       l != null && l.isConnected && setTimeout(() => {
         let u = o2();
-        u && !u.readOnly && u.mathVirtualKeyboardPolicy === "auto" && G2() && this.show({ animate: !0 });
+        u && !u.readOnly && u.mathVirtualKeyboardPolicy === "auto" && J2() && this.show({ animate: !0 });
       }, 300);
     }), document.addEventListener("focusout", (o) => {
       o.target instanceof bt && o.target.mathVirtualKeyboardPolicy !== "manual" && setTimeout(() => {
@@ -8613,7 +8613,7 @@ var Gn = class M4 {
   }
   updateNormalizedLayouts(n) {
     let o = Array.isArray(n) ? [...n] : [n], l = o.findIndex((u) => u === "default");
-    l >= 0 && o.splice(l, 1, "numeric", "symbols", "alphabetic", "greek"), this._layouts = Object.freeze(o), this._normalizedLayouts = o.map((u) => S4(u));
+    l >= 0 && o.splice(l, 1, "numeric", "symbols", "alphabetic", "greek"), this._layouts = Object.freeze(o), this._normalizedLayouts = o.map((u) => M4(u));
   }
   get normalizedLayouts() {
     return this._normalizedLayouts || this.updateNormalizedLayouts(this._layouts), this._normalizedLayouts;
@@ -8632,7 +8632,7 @@ var Gn = class M4 {
   }
   static get singleton() {
     if (this._singleton === void 0) try {
-      this._singleton = new M4();
+      this._singleton = new C4();
     } catch {
       this._singleton = null;
     }
@@ -8734,7 +8734,7 @@ var Gn = class M4 {
       if (this._visible = !1, this._element) {
         this.latentLayer = this.currentLayer;
         let u = this._element.getElementsByClassName("MLK__plate")[0];
-        u && this.observer.unobserve(u), window.removeEventListener("mouseup", this), window.removeEventListener("blur", this), window.removeEventListener("keydown", this, { capture: !0 }), window.removeEventListener("keyup", this, { capture: !0 }), window.removeEventListener("contextmenu", this, { capture: !0 }), Io(), Jk(), (o = this._element) == null || o.remove(), this._element = void 0, this.originalContainerBottomPadding !== null && (l.style.paddingBottom = this.originalContainerBottomPadding);
+        u && this.observer.unobserve(u), window.removeEventListener("mouseup", this), window.removeEventListener("blur", this), window.removeEventListener("keydown", this, { capture: !0 }), window.removeEventListener("keyup", this, { capture: !0 }), window.removeEventListener("contextmenu", this, { capture: !0 }), Io(), Xk(), (o = this._element) == null || o.remove(), this._element = void 0, this.originalContainerBottomPadding !== null && (l.style.paddingBottom = this.originalContainerBottomPadding);
       }
       this.stateChanged();
     }
@@ -8745,8 +8745,8 @@ var Gn = class M4 {
   }
   buildAndAttachElement() {
     var n;
-    this.element, this.element = Yk(this), window.addEventListener("contextmenu", this, { capture: !0 }), this.element.addEventListener("contextmenu", (o) => {
-      o.shiftKey || ((o.ctrlKey || o.button === 2) && k4(o.target), o.preventDefault(), o.stopPropagation());
+    this.element, this.element = Qk(this), window.addEventListener("contextmenu", this, { capture: !0 }), this.element.addEventListener("contextmenu", (o) => {
+      o.shiftKey || ((o.ctrlKey || o.button === 2) && S4(o.target), o.preventDefault(), o.stopPropagation());
     }, { capture: !0 }), (n = this.container) == null || n.appendChild(this.element);
   }
   handleEvent(n) {
@@ -8830,7 +8830,7 @@ var Gn = class M4 {
     if (!o) return;
     o.classList.toggle("is-math-mode", n.mode === "math"), o.classList.toggle("is-text-mode", n.mode === "text"), o.classList.toggle("can-undo", n.canUndo), o.classList.toggle("can-redo", n.canRedo), o.classList.toggle("can-copy", !n.selectionIsCollapsed), o.classList.toggle("can-copy", !n.selectionIsCollapsed), o.classList.toggle("can-paste", !0);
     let l = o.querySelectorAll(".ML__edit-toolbar");
-    if (l) for (let u of l) u.innerHTML = Wk(this, n);
+    if (l) for (let u of l) u.innerHTML = Zk(this, n);
   }
   update(n) {
     this._style = n.style, this.updateToolbar(n);
@@ -8864,7 +8864,7 @@ function o2() {
 if (Ri() && !("mathVirtualKeyboard" in window)) if (window === window.top) {
   let r = Gn.singleton;
   Object.defineProperty(window, "mathVirtualKeyboard", { get: () => r });
-} else Object.defineProperty(window, "mathVirtualKeyboard", { get: () => qk.singleton, configurable: !0 });
+} else Object.defineProperty(window, "mathVirtualKeyboard", { get: () => Pk.singleton, configurable: !0 });
 function mh(r) {
   let n = {};
   for (let o of Object.keys(r)) switch (o) {
@@ -8910,22 +8910,22 @@ function Ca(r, n) {
   return typeof n == "string" ? l[n] : l;
 }
 function Gc() {
-  return { readOnly: !1, defaultMode: "math", macros: {}, registers: {}, colorMap: xh, backgroundColorMap: nf, letterShapeStyle: Se.locale.startsWith("fr") ? "french" : "tex", minFontScale: 0, maxMatrixCols: 10, smartMode: !1, smartFence: !0, smartSuperscript: !0, scriptDepth: [1 / 0, 1 / 0], removeExtraneousParentheses: !0, isImplicitFunction: (r) => ["\\sin", "\\cos", "\\tan", "\\arcsin", "\\arccos", "\\arctan", "\\arcsec", "\\arccsc", "\\arsinh", "\\arcosh", "\\artanh", "\\arcsech", "\\arccsch", "\\arg", "\\ch", "\\cosec", "\\cosh", "\\cot", "\\cotg", "\\coth", "\\csc", "\\ctg", "\\cth", "\\sec", "\\sinh", "\\sh", "\\tanh", "\\tg", "\\th", "\\lg", "\\lb", "\\log", "\\ln"].includes(r), mathModeSpace: "", placeholderSymbol: "▢", contentPlaceholder: "", popoverPolicy: "auto", environmentPopoverPolicy: "off", keybindings: Yw, inlineShortcuts: m3, inlineShortcutTimeout: 0, mathVirtualKeyboardPolicy: "auto", virtualKeyboardTargetOrigin: window == null ? void 0 : window.origin, originValidator: "none", onInsertStyle: vf, onInlineShortcut: () => "", onScrollIntoView: null, onExport: Xw, value: "" };
+  return { readOnly: !1, defaultMode: "math", macros: {}, registers: {}, colorMap: xh, backgroundColorMap: nf, letterShapeStyle: Se.locale.startsWith("fr") ? "french" : "tex", minFontScale: 0, maxMatrixCols: 10, smartMode: !1, smartFence: !0, smartSuperscript: !0, scriptDepth: [1 / 0, 1 / 0], removeExtraneousParentheses: !0, isImplicitFunction: (r) => ["\\sin", "\\cos", "\\tan", "\\arcsin", "\\arccos", "\\arctan", "\\arcsec", "\\arccsc", "\\arsinh", "\\arcosh", "\\artanh", "\\arcsech", "\\arccsch", "\\arg", "\\ch", "\\cosec", "\\cosh", "\\cot", "\\cotg", "\\coth", "\\csc", "\\ctg", "\\cth", "\\sec", "\\sinh", "\\sh", "\\tanh", "\\tg", "\\th", "\\lg", "\\lb", "\\log", "\\ln"].includes(r), mathModeSpace: "", placeholderSymbol: "▢", contentPlaceholder: "", popoverPolicy: "auto", environmentPopoverPolicy: "off", keybindings: Qw, inlineShortcuts: f3, inlineShortcutTimeout: 0, mathVirtualKeyboardPolicy: "auto", virtualKeyboardTargetOrigin: window == null ? void 0 : window.origin, originValidator: "none", onInsertStyle: vf, onInlineShortcut: () => "", onScrollIntoView: null, onExport: Yw, value: "" };
 }
 function s2(r) {
   return r.defaultMode === "inline-math" ? "math" : r.defaultMode;
 }
-function rS(r, n) {
+function nS(r, n) {
   let o = r.at(r.position);
   if (o.type === "composition") o.value = n;
   else {
     let { caret: l } = o;
     o.caret = void 0;
-    let u = new B3(n, { mode: o.mode });
+    let u = new $3(n, { mode: o.mode });
     u.caret = l, o.parent.addChildAfter(u, o), r.position += 1;
   }
 }
-function nS(r) {
+function aS(r) {
   let n = r.at(r.position);
   n.type === "composition" && (n.parent.removeChild(n), r.position -= 1);
 }
@@ -9021,12 +9021,12 @@ function fi(r, n = [[[]]], o = [], l = [], u) {
 function ba(r, n = 10) {
   return r ?? Array(n).fill({ align: "c" });
 }
-function aS(r) {
+function oS(r) {
   let n = r.at(r.position);
   for (; n && !rn(n.parentBranch); ) n = n.parent;
   return [n.firstSibling, n.lastSibling];
 }
-function oS(r, n) {
+function sS(r, n) {
   let o = r.at(r.position);
   for (; o && !(o.parent instanceof Ce); ) o = o.parent;
   if (o && o.type === "array" && o.environmentName, !o || !(o.parent instanceof Ce)) {
@@ -9050,12 +9050,12 @@ function Gs(r, n, o) {
   let l = r.getCell(n, o);
   return !l || l.length !== 2 ? !1 : l[1].type === "placeholder";
 }
-function sS(r, n, o, l) {
+function lS(r, n, o, l) {
   let u = n.getCell(o, l);
   return u ? [r.offsetOf(u[0]), r.offsetOf(u[u.length - 1])] : -1;
 }
 function ko(r, n, o, l) {
-  let u = sS(r, n, o, l);
+  let u = lS(r, n, o, l);
   typeof u != "number" && r.setSelection(u);
 }
 function Dc(r, n, o, l, u) {
@@ -9063,7 +9063,7 @@ function Dc(r, n, o, l, u) {
   d && r.setPositionHandlingPlaceholder(r.offsetOf(d[u === "start" ? 0 : d.length - 1]));
 }
 function yl(r, n) {
-  let [o, [l, u]] = oS(r, n);
+  let [o, [l, u]] = sS(r, n);
   if (o) switch (n) {
     case "after row":
       o.addRowAfter(l), Dc(r, o, l + 1, 0, "end");
@@ -9087,28 +9087,28 @@ function yl(r, n) {
       break;
   }
 }
-function C4(r) {
+function N4(r) {
   var n;
   let o = r.at(r.position);
   if (!rn(o.parentBranch) && o.parent !== r.root && r.root.type !== "root") return r.announce("plonk"), !1;
   if (!r.contentWillChange({ inputType: "insertText" })) return !1;
   if ((n = r.parentEnvironment) != null && n.isMultiline) {
     r.selectionIsCollapsed || r.deleteAtoms(Ht(r.selection));
-    let [l, u] = aS(r), d = r.extractAtoms([r.position, r.offsetOf(u)]), p = r.extractAtoms([r.offsetOf(l), r.position]), f = l.parent, [b, v] = l.parentBranch;
+    let [l, u] = oS(r), d = r.extractAtoms([r.position, r.offsetOf(u)]), p = r.extractAtoms([r.offsetOf(l), r.position]), f = l.parent, [b, v] = l.parentBranch;
     return f.setCell(b, v, p), yl(r, "after row"), f.setCell(b + 1, v, d), r.position = r.offsetOf(f.getCell(b + 1, v)[0]), r.contentDidChange({ inputType: "insertText" }), !0;
   }
   return yl(r, "after row"), r.contentDidChange({ inputType: "insertText" }), !0;
 }
-function lS(r) {
+function uS(r) {
   return r.contentWillChange({ inputType: "insertText" }) ? (yl(r, "before row"), r.contentDidChange({ inputType: "insertText" }), !0) : !1;
 }
-function N4(r) {
+function E4(r) {
   return r.contentWillChange({ inputType: "insertText" }) ? (yl(r, "after column"), r.contentDidChange({ inputType: "insertText" }), !0) : !1;
 }
-function uS(r) {
+function cS(r) {
   return r.contentWillChange({ inputType: "insertText" }) ? (yl(r, "before column"), r.contentDidChange({ inputType: "insertText" }), !0) : !1;
 }
-function E4(r, n) {
+function A4(r, n) {
   if (!r.contentWillChange({})) return !1;
   r.mathfield.snapshot();
   let o = ".", l = ".";
@@ -9148,7 +9148,7 @@ function E4(r, n) {
   let u = r.at(r.position), d = u.type === "array" ? u : r.parentEnvironment;
   return d.environmentName = n, d.leftDelim = o, d.rightDelim = l, r.contentDidChange({}), !0;
 }
-function A4(r, n) {
+function L4(r, n) {
   let o = r.at(r.position);
   for (; o && !(Array.isArray(o.parentBranch) && o.parent instanceof Ce); ) o = o.parent;
   if (Array.isArray(o == null ? void 0 : o.parentBranch) && (o == null ? void 0 : o.parent) instanceof Ce) {
@@ -9172,17 +9172,17 @@ function A4(r, n) {
     d !== void 0 && r.setPositionHandlingPlaceholder(d);
   }
 }
-function cS(r) {
-  return r.contentWillChange({ inputType: "deleteContent" }) ? (A4(r, "row"), r.contentDidChange({ inputType: "deleteContent" }), !0) : !1;
-}
 function hS(r) {
-  return r.contentWillChange({ inputType: "deleteContent" }) ? (A4(r, "column"), r.contentDidChange({ inputType: "deleteContent" }), !0) : !1;
+  return r.contentWillChange({ inputType: "deleteContent" }) ? (L4(r, "row"), r.contentDidChange({ inputType: "deleteContent" }), !0) : !1;
 }
-li({ addRowAfter: C4, addColumnAfter: N4, addRowBefore: lS, addColumnBefore: uS, removeRow: cS, removeColumn: hS, setEnvironment: E4 }, { target: "model", canUndo: !0, changeContent: !0, changeSelection: !0 });
+function dS(r) {
+  return r.contentWillChange({ inputType: "deleteContent" }) ? (L4(r, "column"), r.contentDidChange({ inputType: "deleteContent" }), !0) : !1;
+}
+li({ addRowAfter: N4, addColumnAfter: E4, addRowBefore: uS, addColumnBefore: cS, removeRow: hS, removeColumn: dS, setEnvironment: A4 }, { target: "model", canUndo: !0, changeContent: !0, changeSelection: !0 });
 function Tc() {
   return [new Ar()];
 }
-var L4 = class D4 {
+var D4 = class T4 {
   constructor(n) {
     this.recording = !1, this.model = n, this.reset();
   }
@@ -9218,11 +9218,11 @@ var L4 = class D4 {
     this.canUndo() && (this.stack.splice(this.index, this.stack.length - this.index), this.index -= 1);
   }
   snapshot(n) {
-    return this.recording ? (n && n === this.lastOp && this.pop(), this.stack.splice(this.index + 1, this.stack.length - this.index - 1), this.stack.push(this.model.getState()), this.index += 1, this.stack.length > D4.maximumDepth && (this.stack.shift(), this.index -= 1), this.lastOp = n ?? "", !0) : !1;
+    return this.recording ? (n && n === this.lastOp && this.pop(), this.stack.splice(this.index + 1, this.stack.length - this.index - 1), this.stack.push(this.model.getState()), this.index += 1, this.stack.length > T4.maximumDepth && (this.stack.shift(), this.index -= 1), this.lastOp = n ?? "", !0) : !1;
   }
 };
-L4.maximumDepth = 1e3;
-var dS = L4;
+D4.maximumDepth = 1e3;
+var pS = D4;
 function Om(r, n, o) {
   if (r.at(n).mode !== "text") return n;
   let l = o === "backward" ? -1 : 1, u;
@@ -9307,11 +9307,11 @@ function Fo(r, n, o) {
 function Nr(r, n, o) {
   var l, u;
   if (o = o ?? { extend: !1 }, r.mathfield.styleBias = n === "backward" ? "right" : "left", n !== "forward") {
-    let [f, b] = b4(r);
+    let [f, b] = y4(r);
     f !== void 0 && b !== void 0 && r.deleteAtoms([f, b]);
   }
-  if (n === "upward") return mS(r, o);
-  if (n === "downward") return fS(r, o);
+  if (n === "upward") return fS(r, o);
+  if (n === "downward") return gS(r, o);
   if (o.extend) {
     let f = Jc(r, r.position, n);
     f < 0 && (f = 0), f > r.lastOffset && (f = r.lastOffset);
@@ -9324,41 +9324,41 @@ function Nr(r, n, o) {
     return r.mathfield.stopCoalescingUndo(), f;
   }
   let d = r.position, p = d;
-  if (r.collapseSelection(n) ? (d = r.position, T4(r, d) || (d = Jc(r, d, n))) : d = Jc(r, d, n), d < 0 || d > r.lastOffset) {
+  if (r.collapseSelection(n) ? (d = r.position, B4(r, d) || (d = Jc(r, d, n))) : d = Jc(r, d, n), d < 0 || d > r.lastOffset) {
     let f = !0;
     return r.silenceNotifications || (f = (u = (l = r.mathfield.host) == null ? void 0 : l.dispatchEvent(new CustomEvent("move-out", { detail: { direction: n }, cancelable: !0, bubbles: !0, composed: !0 }))) != null ? u : !0), f && r.announce("plonk"), f;
   }
   return r.setPositionHandlingPlaceholder(d), r.mathfield.stopCoalescingUndo(), r.announce("move", p), !0;
 }
 function Jc(r, n, o) {
-  return n = n + (o === "forward" ? 1 : -1), n < 0 || n > r.lastOffset || T4(r, n) ? n : Jc(r, n, o);
+  return n = n + (o === "forward" ? 1 : -1), n < 0 || n > r.lastOffset || B4(r, n) ? n : Jc(r, n, o);
 }
-function T4(r, n) {
+function B4(r, n) {
   var o;
   let l = r.at(n), u = l.parent;
   for (; u && !u.inCaptureSelection; ) u = u.parent;
   return !(u != null && u.inCaptureSelection || (o = l.parent) != null && o.skipBoundary && (!l.isFirstSibling && l.isLastSibling || l.type === "first") || r.mathfield.hasEditablePrompts && !l.parentPrompt);
 }
-function pS(r, n, o) {
+function mS(r, n, o) {
   let l = 1 / 0, u = 0;
   for (; u < n.length; u++) {
     let d = n[u], p = r.getHTMLElement(d);
     if (!p) continue;
-    let f = x3(p).right, b = Math.abs(o - f);
+    let f = _3(p).right, b = Math.abs(o - f);
     if (b <= l) l = b;
     else break;
   }
   return n[u - 1];
 }
 function fh(r, n, o, l, u) {
-  let d = r.mathfield.hasEditablePrompts, p = d ? o.filter((v) => v.type === "prompt" && !v.captureSelection) : o, f = x3(r.mathfield.getHTMLElement(n)).right, b = r.offsetOf(pS(r.mathfield, p, f)) - (d ? 1 : 0);
+  let d = r.mathfield.hasEditablePrompts, p = d ? o.filter((v) => v.type === "prompt" && !v.captureSelection) : o, f = _3(r.mathfield.getHTMLElement(n)).right, b = r.offsetOf(mS(r.mathfield, p, f)) - (d ? 1 : 0);
   if (l) {
     let [v, x] = r.selection.ranges[0], _;
     b < (u === "up" ? v : x) ? _ = { ranges: [[b, x]], direction: "backward" } : _ = { ranges: [[v, b]], direction: "forward" }, r.setSelection(_);
   } else r.setPositionHandlingPlaceholder(b);
   r.announce(`move ${u}`);
 }
-function mS(r, n) {
+function fS(r, n) {
   var o, l;
   let u = (o = n == null ? void 0 : n.extend) != null ? o : !1;
   u || r.collapseSelection("backward");
@@ -9381,7 +9381,7 @@ function mS(r, n) {
   } else return d();
   return r.mathfield.stopCoalescingUndo(), !0;
 }
-function fS(r, n) {
+function gS(r, n) {
   var o, l;
   let u = (o = n == null ? void 0 : n.extend) != null ? o : !1;
   u || r.collapseSelection("forward");
@@ -9404,33 +9404,33 @@ function fS(r, n) {
   } else return d();
   return !0;
 }
-function B4(r) {
+function $4(r) {
   let n = r.position, o = r.at(n).parent;
   return o != null && o.parent ? (r.position = r.offsetOf(o), r.mathfield.stopCoalescingUndo(), r.announce("move", n), !0) : (r.announce("plonk"), !1);
 }
-function gS(r) {
+function bS(r) {
   let n = 0, o = r.at(r.position), l = !1;
   for (; o; ) (!o.hasEmptyBranch("superscript") || !o.hasEmptyBranch("subscript")) && (n += 1), o.hasEmptyBranch("superscript") ? o.hasEmptyBranch("subscript") || (l = !1) : l = !0, o = o.parent;
   return l ? n : 0;
 }
-function bS(r) {
+function yS(r) {
   let n = 0, o = r.at(r.position), l = !1;
   for (; o; ) (!o.hasEmptyBranch("superscript") || !o.hasEmptyBranch("subscript")) && (n += 1), o.hasEmptyBranch("superscript") ? o.hasEmptyBranch("subscript") || (l = !0) : l = !1, o = o.parent;
   return l ? n : 0;
 }
 function l2(r) {
   var n;
-  if (r.collapseSelection(), gS(r) >= r.mathfield.options.scriptDepth[1]) return r.announce("plonk"), !1;
+  if (r.collapseSelection(), bS(r) >= r.mathfield.options.scriptDepth[1]) return r.announce("plonk"), !1;
   let o = r.at(r.position);
   return o.subsupPlacement === void 0 && (((n = o.rightSibling) == null ? void 0 : n.type) !== "subsup" && o.parent.addChildAfter(new Nh({ style: o.style }), o), o = o.rightSibling), o.createBranch("superscript"), r.setSelection(r.getSiblingsRange(r.offsetOf(o.superscript[0]))), !0;
 }
 function u2(r) {
   var n;
-  if (r.collapseSelection(), bS(r) >= r.mathfield.options.scriptDepth[0]) return r.announce("plonk"), !1;
+  if (r.collapseSelection(), yS(r) >= r.mathfield.options.scriptDepth[0]) return r.announce("plonk"), !1;
   let o = r.at(r.position);
   return o.subsupPlacement === void 0 && (((n = r.at(r.position + 1)) == null ? void 0 : n.type) !== "subsup" && o.parent.addChildAfter(new Nh({ style: r.at(r.position).style }), o), o = r.at(r.position + 1)), o.createBranch("subscript"), r.setSelection(r.getSiblingsRange(r.offsetOf(o.subscript[0]))), !0;
 }
-function yS() {
+function vS() {
   function r(b) {
     let v = [], x = [];
     return [...b.querySelectorAll(`input, select, textarea, a[href], button,
@@ -9503,7 +9503,7 @@ function qo(r, n) {
   let f = Rm(r, d, n);
   if (!f || n === "forward" && r.offsetOf(f) < d || n === "backward" && r.offsetOf(f) > d) {
     if (!((l = (o = r.mathfield.host) == null ? void 0 : o.dispatchEvent(new CustomEvent("move-out", { detail: { direction: n }, cancelable: !0, bubbles: !0, composed: !0 }))) == null || l)) return r.announce("plonk"), !1;
-    let b = yS();
+    let b = vS();
     if (!document.activeElement || b.length <= 1) return r.announce("plonk"), !1;
     let v = b.indexOf(document.activeElement) + u;
     return v < 0 && (v = b.length - 1), v >= b.length && (v = 0), b[v].focus(), r.mathfield.stopCoalescingUndo(), !0;
@@ -9527,7 +9527,7 @@ li({ moveToOpposite: (r) => {
 }, moveBeforeParent: (r) => {
   let { parent: n } = r.at(r.position);
   return n ? (r.position = r.offsetOf(n), r.mathfield.stopCoalescingUndo(), !0) : (r.announce("plonk"), !1);
-}, moveAfterParent: (r) => B4(r), moveToNextChar: (r) => Nr(r, "forward"), moveToPreviousChar: (r) => Nr(r, "backward"), moveUp: (r) => Nr(r, "upward"), moveDown: (r) => Nr(r, "downward"), moveToNextWord: (r) => Fo(r, "forward"), moveToPreviousWord: (r) => Fo(r, "backward"), moveToGroupStart: (r) => {
+}, moveAfterParent: (r) => $4(r), moveToNextChar: (r) => Nr(r, "forward"), moveToPreviousChar: (r) => Nr(r, "backward"), moveUp: (r) => Nr(r, "upward"), moveDown: (r) => Nr(r, "downward"), moveToNextWord: (r) => Fo(r, "forward"), moveToPreviousWord: (r) => Fo(r, "backward"), moveToGroupStart: (r) => {
   let n = r.offsetOf(r.at(r.position).firstSibling);
   return n === r.position ? (r.announce("plonk"), !1) : (r.position = n, r.mathfield.stopCoalescingUndo(), !0);
 }, moveToGroupEnd: (r) => {
@@ -9651,7 +9651,7 @@ function Sf(r) {
     r.silenceNotifications = !0, r.position -= 1, r.silenceNotifications = l, r.contentDidChange({ inputType: "deleteContent" });
   }
 }
-function vS(r) {
+function xS(r) {
   let n = "", o = r.position, l = !1;
   for (; !l; ) {
     let u = r.at(o);
@@ -9659,12 +9659,12 @@ function vS(r) {
   }
   return n;
 }
-function xS(r, n, o) {
+function _S(r, n, o) {
   let { model: l } = r;
   if (l.mode === "latex" || !l.at(l.position).isLastSibling || !o || !Ah(o)) return !1;
   let u = Ao(o);
   if (!l.selectionIsCollapsed) return !!(r.model.mode === "text" && /[/_^]/.test(u));
-  let d = vS(l) + u;
+  let d = xS(l) + u;
   if (r.model.mode === "text") {
     if (n === "Esc" || /[/\\]/.test(u)) return !0;
     if (/[\^_]/.test(u)) return /(^|\s)[a-zA-Z][^_]$/.test(d) && Js(l, 1), !0;
@@ -9690,16 +9690,16 @@ function xS(r, n, o) {
   }
   return !1;
 }
-function _S(r, n) {
+function wS(r, n) {
   if (!r.isSelectionEditable || !r.keystrokeCaptionVisible) return;
-  let o = $4(), l = r.element.getBoundingClientRect();
+  let o = I4(), l = r.element.getBoundingClientRect();
   o.style.left = `${l.left}px`, o.style.top = `${l.top - 64}px`, o.innerHTML = globalThis.MathfieldElement.createHTML("<span>" + (bf(n) || n) + "</span>" + o.innerHTML), o.style.visibility = "visible", setTimeout(() => {
     o.childNodes.length > 0 && o.childNodes[o.childNodes.length - 1].remove(), o.childNodes.length === 0 && (o.style.visibility = "hidden");
   }, 3e3);
 }
-function wS(r) {
+function kS(r) {
   if (r.keystrokeCaptionVisible = !r.keystrokeCaptionVisible, r.keystrokeCaptionVisible) {
-    let n = $4();
+    let n = I4();
     n.innerHTML = "";
   } else {
     let n = Dh("mathlive-keystroke-caption-panel");
@@ -9707,36 +9707,36 @@ function wS(r) {
   }
   return !1;
 }
-function $4() {
+function I4() {
   return document.getElementById("mathlive-keystroke-caption-panel") || (Wn("keystroke-caption"), Wn("core"), Dh("mathlive-keystroke-caption-panel"));
 }
-function kS() {
+function SS() {
   document.getElementById("mathlive-keystroke-caption-panel") && (Sl("mathlive-keystroke-caption-panel"), Zn("core"), Zn("keystroke-caption"));
 }
-function I4(r, n) {
+function z4(r, n) {
   var o, l, u, d;
-  let { model: p } = r, f = g4(n);
+  let { model: p } = r, f = b4(n);
   if (n.isTrusted) {
-    dk(n);
+    pk(n);
     let $ = gl();
     r.keyboardLayout !== $.id && (r.keyboardLayout = $.id, r._keybindings = void 0);
   }
-  if (clearTimeout(r.inlineShortcutBufferFlushTimer), r.inlineShortcutBufferFlushTimer = 0, _S(r, f), n.isTrusted && n.defaultPrevented) return r.flushInlineShortcutBuffer(), !1;
+  if (clearTimeout(r.inlineShortcutBufferFlushTimer), r.inlineShortcutBufferFlushTimer = 0, wS(r, f), n.isTrusted && n.defaultPrevented) return r.flushInlineShortcutBuffer(), !1;
   let b, v = 0, x = "", _ = 0, k = r.inlineShortcutBuffer;
   if (r.isSelectionEditable) {
     if (p.mode === "math") if (f === "[Backspace]") r.undoManager.lastOp === "insert-shortcut" ? x = "undo" : k.pop();
     else if (!Ah(n)) r.flushInlineShortcutBuffer();
     else {
       let $ = Ao(n), L = [...(l = (o = k[k.length - 1]) == null ? void 0 : o.keystrokes) != null ? l : [], $];
-      k.push({ state: p.getState(), keystrokes: L, leftSiblings: SS(r) }), v = 0;
+      k.push({ state: p.getState(), keystrokes: L, leftSiblings: MS(r) }), v = 0;
       let E = "";
       for (; !b && v < L.length; ) _ = k.length - (L.length - v), E = L.slice(v).join(""), b = cf(k[_].leftSiblings, E, r.options.inlineShortcuts), !b && /^[a-zA-Z][a-zA-Z0-9]+?([_\^][a-zA-Z0-9\*\+\-]+?)?$/.test(E) && (b = r.options.onInlineShortcut(r, E)), v += 1;
       r.flushInlineShortcutBuffer({ defer: !0 });
     }
-    r.options.smartMode && (b ? r.switchMode("math") : xS(r, f, n) && (r.switchMode({ math: "text", text: "math" }[p.mode]), x = ""));
+    r.options.smartMode && (b ? r.switchMode("math") : _S(r, f, n) && (r.switchMode({ math: "text", text: "math" }[p.mode]), x = ""));
   }
   if (!b) {
-    if (x || (x = yk(r.keybindings, p.mode, n)), !x && (f === "[Enter]" || f === "[Return]")) {
+    if (x || (x = vk(r.keybindings, p.mode, n)), !x && (f === "[Enter]" || f === "[Return]")) {
       let $ = !0;
       return p.contentWillChange({ inputType: "insertLineBreak" }) && (r.host && ($ = r.host.dispatchEvent(new Event("change", { bubbles: !0, composed: !0 }))), !$ && n.preventDefault ? (n.preventDefault(), n.stopPropagation()) : ((u = p.parentEnvironment) != null && u.isMultiline && r.executeCommand("addRowAfter"), p.contentDidChange({ inputType: "insertLineBreak" }))), $;
     }
@@ -9784,10 +9784,10 @@ function Km(r, n, o) {
     return;
   }
   o != null || (o = {}), o.focus && r.focus(), o.feedback && globalThis.MathfieldElement.playSound("keypress"), typeof o.mode == "string" && (r.switchMode(o.mode), r.snapshot());
-  let u = n3(n), d = window.mathVirtualKeyboard;
+  let u = a3(n), d = window.mathVirtualKeyboard;
   if (d != null && d.isShifted && (u = typeof u == "string" ? u.toUpperCase() : u.map((p) => p.toUpperCase())), o.simulateKeystroke) {
     let p = !0;
-    for (let f of u) I4(r, new KeyboardEvent("keypress", { key: f })) && (p = !1);
+    for (let f of u) z4(r, new KeyboardEvent("keypress", { key: f })) && (p = !1);
     if (p) return;
   }
   if (l.mode === "latex") l.deferNotifications({ content: !0, selection: !0, data: n, type: "insertText" }, () => {
@@ -9796,18 +9796,18 @@ function Km(r, n, o) {
     r.snapshot("insert-latex"), kl(r);
   });
   else if (l.mode === "text") {
-    let p = A(A({}, CS(l)), r.defaultStyle);
+    let p = A(A({}, NS(l)), r.defaultStyle);
     for (let f of u) He.insert(l, f, { style: p, insertionMode: "replaceSelection" });
     r.snapshot("insert-text");
-  } else if (l.mode === "math") for (let p of u) MS(r, p);
+  } else if (l.mode === "math") for (let p of u) CS(r, p);
   r.dirty = !0, r.scrollIntoView();
 }
-function SS(r) {
+function MS(r) {
   let n = r.model, o = [], l = n.at(Math.min(n.position, n.anchor));
   for (; l.type !== "first"; ) o.push(l), l = l.leftSibling;
   return o;
 }
-function MS(r, n) {
+function CS(r, n) {
   let o = r.model, l = { "^": "moveToSuperscript", _: "moveToSubscript", " ": r.options.mathModeSpace ? ["insert", r.options.mathModeSpace] : "moveAfterParent" }[n];
   if (l) {
     r.executeCommand(l);
@@ -9821,13 +9821,13 @@ function MS(r, n) {
       r.undoManager.pop();
       return;
     }
-    r.snapshot("insert-mord"), B4(o);
+    r.snapshot("insert-mord"), $4(o);
     return;
   }
   let p = n;
   p === "{" ? p = "\\lbrace" : p === "}" ? p = "\\rbrace" : p === "&" ? p = "\\&" : p === "#" ? p = "\\#" : p === "$" ? p = "\\$" : p === "%" ? p = "\\%" : p === "~" ? p = "\\~" : p === "\\" && (p = "\\backslash"), He.insert(o, p, { style: u, insertionMode: "replaceSelection" }) && r.snapshot(`insert-${o.at(o.position).type}`);
 }
-function CS(r) {
+function NS(r) {
   var n, o, l, u;
   if (r.selectionIsCollapsed) return (o = (n = r.at(r.position)) == null ? void 0 : n.style) != null ? o : {};
   let d = Ht(r.selection)[0];
@@ -9953,7 +9953,7 @@ function h2(r, n) {
 li({ undo: (r) => (r.undo(), !0), redo: (r) => (r.redo(), !0), scrollIntoView: (r) => (r.scrollIntoView(), !0), scrollToStart: (r) => (r.field.scroll(0, 0), !0), scrollToEnd: (r) => {
   let n = r.field.getBoundingClientRect();
   return r.field.scroll(n.left - window.scrollX, 0), !0;
-}, toggleKeystrokeCaption: wS, toggleContextMenu: (r) => {
+}, toggleKeystrokeCaption: kS, toggleContextMenu: (r) => {
   let n = r.toggleContextMenu();
   return n || r.model.announce("plonk"), n;
 }, plonk: (r) => (r.model.announce("plonk"), !0), switchMode: (r, n, o, l) => (r.switchMode(n, o, l), !0), insert: (r, n, o) => r.insert(n, o), typedText: (r, n, o) => (Km(r, n, o), !0), insertDecimalSeparator: (r) => {
@@ -10098,7 +10098,7 @@ function p2(r, n) {
   } else ya = null;
   r.stopCoalescingUndo(), f !== "none" && (r.model.selectionIsCollapsed && (f = "all"), nt(r)), n.preventDefault();
 }
-function NS(r, n, o) {
+function ES(r, n, o) {
   if (r >= o.left && r <= o.right && n >= o.top && n <= o.bottom) return 0;
   let l = r - (o.left + o.right) / 2, u = n - (o.top + o.bottom) / 2;
   return l * l + u * u;
@@ -10110,7 +10110,7 @@ function Wm(r, n, o, l, u) {
   if (!d) return [1 / 0, null];
   let p = [1 / 0, null], f = r.model;
   if (o instanceof Ce) for (let b of o.rows) for (let v of b) {
-    let x = [f.offsetOf(v[0]), f.offsetOf(v[v.length - 1])], _ = i9(r, x);
+    let x = [f.offsetOf(v[0]), f.offsetOf(v[v.length - 1])], _ = r9(r, x);
     if (u >= _.top && u <= _.bottom) for (let k of v) {
       let S = Wm(r, n, k, l, u);
       S[0] <= p[0] && (p = S);
@@ -10123,9 +10123,9 @@ function Wm(r, n, o, l, u) {
       x[0] <= p[0] && (p = x);
     }
   }
-  return p[1] || (p = [NS(l, u, d), o]), n.set(o.id, p), p;
+  return p[1] || (p = [ES(l, u, d), o]), n.set(o.id, p), p;
 }
-function ES(r, n, o) {
+function AS(r, n, o) {
   let [, l] = Wm(r, /* @__PURE__ */ new Map(), r.model.root, n, o);
   return l;
 }
@@ -10136,7 +10136,7 @@ function Xc(r, n, o, l) {
   if (n > d.right || o > d.bottom + 8) return r.model.lastOffset;
   if (n < d.left || o < d.top - 8) return 0;
   l = l ?? {}, l.bias = (u = l.bias) != null ? u : 0;
-  let p = ES(r, n, o), f = [], b = p;
+  let p = AS(r, n, o), f = [], b = p;
   for (; b; ) f.unshift(b), b = b.parent;
   for (let x of f) if (x.captureSelection) {
     p = x;
@@ -10150,7 +10150,7 @@ function Xc(r, n, o, l) {
   } else l.bias < 0 && (v = r.model.offsetOf(p.leftSibling));
   return v;
 }
-var AS = class extends He {
+var LS = class extends He {
   constructor() {
     super("math");
   }
@@ -10206,7 +10206,7 @@ var AS = class extends He {
     let b = { "?": "\\placeholder{}", "@": "\\placeholder{}" };
     b[0] = o.insertionMode === "replaceAll" ? "" : r.getValue(r.selection, "latex-unstyled"), o.insertionMode === "replaceSelection" ? r.deleteAtoms(Ht(r.selection)) : o.insertionMode === "replaceAll" ? r.deleteAtoms() : o.insertionMode === "insertBefore" ? r.collapseSelection("backward") : o.insertionMode === "insertAfter" && r.collapseSelection("forward"), !r.at(r.position).isLastSibling && r.at(r.position + 1).type === "placeholder" ? r.deleteAtoms([r.position, r.position + 1]) : r.at(r.position).type === "placeholder" && r.deleteAtoms([r.position - 1, r.position]);
     let v = -1;
-    b[0] ? b["@"] = b[0] : typeof n == "string" && /(^|[^\\])#@/.test(n) && (v = LS(r), v >= 0 && (b["@"] = r.getValue(v, r.position, "latex"))), b[0] || (b[0] = b["?"]);
+    b[0] ? b["@"] = b[0] : typeof n == "string" && /(^|[^\\])#@/.test(n) && (v = DS(r), v >= 0 && (b["@"] = r.getValue(v, r.position, "latex"))), b[0] || (b[0] = b["?"]);
     let x = !1, _ = (L) => (x = !0, b[L]), [k, S] = m2(r, n, _, o);
     if (!S) return !1;
     let N = S.length === 1 && S[0].type === "genfrac";
@@ -10256,7 +10256,7 @@ function bh(r) {
     r.setCell(l, u, o.map((d) => bh(d)));
   }), r;
 }
-function LS(r) {
+function DS(r) {
   let n = r.at(r.position);
   if (n.mode === "text") {
     for (; !n.isFirstSibling && n.mode === "text"; ) n = n.leftSibling;
@@ -10278,8 +10278,8 @@ function LS(r) {
 function f2(r) {
   return r.isDigit() ? !0 : r.type && /^(mord|surd|subsup|leftright|mop|mclose)$/.test(r.type) ? r.type !== "extensible-symbol" : !1;
 }
-new AS();
-var DS = class extends He {
+new LS();
+var TS = class extends He {
   constructor() {
     super("text");
   }
@@ -10295,20 +10295,20 @@ var DS = class extends He {
     o.silenceNotifications && (r.silenceNotifications = !0);
     let u = r.silenceNotifications;
     r.silenceNotifications = !0, o.insertionMode === "replaceSelection" && !r.selectionIsCollapsed ? r.deleteAtoms(Ht(r.selection)) : o.insertionMode === "replaceAll" ? (r.root.setChildren([], "body"), r.position = 0) : o.insertionMode === "insertBefore" ? r.collapseSelection("backward") : o.insertionMode === "insertAfter" && r.collapseSelection("forward");
-    let d = TS(n, r.mathfield.context);
+    let d = BS(n, r.mathfield.context);
     if (ff(d, o.style), !d) return !1;
     let p = r.at(r.position), f = p.parent.addChildrenAfter(d, p);
     return r.silenceNotifications = u, o.selectionMode === "before" || (o.selectionMode === "item" ? r.setSelection(r.anchor, r.offsetOf(f)) : f && (r.position = r.offsetOf(f))), r.contentDidChange({ data: n, inputType: "insertText" }), r.silenceNotifications = l, !0;
   }
 };
-function TS(r, n) {
+function BS(r, n) {
   return r = r.replace(/\\/g, "\\textbackslash "), r = r.replace(/#/g, "\\#"), r = r.replace(/\$/g, "\\$"), r = r.replace(/%/g, "\\%"), r = r.replace(/&/g, "\\&"), r = r.replace(/_/g, "\\_"), r = r.replace(/{/g, "\\textbraceleft "), r = r.replace(/}/g, "\\textbraceright "), r = r.replace(/lbrace/g, "\\textbraceleft "), r = r.replace(/rbrace/g, "\\textbraceright "), r = r.replace(/\^/g, "\\textasciicircum "), r = r.replace(/~/g, "\\textasciitilde "), r = r.replace(/£/g, "\\textsterling "), Oi(r, { context: n, parseMode: "text" });
 }
-new DS();
+new TS();
 function zn(r) {
-  return { value: r.model.getValue(), selectionIsCollapsed: r.model.selectionIsCollapsed, canUndo: r.canUndo(), canRedo: r.canRedo(), style: BS(r.model), mode: r.model.mode };
+  return { value: r.model.getValue(), selectionIsCollapsed: r.model.selectionIsCollapsed, canUndo: r.canUndo(), canRedo: r.canRedo(), style: $S(r.model), mode: r.model.mode };
 }
-function BS(r) {
+function $S(r) {
   var n;
   if (r.selectionIsCollapsed) return (n = r.at(r.position)) == null ? void 0 : n.style;
   let o = r.getAtoms(r.selection);
@@ -10337,7 +10337,7 @@ var Ye = 4, si = 20, dt = 2 * (si + Ye), $c = (r, n) => `
     <g transform="rotate(${o})" transform-origin="20 20">
       <path class="font" d="m17.7,7.23h4.6c.52,0,.94.42.94.94v13.82c0,.52.42.94.94.94h3.39c.83,0,1.25,1.01.66,1.6l-7.56,7.56c-.37.37-.96.37-1.32,0l-7.56-7.56c-.59-.59-.17-1.6.66-1.6h3.39c.52,0,.94-.42.94-.94v-13.82c0-.52.42-.94.94-.94Z"/>
     </g>  
-  </svg>`, $S = `
+  </svg>`, IS = `
 <svg class="MLEP__array-buttons" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
 viewBox=
 "-2 -2 ${8 * si + 10 * Ye + 5} ${8 * si + 10 * Ye + 5}">
@@ -10387,13 +10387,13 @@ viewBox=
   <g data-command='"addRowAfter"'>
     ${$c(Ye, 2 * Ye + 3 * dt)}
   </g>
-</svg>`, IS = (r) => `
+</svg>`, zS = (r) => `
 <svg id="matrix" class="${r}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 24" 
   data-command='["setEnvironment","matrix"]'>
   <rect class="cls-1" width="28" height="24"/>
   <circle cx="10" cy="8" r="1"/>
   <circle cx="14" cy="12" r="1"/>
-  <circle cx="18" cy="16" r="1"/></svg>`, zS = (r) => `
+  <circle cx="18" cy="16" r="1"/></svg>`, FS = (r) => `
 <svg id="pmatrix" class="${r}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 24" 
 data-command='["setEnvironment","pmatrix"]'>
   <rect class="cls-1" width="28" height="24"/>
@@ -10401,7 +10401,7 @@ data-command='["setEnvironment","pmatrix"]'>
   <path class="cls-2" d="m22,4c3.96,4.6,3.96,11.4,0,16"/>
   <circle cx="10" cy="8" r="1"/>
   <circle cx="14" cy="12" r="1"/>
-  <circle cx="18" cy="16" r="1"/></svg>`, z4 = (r) => `
+  <circle cx="18" cy="16" r="1"/></svg>`, F4 = (r) => `
 <svg id="Bmatrix" class="${r}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 24" 
   data-command='["setEnvironment","Bmatrix"]'>
   <rect class="cls-1" width="28" height="24"/>
@@ -10410,7 +10410,7 @@ data-command='["setEnvironment","pmatrix"]'>
   <circle cx="10" cy="8" r="1"/>
   <circle cx="14" cy="12" r="1"/>
   <circle cx="18" cy="16" r="1"/>
-</svg>`, FS = (r) => `
+</svg>`, qS = (r) => `
 <svg id="bmatrix" class="${r}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 24" 
   data-command='["setEnvironment","bmatrix"]'>
   <rect class="cls-1" width="28" height="24"/>
@@ -10419,7 +10419,7 @@ data-command='["setEnvironment","pmatrix"]'>
   <circle cx="10" cy="8" r="1"/>
   <circle cx="14" cy="12" r="1"/>
   <circle cx="18" cy="16" r="1"/>
-</svg>`, qS = (r) => `
+</svg>`, PS = (r) => `
 <svg id="vmatrix" class="${r}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 24" 
   data-command='["setEnvironment","vmatrix"]'>
   <rect class="cls-1" width="28" height="24"/>
@@ -10428,7 +10428,7 @@ data-command='["setEnvironment","pmatrix"]'>
   <circle cx="18" cy="16" r="1"/>
   <line class="cls-2" x1="4" y1="4" x2="4" y2="20"/>
   <line class="cls-2" x1="24" y1="4" x2="24" y2="20"/>
-</svg>`, PS = (r) => `
+</svg>`, OS = (r) => `
 <svg id="Vmatrix" class="${r}" xmlns="http://www.w3.org/2000/svg" viewBox="-3.5 -3 35 30" 
   data-command='["setEnvironment","Vmatrix"]'>
   <rect class="cls-1" width="28" height="24"/>
@@ -10439,7 +10439,7 @@ data-command='["setEnvironment","pmatrix"]'>
   <line class="cls-2" x1="22" y1="4" x2="22" y2="20"/>
   <line class="cls-2" x1="2" y1="4" x2="2" y2="20"/>
   <line class="cls-2" x1="26" y1="4" x2="26" y2="20"/>
-</svg>`, OS = (r) => `
+</svg>`, RS = (r) => `
 <svg id="cases" class="${r}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 24" 
   data-command='["setEnvironment","cases"]'>
   <rect class="cls-1" width="28" height="24"/>
@@ -10448,7 +10448,7 @@ data-command='["setEnvironment","pmatrix"]'>
   <circle cx="13" cy="16" r="1"/>
   <circle cx="21" cy="8" r="1"/>
   <circle cx="21" cy="16" r="1"/>
-</svg>`, RS = (r) => `
+</svg>`, KS = (r) => `
 <svg id="rcases" class="${r}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 24" 
   data-command='["setEnvironment","rcases"]'>
   <rect class="cls-1" width="28" height="24"/>
@@ -10457,8 +10457,8 @@ data-command='["setEnvironment","pmatrix"]'>
   <circle cx="15" cy="16" r="1"/>
   <circle cx="7" cy="8" r="1"/>
   <circle cx="7" cy="16" r="1"/>
-</svg>`, tm = { matrix: IS, pmatrix: zS, bmatrix: FS, Bmatrix: z4, vmatrix: qS, Vmatrix: PS }, im = { cases: OS, rcases: RS, Bmatrix: z4 };
-function KS(r) {
+</svg>`, tm = { matrix: zS, pmatrix: FS, bmatrix: qS, Bmatrix: F4, vmatrix: PS, Vmatrix: OS }, im = { cases: RS, rcases: KS, Bmatrix: F4 };
+function VS(r) {
   var n, o;
   let l = (n = r.model.parentEnvironment) == null ? void 0 : n.rows;
   if (!l) return;
@@ -10469,19 +10469,19 @@ function KS(r) {
   let d = document.getElementById("mathlive-environment-popover");
   d || (d = Dh("mathlive-environment-popover"), Wn("environment-popover"), Wn("core"), d.setAttribute("aria-hidden", "true"));
   let p, f = d.querySelector(".MLEP__environment-controls");
-  f ? p = f : (p = document.createElement("div"), d.innerHTML = "", d.appendChild(p)), p.className = "MLEP__environment-controls", p.style.display = "flex", p.style.width = "100%", p.style.height = "100%", p.style.boxSizing = "border-box", p.innerHTML = $S;
+  f ? p = f : (p = document.createElement("div"), d.innerHTML = "", d.appendChild(p)), p.className = "MLEP__environment-controls", p.style.display = "flex", p.style.width = "100%", p.style.height = "100%", p.style.boxSizing = "border-box", p.innerHTML = IS;
   let b = [], v = "", x = r.model.parentEnvironment.environmentName;
-  if (L3(x)) {
-    let S = jS(x);
+  if (D3(x)) {
+    let S = US(x);
     v = tm[S]("active");
     let N = tm, { [S]: $ } = N, L = th(N, [J1(S)]);
     b = Object.values(L).map((E) => E("inactive"));
-  } else if (S9(x)) {
-    let S = US(x);
+  } else if (M9(x)) {
+    let S = WS(x);
     v = im[S]("active");
     let N = im, { [S]: $ } = N, L = th(N, [J1(S)]);
     b = Object.values(L).map((E) => E("inactive"));
-  } else M9(x) && (v = tm.matrix("active"), b = Object.values(im).map((S) => S("inactive")));
+  } else C9(x) && (v = tm.matrix("active"), b = Object.values(im).map((S) => S("inactive")));
   let _ = document.createElement("div");
   _.className = "MLEP__environment-delimiter-controls", _.style.display = "flex", _.style.flexDirection = "column", _.innerHTML = `
   <div class='MLEP__array-delimiter-options'>
@@ -10502,7 +10502,7 @@ function Zm() {
   let r = document.getElementById("mathlive-environment-popover");
   r == null || r.classList.remove("is-visible");
 }
-function VS() {
+function jS() {
   document.getElementById("mathlive-environment-popover") && (Sl("mathlive-environment-popover"), Zn("environment-popover"), Zn("core"));
 }
 function zc(r) {
@@ -10510,20 +10510,20 @@ function zc(r) {
   let n = !1;
   if (r.model.mode === "math") {
     let o = r.model.parentEnvironment;
-    if (o != null && o.rows && k9(o.environmentName)) {
+    if (o != null && o.rows && S9(o.environmentName)) {
       let l = r.options.environmentPopoverPolicy;
       n = l === "auto" || l === "on";
     }
   }
-  n ? KS(r) : Zm();
-}
-function jS(r) {
-  return r.replace("*", "");
+  n ? VS(r) : Zm();
 }
 function US(r) {
+  return r.replace("*", "");
+}
+function WS(r) {
   return r === "dcases" ? "cases" : r;
 }
-function F4(r) {
+function q4(r) {
   let n = getComputedStyle(r).direction;
   return n === "ltr" || n === "rtl" ? n : "ltr";
 }
@@ -10533,19 +10533,19 @@ function b2(r, n, o) {
 function rm(r, n, o, l) {
   return o === "middle" ? r - n / 2 : o === "start" && l === "rtl" || o === "end" && l === "ltr" || o === "top" || o === "right" ? Math.max(0, r - n) : r;
 }
-function WS(r, n, o, l) {
+function ZS(r, n, o, l) {
   return o === "middle" ? r - n / 2 : o === "start" && l === "ltr" || o === "end" && l === "rtl" || o === "top" || o === "right" ? r : r - n;
 }
-function ZS(r, n) {
+function HS(r, n) {
   var o, l, u;
-  let d = (o = F4(r)) != null ? o : "ltr";
+  let d = (o = q4(r)) != null ? o : "ltr";
   r.style.position = "fixed", r.style.left = "", r.style.top = "", r.style.right = "", r.style.bottom = "", r.style.height = "", r.style.width = "";
   let p = r.getBoundingClientRect(), f = Number.isFinite(n.maxHeight) ? Math.min(n.maxHeight, window.innerHeight) : window.innerHeight, b = Math.min(f, (l = n.height) != null ? l : p.height), v = rm(n.location.y, b, n.verticalPos, d);
   v + b > window.innerHeight - 8 && (n.alternateLocation ? (v = rm(n.alternateLocation.y, b, n.verticalPos, d), v + b > window.innerHeight - 8 && (v = void 0)) : v = void 0), Number.isFinite(v) || (v = Math.max(8, window.innerHeight - 8 - b), 8 + b > window.innerHeight - 8 && (r.style.bottom = "8px")), b = Math.min(v + b, window.innerHeight - 8) - v;
   let x = Number.isFinite(n.maxWidth) ? Math.min(n.maxWidth, window.innerWidth) : window.innerWidth, _ = Math.min(x, (u = n.width) != null ? u : p.width), k = rm(n.location.x, _, n.horizontalPos, d);
-  k + _ > window.innerWidth - 8 && (n.alternateLocation ? (k = WS(n.alternateLocation.x, _, n.verticalPos, d), k + _ > window.innerWidth - 8 && (k = void 0)) : k = void 0), Number.isFinite(k) || (k = Math.max(8, window.innerWidth - 8 - _), 8 + _ > window.innerWidth - 8 && (r.style.right = "8px")), _ = Math.min(k + _, window.innerWidth - 8) - k, d === "rtl" ? r.style.right = `${Math.ceil(window.innerWidth - k - _).toString()}px` : r.style.left = `${Math.ceil(k).toString()}px`, r.style.top = `${Math.ceil(v).toString()}px`, b !== p.height && (r.style.height = `${Math.ceil(b).toString()}px`), _ !== p.width && (r.style.width = `${Math.ceil(_).toString()}px`);
+  k + _ > window.innerWidth - 8 && (n.alternateLocation ? (k = ZS(n.alternateLocation.x, _, n.verticalPos, d), k + _ > window.innerWidth - 8 && (k = void 0)) : k = void 0), Number.isFinite(k) || (k = Math.max(8, window.innerWidth - 8 - _), 8 + _ > window.innerWidth - 8 && (r.style.right = "8px")), _ = Math.min(k + _, window.innerWidth - 8) - k, d === "rtl" ? r.style.right = `${Math.ceil(window.innerWidth - k - _).toString()}px` : r.style.left = `${Math.ceil(k).toString()}px`, r.style.top = `${Math.ceil(v).toString()}px`, b !== p.height && (r.style.height = `${Math.ceil(b).toString()}px`), _ !== p.width && (r.style.width = `${Math.ceil(_).toString()}px`);
 }
-function HS(r, n) {
+function GS(r, n) {
   return Math.hypot(n.x - r.x, n.y - r.y);
 }
 function Po(r) {
@@ -10587,11 +10587,11 @@ function am(r) {
     return o.innerHTML = n.innerHTML, o;
   }
 }
-var v2 = 80, q4 = class {
+var v2 = 80, P4 = class {
   constructor(r, n) {
     this._className = "", this._element = null;
     var o;
-    this.parentMenu = n, this._declaration = r, Object.freeze(this._declaration), Po(r) ? (this.type = "submenu", this.submenu = new P4(r.submenu, { parentMenu: n, submenuClass: r.submenuClass, columnCount: r.columnCount })) : this.type = (o = r.type) != null ? o : "command", this.hasCheck = Yr(r) && r.checked !== void 0;
+    this.parentMenu = n, this._declaration = r, Object.freeze(this._declaration), Po(r) ? (this.type = "submenu", this.submenu = new O4(r.submenu, { parentMenu: n, submenuClass: r.submenuClass, columnCount: r.columnCount })) : this.type = (o = r.type) != null ? o : "command", this.hasCheck = Yr(r) && r.checked !== void 0;
   }
   get rootMenu() {
     return this.parentMenu.rootMenu;
@@ -10733,7 +10733,7 @@ var v2 = 80, q4 = class {
       this.rootMenu.scheduleOperation(() => this.openSubmenu());
       return;
     }
-    let o = this.element.getBoundingClientRect(), l = F4(this.element);
+    let o = this.element.getBoundingClientRect(), l = q4(this.element);
     this.submenu.show({ container: this.rootMenu.element.parentNode, location: { x: b2(o, "trailing", l), y: o.top - 4 }, alternateLocation: { x: b2(o, "leading", l), y: o.top - 4 } });
   }
   movingTowardSubmenu(r) {
@@ -10743,7 +10743,7 @@ var v2 = 80, q4 = class {
     let o = r.timeStamp - n.timeStamp;
     if (o > 500) return !1;
     let l = r.clientX - n.clientX;
-    if (GS(l, n.clientY - r.clientY, o) <= 0.2) return !1;
+    if (JS(l, n.clientY - r.clientY, o) <= 0.2) return !1;
     let u = "right";
     if (this.submenu.element) {
       let d = this.submenu.element.getBoundingClientRect(), p = this.element.getBoundingClientRect();
@@ -10752,13 +10752,13 @@ var v2 = 80, q4 = class {
     return u === "right" ? l > 0 : l < 0;
   }
 };
-function GS(r, n, o) {
+function JS(r, n, o) {
   return Math.hypot(r, n) / o;
 }
 function va(r, n) {
   return r === void 0 || typeof r != "function" ? r : (n != null || (n = { alt: !1, control: !1, shift: !1, meta: !1 }), r(n));
 }
-var P4 = class rl {
+var O4 = class rl {
   constructor(n, o) {
     this._element = null, this._activeMenuItem = null, this._dirty = !0;
     var l, u;
@@ -10769,7 +10769,7 @@ var P4 = class rl {
   }
   set menuItems(n) {
     let o = this.parentMenu;
-    this.dispose(), this.parentMenu = o, n = [...n], this._menuItems = n.map((l) => l.onCreate ? l.onCreate(l, this) : new q4(l, this)), this.hasCheck = void 0, this.dirty = !0;
+    this.dispose(), this.parentMenu = o, n = [...n], this._menuItems = n.map((l) => l.onCreate ? l.onCreate(l, this) : new P4(l, this)), this.hasCheck = void 0, this.dirty = !0;
   }
   dispose() {
     var n;
@@ -10902,7 +10902,7 @@ var P4 = class rl {
     return d;
   }
   show(n) {
-    return !this.visible || !n.container ? !1 : (this.updateElement(), n.container.appendChild(this.element), X1() && (this.element.popover = "manual", this.element.showPopover()), n.location && ZS(this.element, { location: n.location, alternateLocation: n.alternateLocation, verticalPos: "bottom", horizontalPos: "start" }), x2(), this.element.focus({ preventScroll: !0 }), _2(), this.parentMenu && (this.parentMenu.openSubmenu = this), !0);
+    return !this.visible || !n.container ? !1 : (this.updateElement(), n.container.appendChild(this.element), X1() && (this.element.popover = "manual", this.element.showPopover()), n.location && HS(this.element, { location: n.location, alternateLocation: n.alternateLocation, verticalPos: "bottom", horizontalPos: "start" }), x2(), this.element.focus({ preventScroll: !0 }), _2(), this.parentMenu && (this.parentMenu.openSubmenu = this), !0);
   }
   hide() {
     var n, o, l, u, d, p;
@@ -10923,16 +10923,16 @@ function Kn(r) {
 function _2() {
   document.removeEventListener("focusin", Kn, !0), document.removeEventListener("focusout", Kn, !0), document.removeEventListener("focus", Kn, !0), document.removeEventListener("blur", Kn, !0);
 }
-var O4 = class R4 extends P4 {
+var R4 = class K4 extends O4 {
   constructor(n, o) {
     var l;
-    super(n), this.state = "closed", this.typingBufferResetTimer = 0, this.hysteresisTimer = 0, this._updating = !1, this._host = (l = o == null ? void 0 : o.host) != null ? l : null, this.isDynamic = n.some(K4), this._modifiers = { shift: !1, control: !1, alt: !1, meta: !1 }, this.typingBuffer = "", this.state = "closed";
+    super(n), this.state = "closed", this.typingBufferResetTimer = 0, this.hysteresisTimer = 0, this._updating = !1, this._host = (l = o == null ? void 0 : o.host) != null ? l : null, this.isDynamic = n.some(V4), this._modifiers = { shift: !1, control: !1, alt: !1, meta: !1 }, this.typingBuffer = "", this.state = "closed";
   }
   get modifiers() {
     return this._modifiers;
   }
   set modifiers(n) {
-    mk(this._modifiers, n) || (this._modifiers = n, this.dirty = !0);
+    fk(this._modifiers, n) || (this._modifiers = n, this.dirty = !0);
   }
   get activeSubmenu() {
     let n = this;
@@ -11063,7 +11063,7 @@ var O4 = class R4 extends P4 {
   }
   scheduleOperation(n) {
     this.cancelDelayedOperation();
-    let o = R4.SUBMENU_DELAY;
+    let o = K4.SUBMENU_DELAY;
     if (o <= 0) {
       n();
       return;
@@ -11076,20 +11076,20 @@ var O4 = class R4 extends P4 {
     this.hysteresisTimer && (clearTimeout(this.hysteresisTimer), this.hysteresisTimer = 0);
   }
 };
-O4.SUBMENU_DELAY = 120;
-var w2 = O4;
-function K4(r) {
-  return Hm(r) ? !1 : typeof r.label == "function" || typeof r.ariaLabel == "function" || typeof r.tooltip == "function" || (Yr(r) || Po(r)) && (typeof r.enabled == "function" || typeof r.visible == "function") || Yr(r) && typeof r.checked == "function" ? !0 : Po(r) ? r.submenu.some(K4) : !1;
+R4.SUBMENU_DELAY = 120;
+var w2 = R4;
+function V4(r) {
+  return Hm(r) ? !1 : typeof r.label == "function" || typeof r.ariaLabel == "function" || typeof r.tooltip == "function" || (Yr(r) || Po(r)) && (typeof r.enabled == "function" || typeof r.visible == "function") || Yr(r) && typeof r.checked == "function" ? !0 : Po(r) ? r.submenu.some(V4) : !1;
 }
 var yh = class {
 };
 yh.DELAY = 300, yh.MAX_DISTANCE = 10;
-function JS(r) {
+function XS(r) {
   return new Promise((n, o) => {
     let l = uh(r);
     l || n(!1);
     let u = l, d = setTimeout(() => {
-      p.abort(), n(HS(u, l) < yh.MAX_DISTANCE);
+      p.abort(), n(GS(u, l) < yh.MAX_DISTANCE);
     }, yh.DELAY), p = new AbortController(), f = p.signal;
     for (let b of ["pointermove", "pointerup", "pointercancel"]) window.addEventListener(b, (v) => {
       if (v.type === "pointerup" || v.type === "pointercancel") clearTimeout(d), p.abort(), n(!1);
@@ -11118,7 +11118,7 @@ async function k2(r, n, o) {
     for (; l && n !== l; ) l = l.parentNode;
     if (!l || !o.visible) return !1;
     let u = uh(r);
-    if (await JS(r)) return o.state !== "closed" || !S2(n) ? !1 : (o.show({ target: n, location: u }), !0);
+    if (await XS(r)) return o.state !== "closed" || !S2(n) ? !1 : (o.show({ target: n, location: u }), !0);
   }
   return !1;
 }
@@ -11128,13 +11128,13 @@ function S2(r) {
 var M2 = { acute: 714, grave: 715, dot: 729, ddot: 168, dddot: 8411, ddddot: 8412, mathring: 730, tilde: 126, bar: 713, breve: 728, check: 711, hat: 94, vec: 8407 };
 V(Object.keys(M2), "{body:auto}", { createAtom: (r) => new Sh(F(A({}, r), { body: ie(r.args[0]), accentChar: M2[r.command.slice(1)] })) });
 V(["widehat", "widecheck", "widetilde"], "{body:auto}", { createAtom: (r) => {
-  let n = t3(ie(r.args[0]));
+  let n = i3(ie(r.args[0]));
   return new Sh(F(A({}, r), { body: ie(r.args[0]), svgAccent: r.command.slice(1) + (n.length > 5 ? "4" : ["1", "1", "2", "2", "3", "3"][n.length]) }));
 } });
 V(["overarc", "overparen", "wideparen"], "{body:auto}", { createAtom: (r) => new Sh(F(A({}, r), { body: ie(r.args[0]), svgAccent: "overarc" })) });
 V(["underarc", "underparen"], "{body:auto}", { createAtom: (r) => new Ki(F(A({}, r), { body: ie(r.args[0]), svgBelow: "underarc" })) });
 V("utilde", "{body:auto}", { createAtom: (r) => {
-  let n = ie(r.args[0]), o = t3(n), l = "widetilde" + (o.length > 5 ? "4" : ["1", "1", "2", "2", "3", "3"][o.length]);
+  let n = ie(r.args[0]), o = i3(n), l = "widetilde" + (o.length > 5 ? "4" : ["1", "1", "2", "2", "3", "3"][o.length]);
   return new Ki(F(A({}, r), { body: n, svgBelow: l, boxType: vl(n) }));
 } });
 V("^", "{:string}", { createAtom: (r) => {
@@ -11223,7 +11223,7 @@ V("ang", "{:math}", { ifMode: "math", createAtom: (r) => new O(F(A({}, r), { bod
   let u = new Y("°", { style: F(A({}, r.style), { variant: "normal", variantStyle: "up" }) });
   return new Y([o, u], { type: "inner", isSelected: r.isSelected, caret: l });
 } });
-V("sqrt", "[index:auto]{radicand:expression}", { ifMode: "math", createAtom: (r) => new l4(F(A({}, r), { body: ie(r.args[1]), index: r.args[0] ? ie(r.args[0]) : void 0 })) });
+V("sqrt", "[index:auto]{radicand:expression}", { ifMode: "math", createAtom: (r) => new u4(F(A({}, r), { body: ie(r.args[1]), index: r.args[0] ? ie(r.args[0]) : void 0 })) });
 V(["frac", "dfrac", "tfrac", "binom", "dbinom", "tbinom"], "{:expression}{:expression}", { ifMode: "math", createAtom: (r) => {
   let n = A({}, r), o = r.command, l = r.args;
   switch (o) {
@@ -11287,7 +11287,7 @@ V(Object.keys(C2), "", { ifMode: "math", createAtom: (r) => {
 V(["Re", "Im"], "", { ifMode: "math", createAtom: (r) => new za({ "\\Re": "ℜ", "\\Im": "ℑ" }[r.command], F(A({}, r), { limits: "adjacent", isFunction: !0, variant: "fraktur" })) });
 V("middle", "{:delim}", { ifMode: "math", createAtom: (r) => {
   var n;
-  return new G3(F(A({}, r), { delim: (n = r.args[0]) != null ? n : "|", size: 1 }));
+  return new J3(F(A({}, r), { delim: (n = r.args[0]) != null ? n : "|", size: 1 }));
 } });
 V("the", "{:value}", { createAtom: (r) => new O(F(A({}, r), { captureSelection: !0, verbatimLatex: null })), render: (r, n) => {
   var o;
@@ -11427,7 +11427,7 @@ V("emph", "{:auto}", { createAtom: (r) => new O(F(A({}, r), { body: ie(r.args[1]
 var N2 = { "\\bigl": { mclass: "mopen", size: 1 }, "\\Bigl": { mclass: "mopen", size: 2 }, "\\biggl": { mclass: "mopen", size: 3 }, "\\Biggl": { mclass: "mopen", size: 4 }, "\\bigr": { mclass: "mclose", size: 1 }, "\\Bigr": { mclass: "mclose", size: 2 }, "\\biggr": { mclass: "mclose", size: 3 }, "\\Biggr": { mclass: "mclose", size: 4 }, "\\bigm": { mclass: "mrel", size: 1 }, "\\Bigm": { mclass: "mrel", size: 2 }, "\\biggm": { mclass: "mrel", size: 3 }, "\\Biggm": { mclass: "mrel", size: 4 }, "\\big": { mclass: "mord", size: 1 }, "\\Big": { mclass: "mord", size: 2 }, "\\bigg": { mclass: "mord", size: 3 }, "\\Bigg": { mclass: "mord", size: 4 } };
 V(["bigl", "Bigl", "biggl", "Biggl", "bigr", "Bigr", "biggr", "Biggr", "bigm", "Bigm", "biggm", "Biggm", "big", "Big", "bigg", "Bigg"], "{:delim}", { createAtom: (r) => {
   var n;
-  return new X3(F(A({}, r), { delim: (n = r.args[0]) != null ? n : ".", size: N2[r.command].size, delimType: N2[r.command].mclass }));
+  return new Y3(F(A({}, r), { delim: (n = r.args[0]) != null ? n : ".", size: N2[r.command].size, delimType: N2[r.command].mclass }));
 } });
 V(["hspace", "hspace*"], "{width:value}", { createAtom: (r) => {
   var n;
@@ -11553,8 +11553,8 @@ V("lower", "{:value}{:auto}", { createAtom: (r) => {
   return Ge("\\lower", (l = Ot(wr((o = r.offset) != null ? o : { dimension: 0 }, -1))) != null ? l : "0pt", r.bodyToLatex(n));
 } });
 Bt("0123456789/@.?!");
-e3(65, 90);
-e3(97, 122);
+t3(65, 90);
+t3(97, 122);
 Bt([["\\forall", 8704], ["\\exists", 8707], ["\\nexists", 8708, "mord", "ams"], ["\\mid", 8739, "mrel"], ["\\top", 8868], ["\\bot", 8869]]);
 Bt([["\\#", 35], ["\\&", 38], ["\\parallelogram", 9649], ["\\spadesuit", 9824], ["\\heartsuit", 9825], ["\\diamondsuit", 9826], ["\\clubsuit", 9827], ["\\flat", 9837], ["\\natural", 9838], ["\\sharp", 9839]]);
 Bt([["\\backslash", 92], ["\\nabla", 8711], ["\\partial", 8706], ["\\ell", 8467], ["\\hbar", 8463], ["\\pounds", 163], ["\\euro", 8364]]);
@@ -11575,14 +11575,14 @@ V("space", "", { createAtom: (r) => new _l(r) });
 Bt([["\\colon", 58], ["\\cdotp", 8901], ["\\vdots", 8942, "mord"], ["\\ldotp", 46], [",", 44], [";", 59]], "mpunct");
 Bt([["\\cdots", 8943], ["\\ddots", 8945], ["\\ldots", 8230], ["\\mathellipsis", 8230]], "minner");
 Bt([["\\/", 47], ["|", 8739, "mord"], ["\\imath", 305], ["\\jmath", 567], ["\\degree", 176], ["'", 8242], ['"', 8221]]);
-var V4 = "<mo>&#x2061;</mo>", vh = "<mo>&#8290;</mo>";
+var j4 = "<mo>&#x2061;</mo>", vh = "<mo>&#8290;</mo>";
 function Yc(r) {
   return r.replace(/"/g, "&quot;").replace(/'/g, "&#39;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 function Ve(r, n) {
   return !r || !n.generateID ? "" : ` extid="${r}"`;
 }
-function XS(r, n, o) {
+function YS(r, n, o) {
   var l, u, d, p, f, b, v, x;
   let _ = !1;
   n = n ?? r.atoms.length;
@@ -11605,14 +11605,14 @@ function XS(r, n, o) {
   if (S.length > 0) {
     _ = !0, k = `<mi${E}>${S}</mi>`;
     let B = r.lastType;
-    k.endsWith(">f</mi>") || k.endsWith(">g</mi>") ? (k += V4, r.lastType = "applyfunction") : r.lastType = /^<mo>(.*)<\/mo>$/.test(k) ? "mo" : "mi", Er(k, r, o) || ((B === "mi" || B === "mn" || B === "mtext" || B === "fence") && (k = vh + k), r.mathML += k);
+    k.endsWith(">f</mi>") || k.endsWith(">g</mi>") ? (k += j4, r.lastType = "applyfunction") : r.lastType = /^<mo>(.*)<\/mo>$/.test(k) ? "mo" : "mi", Er(k, r, o) || ((B === "mi" || B === "mn" || B === "mtext" || B === "fence") && (k = vh + k), r.mathML += k);
   }
   return _;
 }
-function j4(r) {
+function U4(r) {
   return r.index < r.atoms.length && r.atoms[r.index].superscript && r.atoms[r.index].type === "subsup";
 }
-function U4(r) {
+function W4(r) {
   let n = -1, o = r.index, l = !1, u = !1;
   for (; o < r.atoms.length && !l && !u; ) {
     let d = r.atoms[o];
@@ -11635,19 +11635,19 @@ function Er(r, n, o) {
   let b = "";
   return p && f ? b = `<msubsup>${r}${f}${p}</msubsup>` : p ? b = `<msup>${r}${p}</msup>` : f && (b = `<msub>${r}${f}</msub>`), n.mathML += b, n.lastType = "", !0;
 }
-function YS(r, n, o) {
-  n = n ?? r.atoms.length;
-  let l = r.index, u = "", d = U4(r);
-  for (d >= 0 && d < n && (n = d); r.index < n && r.atoms[r.index].mode === "text"; ) u += r.atoms[r.index].value ? r.atoms[r.index].value : " ", r.index += 1;
-  return u.length > 0 ? (u = `<mtext ${Ve(r.atoms[l].id, o)}>${u}</mtext>`, d < 0 && j4(r) && (d = r.index, r.index += 1), Er(u, r, o) || (r.mathML += u, r.lastType = "mtext"), !0) : !1;
-}
 function QS(r, n, o) {
   n = n ?? r.atoms.length;
-  let l = r.index, u = "", d = U4(r);
-  for (d >= 0 && d < n && (n = d); r.index < n && r.atoms[r.index].isDigit(); ) u += r.atoms[r.index].asDigit(), r.index += 1;
-  return u.length <= 0 ? !1 : (u = "<mn" + Ve(r.atoms[l].id, o) + ">" + u + "</mn>", d < 0 && j4(r) && (d = r.index, r.index += 1), Er(u, r, o) || (r.mathML += u, r.lastType = "mn"), !0);
+  let l = r.index, u = "", d = W4(r);
+  for (d >= 0 && d < n && (n = d); r.index < n && r.atoms[r.index].mode === "text"; ) u += r.atoms[r.index].value ? r.atoms[r.index].value : " ", r.index += 1;
+  return u.length > 0 ? (u = `<mtext ${Ve(r.atoms[l].id, o)}>${u}</mtext>`, d < 0 && U4(r) && (d = r.index, r.index += 1), Er(u, r, o) || (r.mathML += u, r.lastType = "mtext"), !0) : !1;
 }
 function eM(r, n, o) {
+  n = n ?? r.atoms.length;
+  let l = r.index, u = "", d = W4(r);
+  for (d >= 0 && d < n && (n = d); r.index < n && r.atoms[r.index].isDigit(); ) u += r.atoms[r.index].asDigit(), r.index += 1;
+  return u.length <= 0 ? !1 : (u = "<mn" + Ve(r.atoms[l].id, o) + ">" + u + "</mn>", d < 0 && U4(r) && (d = r.index, r.index += 1), Er(u, r, o) || (r.mathML += u, r.lastType = "mn"), !0);
+}
+function tM(r, n, o) {
   let l = !1;
   n = n ?? r.atoms.length;
   let u = "", d = "";
@@ -11658,7 +11658,7 @@ function eM(r, n, o) {
   }
   return u.length > 0 && (l = !0, r.mathML += u, r.lastType = d), l;
 }
-function tM(r, n, o) {
+function iM(r, n, o) {
   let l = !1;
   n = n ?? r.atoms.length;
   let u = "", d = "", p = r.atoms[r.index];
@@ -11677,7 +11677,7 @@ function tM(r, n, o) {
     }
     {
       let b = r.atoms[r.index], v = b.value === "\\operatorname", x = v ? '<mi class="MathML-Unit"' + Ve(b.id, o) + ">" + jo(b.value) + "</mi>" : Ta(b, o);
-      u += x, !v && !/^<mo>(.*)<\/mo>$/.test(x) ? (u += V4, d = "applyfunction") : d = v ? "mi" : "mo";
+      u += x, !v && !/^<mo>(.*)<\/mo>$/.test(x) ? (u += j4, d = "applyfunction") : d = v ? "mi" : "mo";
     }
     (r.lastType === "mi" || r.lastType === "mn") && !/^<mo>(.*)<\/mo>$/.test(u) && (u = vh + u), r.index += 1;
   }
@@ -11692,7 +11692,7 @@ function Fe(r, n, o, l) {
   else if (Array.isArray(r)) {
     u.atoms = r;
     let d = 0;
-    for (l = l || (r ? r.length : 0); u.index < l; ) if (YS(u, l, n) || QS(u, l, n) || XS(u, l, n) || tM(u, l, n) || eM(u, l, n)) d += 1;
+    for (l = l || (r ? r.length : 0); u.index < l; ) if (QS(u, l, n) || eM(u, l, n) || YS(u, l, n) || iM(u, l, n) || tM(u, l, n)) d += 1;
     else if (u.index < l) {
       let p = Gm(u.atoms[u.index], n);
       u.lastType === "mn" && p.length > 0 && u.atoms[u.index].type === "genfrac" && (p = "<mo>&#x2064;</mo>" + p), u.atoms[u.index].type === "genfrac" ? u.lastType = "mfrac" : u.lastType = "", u.index += 1, Er(p, u, n) ? d += 1 : p.length > 0 && (u.mathML += p, d += 1);
@@ -11852,7 +11852,7 @@ function Gm(r, n) {
   return q;
 }
 var So = { "\\alpha": "alpha ", "\\mu": "mew ", "\\sigma": "sigma ", "\\pi": "pie ", "\\imaginaryI": "imaginary eye ", "\\imaginaryJ": "imaginary jay ", "\\sum": "Summation ", "\\prod": "Product ", "+": "plus ", "-": "minus ", ";": '<break time="150ms"/> semi-colon <break time="150ms"/>', ",": '<break time="150ms"/> comma  <break time="150ms"/>', "|": '<break time="150ms"/>Vertical bar<break time="150ms"/>', "(": '<break time="150ms"/>Open paren. <break time="150ms"/>', ")": '<break time="150ms"/> Close paren. <break time="150ms"/>', "=": "equals ", "<": "is less than ", "\\lt": "is less than ", "<=": "is less than or equal to ", "\\le": "is less than or equal to ", "\\gt": "is greater than ", ">": "is greater than ", "\\pm": "plus or minus", "\\mp": "minus or plus", "\\ge": "is greater than or equal to ", "\\geq": "is greater than or equal to ", "\\leq": "is less than or equal to ", "\\ne": "is not equal to ", "\\neq": "is not equal to ", "!": "factorial ", "\\sin": "sine ", "\\cos": "cosine ", "​": "", "−": "minus ", ":": '<break time="150ms"/> such that <break time="200ms"/> ', "\\colon": '<break time="150ms"/> such that <break time="200ms"/> ', "\\hbar": "etch bar ", "\\iff": '<break time="200ms"/>if, and only if, <break time="200ms"/>', "\\Longleftrightarrow": '<break time="200ms"/>if, and only if, <break time="200ms"/>', "\\land": "and ", "\\lor": "or ", "\\neg": "not ", "\\div": "divided by ", "\\forall": "for all ", "\\exists": "there exists ", "\\nexists": "there does not exists ", "\\in": "element of ", "\\N": 'the set <break time="150ms"/><say-as interpret-as="character">n</say-as>', "\\C": 'the set <break time="150ms"/><say-as interpret-as="character">c</say-as>', "\\Z": 'the set <break time="150ms"/><say-as interpret-as="character">z</say-as>', "\\Q": 'the set <break time="150ms"/><say-as interpret-as="character">q</say-as>', "\\infty": "infinity ", "\\nabla": "nabla ", "\\partial": "partial derivative of ", "\\cdot": "times ", "\\cdots": "dot dot dot ", "\\Rightarrow": "implies ", "\\lparen": '<break time="150ms"/>open paren<break time="150ms"/>', "\\rparen": '<break time="150ms"/>close paren<break time="150ms"/>', "\\lbrace": '<break time="150ms"/>open brace<break time="150ms"/>', "\\{": '<break time="150ms"/>open brace<break time="150ms"/>', "\\rbrace": '<break time="150ms"/>close brace<break time="150ms"/>', "\\}": '<break time="150ms"/>close brace<break time="150ms"/>', "\\langle": '<break time="150ms"/>left angle bracket<break time="150ms"/>', "\\rangle": '<break time="150ms"/>right angle bracket<break time="150ms"/>', "\\lfloor": '<break time="150ms"/>open floor<break time="150ms"/>', "\\rfloor": '<break time="150ms"/>close floor<break time="150ms"/>', "\\lceil": '<break time="150ms"/>open ceiling<break time="150ms"/>', "\\rceil": '<break time="150ms"/>close ceiling<break time="150ms"/>', "\\vert": '<break time="150ms"/>vertical bar<break time="150ms"/>', "\\mvert": '<break time="150ms"/>divides<break time="150ms"/>', "\\lvert": '<break time="150ms"/>left vertical bar<break time="150ms"/>', "\\rvert": '<break time="150ms"/>right vertical bar<break time="150ms"/>', "\\lbrack": '<break time="150ms"/> open square bracket <break time="150ms"/>', "\\rbrack": '<break time="150ms"/> close square bracket <break time="150ms"/>', mm: "millimeters", cm: "centimeters", km: "kilometers", kg: "kilograms" }, om = { array: "array", matrix: "matrix", pmatrix: "parenthesis matrix", bmatrix: "square brackets matrix", Bmatrix: "braces matrix", vmatrix: "bars matrix", Vmatrix: "double bars matrix", "matrix*": "matrix", smallmatrix: "small matrix" };
-function iM(r) {
+function rM(r) {
   let n = "";
   return r.startsWith("\\") && (n = " " + r.replace("\\", "") + " "), n;
 }
@@ -11861,7 +11861,7 @@ function Ys(r) {
   if (Rt(r)) for (let o of r) o.type !== "first" && (n += 1);
   return n === 1;
 }
-function rM(r) {
+function nM(r) {
   if (Rt(r)) {
     for (let n of r) if (n.type !== "first" && n.id) return n.id.toString();
   }
@@ -11872,7 +11872,7 @@ function E2(r) {
   if (Rt(r)) for (let o of r) o.type !== "first" && typeof o.value == "string" && (n += o.value);
   return n;
 }
-function nM(r) {
+function aM(r) {
   return r ? r.map((n) => n.value).join("") : "";
 }
 function Fc(r) {
@@ -11881,7 +11881,7 @@ function Fc(r) {
 function Jm(r) {
   return `<emphasis>${r}</emphasis>`;
 }
-function aM(r, n) {
+function oM(r, n) {
   var o;
   let l = "", u = !1, d = !1;
   for (let p = 0; p < n.length; p++) n[p].type !== "first" && (n[p].mode !== "text" && (d = !1), p < n.length - 2 && n[p].type === "mopen" && n[p + 2].type === "mclose" && n[p + 1].type === "mord" ? (l += " of ", l += Jm(_e(r, n[p + 1])), p += 2) : n[p].mode === "text" ? d ? l += (o = n[p].value) != null ? o : " " : (d = !0, l += _e("text", n[p])) : n[p].isDigit() ? u ? l += n[p].asDigit() : (u = !0, l += _e(r, n[p])) : (u = !1, l += _e(r, n[p])));
@@ -11893,7 +11893,7 @@ function _e(r, n) {
     return globalThis.MathfieldElement.textToSpeechMarkup ? /[a-z]/.test(E) ? ` <say-as interpret-as="character">${E}</say-as>` : /[A-Z]/.test(E) ? `capital <say-as interpret-as="character">${E.toLowerCase()}</say-as>` : E : /[a-z]/.test(E) ? " '" + E.toUpperCase() + "'" : /[A-Z]/.test(E) ? " 'capital " + E.toUpperCase() + "'" : E;
   }
   if (!n) return "";
-  if (Rt(n)) return aM(r, n);
+  if (Rt(n)) return oM(r, n);
   let _ = "";
   if (n.id && r === "math" && (_ += '<mark name="' + n.id.toString() + '"/>'), n.mode === "text") return _ + n.value;
   let k = "", S = "", N = "", $ = !1, { command: L } = n;
@@ -12015,7 +12015,7 @@ function _e(r, n) {
           let K = So[G] || (W ? So[W.trim()] : "");
           if (K) _ += " " + K;
           else {
-            let U = W ? iM(W.trim()) : "";
+            let U = W ? rM(W.trim()) : "";
             _ += U || x(G);
           }
         } else _ += _e("math", n.body);
@@ -12054,7 +12054,7 @@ function _e(r, n) {
           let K = _e("math", n.subscript);
           K = K.trim(), _ += ' the integral from <break time="200ms"/>' + Jm(K) + '<break time="200ms"/> to <break time="200ms"/>' + Jm(W) + ' <break time="200ms"/> of ', $ = !0;
         } else _ += ' the integral of <break time="200ms"/> ';
-        else if (G === "\\operatorname" || G === "\\operatorname*") _ += nM(n.body) + " ";
+        else if (G === "\\operatorname" || G === "\\operatorname*") _ += aM(n.body) + " ";
         else if (typeof n.value == "string") {
           let W = (v = So[n.value]) != null ? v : n.command ? So[n.command] : void 0;
           _ += W || " " + n.value;
@@ -12071,7 +12071,7 @@ function _e(r, n) {
     let z = E.replace(/<[^>]*>/g, "");
     if (Ys(n.superscript)) {
       if (r === "math") {
-        let B = rM(n.superscript);
+        let B = nM(n.superscript);
         B && (_ += '<mark name="' + B + '"/>');
       }
       z === "′" ? _ += " prime " : z === "2" ? _ += " squared " : z === "3" ? _ += " cubed " : Number.isNaN(Number.parseInt(z)) ? _ += " to the " + E + "; " : _ += ' to the <say-as interpret-as="ordinal">' + z + "</say-as> power; ";
@@ -12110,7 +12110,7 @@ function Uo(r) {
   return u;
 }
 var _r = { "\\ne": "≠", "\\neq": "≠", "−": "-", "-": "-", "\\alpha": "alpha", "\\beta": "beta", "\\gamma": "gamma", "\\delta": "delta", "\\epsilon": "epsilon", "\\varepsilon": "varepsilon", "\\zeta": "zeta", "\\eta": "eta", "\\theta": "theta", "\\vartheta": "vartheta", "\\iota": "iota", "\\kappa": "kappa", "\\lambda": "lambda", "\\mu": "mu", "\\nu": "nu", "\\xi": "xi", "\\pi": "pi", "\\rho": "rho", "\\sigma": "sigma", "\\tau": "tau", "\\upsilon": "upsilon", "\\phi": "phi", "\\varphi": "varphi", "\\chi": "chi", "\\psi": "psi", "\\omega": "omega", "\\Gamma": "Gamma", "\\Delta": "Delta", "\\Theta": "Theta", "\\Lambda": "Lambda", "\\Xi": "Xi", "\\Pi": "Pi", "\\Sigma": "Sigma", "\\Phi": "Phi", "\\Psi": "Psi", "\\Omega": "Omega", "\\exponentialE": "e", "\\imaginaryI": "i", "\\imaginaryJ": "j", "\\!": " ", "\\,": " ", "\\:": " ", "\\>": " ", "\\;": " ", "\\enskip": " ", "\\enspace": " ", "\\qquad": " ", "\\quad": " ", "\\infty": "oo", "\\R": "RR", "\\mathbb{R}": "RR", "\\N": "NN", "\\mathbb{N}": "NN", "\\Z": "ZZ", "\\mathbb{Z}": "ZZ", "\\Q": "QQ", "\\mathbb{Q}": "QQ", "\\C": "CC", "\\mathbb{C}": "CC", "\\emptyset": "O/", "\\varnothing": "O/", "\\varDelta": "Delta", "\\varTheta": "Theta", "\\varLambda": "Lambda", "\\varXi": "Xi", "\\varPi": "Pi", "\\varSigma": "Sigma", "\\varUpsilon": "Upsilon", "\\varPhi": "Phi", "\\varPsi": "Psi", "\\varOmega": "Omega" }, Qs = { "\\pm": "+-", "\\colon": " : ", "\\sum": " sum ", "\\prod": " prod ", "\\bigcap": " nnn ", "\\bigcup": " uuu ", "\\int": " int ", "\\oint": " oint ", "\\ge": ">=", "\\le": "<=", "\\ne": "!=", "\\neq": "!=", "\\lt": "<", "\\gt": ">", "\\gets": "<-", "\\to": "->", "\\land": " and ", "\\lor": " or ", "\\lnot": " not ", "\\forall": " AA ", "\\exists": " EE ", "\\in": " in ", "\\notin": " !in ", "\\mapsto": "|->", "\\implies": "=>", "\\iff": "<=>", "\\cdot": " * ", "\\ast": " ** ", "\\star": " *** ", "\\times": " * ", "\\div": " -: ", "\\ltimes": " |>< ", "\\rtimes": " ><| ", "\\bowtie": " |><| ", "\\circ": "@" }, qc = { "\\vert": "|", "\\Vert": "||", "\\mid": "|", "\\lbrack": "[", "\\rbrack": "]", "\\lbrace": "{", "\\rbrace": "}", "\\lparen": "(", "\\rparen": ")", "\\langle": "(:", "\\rangle": ":)" };
-function oM(r) {
+function sM(r) {
   let n = "";
   for (let o of r) {
     let l = n[n.length - 1];
@@ -12135,7 +12135,7 @@ function rt(r, n) {
       for (; r[W] && r[W].type === "mord" && /\d/.test(r[W].value); ) U += r[W++].value;
       U ? K.push(U) : K.push(rt(r[W++], n));
     }
-    return K.push(rt(r.slice(W), n)), oM(K);
+    return K.push(rt(r.slice(W), n)), sM(K);
   }
   if (r.mode === "text") return n != null && n.plain ? r.value : `"${r.value}"`;
   let B = "", { command: P } = r, te;
@@ -12184,7 +12184,7 @@ function rt(r, n) {
       break;
     case "mord":
       if (_r[G]) return _r[G];
-      B = (p = (d = (u = _r[P]) != null ? u : P) != null ? d : P) != null ? p : typeof r.value == "string" ? r.value : "", B.startsWith("\\") && (B += " "), te = P ? P.match(/{?\\char"([\dabcdefABCDEF]+)}?/) : null, te ? B = String.fromCodePoint(Number.parseInt("0x" + te[1])) : B.length > 0 && B.startsWith("\\") && (B = typeof r.value == "string" ? r.value.charAt(0) : r.command), B = sM(B, r.style);
+      B = (p = (d = (u = _r[P]) != null ? u : P) != null ? d : P) != null ? p : typeof r.value == "string" ? r.value : "", B.startsWith("\\") && (B += " "), te = P ? P.match(/{?\\char"([\dabcdefABCDEF]+)}?/) : null, te ? B = String.fromCodePoint(Number.parseInt("0x" + te[1])) : B.length > 0 && B.startsWith("\\") && (B = typeof r.value == "string" ? r.value.charAt(0) : r.command), B = lM(B, r.style);
       break;
     case "mbin":
     case "mrel":
@@ -12248,30 +12248,30 @@ function rt(r, n) {
   }
   return B;
 }
-function sM(r, n) {
+function lM(r, n) {
   if (!n) return r;
   let o = r;
   return n.variant === "double-struck" && (o = `bbb "${o}"`), n.variant === "script" && (o = `cc "${o}"`), n.variant === "fraktur" && (o = `fr "${o}"`), n.variant === "sans-serif" && (o = `sf "${o}"`), n.variant === "monospace" && (o = `tt "${o}"`), n.variantStyle === "bold" && (o = `bb "${o}"`), n.color ? `color({${n.color}})(${o})` : o;
 }
 function Mt(r, n) {
   var o;
-  let l = F(A({}, h3()), { renderPlaceholder: () => new Y(160, { maxFontSize: 1 }) }), u = (o = void 0) != null ? o : "math", d = "math", p = "displaystyle";
+  let l = F(A({}, d3()), { renderPlaceholder: () => new Y(160, { maxFontSize: 1 }) }), u = (o = void 0) != null ? o : "math", d = "math", p = "displaystyle";
   u === "inline-math" ? p = "textstyle" : u === "math" ? p = "displaystyle" : u === "text" && (p = "textstyle", d = "text");
   let f = new Be({ from: l }), b = new O({ type: "root", mode: d, body: Oi(r, { context: f, parseMode: d, mathstyle: p }) }).render(f);
   return b ? (_h(wl(b, f)), wh(b, { classes: "ML__latex" }).toMarkup()) : "";
 }
 function Xm(r) {
   if (typeof r == "string") {
-    let n = lM(r);
+    let n = uM(r);
     if (!n) throw new Error(`Invalid color: ${r}`);
     return n;
   }
-  return "C" in r ? cM(r) : "a" in r ? W4(r) : r;
+  return "C" in r ? hM(r) : "a" in r ? Z4(r) : r;
 }
 function Wo(r) {
   return r < 0 ? 0 : r > 255 ? 255 : Math.round(r);
 }
-function lM(r) {
+function uM(r) {
   if (!r || r[0] !== "#") return;
   r = r.slice(1);
   let n;
@@ -12281,7 +12281,7 @@ function Ym(r) {
   let [n, o, l] = [r.L, r.C, r.H], u = l * Math.PI / 180, d = { L: n, a: o * Math.cos(u), b: o * Math.sin(u) };
   return r.alpha !== void 0 && (d.alpha = r.alpha), d;
 }
-function uM(r) {
+function cM(r) {
   let [n, o, l] = [r.L, r.a, r.b], u = Math.sqrt(o * o + l * l), d = Math.atan2(l, o) * 180 / Math.PI, p = { L: n, C: u, H: d };
   return r.alpha !== void 0 && (p.alpha = r.alpha), p;
 }
@@ -12300,10 +12300,10 @@ function um(r, n) {
   let [o, l, u] = r;
   return o = Wo(o * 255), l = Wo(l * 255), u = Wo(u * 255), n !== void 0 ? { r: o, g: l, b: u, alpha: n } : { r: o, g: l, b: u };
 }
-function W4(r) {
+function Z4(r) {
   let [n, o, l] = sm(r);
   if (lm([n, o, l])) return um([n, o, l], r.alpha);
-  let u = uM(r);
+  let u = cM(r);
   if (u.C = 0, [n, o, l] = sm(Ym(u)), !lm([n, o, l])) return um([n, o, l], r.alpha);
   let d = 0, p = r.L, f = (d + p) / 2;
   u.C = f;
@@ -12311,8 +12311,8 @@ function W4(r) {
   for (; p - d > b; ) f = (d + p) / 2, u.C = f, [n, o, l] = sm(Ym(u)), lm([n, o, l]) ? d = f : p = f;
   return um([n, o, l], r.alpha);
 }
-function cM(r) {
-  return W4(Ym(r));
+function hM(r) {
+  return Z4(Ym(r));
 }
 function A2(r, n) {
   let o = Xm(r), l = Xm(n), u = 0.56, d = 0.57, p = 0.62, f = 0.65, b = 0.022, v = 1.414, x = 0.1, _ = 5e-4, k = 1.14, S = 0.027, N = 1.14, $ = 0.027;
@@ -12325,50 +12325,50 @@ function A2(r, n) {
   let z = L(E(l.r / 255) * 0.2126729 + E(l.g / 255) * 0.7151522 + E(l.b / 255) * 0.072175), B = L(E(o.r / 255) * 0.2126729 + E(o.g / 255) * 0.7151522 + E(o.b / 255) * 0.072175), P, te, G;
   return Math.abs(B - z) < _ ? te = 0 : B > z ? (P = B ** u - z ** d, te = P * k) : (P = B ** f - z ** p, te = P * N), Math.abs(te) < x ? G = 0 : te > 0 ? G = te - $ : G = te + S, G * 100;
 }
-function Z4(r, n, o) {
+function H4(r, n, o) {
   o != null || (o = "#fff"), n != null || (n = "#000");
   let l = A2(r, o), u = A2(r, n);
   return Math.abs(l) > Math.abs(u) ? o : n;
 }
-function hM(r) {
+function dM(r) {
   let n = Xm(r), o = ((1 << 24) + (Wo(n.r) << 16) + (Wo(n.g) << 8) + Wo(n.b)).toString(16).slice(1);
   return n.alpha !== void 0 && n.alpha < 1 && (o += ("00" + Math.round(n.alpha * 255).toString(16)).slice(-2)), o[0] === o[1] && o[2] === o[3] && o[4] === o[5] && o[6] === o[7] && (o = o[0] + o[2] + o[4] + (n.alpha !== void 0 && n.alpha < 1 ? o[6] : "")), "#" + o;
 }
 function je(r) {
-  let n = H4(r), o = "";
+  let n = G4(r), o = "";
   for (let l of n) {
     if (typeof l.value != "string") return "";
     o += l.value;
   }
   return o;
 }
-function H4(r) {
+function G4(r) {
   let n = r.model.selection.ranges;
   if (n.length !== 1) return [];
   let o = r.model.getAtoms(n[0]);
   return o.length === 1 && o[0].isRoot && (o = o[0].children), o.filter((l) => l.type !== "first");
 }
-function dM(r, n) {
-  let o = H4(r);
+function pM(r, n) {
+  let o = G4(r);
   if (o.length !== 1) return !1;
   let l = Bm[n];
   return l ? !!l.test(o[0].value) : !1;
 }
-function pM(r) {
+function mM(r) {
   return je(r).length > 0;
 }
-function mM(r) {
+function fM(r) {
   return [hm(r, "double-struck", "mathbb", "tooltip.blackboard"), hm(r, "fraktur", "mathfrak", "tooltip.fraktur"), hm(r, "calligraphic", "mathcal", "tooltip.caligraphic"), dm(r, "up", "mathrm", "tooltip.roman-upright"), dm(r, "bold", "bm", "tooltip.bold"), dm(r, "italic", "mathit", "tooltip.italic")];
 }
-function fM(r) {
+function gM(r) {
   return [{ id: "accent-vec", class: "ML__center-menu", label: () => Mt(`\\vec{${je(r)}}`), visible: () => je(r).length === 1, onMenuSelect: () => r.insert("\\vec{#@}", { selectionMode: "item" }) }, { id: "accent-overrightarrow", class: "ML__center-menu", label: () => Mt(`\\overrightarrow{${je(r)}}`), visible: () => je(r).length > 0, onMenuSelect: () => r.insert("\\overrightarrow{#@}", { selectionMode: "item" }) }, { id: "accent-overleftarrow", class: "ML__center-menu", label: () => Mt(`\\overleftarrow{${je(r)}}`), visible: () => je(r).length > 0, onMenuSelect: () => r.insert("\\overleftarrow{#@}", { selectionMode: "item" }) }, { id: "accent-dot", class: "ML__center-menu", label: () => Mt(`\\dot{${je(r)}}`), visible: () => je(r).length === 1, onMenuSelect: () => r.insert("\\dot{#@}", { selectionMode: "item" }) }, { id: "accent-ddot", class: "ML__center-menu", label: () => Mt(`\\ddot{${je(r)}}`), visible: () => je(r).length === 1, onMenuSelect: () => r.insert("\\ddot{#@}", { selectionMode: "item" }) }, { id: "accent-bar", class: "ML__center-menu", label: () => Mt(`\\bar{${je(r)}}`), visible: () => je(r).length === 1, onMenuSelect: () => r.insert("\\bar{#@}", { selectionMode: "item" }) }, { id: "accent-overline", class: "ML__center-menu", label: () => Mt(`\\overline{${je(r)}}`), visible: () => je(r).length > 0, onMenuSelect: () => r.insert("\\overline{#@}", { selectionMode: "item" }) }, { id: "accent-overgroup", class: "ML__center-menu", label: () => Mt(`\\overgroup{${je(r)}}`), visible: () => je(r).length > 0, onMenuSelect: () => r.insert("\\overgroup{#@}", { selectionMode: "item" }) }, { id: "accent-overbrace", class: "ML__center-menu", label: () => Mt(`\\overbrace{${je(r)}}`), visible: () => je(r).length > 0, onMenuSelect: () => r.insert("\\overbrace{#@}", { selectionMode: "item" }) }, { id: "accent-underline", class: "ML__center-menu", label: () => Mt(`\\underline{${je(r)}}`), visible: () => je(r).length > 0, onMenuSelect: () => r.insert("\\underline{#@}", { selectionMode: "item" }) }, { id: "accent-undergroup", class: "ML__center-menu", label: () => Mt(`\\undergroup{${je(r)}}`), visible: () => je(r).length > 0, onMenuSelect: () => r.insert("\\undergroup{#@}", { selectionMode: "item" }) }, { id: "accent-underbrace", class: "ML__center-menu", label: () => Mt(`\\underbrace{${je(r)}}`), visible: () => je(r).length > 0, onMenuSelect: () => r.insert("\\underbrace{#@}", { selectionMode: "item" }) }];
 }
-function gM(r) {
+function bM(r) {
   return [{ id: "decoration-boxed", label: () => Mt(`\\boxed{${r.getValue(r.model.selection)}}}`), onMenuSelect: () => r.insert("\\boxed{#@}", { selectionMode: "item" }) }, { id: "decoration-red-box", label: () => Mt(`\\bbox[5px, border: 2px solid red]{${r.getValue(r.model.selection)}}`), onMenuSelect: () => r.insert("\\bbox[5px, border: 2px solid red]{#@}", { selectionMode: "item" }) }, { id: "decoration-dashed-black-box", label: () => Mt(`\\bbox[5px, border: 2px dashed black]{${r.getValue(r.model.selection)}}`), onMenuSelect: () => r.insert("\\bbox[5px, border: 2px dashed black]{#@}", { selectionMode: "item" }) }];
 }
-function bM(r) {
+function yM(r) {
   let n = [];
-  for (let o of Object.keys(Aa)) n.push({ id: `background-color-${o}`, class: (hM(Z4(Aa[o])) === "#000" ? "dark-contrast" : "light-contrast") + " menu-swatch", label: `<span style="background:${Aa[o]} "></span>`, ariaLabel: () => {
+  for (let o of Object.keys(Aa)) n.push({ id: `background-color-${o}`, class: (dM(H4(Aa[o])) === "#000" ? "dark-contrast" : "light-contrast") + " menu-swatch", label: `<span style="background:${Aa[o]} "></span>`, ariaLabel: () => {
     var l;
     return (l = ve(o)) != null ? l : o;
   }, checked: () => {
@@ -12377,9 +12377,9 @@ function bM(r) {
   }, onMenuSelect: () => r.applyStyle({ backgroundColor: o }, { operation: "toggle" }) });
   return n;
 }
-function yM(r) {
+function vM(r) {
   let n = [];
-  for (let o of Object.keys(La)) n.push({ id: `color-${o}`, class: (Z4(La[o]) === "#000" ? "dark-contrast" : "light-contrast") + " menu-swatch", label: `<span style="background:${La[o]} "></span>`, ariaLabel: () => {
+  for (let o of Object.keys(La)) n.push({ id: `color-${o}`, class: (H4(La[o]) === "#000" ? "dark-contrast" : "light-contrast") + " menu-swatch", label: `<span style="background:${La[o]} "></span>`, ariaLabel: () => {
     var l;
     return (l = ve(o)) != null ? l : o;
   }, checked: () => {
@@ -12388,7 +12388,7 @@ function yM(r) {
   }, onMenuSelect: () => r.applyStyle({ color: o }, { operation: "toggle" }) });
   return n;
 }
-var vM = class extends q4 {
+var xM = class extends P4 {
   constructor(r, n, o, l) {
     super(r, n), this.row = o, this.col = l;
   }
@@ -12398,14 +12398,14 @@ var vM = class extends q4 {
     else for (let o of n) o.element.classList.remove("active");
   }
 };
-function xM(r) {
+function _M(r) {
   let n = [];
-  for (let o = 1; o <= 5; o++) for (let l = 1; l <= 5; l++) n.push({ id: `insert-matrix-${o}x${l}`, onCreate: (u, d) => new vM(u, d, o, l), label: "☐", tooltip: () => ve("tooltip.row-by-col", o, l), data: { row: o, col: l }, onMenuSelect: () => {
+  for (let o = 1; o <= 5; o++) for (let l = 1; l <= 5; l++) n.push({ id: `insert-matrix-${o}x${l}`, onCreate: (u, d) => new xM(u, d, o, l), label: "☐", tooltip: () => ve("tooltip.row-by-col", o, l), data: { row: o, col: l }, onMenuSelect: () => {
     r.insert(`\\begin{pmatrix}${Array(o).fill(Array(l).fill("#?").join(" & ")).join("\\\\")}\\end{pmatrix}`, { selectionMode: "item" });
   } });
   return n;
 }
-function _M(r) {
+function wM(r) {
   return [{ label: () => ve("menu.array.add row above"), id: "add-row-above", onMenuSelect: () => r.executeCommand("addRowBefore"), keyboardShortcut: "shift+alt+[Return]", visible: () => {
     if (!r.isSelectionEditable || !xa(r)) return !1;
     let [n] = Bn(r), [o] = Mo(r);
@@ -12441,12 +12441,12 @@ function _M(r) {
     if (!r.isSelectionEditable || !xa(r)) return !1;
     let [n, o] = Bn(r), [l, u] = Mo(r);
     return o !== u;
-  } }, { type: "divider" }, { label: () => ve("menu.borders"), visible: () => (wM(r) || xa(r)) && r.isSelectionEditable, submenu: [{ label: " ⋱ ", id: "environment-no-border", onMenuSelect: () => el(r, "matrix") }, { label: "(⋱)", id: "environment-parentheses", onMenuSelect: () => el(r, "pmatrix") }, { label: "[⋱]", id: "environment-brackets", onMenuSelect: () => el(r, "bmatrix") }, { label: "|⋱|", id: "environment-bar", onMenuSelect: () => el(r, "vmatrix") }, { label: "{⋱}", id: "environment-braces", onMenuSelect: () => el(r, "Bmatrix") }], submenuClass: "border-submenu" }, { type: "divider" }, { label: () => ve("menu.insert matrix"), id: "insert-matrix", visible: () => r.isSelectionEditable, submenu: xM(r), submenuClass: "insert-matrix-submenu", columnCount: 5 }, { type: "divider" }, { label: () => ve("menu.insert"), id: "insert", submenu: SM(r) }, { type: "divider" }, { label: () => ve("menu.mode"), id: "mode", visible: () => r.isSelectionEditable && r.model.selectionIsCollapsed, submenu: [{ label: () => ve("menu.mode-math"), id: "mode-math", onMenuSelect: () => {
+  } }, { type: "divider" }, { label: () => ve("menu.borders"), visible: () => (kM(r) || xa(r)) && r.isSelectionEditable, submenu: [{ label: " ⋱ ", id: "environment-no-border", onMenuSelect: () => el(r, "matrix") }, { label: "(⋱)", id: "environment-parentheses", onMenuSelect: () => el(r, "pmatrix") }, { label: "[⋱]", id: "environment-brackets", onMenuSelect: () => el(r, "bmatrix") }, { label: "|⋱|", id: "environment-bar", onMenuSelect: () => el(r, "vmatrix") }, { label: "{⋱}", id: "environment-braces", onMenuSelect: () => el(r, "Bmatrix") }], submenuClass: "border-submenu" }, { type: "divider" }, { label: () => ve("menu.insert matrix"), id: "insert-matrix", visible: () => r.isSelectionEditable, submenu: _M(r), submenuClass: "insert-matrix-submenu", columnCount: 5 }, { type: "divider" }, { label: () => ve("menu.insert"), id: "insert", submenu: MM(r) }, { type: "divider" }, { label: () => ve("menu.mode"), id: "mode", visible: () => r.isSelectionEditable && r.model.selectionIsCollapsed, submenu: [{ label: () => ve("menu.mode-math"), id: "mode-math", onMenuSelect: () => {
     Jo(r, "accept-all"), r.executeCommand(["switchMode", "math"]);
   }, checked: () => r.model.mode === "math" }, { label: () => ve("menu.mode-text"), id: "mode-text", onMenuSelect: () => {
     Jo(r, "accept-all"), r.executeCommand(["switchMode", "text"]);
-  }, checked: () => r.model.mode === "text" }, { label: () => ve("menu.mode-latex"), id: "mode-latex", onMenuSelect: () => r.executeCommand(["switchMode", "latex"]), checked: () => r.model.mode === "latex" }] }, { type: "divider" }, { label: () => ve("menu.font-style"), id: "variant", visible: () => r.isSelectionEditable, submenu: mM(r), submenuClass: "variant-submenu" }, { label: () => ve("menu.color"), id: "color", visible: () => r.isSelectionEditable, submenu: yM(r), columnCount: 4, submenuClass: "swatches-submenu" }, { label: () => ve("menu.background-color"), id: "background-color", visible: () => r.isSelectionEditable, submenu: bM(r), columnCount: 4, submenuClass: "swatches-submenu" }, { label: () => ve("menu.accent"), id: "accent", visible: () => r.isSelectionEditable, submenu: fM(r), submenuClass: "variant-submenu" }, { label: () => ve("menu.decoration"), id: "decoration", visible: () => r.isSelectionEditable && je(r).length > 0, submenu: gM(r), submenuClass: "variant-submenu" }, { type: "divider" }, { label: () => ve("menu.evaluate"), id: "ce-evaluate", visible: () => r.isSelectionEditable && globalThis.MathfieldElement.computeEngine !== null, onMenuSelect: () => {
-    let n = kM(r);
+  }, checked: () => r.model.mode === "text" }, { label: () => ve("menu.mode-latex"), id: "mode-latex", onMenuSelect: () => r.executeCommand(["switchMode", "latex"]), checked: () => r.model.mode === "latex" }] }, { type: "divider" }, { label: () => ve("menu.font-style"), id: "variant", visible: () => r.isSelectionEditable, submenu: fM(r), submenuClass: "variant-submenu" }, { label: () => ve("menu.color"), id: "color", visible: () => r.isSelectionEditable, submenu: vM(r), columnCount: 4, submenuClass: "swatches-submenu" }, { label: () => ve("menu.background-color"), id: "background-color", visible: () => r.isSelectionEditable, submenu: yM(r), columnCount: 4, submenuClass: "swatches-submenu" }, { label: () => ve("menu.accent"), id: "accent", visible: () => r.isSelectionEditable, submenu: gM(r), submenuClass: "variant-submenu" }, { label: () => ve("menu.decoration"), id: "decoration", visible: () => r.isSelectionEditable && je(r).length > 0, submenu: bM(r), submenuClass: "variant-submenu" }, { type: "divider" }, { label: () => ve("menu.evaluate"), id: "ce-evaluate", visible: () => r.isSelectionEditable && globalThis.MathfieldElement.computeEngine !== null, onMenuSelect: () => {
+    let n = SM(r);
     if (!n) {
       r.model.announce("plonk");
       return;
@@ -12500,7 +12500,7 @@ function xa(r) {
   let l = (o = (n = r.model.parentEnvironment) == null ? void 0 : n.environmentName) != null ? o : "";
   return ["array", "matrix", "pmatrix", "bmatrix", "vmatrix", "Bmatrix"].includes(l);
 }
-function wM(r) {
+function kM(r) {
   let n = r.model.at(r.model.position);
   if (n.type !== "array") return !1;
   let o = n.environmentName;
@@ -12520,9 +12520,9 @@ function Mo(r) {
   return n ? [n.maxRows, n.maxColumns] : [0, 0];
 }
 function el(r, n) {
-  Lh(r), r.flushInlineShortcutBuffer(), E4(r.model, n), nt(r);
+  Lh(r), r.flushInlineShortcutBuffer(), A4(r.model, n), nt(r);
 }
-function kM(r) {
+function SM(r) {
   var n, o;
   let l;
   if (r.model.selectionIsCollapsed ? l = (n = globalThis.MathfieldElement.computeEngine) == null ? void 0 : n.parse(r.getValue(), { canonical: !1 }) : l = (o = globalThis.MathfieldElement.computeEngine) == null ? void 0 : o.parse(r.getValue(r.model.selection), { canonical: !1 }), !l) return "";
@@ -12536,7 +12536,7 @@ function hm(r, n, o, l) {
   }, class: "ML__xl", tooltip: () => {
     var u;
     return (u = ve(l)) != null ? u : l;
-  }, visible: () => dM(r, n), checked: () => {
+  }, visible: () => pM(r, n), checked: () => {
     var u;
     return (u = { some: "mixed", all: !0 }[r.queryStyle({ variant: n })]) != null ? u : !1;
   }, onMenuSelect: () => r.applyStyle({ variant: n }, { operation: "toggle" }) };
@@ -12552,12 +12552,12 @@ function dm(r, n, o, l) {
   }, tooltip: () => {
     var u;
     return (u = ve(l)) != null ? u : l;
-  }, visible: n === "bold" ? !0 : () => pM(r), checked: () => {
+  }, visible: n === "bold" ? !0 : () => mM(r), checked: () => {
     var u;
     return (u = { some: "mixed", all: !0 }[r.queryStyle({ variantStyle: n })]) != null ? u : !1;
   }, onMenuSelect: () => r.applyStyle({ variantStyle: n }, { operation: "toggle" }) };
 }
-function SM(r) {
+function MM(r) {
   return [{ label: () => xi("abs"), id: "insert-abs", visible: () => r.isSelectionEditable, onMenuSelect: () => r.insert("|#?|") }, { label: () => xi("nth-root"), id: "insert-nth-root", visible: () => r.isSelectionEditable, onMenuSelect: () => r.insert("\\sqrt[#?]{#?}") }, { label: () => xi("log-base"), id: "insert-log-base", visible: () => r.isSelectionEditable, onMenuSelect: () => r.insert("\\log_{#?}{#?}") }, { type: "heading", label: () => ve("menu.insert.heading-calculus") }, { label: () => xi("derivative"), id: "insert-derivative", visible: () => r.isSelectionEditable, onMenuSelect: () => r.insert("\\dfrac{\\mathrm{d}}{\\mathrm{d}x}#?\\bigm|_{x=#?}") }, { label: () => xi("nth-derivative"), id: "insert-nth-derivative", visible: () => r.isSelectionEditable, onMenuSelect: () => r.insert("\\dfrac{\\mathrm{d}^#?}{\\mathrm{d}x^#?}#?\\bigm|_{x=#?}") }, { label: () => xi("integral"), id: "insert-integral", visible: () => r.isSelectionEditable, onMenuSelect: () => r.insert("\\int_#?^#?#?\\,\\mathrm{d}#?") }, { label: () => xi("sum"), id: "insert-sum", visible: () => r.isSelectionEditable, onMenuSelect: () => r.insert("\\sum_#?^#?#?") }, { label: () => xi("product"), id: "insert-product", visible: () => r.isSelectionEditable, onMenuSelect: () => r.insert("\\prod_#?^#?#?") }, { type: "heading", label: () => ve("menu.insert.heading-complex-numbers") }, { label: () => xi("modulus"), id: "insert-modulus", visible: () => r.isSelectionEditable, onMenuSelect: () => r.insert("\\lvert#?\\rvert") }, { label: () => xi("argument"), id: "insert-argument", visible: () => r.isSelectionEditable, onMenuSelect: () => r.insert("\\arg(#?)") }, { label: () => xi("real-part"), id: "insert-real-part", visible: () => r.isSelectionEditable, onMenuSelect: () => r.insert("\\Re(#?)") }, { label: () => xi("imaginary-part"), id: "insert-imaginary-part", visible: () => r.isSelectionEditable, onMenuSelect: () => r.insert("\\Im(#?)") }, { label: () => xi("conjugate"), id: "insert-conjugate", visible: () => r.isSelectionEditable, onMenuSelect: () => r.insert("\\overline{#?}") }];
 }
 function xi(r) {
@@ -12579,14 +12579,14 @@ function Qm(r) {
   } else r.parent.type === "surd" ? r.parentBranch === "above" && (o = "index") : r.parentBranch === "superscript" ? o = "superscript" : r.parentBranch === "subscript" && (o = "subscript");
   return o ?? "parent";
 }
-function MM(r, n, o, l) {
+function CM(r, n, o, l) {
   let u = "";
   if (n === "plonk") {
     globalThis.MathfieldElement.playSound("plonk"), r.flushInlineShortcutBuffer();
     return;
   }
   if (n === "delete") u = Vn("deleted: ", l);
-  else if (n === "focus" || n.includes("move")) u = CM(r.model, o), u += NM(r.model);
+  else if (n === "focus" || n.includes("move")) u = NM(r.model, o), u += EM(r.model);
   else if (n === "replacement") u = Vn(r.model.at(r.model.position));
   else if (n === "line") {
     let d = Vn(r.model.root);
@@ -12597,7 +12597,7 @@ function MM(r, n, o, l) {
     r.ariaLiveText.textContent = u + d;
   }
 }
-function CM(r, n) {
+function NM(r, n) {
   if (Number.isNaN(n)) return "";
   let o = r.at(n);
   if (!o || o.treeDepth <= r.at(r.position).treeDepth) return "";
@@ -12605,7 +12605,7 @@ function CM(r, n) {
   for (; u !== r.root && u !== d; ) l += `out of ${Qm(u)};`, u = u.parent;
   return l;
 }
-function NM(r) {
+function EM(r) {
   if (!r.selectionIsCollapsed) return `selected: ${Vn(r.getAtoms(r.selection))}`;
   let n = "", o = r.at(r.position);
   if (o.isFirstSibling && (n = `start of ${Qm(o)}: `), o.isLastSibling) {
@@ -12616,7 +12616,7 @@ function NM(r) {
   } else n += Vn(o);
   return n;
 }
-var EM = class {
+var AM = class {
   constructor(r, n, o) {
     this.mathfield = r, this.mode = n, this.silenceNotifications = !1, this._selection = { ranges: [[0, 0]], direction: "none" }, this._anchor = 0, this._position = 0, this.root = o;
   }
@@ -12824,14 +12824,14 @@ import "https://esm.run/@cortex-js/compute-engine"`), '["Error", "compute-engine
   }
   announce(r, n, o = []) {
     var l, u;
-    ((u = (l = this.mathfield.host) == null ? void 0 : l.dispatchEvent(new CustomEvent("announce", { detail: { command: r, previousPosition: n, atoms: o }, cancelable: !0, bubbles: !0, composed: !0 }))) == null || u) && MM(this.mathfield, r, n, o);
+    ((u = (l = this.mathfield.host) == null ? void 0 : l.dispatchEvent(new CustomEvent("announce", { detail: { command: r, previousPosition: n, atoms: o }, cancelable: !0, bubbles: !0, composed: !0 }))) == null || u) && CM(this.mathfield, r, n, o);
   }
   deferNotifications(r, n) {
     let o = this._selection, l = this._anchor, u = this._position, d = this.silenceNotifications;
     this.silenceNotifications = !0;
     let p = this.root.changeCounter;
     n(), this.silenceNotifications = d;
-    let f = l !== this._anchor || u !== this._position || jw(this._selection, o) === "different";
+    let f = l !== this._anchor || u !== this._position || Uw(this._selection, o) === "different";
     r.selection && f && this.selectionDidChange();
     let b = this.root.changeCounter !== p;
     return r.content && b && this.contentDidChange({ inputType: r.type }), b || f;
@@ -12916,7 +12916,7 @@ function pm(r, n, o) {
 function hl(r, n, o, l) {
   var u, d, p, f, b, v;
   let x = o.parent;
-  if (rn(l) && o instanceof Ce && o.isMultiline && DM(r, o, l[0], n)) return !0;
+  if (rn(l) && o instanceof Ce && o.isMultiline && TM(r, o, l[0], n)) return !0;
   if (x && o instanceof at) {
     let _ = !l && n === "forward" || l === "body" && n === "backward", k = _ ? r.offsetOf(o.firstChild) : r.offsetOf(o.lastChild);
     return _ ? o.rightDelim !== "?" && o.rightDelim !== "." ? (o.leftDelim = ".", o.isDirty = !0) : (x.addChildrenAfter(o.removeBranch("body"), o), x.removeChild(o), k--) : o.leftDelim !== "?" && o.leftDelim !== "." ? (o.rightDelim = ".", o.isDirty = !0) : (x.addChildrenAfter(o.removeBranch("body"), o), x.removeChild(o), k--), r.position = k, !0;
@@ -12975,7 +12975,7 @@ function hl(r, n, o, l) {
   }
   return !1;
 }
-function AM(r) {
+function LM(r) {
   return !r.mathfield.isSelectionEditable || !r.contentWillChange({ inputType: "deleteContentBackward" }) ? !1 : r.selectionIsCollapsed ? r.deferNotifications({ content: !0, selection: !0, type: "deleteContentBackward" }, () => {
     let n = r.at(r.position);
     if (!(n && hl(r, "backward", n))) {
@@ -12991,7 +12991,7 @@ function AM(r) {
     }
   }) : ar(r, Ht(r.selection), "deleteContentBackward");
 }
-function LM(r) {
+function DM(r) {
   return !r.mathfield.isSelectionEditable || !r.contentWillChange({ inputType: "deleteContentForward" }) ? !1 : r.selectionIsCollapsed ? r.deferNotifications({ content: !0, selection: !0, type: "deleteContentForward" }, () => {
     var n, o;
     let l = r.at(r.position).rightSibling;
@@ -13054,7 +13054,7 @@ function ar(r, n, o) {
   }
   return r.deferNotifications({ content: !0, selection: !0, type: o }, () => r.deleteAtoms(n));
 }
-function DM(r, n, o, l) {
+function TM(r, n, o, l) {
   if (!(n instanceof Ce) || !n.isMultiline || n.rows.length === 1 || n.rows[o].length > 1) return !1;
   let u = n.getCell(o, 0);
   if (n.removeRow(o), l === "backward") {
@@ -13066,20 +13066,20 @@ function DM(r, n, o, l) {
   }
   return !0;
 }
-li({ deleteAll: (r) => r.contentWillChange({ inputType: "deleteContent" }) && ar(r, [0, -1], "deleteContent"), deleteForward: (r) => LM(r), deleteBackward: (r) => AM(r), deleteNextWord: (r) => r.contentWillChange({ inputType: "deleteWordForward" }) && ar(r, [r.anchor, Om(r, r.position, "forward")], "deleteWordForward"), deletePreviousWord: (r) => r.contentWillChange({ inputType: "deleteWordBackward" }) && ar(r, [r.anchor, Om(r, r.position, "backward")], "deleteWordBackward"), deleteToGroupStart: (r) => r.contentWillChange({ inputType: "deleteSoftLineBackward" }) && ar(r, [r.anchor, r.offsetOf(r.at(r.position).firstSibling)], "deleteSoftLineBackward"), deleteToGroupEnd: (r) => r.contentWillChange({ inputType: "deleteSoftLineForward" }) && ar(r, [r.anchor, r.offsetOf(r.at(r.position).lastSibling)], "deleteSoftLineForward"), deleteToMathFieldStart: (r) => r.contentWillChange({ inputType: "deleteHardLineBackward" }) && ar(r, [r.anchor, 0], "deleteHardLineBackward"), deleteToMathFieldEnd: (r) => r.contentWillChange({ inputType: "deleteHardLineForward" }) && ar(r, [r.anchor, -1], "deleteHardLineForward") }, { target: "model", audioFeedback: "delete", canUndo: !0, changeContent: !0, changeSelection: !0 });
-var TM = `<svg xmlns="http://www.w3.org/2000/svg" style="width: 21px;"  viewBox="0 0 576 512" role="img" aria-label="${ve("tooltip.toggle virtual keyboard")}"><path d="M528 64H48C21.49 64 0 85.49 0 112v288c0 26.51 21.49 48 48 48h480c26.51 0 48-21.49 48-48V112c0-26.51-21.49-48-48-48zm16 336c0 8.823-7.177 16-16 16H48c-8.823 0-16-7.177-16-16V112c0-8.823 7.177-16 16-16h480c8.823 0 16 7.177 16 16v288zM168 268v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm96 0v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm96 0v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm96 0v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm-336 80v-24c0-6.627-5.373-12-12-12H84c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm384 0v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zM120 188v-24c0-6.627-5.373-12-12-12H84c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm96 0v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm96 0v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm96 0v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm96 0v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm-96 152v-8c0-6.627-5.373-12-12-12H180c-6.627 0-12 5.373-12 12v8c0 6.627 5.373 12 12 12h216c6.627 0 12-5.373 12-12z"/></svg>`, BM = `<svg xmlns="http://www.w3.org/2000/svg" style="height: 18px;" viewBox="0 0 448 512" role="img" aria-label="${ve("tooltip.menu")}"><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg>`, $M = class {
+li({ deleteAll: (r) => r.contentWillChange({ inputType: "deleteContent" }) && ar(r, [0, -1], "deleteContent"), deleteForward: (r) => DM(r), deleteBackward: (r) => LM(r), deleteNextWord: (r) => r.contentWillChange({ inputType: "deleteWordForward" }) && ar(r, [r.anchor, Om(r, r.position, "forward")], "deleteWordForward"), deletePreviousWord: (r) => r.contentWillChange({ inputType: "deleteWordBackward" }) && ar(r, [r.anchor, Om(r, r.position, "backward")], "deleteWordBackward"), deleteToGroupStart: (r) => r.contentWillChange({ inputType: "deleteSoftLineBackward" }) && ar(r, [r.anchor, r.offsetOf(r.at(r.position).firstSibling)], "deleteSoftLineBackward"), deleteToGroupEnd: (r) => r.contentWillChange({ inputType: "deleteSoftLineForward" }) && ar(r, [r.anchor, r.offsetOf(r.at(r.position).lastSibling)], "deleteSoftLineForward"), deleteToMathFieldStart: (r) => r.contentWillChange({ inputType: "deleteHardLineBackward" }) && ar(r, [r.anchor, 0], "deleteHardLineBackward"), deleteToMathFieldEnd: (r) => r.contentWillChange({ inputType: "deleteHardLineForward" }) && ar(r, [r.anchor, -1], "deleteHardLineForward") }, { target: "model", audioFeedback: "delete", canUndo: !0, changeContent: !0, changeSelection: !0 });
+var BM = `<svg xmlns="http://www.w3.org/2000/svg" style="width: 21px;"  viewBox="0 0 576 512" role="img" aria-label="${ve("tooltip.toggle virtual keyboard")}"><path d="M528 64H48C21.49 64 0 85.49 0 112v288c0 26.51 21.49 48 48 48h480c26.51 0 48-21.49 48-48V112c0-26.51-21.49-48-48-48zm16 336c0 8.823-7.177 16-16 16H48c-8.823 0-16-7.177-16-16V112c0-8.823 7.177-16 16-16h480c8.823 0 16 7.177 16 16v288zM168 268v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm96 0v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm96 0v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm96 0v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm-336 80v-24c0-6.627-5.373-12-12-12H84c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm384 0v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zM120 188v-24c0-6.627-5.373-12-12-12H84c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm96 0v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm96 0v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm96 0v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm96 0v-24c0-6.627-5.373-12-12-12h-24c-6.627 0-12 5.373-12 12v24c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12zm-96 152v-8c0-6.627-5.373-12-12-12H180c-6.627 0-12 5.373-12 12v8c0 6.627 5.373 12 12 12h216c6.627 0 12-5.373 12-12z"/></svg>`, $M = `<svg xmlns="http://www.w3.org/2000/svg" style="height: 18px;" viewBox="0 0 448 512" role="img" aria-label="${ve("tooltip.menu")}"><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg>`, IM = class {
   constructor(r, n) {
     this.focusBlurInProgress = !1, this.connectedToVirtualKeyboard = !1;
     var o, l, u;
-    this.options = A(F(A({}, Gc()), { macros: sf(), registers: c3() }), mh(n)), this.eventController = new AbortController();
+    this.options = A(F(A({}, Gc()), { macros: sf(), registers: h3() }), mh(n)), this.eventController = new AbortController();
     let d = this.eventController.signal;
     n.eventSink && (this.host = n.eventSink), this.element = r, r.mathfield = this, this.blurred = !0, this.keystrokeCaptionVisible = !1, this.suggestionIndex = 0, this.inlineShortcutBuffer = [], this.inlineShortcutBufferFlushTimer = 0, this.defaultStyle = {}, this.styleBias = "left", this.options.defaultMode === "inline-math" ? this.element.classList.add("ML__is-inline") : this.element.classList.remove("ML__is-inline"), this.dirty = !1;
     let p = (l = (o = n.value) != null ? o : this.element.textContent) != null ? l : "";
     p = p.trim();
     let f = s2(this.options), b = Oi(p, { context: this.context }), v;
-    b.length === 1 && b[0].isRoot ? v = b[0] : v = new O({ type: "root", mode: f, body: b }), this.model = new EM(this, f, v), this.undoManager = new dS(this.model);
+    b.length === 1 && b[0].isRoot ? v = b[0] : v = new O({ type: "root", mode: f, body: b }), this.model = new AM(this, f, v), this.undoManager = new pS(this.model);
     let x = [];
-    if (x.push("<span contenteditable=true role=textbox aria-autocomplete=none aria-multiline=false part=keyboard-sink class=ML__keyboard-sink autocapitalize=off autocomplete=off autocorrect=off spellcheck=false inputmode=none tabindex=0></span>"), x.push('<span part=container class=ML__container  style="visibility:hidden">'), x.push("<span part=content class=ML__content>"), x.push(v4(this)), x.push("</span>"), window.mathVirtualKeyboard && (x.push(`<div part=virtual-keyboard-toggle class=ML__virtual-keyboard-toggle role=button ${this.hasEditableContent ? "" : 'style="display:none;"'} data-l10n-tooltip="tooltip.toggle virtual keyboard">`), x.push(TM), x.push("</div>")), x.push('<div part=menu-toggle class=ML__menu-toggle role=button data-l10n-tooltip="tooltip.menu">'), x.push(BM), x.push("</div>"), x.push("</span>"), x.push("<span class=ML__sr-only>"), x.push("<span role=status aria-live=assertive aria-atomic=true></span>"), x.push("</span>"), this.element.innerHTML = globalThis.MathfieldElement.createHTML(x.join("")), !this.element.children) {
+    if (x.push("<span contenteditable=true role=textbox aria-autocomplete=none aria-multiline=false part=keyboard-sink class=ML__keyboard-sink autocapitalize=off autocomplete=off autocorrect=off spellcheck=false inputmode=none tabindex=0></span>"), x.push('<span part=container class=ML__container  style="visibility:hidden">'), x.push("<span part=content class=ML__content>"), x.push(x4(this)), x.push("</span>"), window.mathVirtualKeyboard && (x.push(`<div part=virtual-keyboard-toggle class=ML__virtual-keyboard-toggle role=button ${this.hasEditableContent ? "" : 'style="display:none;"'} data-l10n-tooltip="tooltip.toggle virtual keyboard">`), x.push(BM), x.push("</div>")), x.push('<div part=menu-toggle class=ML__menu-toggle role=button data-l10n-tooltip="tooltip.menu">'), x.push($M), x.push("</div>"), x.push("</span>"), x.push("<span class=ML__sr-only>"), x.push("<span role=status aria-live=assertive aria-atomic=true></span>"), x.push("</span>"), this.element.innerHTML = globalThis.MathfieldElement.createHTML(x.join("")), !this.element.children) {
       console.error("%cMathLive 0.105.3: Something went wrong and the mathfield could not be created.%c\nIf you are using Vue, this may be because you are using the runtime-only build of Vue. Make sure to include `runtimeCompiler: true` in your Vue configuration. There may a warning from Vue in the log above.", "color:red;font-family:system-ui;font-size:1.2rem;font-weight:bold", "color:inherit;font-family:system-ui;font-size:inherit;font-weight:inherit");
       return;
     }
@@ -13094,7 +13094,7 @@ var TM = `<svg xmlns="http://www.w3.org/2000/svg" style="width: 21px;"  viewBox=
       this.element.classList.add("tracking");
       let N = _.getBoundingClientRect();
       S.modifiers = Ea(k), S.show({ target: _, location: { x: N.left, y: N.bottom }, onDismiss: () => this.element.classList.remove("tracking") }), k.preventDefault(), k.stopPropagation();
-    }, { signal: d }), (this.model.atoms.length <= 1 || this.disabled || this.readOnly && !this.hasEditableContent || this.userSelect === "none") && (_.style.display = "none"), this.ariaLiveText = this.element.querySelector("[role=status]"), this.keyboardDelegate = gk(this.element.querySelector(".ML__keyboard-sink"), this.element, this), window.addEventListener("resize", this, { signal: d }), document.addEventListener("scroll", this, { signal: d }), this.resizeObserver = new ResizeObserver((k) => {
+    }, { signal: d }), (this.model.atoms.length <= 1 || this.disabled || this.readOnly && !this.hasEditableContent || this.userSelect === "none") && (_.style.display = "none"), this.ariaLiveText = this.element.querySelector("[role=status]"), this.keyboardDelegate = bk(this.element.querySelector(".ML__keyboard-sink"), this.element, this), window.addEventListener("resize", this, { signal: d }), document.addEventListener("scroll", this, { signal: d }), this.resizeObserver = new ResizeObserver((k) => {
       if (this.resizeObserverStarted) {
         this.resizeObserverStarted = !1;
         return;
@@ -13197,11 +13197,11 @@ var TM = `<svg xmlns="http://www.w3.org/2000/svg" style="width: 21px;"  viewBox=
   get keybindings() {
     var r, n;
     if (this._keybindings) return this._keybindings;
-    let [o, l] = _k(this.options.keybindings, (r = gl()) != null ? r : pk());
+    let [o, l] = wk(this.options.keybindings, (r = gl()) != null ? r : mk());
     return ((n = gl()) == null ? void 0 : n.score) > 0 && (this._keybindings = o, l.length > 0 && console.error("MathLive 0.105.3: Invalid keybindings for current keyboard layout", l)), o;
   }
   get menu() {
-    return this._menu != null || (this._menu = new w2(_M(this), { host: this.host })), this._menu;
+    return this._menu != null || (this._menu = new w2(wM(this), { host: this.host })), this._menu;
   }
   set menuItems(r) {
     this._menu ? this._menu.menuItems = r : this._menu = new w2(r, { host: this.host });
@@ -13212,7 +13212,7 @@ var TM = `<svg xmlns="http://www.w3.org/2000/svg" style="width: 21px;"  viewBox=
     let o = this.options.defaultMode;
     o === "inline-math" && (o = "math"), ((n = this.model.root.firstChild) == null ? void 0 : n.mode) !== o && (this.model.root.firstChild.mode = o), this.options.readOnly && this.hasFocus() && window.mathVirtualKeyboard.visible && this.executeCommand("hideVirtualKeyboard");
     let l = O.serialize([this.model.root], { expandMacro: !1, defaultMode: this.options.defaultMode });
-    ("macros" in r || this.model.getValue() !== l) && x4(this), ("value" in r || "registers" in r || "colorMap" in r || "backgroundColorMap" in r || "letterShapeStyle" in r || "minFontScale" in r || "maxMatrixCols" in r || "readOnly" in r || "placeholderContent" in r || "placeholderSymbol" in r) && nt(this);
+    ("macros" in r || this.model.getValue() !== l) && _4(this), ("value" in r || "registers" in r || "colorMap" in r || "backgroundColorMap" in r || "letterShapeStyle" in r || "minFontScale" in r || "maxMatrixCols" in r || "readOnly" in r || "placeholderContent" in r || "placeholderSymbol" in r) && nt(this);
   }
   getOptions(r) {
     return Ca(this.options, r);
@@ -13272,7 +13272,7 @@ var TM = `<svg xmlns="http://www.w3.org/2000/svg" style="width: 21px;"  viewBox=
     if (!Qr(this)) return;
     Se.unsubscribe(this._l10Subscription), this.keyboardDelegate.dispose(), this.keyboardDelegate = void 0, this.eventController.abort(), this.eventController = void 0, this.resizeObserver.disconnect(), window.mathVirtualKeyboard.removeEventListener("virtual-keyboard-toggle", this), this.disconnectFromVirtualKeyboard(), this.model.dispose();
     let r = this.element;
-    delete r.mathfield, this.element = void 0, this.host = void 0, this.field = void 0, this.ariaLiveText = void 0, kS(), Nk(), VS();
+    delete r.mathfield, this.element = void 0, this.host = void 0, this.field = void 0, this.ariaLiveText = void 0, SS(), Ek(), jS();
   }
   flushInlineShortcutBuffer(r) {
     if (r != null || (r = { defer: !1 }), !r.defer) {
@@ -13282,17 +13282,17 @@ var TM = `<svg xmlns="http://www.w3.org/2000/svg" style="width: 21px;"  viewBox=
     this.options.inlineShortcutTimeout > 0 && (clearTimeout(this.inlineShortcutBufferFlushTimer), this.inlineShortcutBufferFlushTimer = setTimeout(() => this.flushInlineShortcutBuffer(), this.options.inlineShortcutTimeout));
   }
   executeCommand(r) {
-    return Ko(r) === "virtual-keyboard" ? (this.focus({ preventScroll: !0 }), window.mathVirtualKeyboard.executeCommand(r), requestAnimationFrame(() => window.mathVirtualKeyboard.update(zn(this))), !1) : $k(this, r);
+    return Ko(r) === "virtual-keyboard" ? (this.focus({ preventScroll: !0 }), window.mathVirtualKeyboard.executeCommand(r), requestAnimationFrame(() => window.mathVirtualKeyboard.update(zn(this))), !1) : Ik(this, r);
   }
   get errors() {
-    return D9(this.model.getValue(), { context: this.context });
+    return T9(this.model.getValue(), { context: this.context });
   }
   getValue(r, n, o) {
     return this.model.getValue(r, n, o);
   }
   setValue(r, n) {
     var o;
-    n = n ?? { mode: "math" }, n.insertionMode === void 0 && (n.insertionMode = "replaceAll"), (n.format === void 0 || n.format === "auto") && (n.format = "latex"), (n.mode === void 0 || n.mode === "auto") && (n.mode = (o = Ww(this.model, this.model.position)) != null ? o : "math");
+    n = n ?? { mode: "math" }, n.insertionMode === void 0 && (n.insertionMode = "replaceAll"), (n.format === void 0 || n.format === "auto") && (n.format = "latex"), (n.mode === void 0 || n.mode === "auto") && (n.mode = (o = Zw(this.model, this.model.position)) != null ? o : "math");
     let l = this.undoManager.canUndo();
     He.insert(this.model, r, n) && (nt(this), l || this.undoManager.reset(), this.undoManager.snapshot("set-value"));
   }
@@ -13314,7 +13314,7 @@ var TM = `<svg xmlns="http://www.w3.org/2000/svg" style="width: 21px;"  viewBox=
     let n = this.field.getBoundingClientRect(), o = null;
     if (this.model.selectionIsCollapsed) o = Uc(this.field);
     else {
-      let l = v3(this);
+      let l = x3(this);
       if (l.length > 0) {
         let u = -1 / 0, d = -1 / 0;
         for (let p of l) p.right > u && (u = p.right), p.top < d && (d = p.top);
@@ -13332,8 +13332,8 @@ var TM = `<svg xmlns="http://www.w3.org/2000/svg" style="width: 21px;"  viewBox=
   }
   insert(r, n) {
     if (typeof r != "string" || r.length === 0 && ((n == null ? void 0 : n.insertionMode) === "insertBefore" || (n == null ? void 0 : n.insertionMode) === "insertAfter") || r.length === 0 && this.model.selectionIsCollapsed) return !1;
-    if (this.flushInlineShortcutBuffer(), n = n ?? { mode: "math" }, n.focus && this.focus(), n.feedback && (globalThis.MathfieldElement.keypressVibration && J2() && navigator.vibrate(_4), globalThis.MathfieldElement.playSound("keypress")), r === "\\\\") C4(this.model);
-    else if (r === "&") N4(this.model);
+    if (this.flushInlineShortcutBuffer(), n = n ?? { mode: "math" }, n.focus && this.focus(), n.feedback && (globalThis.MathfieldElement.keypressVibration && X2() && navigator.vibrate(w4), globalThis.MathfieldElement.playSound("keypress")), r === "\\\\") N4(this.model);
+    else if (r === "&") E4(this.model);
     else if (this.model.selectionIsCollapsed) {
       let o = A({}, Go(this));
       !/^[a-zA-Z0-9]$/.test(r) && this.styleBias !== "none" && (o.variant = "normal", o.variantStyle = void 0), He.insert(this.model, r, A({ style: o }, n));
@@ -13410,7 +13410,7 @@ var TM = `<svg xmlns="http://www.w3.org/2000/svg" style="width: 21px;"  viewBox=
     let n = this.menu;
     if (!n.visible) return !1;
     if (n.state === "open") return n.hide(), !0;
-    let o = (r = _3(this, this.model.position)) == null ? void 0 : r.bounds;
+    let o = (r = w3(this, this.model.position)) == null ? void 0 : r.bounds;
     if (!o) return !1;
     let l = { x: o.right, y: o.bottom };
     return n.show({ target: this.element.querySelector("[part=container]"), location: l, onDismiss: () => {
@@ -13535,7 +13535,7 @@ var TM = `<svg xmlns="http://www.w3.org/2000/svg" style="width: 21px;"  viewBox=
     Km(this, r);
   }
   onKeystroke(r) {
-    return I4(this, r);
+    return z4(this, r);
   }
   onCompositionStart(r) {
     ar(this.model, Ht(this.model.selection), "insertText");
@@ -13545,10 +13545,10 @@ var TM = `<svg xmlns="http://www.w3.org/2000/svg" style="width: 21px;"  viewBox=
     });
   }
   onCompositionUpdate(r) {
-    rS(this.model, r), nt(this);
+    nS(this.model, r), nt(this);
   }
   onCompositionEnd(r) {
-    nS(this.model), Km(this, r, { simulateKeystroke: !0 });
+    aS(this.model), Km(this, r, { simulateKeystroke: !0 });
   }
   onCut(r) {
     if (!this.isSelectionEditable) {
@@ -13581,11 +13581,11 @@ var TM = `<svg xmlns="http://www.w3.org/2000/svg" style="width: 21px;"  viewBox=
   }
   get context() {
     var r, n;
-    return { registers: (r = this.options.registers) != null ? r : {}, smartFence: this.smartFence, letterShapeStyle: this.letterShapeStyle, minFontScale: this.minFontScale, maxMatrixCols: this.maxMatrixCols, placeholderSymbol: (n = this.options.placeholderSymbol) != null ? n : "▢", colorMap: (o) => this.colorMap(o), backgroundColorMap: (o) => this.backgroundColorMap(o), getMacro: (o) => i3(o, this.options.macros), atomIdsSettings: { seed: "random", groupNumbers: !1 } };
+    return { registers: (r = this.options.registers) != null ? r : {}, smartFence: this.smartFence, letterShapeStyle: this.letterShapeStyle, minFontScale: this.minFontScale, maxMatrixCols: this.maxMatrixCols, placeholderSymbol: (n = this.options.placeholderSymbol) != null ? n : "▢", colorMap: (o) => this.colorMap(o), backgroundColorMap: (o) => this.backgroundColorMap(o), getMacro: (o) => r3(o, this.options.macros), atomIdsSettings: { seed: "random", groupNumbers: !1 } };
   }
 };
-li({ speak: (r, n, o) => IM(r, n, o) }, { target: "mathfield" });
-function IM(r, n, o) {
+li({ speak: (r, n, o) => zM(r, n, o) }, { target: "mathfield" });
+function zM(r, n, o) {
   var l;
   o = o ?? { withHighlighting: !1 };
   let { model: u } = r;
@@ -13652,7 +13652,7 @@ function IM(r, n, o) {
   let v = Uo(b);
   return Ri() && o.withHighlighting ? (qn().readAloudMathfield = r, Da(r, { forHighlighting: !0 }), f.readAloudHook && f.readAloudHook(r.field, v)) : f.speakHook && f.speakHook(v), !1;
 }
-function zM(r) {
+function FM(r) {
   var n, o;
   if (!Ri()) return;
   let l = globalThis.MathfieldElement;
@@ -13672,8 +13672,8 @@ function zM(r) {
   }
   else l.speechEngine === "google" && console.error("MathLive 0.105.3: The Google speech engine is not supported yet. Please come again.");
 }
-function G4(r) {
-  if (r && (r.classList.remove("ML__highlight"), r.children)) for (let n of r.children) G4(n);
+function J4(r) {
+  if (r && (r.classList.remove("ML__highlight"), r.children)) for (let n of r.children) J4(n);
 }
 function ef(r, n) {
   var o;
@@ -13683,7 +13683,7 @@ function ef(r, n) {
     l instanceof HTMLElement && ef(l, n);
   })));
 }
-function FM(r, n) {
+function qM(r, n) {
   var o;
   if (!Ri()) return;
   if (globalThis.MathfieldElement.speechEngine !== "amazon") {
@@ -13714,7 +13714,7 @@ function FM(r, n) {
       let x = new Uint8Array(v.AudioStream), _ = new Blob([x.buffer], { type: "audio/mpeg" }), k = URL.createObjectURL(_), S = qn();
       S.readAloudAudio ? S.readAloudAudio.pause() : (S.readAloudAudio = new Audio(), S.readAloudAudio.addEventListener("ended", () => {
         let N = S.readAloudMathfield;
-        S.readAloudStatus = "ended", document.body.dispatchEvent(new Event("read-aloud-status-change", { bubbles: !0, composed: !0 })), N ? (Da(N), S.readAloudElement = null, S.readAloudMathfield = null, S.readAloudTokens = [], S.readAloudMarks = [], S.readAloudCurrentMark = "") : G4(S.readAloudElement);
+        S.readAloudStatus = "ended", document.body.dispatchEvent(new Event("read-aloud-status-change", { bubbles: !0, composed: !0 })), N ? (Da(N), S.readAloudElement = null, S.readAloudMathfield = null, S.readAloudTokens = [], S.readAloudMarks = [], S.readAloudCurrentMark = "") : J4(S.readAloudElement);
       }), S.readAloudAudio.addEventListener("timeupdate", () => {
         let N = "", $ = S.readAloudAudio.currentTime * 1e3 + 100;
         for (let L of S.readAloudMarks) L.time < $ && (N = L.value);
@@ -13724,7 +13724,7 @@ function FM(r, n) {
   });
 }
 Ri() || console.error('MathLive 0.105.3: this version of the MathLive library is for use in the browser. A subset of the API is available on the server side in the "mathlive-ssr" library. If using server side rendering (with React for example) you may want to do a dynamic import of the MathLive library inside a `useEffect()` call.');
-var Re = /* @__PURE__ */ new WeakMap(), qM = 0.5, $n = { letterShapeStyle: "mf.letterShapeStyle = ...", horizontalSpacingScale: 'Removed. Use `"thinmuskip"`, `"medmuskip"`, and `"thickmuskip"` registers ', macros: "mf.macros = ...", registers: "mf.registers = ...", backgroundColorMap: "mf.backgroundColorMap = ...", colorMap: "mf.colorMap = ...", enablePopover: "mf.popoverPolicy = ...", mathModeSpace: "mf.mathModeSpace = ...", placeholderSymbol: "mf.placeholderSymbol = ...", readOnly: "mf.readOnly = ...", removeExtraneousParentheses: "mf.removeExtraneousParentheses = ...", scriptDepth: "mf.scriptDepth = ...", smartFence: "mf.smartFence = ...", smartMode: "mf.smartMode = ...", smartSuperscript: "mf.smartSuperscript = ...", inlineShortcutTimeout: "mf.inlineShortcutTimeout = ...", inlineShortcuts: "mf.inlineShortcuts = ...", keybindings: "mf.keybindings = ...", virtualKeyboardMode: "mf.mathVirtualKeyboardPolicy = ...", customVirtualKeyboardLayers: "mathVirtualKeyboard.layers = ...", customVirtualKeyboards: "mathVirtualKeyboard.layouts = ...", keypressSound: "mathVirtualKeyboard.keypressSound = ...", keypressVibration: "mathVirtualKeyboard.keypressVibration = ...", plonkSound: "mathVirtualKeyboard.plonkSound = ...", virtualKeyboardContainer: "mathVirtualKeyboard.container = ...", virtualKeyboardLayout: "mathVirtualKeyboard.alphabeticLayout = ...", virtualKeyboardTheme: "No longer supported", virtualKeyboardToggleGlyph: "No longer supported", virtualKeyboardToolbar: "mathVirtualKeyboard.editToolbar = ...", virtualKeyboards: "Use `mathVirtualKeyboard.layouts`", speechEngine: "`MathfieldElement.speechEngine`", speechEngineRate: "`MathfieldElement.speechEngineRate`", speechEngineVoice: "`MathfieldElement.speechEngineVoice`", textToSpeechMarkup: "`MathfieldElement.textToSpeechMarkup`", textToSpeechRules: "`MathfieldElement.textToSpeechRules`", textToSpeechRulesOptions: "`MathfieldElement.textToSpeechRulesOptions`", readAloudHook: "`MathfieldElement.readAloudHook`", speakHook: "`MathfieldElement.speakHook`", computeEngine: "`MathfieldElement.computeEngine`", fontsDirectory: "`MathfieldElement.fontsDirectory`", soundsDirectory: "`MathfieldElement.soundsDirectory`", createHTML: "`MathfieldElement.createHTML`", onExport: "`mf.onExport`", onInlineShortcut: "`mf.onInlineShortcut`", onScrollIntoView: "`mf.onScrollIntoView`", locale: "MathfieldElement.locale = ...", strings: "MathfieldElement.strings = ...", decimalSeparator: "MathfieldElement.decimalSeparator = ...", fractionNavigationOrder: "MathfieldElement.fractionNavigationOrder = ..." }, gt = class Fn extends HTMLElement {
+var Re = /* @__PURE__ */ new WeakMap(), PM = 0.5, $n = { letterShapeStyle: "mf.letterShapeStyle = ...", horizontalSpacingScale: 'Removed. Use `"thinmuskip"`, `"medmuskip"`, and `"thickmuskip"` registers ', macros: "mf.macros = ...", registers: "mf.registers = ...", backgroundColorMap: "mf.backgroundColorMap = ...", colorMap: "mf.colorMap = ...", enablePopover: "mf.popoverPolicy = ...", mathModeSpace: "mf.mathModeSpace = ...", placeholderSymbol: "mf.placeholderSymbol = ...", readOnly: "mf.readOnly = ...", removeExtraneousParentheses: "mf.removeExtraneousParentheses = ...", scriptDepth: "mf.scriptDepth = ...", smartFence: "mf.smartFence = ...", smartMode: "mf.smartMode = ...", smartSuperscript: "mf.smartSuperscript = ...", inlineShortcutTimeout: "mf.inlineShortcutTimeout = ...", inlineShortcuts: "mf.inlineShortcuts = ...", keybindings: "mf.keybindings = ...", virtualKeyboardMode: "mf.mathVirtualKeyboardPolicy = ...", customVirtualKeyboardLayers: "mathVirtualKeyboard.layers = ...", customVirtualKeyboards: "mathVirtualKeyboard.layouts = ...", keypressSound: "mathVirtualKeyboard.keypressSound = ...", keypressVibration: "mathVirtualKeyboard.keypressVibration = ...", plonkSound: "mathVirtualKeyboard.plonkSound = ...", virtualKeyboardContainer: "mathVirtualKeyboard.container = ...", virtualKeyboardLayout: "mathVirtualKeyboard.alphabeticLayout = ...", virtualKeyboardTheme: "No longer supported", virtualKeyboardToggleGlyph: "No longer supported", virtualKeyboardToolbar: "mathVirtualKeyboard.editToolbar = ...", virtualKeyboards: "Use `mathVirtualKeyboard.layouts`", speechEngine: "`MathfieldElement.speechEngine`", speechEngineRate: "`MathfieldElement.speechEngineRate`", speechEngineVoice: "`MathfieldElement.speechEngineVoice`", textToSpeechMarkup: "`MathfieldElement.textToSpeechMarkup`", textToSpeechRules: "`MathfieldElement.textToSpeechRules`", textToSpeechRulesOptions: "`MathfieldElement.textToSpeechRulesOptions`", readAloudHook: "`MathfieldElement.readAloudHook`", speakHook: "`MathfieldElement.speakHook`", computeEngine: "`MathfieldElement.computeEngine`", fontsDirectory: "`MathfieldElement.fontsDirectory`", soundsDirectory: "`MathfieldElement.soundsDirectory`", createHTML: "`MathfieldElement.createHTML`", onExport: "`mf.onExport`", onInlineShortcut: "`mf.onInlineShortcut`", onScrollIntoView: "`mf.onScrollIntoView`", locale: "MathfieldElement.locale = ...", strings: "MathfieldElement.strings = ...", decimalSeparator: "MathfieldElement.decimalSeparator = ...", fractionNavigationOrder: "MathfieldElement.fractionNavigationOrder = ..." }, gt = class Fn extends HTMLElement {
   constructor(n) {
     if (super(), this._observer = null, n) {
       let o = [];
@@ -13760,7 +13760,7 @@ var Re = /* @__PURE__ */ new WeakMap(), qM = 0.5, $n = { letterShapeStyle: "mf.l
     return this._fontsDirectory;
   }
   static set fontsDirectory(n) {
-    n !== this._fontsDirectory && (this._fontsDirectory = n, Lk());
+    n !== this._fontsDirectory && (this._fontsDirectory = n, Dk());
   }
   get fontsDirectory() {
     throw new Error("Use MathfieldElement.fontsDirectory instead");
@@ -13923,7 +13923,7 @@ var Re = /* @__PURE__ */ new WeakMap(), qM = 0.5, $n = { letterShapeStyle: "mf.l
     o = o.trim();
     let l = this.soundsDirectory;
     if (!(l == null || l === "null" || o === "none" || o === "null")) try {
-      let u = await (await fetch(await y4(`${l}/${o}`))).arrayBuffer(), d = await this.audioContext.decodeAudioData(u);
+      let u = await (await fetch(await v4(`${l}/${o}`))).arrayBuffer(), d = await this.audioContext.decodeAudioData(u);
       this.audioBuffers[n] = d;
     } catch {
     }
@@ -13933,7 +13933,7 @@ var Re = /* @__PURE__ */ new WeakMap(), qM = 0.5, $n = { letterShapeStyle: "mf.l
     let o = this.audioContext.createBufferSource();
     o.buffer = this.audioBuffers[n];
     let l = this.audioContext.createGain();
-    l.gain.value = qM, o.connect(l).connect(this.audioContext.destination), o.start();
+    l.gain.value = PM, o.connect(l).connect(this.audioContext.destination), o.start();
   }
   showMenu(n) {
     var o, l;
@@ -13948,7 +13948,7 @@ var Re = /* @__PURE__ */ new WeakMap(), qM = 0.5, $n = { letterShapeStyle: "mf.l
       if (o && n.target === this && !o.disabled) {
         this.dispatchEvent(new MouseEvent("click", { altKey: n.altKey, button: n.button, buttons: n.buttons, clientX: n.clientX, clientY: n.clientY, ctrlKey: n.ctrlKey, metaKey: n.metaKey, movementX: n.movementX, movementY: n.movementY, relatedTarget: n.relatedTarget, screenX: n.screenX, screenY: n.screenY, shiftKey: n.shiftKey }));
         let l = this.getOffsetFromPoint(n.clientX, n.clientY);
-        l >= 0 && Fn.openUrl(n9(o, l)), n.pointerType === "touch" && this.selectionIsCollapsed && (this.position = l);
+        l >= 0 && Fn.openUrl(a9(o, l)), n.pointerType === "touch" && this.selectionIsCollapsed && (this.position = l);
       }
     }, { once: !0 });
   }
@@ -14101,7 +14101,7 @@ var Re = /* @__PURE__ */ new WeakMap(), qM = 0.5, $n = { letterShapeStyle: "mf.l
     return this._mathfield ? Xc(this._mathfield, n, o, l) : -1;
   }
   getElementInfo(n) {
-    return _3(this._mathfield, n);
+    return w3(this._mathfield, n);
   }
   resetUndo() {
     var n;
@@ -14122,8 +14122,8 @@ var Re = /* @__PURE__ */ new WeakMap(), qM = 0.5, $n = { letterShapeStyle: "mf.l
       x == null || x.blur(), x == null || x.focus();
     }
     if (n.type === "focus" && ((d = this._mathfield) == null || d.focus()), n.type !== "blur") return;
-    let v = G2();
-    v && (p = window == null ? void 0 : window.mathVirtualKeyboard) != null && p.visible || ((f = or.scrim) == null ? void 0 : f.state) !== "closed" || v && nw() || (b = this._mathfield) == null || b.blur();
+    let v = J2();
+    v && (p = window == null ? void 0 : window.mathVirtualKeyboard) != null && p.visible || ((f = or.scrim) == null ? void 0 : f.state) !== "closed" || v && aw() || (b = this._mathfield) == null || b.blur();
   }
   connectedCallback() {
     var n, o, l, u;
@@ -14148,7 +14148,7 @@ var Re = /* @__PURE__ */ new WeakMap(), qM = 0.5, $n = { letterShapeStyle: "mf.l
       x.textContent = this._style, d.appendChild(x);
     }
     let v = "";
-    if (this.hasAttribute("value") ? v = this.getAttribute("value") : v = (n = b == null ? void 0 : b.assignedNodes().map((x) => x.nodeType === 3 ? x.textContent : "").join("").trim()) != null ? n : "", this._mathfield = new $M(d.querySelector(":host > span"), F(A({}, (l = (o = Re.get(this)) == null ? void 0 : o.options) != null ? l : Pc(this)), { eventSink: this, value: v })), !Re.has(this)) {
+    if (this.hasAttribute("value") ? v = this.getAttribute("value") : v = (n = b == null ? void 0 : b.assignedNodes().map((x) => x.nodeType === 3 ? x.textContent : "").join("").trim()) != null ? n : "", this._mathfield = new IM(d.querySelector(":host > span"), F(A({}, (l = (o = Re.get(this)) == null ? void 0 : o.options) != null ? l : Pc(this)), { eventSink: this, value: v })), !Re.has(this)) {
       this.upgradeProperty("disabled"), this.upgradeProperty("readonly");
       for (let x of Object.keys(Fn.optionsAttributes)) this.upgradeProperty(en(x));
     }
@@ -14471,7 +14471,7 @@ gt.version = "0.105.3", gt.openUrl = (r) => {
     return;
   }
   window.open(n, "_blank");
-}, gt._fontsDirectory = "./fonts/", gt._soundsDirectory = "./sounds", gt.keypressVibration = !0, gt._keypressSound = { spacebar: "keypress-spacebar.wav", return: "keypress-return.wav", delete: "keypress-delete.wav", default: "keypress-standard.wav" }, gt._plonkSound = "plonk.wav", gt.audioBuffers = {}, gt.createHTML = (r) => r, gt._speechEngineRate = "100%", gt._speechEngineVoice = "Joanna", gt._textToSpeechMarkup = "", gt._textToSpeechRules = "mathlive", gt._textToSpeechRulesOptions = {}, gt.speakHook = zM, gt.readAloudHook = FM, gt.restoreFocusWhenDocumentFocused = !0, gt._decimalSeparator = ".", gt._isFunction = (r) => {
+}, gt._fontsDirectory = "./fonts/", gt._soundsDirectory = "./sounds", gt.keypressVibration = !0, gt._keypressSound = { spacebar: "keypress-spacebar.wav", return: "keypress-return.wav", delete: "keypress-delete.wav", default: "keypress-standard.wav" }, gt._plonkSound = "plonk.wav", gt.audioBuffers = {}, gt.createHTML = (r) => r, gt._speechEngineRate = "100%", gt._speechEngineVoice = "Joanna", gt._textToSpeechMarkup = "", gt._textToSpeechRules = "mathlive", gt._textToSpeechRulesOptions = {}, gt.speakHook = FM, gt.readAloudHook = qM, gt.restoreFocusWhenDocumentFocused = !0, gt._decimalSeparator = ".", gt._isFunction = (r) => {
   var n, o;
   let l = globalThis.MathfieldElement.computeEngine;
   return (o = (n = l == null ? void 0 : l.parse(r).domain) == null ? void 0 : n.isFunction) != null ? o : !1;
@@ -14499,25 +14499,25 @@ if (Ri() && !((D2 = window.customElements) != null && D2.get("math-field"))) {
   let r = window[Symbol.for("io.cortexjs.mathlive")];
   r.version = "0.105.3", globalThis.MathfieldElement = bt, (B2 = window.customElements) == null || B2.define("math-field", bt);
 }
-function PM(r, n) {
+function OM(r, n) {
   let o = Gn.singleton;
   return o ? (o.show(), Io(), o.currentLayer = n, o.render(), o.focus(), !0) : !1;
 }
-function OM() {
+function RM() {
   let r = window.mathVirtualKeyboard;
   return r.visible ? r.hide({ animate: !0 }) : r.show({ animate: !0 }), !1;
 }
-li({ switchKeyboardLayer: PM, toggleVirtualKeyboard: OM, hideVirtualKeyboard: () => (window.mathVirtualKeyboard.hide({ animate: !0 }), !1), showVirtualKeyboard: () => (window.mathVirtualKeyboard.show({ animate: !0 }), !1) }, { target: "virtual-keyboard" });
+li({ switchKeyboardLayer: OM, toggleVirtualKeyboard: RM, hideVirtualKeyboard: () => (window.mathVirtualKeyboard.hide({ animate: !0 }), !1), showVirtualKeyboard: () => (window.mathVirtualKeyboard.show({ animate: !0 }), !1) }, { target: "virtual-keyboard" });
 function qn() {
   var r;
   return globalThis[r = Symbol.for("io.cortexjs.mathlive")] != null || (globalThis[r] = {}), globalThis[Symbol.for("io.cortexjs.mathlive")];
 }
-var nl = { exports: {} }, RM = nl.exports, $2;
-function KM() {
+var nl = { exports: {} }, KM = nl.exports, $2;
+function VM() {
   return $2 || ($2 = 1, (function(r, n) {
     (function(o, l) {
       l(n);
-    })(RM, (function(o) {
+    })(KM, (function(o) {
       var l = (() => {
         var Le, j1, U1, W1, Z1, H1, vn;
         var u = Object.defineProperty, d = Object.getOwnPropertyDescriptor, p = Object.getOwnPropertyNames, f = Object.prototype.hasOwnProperty, b = (e, t) => {
@@ -14526,7 +14526,7 @@ function KM() {
           if (t && typeof t == "object" || typeof t == "function") for (let s of p(t)) !f.call(e, s) && s !== i && u(e, s, { get: () => t[s], enumerable: !(a = d(t, s)) || a.enumerable });
           return e;
         }, x = (e) => v(u({}, "__esModule", { value: !0 }), e), _ = {};
-        b(_, { BoxedType: () => fe, ComputeEngine: () => O1, NumericValue: () => Et, version: () => X7 });
+        b(_, { BoxedType: () => fe, ComputeEngine: () => O1, NumericValue: () => Et, version: () => Y7 });
         var k = Math.cosh || function(e) {
           return Math.abs(e) < 1e-9 ? 1 - e : (Math.exp(e) + Math.exp(-e)) * 0.5;
         }, S = Math.sinh || function(e) {
@@ -14851,7 +14851,7 @@ function KM() {
           return a === s ? 0 : a > s ^ g < 0 ? 1 : -1;
         }, H.cosine = H.cos = function() {
           var e, t, i = this, a = i.constructor;
-          return i.d ? i.d[0] ? (e = a.precision, t = a.rounding, a.precision = e + Math.max(i.e, i.sd()) + ce, a.rounding = 1, i = px(a, Df(a, i)), a.precision = e, a.rounding = t, me(re == 2 || re == 3 ? i.neg() : i, e, t, !0)) : new a(1) : new a(NaN);
+          return i.d ? i.d[0] ? (e = a.precision, t = a.rounding, a.precision = e + Math.max(i.e, i.sd()) + ce, a.rounding = 1, i = mx(a, Df(a, i)), a.precision = e, a.rounding = t, me(re == 2 || re == 3 ? i.neg() : i, e, t, !0)) : new a(1) : new a(NaN);
         }, H.cubeRoot = H.cbrt = function() {
           var e, t, i, a, s, c, h, m, g, y, w = this, M = w.constructor;
           if (!w.isFinite() || w.isZero()) return new M(w);
@@ -15031,7 +15031,7 @@ function KM() {
           return me(new t(e), e.e + 1, t.rounding);
         }, H.sine = H.sin = function() {
           var e, t, i = this, a = i.constructor;
-          return i.isFinite() ? i.isZero() ? new a(i) : (e = a.precision, t = a.rounding, a.precision = e + Math.max(i.e, i.sd()) + ce, a.rounding = 1, i = fx(a, Df(a, i)), a.precision = e, a.rounding = t, me(re > 2 ? i.neg() : i, e, t, !0)) : new a(NaN);
+          return i.isFinite() ? i.isZero() ? new a(i) : (e = a.precision, t = a.rounding, a.precision = e + Math.max(i.e, i.sd()) + ce, a.rounding = 1, i = gx(a, Df(a, i)), a.precision = e, a.rounding = t, me(re > 2 ? i.neg() : i, e, t, !0)) : new a(NaN);
         }, H.squareRoot = H.sqrt = function() {
           var e, t, i, a, s, c, h = this, m = h.d, g = h.e, y = h.s, w = h.constructor;
           if (y !== 1 || !m || !m[0]) return new w(!y || y < 0 && (!m || m[0]) ? NaN : m ? h : 1 / 0);
@@ -15146,7 +15146,7 @@ function KM() {
           }
           return s.reverse();
         }
-        function px(e, t) {
+        function mx(e, t) {
           var i, a, s;
           if (t.isZero()) return t;
           a = t.d.length, a < 32 ? (i = Math.ceil(a / 3), s = (1 / Al(4, i)).toString()) : (i = 16, s = "2.3283064365386962890625e-10"), e.precision += i, t = qa(e, 1, t.times(s), new e(1));
@@ -15329,7 +15329,7 @@ function KM() {
           } else e.e = 0, e.d = [0];
           return e;
         }
-        function mx(e, t) {
+        function fx(e, t) {
           var i, a, s, c, h, m, g, y, w;
           if (t.indexOf("_") > -1) {
             if (t = t.replace(/(\d)_(?=\d)/g, "$1"), Vi.test(t)) return El(e, t);
@@ -15341,7 +15341,7 @@ function KM() {
           for (c = t.search(/p/i), c > 0 ? (g = +t.slice(c + 1), t = t.substring(2, c)) : t = t.slice(2), c = t.indexOf("."), h = c >= 0, a = e.constructor, h && (t = t.replace(".", ""), m = t.length, c = m - c, s = Nf(a, new a(i), c, c * 2)), y = Ml(t, i, $t), w = y.length - 1, c = w; y[c] === 0; --c) y.pop();
           return c < 0 ? new a(e.s * 0) : (e.e = Cl(y, w), e.d = y, J = !1, h && (e = Qe(e, s, m * 4)), g && (e = e.times(Math.abs(g) < 54 ? Ee(2, g) : Oe.pow(2, g))), J = !0, e);
         }
-        function fx(e, t) {
+        function gx(e, t) {
           var i, a = t.d.length;
           if (a < 3) return t.isZero() ? t : qa(e, 2, t, t);
           i = 1.4 * Math.sqrt(a), i = i > 16 ? 16 : i | 0, t = t.times(1 / Al(5, i)), t = qa(e, 2, t, t);
@@ -15403,45 +15403,45 @@ function KM() {
         function Tf(e, t) {
           if (e.length > t) return e.length = t, !0;
         }
-        function gx(e) {
+        function bx(e) {
           return new this(e).abs();
         }
-        function bx(e) {
+        function yx(e) {
           return new this(e).acos();
         }
-        function yx(e) {
+        function vx(e) {
           return new this(e).acosh();
         }
-        function vx(e, t) {
+        function xx(e, t) {
           return new this(e).plus(t);
         }
-        function xx(e) {
+        function _x(e) {
           return new this(e).asin();
         }
-        function _x(e) {
+        function wx(e) {
           return new this(e).asinh();
         }
-        function wx(e) {
+        function kx(e) {
           return new this(e).atan();
         }
-        function kx(e) {
+        function Sx(e) {
           return new this(e).atanh();
         }
-        function Sx(e, t) {
+        function Mx(e, t) {
           e = new this(e), t = new this(t);
           var i, a = this.precision, s = this.rounding, c = a + 4;
           return !e.s || !t.s ? i = new this(NaN) : !e.d && !t.d ? (i = ur(this, c, 1).times(t.s > 0 ? 0.25 : 0.75), i.s = e.s) : !t.d || e.isZero() ? (i = t.s < 0 ? ur(this, a, s) : new this(0), i.s = e.s) : !e.d || t.isZero() ? (i = ur(this, c, 1).times(0.5), i.s = e.s) : t.s < 0 ? (this.precision = c, this.rounding = 1, i = this.atan(Qe(e, t, c, 1)), t = ur(this, c, 1), this.precision = a, this.rounding = s, i = e.s < 0 ? i.minus(t) : i.plus(t)) : i = this.atan(Qe(e, t, c, 1)), i;
         }
-        function Mx(e) {
+        function Cx(e) {
           return new this(e).cbrt();
         }
-        function Cx(e) {
+        function Nx(e) {
           return me(e = new this(e), e.e + 1, 2);
         }
-        function Nx(e, t, i) {
+        function Ex(e, t, i) {
           return new this(e).clamp(t, i);
         }
-        function Ex(e) {
+        function Ax(e) {
           if (!e || typeof e != "object") throw Error(we + "Object expected");
           var t, i, a, s = e.defaults === !0, c = ["precision", 1, te, "rounding", 0, 8, "toExpNeg", -P, 0, "toExpPos", 0, P, "maxE", 0, P, "minE", -P, 0, "modulo", 0, 9];
           for (t = 0; t < c.length; t += 3) if (i = c[t], s && (this[i] = U[i]), (a = e[i]) !== void 0) if (xe(a) === a && a >= c[t + 1] && a <= c[t + 2]) this[i] = a;
@@ -15452,10 +15452,10 @@ function KM() {
           else throw Error(ke + i + ": " + a);
           return this;
         }
-        function Ax(e) {
+        function Lx(e) {
           return new this(e).cos();
         }
-        function Lx(e) {
+        function Dx(e) {
           return new this(e).cosh();
         }
         function Bf(e) {
@@ -15483,23 +15483,23 @@ function KM() {
               }
               return El(y, c.toString());
             }
-            if (g === "string") return (m = c.charCodeAt(0)) === 45 ? (c = c.slice(1), y.s = -1) : (m === 43 && (c = c.slice(1)), y.s = 1), Vi.test(c) ? El(y, c) : mx(y, c);
+            if (g === "string") return (m = c.charCodeAt(0)) === 45 ? (c = c.slice(1), y.s = -1) : (m === 43 && (c = c.slice(1)), y.s = 1), Vi.test(c) ? El(y, c) : fx(y, c);
             if (g === "bigint") return c < 0 ? (c = -c, y.s = -1) : y.s = 1, El(y, c.toString());
             throw Error(ke + c);
           }
-          if (s.prototype = H, s.ROUND_UP = 0, s.ROUND_DOWN = 1, s.ROUND_CEIL = 2, s.ROUND_FLOOR = 3, s.ROUND_HALF_UP = 4, s.ROUND_HALF_DOWN = 5, s.ROUND_HALF_EVEN = 6, s.ROUND_HALF_CEIL = 7, s.ROUND_HALF_FLOOR = 8, s.EUCLID = 9, s.config = s.set = Ex, s.clone = Bf, s.isDecimal = $f, s.abs = gx, s.acos = bx, s.acosh = yx, s.add = vx, s.asin = xx, s.asinh = _x, s.atan = wx, s.atanh = kx, s.atan2 = Sx, s.cbrt = Mx, s.ceil = Cx, s.clamp = Nx, s.cos = Ax, s.cosh = Lx, s.div = Dx, s.exp = Tx, s.floor = Bx, s.hypot = $x, s.ln = Ix, s.log = zx, s.log10 = qx, s.log2 = Fx, s.max = Px, s.min = Ox, s.mod = Rx, s.mul = Kx, s.pow = Vx, s.random = jx, s.round = Ux, s.sign = Wx, s.sin = Zx, s.sinh = Hx, s.sqrt = Gx, s.sub = Jx, s.sum = Xx, s.tan = Yx, s.tanh = Qx, s.trunc = e5, e === void 0 && (e = {}), e && e.defaults !== !0) for (a = ["precision", "rounding", "toExpNeg", "toExpPos", "maxE", "minE", "modulo", "crypto"], t = 0; t < a.length; ) e.hasOwnProperty(i = a[t++]) || (e[i] = this[i]);
+          if (s.prototype = H, s.ROUND_UP = 0, s.ROUND_DOWN = 1, s.ROUND_CEIL = 2, s.ROUND_FLOOR = 3, s.ROUND_HALF_UP = 4, s.ROUND_HALF_DOWN = 5, s.ROUND_HALF_EVEN = 6, s.ROUND_HALF_CEIL = 7, s.ROUND_HALF_FLOOR = 8, s.EUCLID = 9, s.config = s.set = Ax, s.clone = Bf, s.isDecimal = $f, s.abs = bx, s.acos = yx, s.acosh = vx, s.add = xx, s.asin = _x, s.asinh = wx, s.atan = kx, s.atanh = Sx, s.atan2 = Mx, s.cbrt = Cx, s.ceil = Nx, s.clamp = Ex, s.cos = Lx, s.cosh = Dx, s.div = Tx, s.exp = Bx, s.floor = $x, s.hypot = Ix, s.ln = zx, s.log = Fx, s.log10 = Px, s.log2 = qx, s.max = Ox, s.min = Rx, s.mod = Kx, s.mul = Vx, s.pow = jx, s.random = Ux, s.round = Wx, s.sign = Zx, s.sin = Hx, s.sinh = Gx, s.sqrt = Jx, s.sub = Xx, s.sum = Yx, s.tan = Qx, s.tanh = e5, s.trunc = t5, e === void 0 && (e = {}), e && e.defaults !== !0) for (a = ["precision", "rounding", "toExpNeg", "toExpPos", "maxE", "minE", "modulo", "crypto"], t = 0; t < a.length; ) e.hasOwnProperty(i = a[t++]) || (e[i] = this[i]);
           return s.config(e), s;
         }
-        function Dx(e, t) {
+        function Tx(e, t) {
           return new this(e).div(t);
         }
-        function Tx(e) {
+        function Bx(e) {
           return new this(e).exp();
         }
-        function Bx(e) {
+        function $x(e) {
           return me(e = new this(e), e.e + 1, 3);
         }
-        function $x() {
+        function Ix() {
           var e, t, i = new this(0);
           for (J = !1, e = 0; e < arguments.length; ) if (t = new this(arguments[e++]), t.d) i.d && (i = i.plus(t.times(t)));
           else {
@@ -15511,34 +15511,34 @@ function KM() {
         function $f(e) {
           return e instanceof Oe || e && e.toStringTag === be || !1;
         }
-        function Ix(e) {
+        function zx(e) {
           return new this(e).ln();
         }
-        function zx(e, t) {
+        function Fx(e, t) {
           return new this(e).log(t);
         }
-        function Fx(e) {
+        function qx(e) {
           return new this(e).log(2);
         }
-        function qx(e) {
+        function Px(e) {
           return new this(e).log(10);
         }
-        function Px() {
+        function Ox() {
           return Af(this, arguments, -1);
         }
-        function Ox() {
+        function Rx() {
           return Af(this, arguments, 1);
         }
-        function Rx(e, t) {
+        function Kx(e, t) {
           return new this(e).mod(t);
         }
-        function Kx(e, t) {
+        function Vx(e, t) {
           return new this(e).mul(t);
         }
-        function Vx(e, t) {
+        function jx(e, t) {
           return new this(e).pow(t);
         }
-        function jx(e) {
+        function Ux(e) {
           var t, i, a, s, c = 0, h = new this(1), m = [];
           if (e === void 0 ? e = this.precision : ui(e, 1, te), a = Math.ceil(e / ce), this.crypto) if (crypto.getRandomValues) for (t = crypto.getRandomValues(new Uint32Array(a)); c < a; ) s = t[c], s >= 429e7 ? t[c] = crypto.getRandomValues(new Uint32Array(1))[0] : m[c++] = s % 1e7;
           else if (crypto.randomBytes) {
@@ -15555,42 +15555,42 @@ function KM() {
           }
           return h.e = i, h.d = m, h;
         }
-        function Ux(e) {
+        function Wx(e) {
           return me(e = new this(e), e.e + 1, this.rounding);
         }
-        function Wx(e) {
+        function Zx(e) {
           return e = new this(e), e.d ? e.d[0] ? e.s : 0 * e.s : e.s || NaN;
         }
-        function Zx(e) {
+        function Hx(e) {
           return new this(e).sin();
         }
-        function Hx(e) {
+        function Gx(e) {
           return new this(e).sinh();
         }
-        function Gx(e) {
+        function Jx(e) {
           return new this(e).sqrt();
         }
-        function Jx(e, t) {
+        function Xx(e, t) {
           return new this(e).sub(t);
         }
-        function Xx() {
+        function Yx() {
           var e = 0, t = arguments, i = new this(t[e]);
           for (J = !1; i.s && ++e < t.length; ) i = i.plus(t[e]);
           return J = !0, me(i, this.precision, this.rounding);
         }
-        function Yx(e) {
+        function Qx(e) {
           return new this(e).tan();
         }
-        function Qx(e) {
+        function e5(e) {
           return new this(e).tanh();
         }
-        function e5(e) {
+        function t5(e) {
           return me(e = new this(e), e.e + 1, 1);
         }
         H[Symbol.for("nodejs.util.inspect.custom")] = H.toString, H[Symbol.toStringTag] = "Decimal";
         var Oe = H.constructor = Bf(U);
         W = new Oe(W), K = new Oe(K);
-        var Ll = Oe, ci = "\x1B[0m", rs = "\x1B[30;1m", t5 = "\x1B[33m", If = "\x1B[34;1m", Dl = "\x1B[36;1m", i5 = "\x1B[101;97m", Fh = "\x1B[1m", qh;
+        var Ll = Oe, ci = "\x1B[0m", rs = "\x1B[30;1m", i5 = "\x1B[33m", If = "\x1B[34;1m", Dl = "\x1B[36;1m", r5 = "\x1B[101;97m", Fh = "\x1B[1m", qh;
         function zf(e) {
           if (!qh) {
             let t = `^[${["Zyyy", "Zinh", "Arab", "Armn", "Beng", "Bopo", "Cyrl", "Deva", "Ethi", "Geor", "Grek", "Gujr", "Guru", "Hang", "Hani", "Hebr", "Hira", "Kana", "Knda", "Khmr", "Laoo", "Latn", "Mlym", "Mymr", "Orya", "Sinh", "Taml", "Telu", "Thaa", "Thai", "Tibt"].map((i) => `\\p{Script=${i}}`).join("")}]*$`;
@@ -15601,13 +15601,13 @@ function KM() {
         function bi(e) {
           return /^[a-zA-Z_][a-zA-Z0-9_]*$/.test(e) || Tl.test(e) ? !0 : zf(e) ? new RegExp("^[\\p{XIDS}_]\\p{XIDC}*$", "u").test(e) : !1;
         }
-        var r5 = "\\u{FE0F}", n5 = "\\u{20E3}", a5 = "\\u{200D}", o5 = "\\p{RI}\\p{RI}", s5 = "(?:[\\u{E0020}-\\u{E007E}]+\\u{E007F})", Ff = `(?:\\p{EMod}|${r5}${n5}?|${s5})`, l5 = "(?:(?=\\P{XIDC})\\p{Emoji})", qf = `(?:${l5}${Ff}*|\\p{Emoji}${Ff}+|${o5})`, Pf = `(?:${qf})(${a5}${qf})*`, u5 = new RegExp(`(?:${Pf})+`, "u"), Tl = new RegExp(`^(?:${Pf})+$`, "u");
+        var n5 = "\\u{FE0F}", a5 = "\\u{20E3}", o5 = "\\u{200D}", s5 = "\\p{RI}\\p{RI}", l5 = "(?:[\\u{E0020}-\\u{E007E}]+\\u{E007F})", Ff = `(?:\\p{EMod}|${n5}${a5}?|${l5})`, u5 = "(?:(?=\\P{XIDC})\\p{Emoji})", qf = `(?:${u5}${Ff}*|\\p{Emoji}${Ff}+|${s5})`, Pf = `(?:${qf})(${o5}${qf})*`, c5 = new RegExp(`(?:${Pf})+`, "u"), Tl = new RegExp(`^(?:${Pf})+$`, "u");
         function Jn(e) {
-          return typeof e != "string" ? "not-a-string" : e === "" ? "empty-string" : e.normalize() !== e ? "expected-nfc" : /[\u200E\u200F\u2066-\u2069\u202A-\u202E]/.test(e) ? "unexpected-bidi-marker" : Tl.test(e) ? "valid" : new RegExp("\\p{XIDC}", "u").test(e) && u5.test(e) ? "unexpected-mixed-emoji" : zf(e) ? bi(e) ? "valid" : bi(e[0]) ? "invalid-char" : "invalid-first-char" : "unexpected-script";
+          return typeof e != "string" ? "not-a-string" : e === "" ? "empty-string" : e.normalize() !== e ? "expected-nfc" : /[\u200E\u200F\u2066-\u2069\u202A-\u202E]/.test(e) ? "unexpected-bidi-marker" : Tl.test(e) ? "valid" : new RegExp("\\p{XIDC}", "u").test(e) && c5.test(e) ? "unexpected-mixed-emoji" : zf(e) ? bi(e) ? "valid" : bi(e[0]) ? "invalid-char" : "invalid-first-char" : "unexpected-script";
         }
-        var Ph = ["number", "finite_number", "complex", "finite_complex", "imaginary", "real", "finite_real", "rational", "finite_rational", "integer", "finite_integer", "non_finite_number"], Of = ["indexed_collection", "list", "tuple"], Oh = [...Of, "collection", "set", "record", "dictionary"], Rh = ["scalar", ...Ph, "boolean", "string"], Rf = ["value", ...Oh, ...Rh], Kf = ["expression", "symbol", "function", ...Rf], Bl = ["any", "unknown", "nothing", "never", "error", ...Kf], c5 = { number: Ph, non_finite_number: [], finite_number: ["finite_complex", "finite_real", "finite_integer", "finite_rational"], complex: ["finite_complex", "imaginary", "finite_real", "finite_rational", "finite_integer", "non_finite_number"], finite_complex: ["imaginary", "finite_real", "finite_rational", "finite_integer"], imaginary: [], real: ["rational", "integer", "finite_real", "finite_rational", "finite_integer", "non_finite_number"], finite_real: ["finite_rational", "finite_integer"], rational: ["finite_rational", "finite_integer", "integer", "non_finite_number"], finite_rational: ["finite_integer"], integer: ["finite_integer", "non_finite_number"], finite_integer: [], any: Bl, unknown: [], nothing: [], never: [], error: [], value: Rf, scalar: Rh, collection: Oh, indexed_collection: Of, list: [], set: [], tuple: [], record: [], dictionary: [], function: [], symbol: [], boolean: [], string: [], expression: Kf };
+        var Ph = ["number", "finite_number", "complex", "finite_complex", "imaginary", "real", "finite_real", "rational", "finite_rational", "integer", "finite_integer", "non_finite_number"], Of = ["indexed_collection", "list", "tuple"], Oh = [...Of, "collection", "set", "record", "dictionary"], Rh = ["scalar", ...Ph, "boolean", "string"], Rf = ["value", ...Oh, ...Rh], Kf = ["expression", "symbol", "function", ...Rf], Bl = ["any", "unknown", "nothing", "never", "error", ...Kf], h5 = { number: Ph, non_finite_number: [], finite_number: ["finite_complex", "finite_real", "finite_integer", "finite_rational"], complex: ["finite_complex", "imaginary", "finite_real", "finite_rational", "finite_integer", "non_finite_number"], finite_complex: ["imaginary", "finite_real", "finite_rational", "finite_integer"], imaginary: [], real: ["rational", "integer", "finite_real", "finite_rational", "finite_integer", "non_finite_number"], finite_real: ["finite_rational", "finite_integer"], rational: ["finite_rational", "finite_integer", "integer", "non_finite_number"], finite_rational: ["finite_integer"], integer: ["finite_integer", "non_finite_number"], finite_integer: [], any: Bl, unknown: [], nothing: [], never: [], error: [], value: Rf, scalar: Rh, collection: Oh, indexed_collection: Of, list: [], set: [], tuple: [], record: [], dictionary: [], function: [], symbol: [], boolean: [], string: [], expression: Kf };
         function ns(e, t) {
-          return t === "any" || e === "never" ? !0 : e === "unknown" || t === "unknown" ? !1 : e === t ? !0 : c5[t].includes(e);
+          return t === "any" || e === "never" ? !0 : e === "unknown" || t === "unknown" ? !1 : e === t ? !0 : h5[t].includes(e);
         }
         function ae(e, t) {
           if (typeof e == "string" && (e = $e(e)), typeof t == "string" && (t = $e(t)), t === "any") return !0;
@@ -15617,7 +15617,7 @@ function KM() {
           if (e === "nothing") return !1;
           if (t === "unknown") return !0;
           if (e === "unknown") return !1;
-          if (typeof t == "string") return typeof e == "string" ? ns(e, t) : e.kind === "value" ? typeof e.value == "boolean" ? t === "boolean" : typeof e.value == "number" ? Number.isInteger(e.value) ? ns("integer", t) : ns("number", t) : typeof e.value == "boolean" ? ns("boolean", t) : typeof e.value == "string" ? ns("string", t) : !1 : e.kind === "union" ? e.types.every((i) => ae(i, t)) : e.kind === "intersection" ? e.types.some((i) => ae(i, t)) : e.kind === "negation" ? !ae(e.type, t) : e.kind === "numeric" ? !!ae(e.type, t) : t === "number" ? Vf(e) : t === "symbol" ? Kh(e) : t === "expression" ? h5(e) : t === "function" ? Hf(e) : t === "scalar" ? jf(e) : t === "value" ? Zf(e) : t === "indexed_collection" ? Wf(e) : t === "collection" ? Uf(e) : t === "tuple" ? e.kind === "tuple" : t === "list" ? e.kind === "list" : t === "set" ? e.kind === "set" : t === "record" ? e.kind === "record" : t === "dictionary" ? e.kind === "dictionary" : !1;
+          if (typeof t == "string") return typeof e == "string" ? ns(e, t) : e.kind === "value" ? typeof e.value == "boolean" ? t === "boolean" : typeof e.value == "number" ? Number.isInteger(e.value) ? ns("integer", t) : ns("number", t) : typeof e.value == "boolean" ? ns("boolean", t) : typeof e.value == "string" ? ns("string", t) : !1 : e.kind === "union" ? e.types.every((i) => ae(i, t)) : e.kind === "intersection" ? e.types.some((i) => ae(i, t)) : e.kind === "negation" ? !ae(e.type, t) : e.kind === "numeric" ? !!ae(e.type, t) : t === "number" ? Vf(e) : t === "symbol" ? Kh(e) : t === "expression" ? d5(e) : t === "function" ? Hf(e) : t === "scalar" ? jf(e) : t === "value" ? Zf(e) : t === "indexed_collection" ? Wf(e) : t === "collection" ? Uf(e) : t === "tuple" ? e.kind === "tuple" : t === "list" ? e.kind === "list" : t === "set" ? e.kind === "set" : t === "record" ? e.kind === "record" : t === "dictionary" ? e.kind === "dictionary" : !1;
           if (t.kind === "union") return typeof e != "string" && e.kind === "union" ? e.types.every((i) => t.types.some((a) => ae(i, a))) : t.types.some((i) => ae(e, i));
           if (t.kind === "expression") {
             if (e === "symbol") return !0;
@@ -15736,13 +15736,13 @@ function KM() {
         function Hf(e) {
           return e === "function" || typeof e != "string" && e.kind === "signature";
         }
-        function h5(e) {
+        function d5(e) {
           return typeof e == "string" && ["expression", "symbol", "function"].includes(e) || Zf(e) || Hf(e) || Kh(e) ? !0 : typeof e == "string" ? !1 : e.kind === "expression";
         }
         function Kh(e) {
           return e === "symbol" ? !0 : typeof e == "string" ? !1 : e.kind === "symbol" ? !0 : e.kind === "expression" ? e.operator === "Symbol" : !1;
         }
-        var Gf = 3, Jf = 1, Xf = 2, d5 = 4, p5 = 5, m5 = 6, f5 = 7, g5 = 8, b5 = 9, y5 = 10, v5 = 11;
+        var Gf = 3, Jf = 1, Xf = 2, p5 = 4, m5 = 5, f5 = 6, g5 = 7, b5 = 8, y5 = 9, v5 = 10, x5 = 11;
         function et(e, t = 0) {
           if (typeof e == "string") return e;
           let i = "";
@@ -15814,7 +15814,7 @@ function KM() {
             default:
               i = "error";
           }
-          return t > 0 && t > x5(e.kind) ? `(${i})` : i;
+          return t > 0 && t > _5(e.kind) ? `(${i})` : i;
         }
         function Pa(e) {
           return e.name ? `${e.name}: ${et(e.type)}` : et(e.type);
@@ -15822,7 +15822,7 @@ function KM() {
         function Yf(e) {
           return /^[a-zA-Z_][a-zA-Z0-9_]*$/.test(e) ? e : `\`${e}\``;
         }
-        function x5(e) {
+        function _5(e) {
           switch (e) {
             case "negation":
               return Gf;
@@ -15831,27 +15831,27 @@ function KM() {
             case "intersection":
               return Xf;
             case "list":
-              return d5;
-            case "record":
               return p5;
-            case "dictionary":
+            case "record":
               return m5;
-            case "set":
+            case "dictionary":
               return f5;
+            case "set":
+              return g5;
             case "collection":
             case "indexed_collection":
-              return g5;
-            case "tuple":
               return b5;
-            case "signature":
+            case "tuple":
               return y5;
-            case "value":
+            case "signature":
               return v5;
+            case "value":
+              return x5;
             default:
               return 0;
           }
         }
-        function _5(e, t) {
+        function w5(e, t) {
           if (e === t) return 0;
           if (e.length === 0) return t.length;
           if (t.length === 0) return e.length;
@@ -15870,13 +15870,13 @@ function KM() {
           let i = null, a = 1 / 0, s = e.length;
           for (let c of t) {
             if (Math.abs(s - c.length) > 7) continue;
-            let h = _5(e, c);
+            let h = w5(e, c);
             if (h === 0) return c;
             h <= 7 && h < a && (a = h, i = c);
           }
           return i;
         }
-        var w5 = class {
+        var k5 = class {
           constructor(e, t) {
             D(this, "buffer");
             D(this, "pos");
@@ -15956,7 +15956,7 @@ Invalid type
               }
               if (this.match("?") ? (i !== void 0 && this.error("Optional arguments cannot be used with variadic arguments"), t.push(h)) : this.match("*") ? (t.length > 0 && this.error("Variadic arguments cannot be used with optional arguments"), i !== void 0 && this.error("There can be only one variadic argument"), i = 0, a = h) : this.match("+") ? (t.length > 0 && this.error("Variadic arguments cannot be used with optional arguments"), i !== void 0 && this.error("There can be only one variadic argument"), i = 1, a = h) : (t.length > 0 && this.error("Optional arguments must come after required arguments"), i !== void 0 && this.error("Variadic arguments must come last"), e.push(h)), this.skipWhitespace(), s = this.pos, !this.match(",")) break;
             }
-            let c = k5([...e, ...t, ...a ? [a] : []]);
+            let c = S5([...e, ...t, ...a ? [a] : []]);
             return c && this.error(`Duplicate argument name "${c}"`), [e, t, a, i];
           }
           parseFunctionSignature() {
@@ -16260,9 +16260,9 @@ Invalid type
           return e.match("true") ? !0 : e.match("false") ? !1 : e.match("nan") ? NaN : e.match("infinity") || e.match("+infinity") || e.match("oo") || e.match("∞") || e.match("+oo") || e.match("+∞") ? 1 / 0 : e.match("-infinity") || e.match("-oo") || e.match("-∞") ? -1 / 0 : e.match("nan") ? NaN : (e.pos = t, null);
         }
         function $e(e, t) {
-          return e === void 0 ? void 0 : Fl(e) ? e : typeof e != "string" ? void 0 : new w5(e, { valueParser: $l, typeResolver: t }).parse();
+          return e === void 0 ? void 0 : Fl(e) ? e : typeof e != "string" ? void 0 : new k5(e, { valueParser: $l, typeResolver: t }).parse();
         }
-        function k5(e) {
+        function S5(e) {
           let t = /* @__PURE__ */ new Set();
           for (let { name: i } of e) if (i) {
             if (t.has(i)) return i;
@@ -16273,17 +16273,17 @@ Invalid type
         function Il(e) {
           return /[^a-zA-Z0-9_]/.test(e) ? "`" + e.replace(/`/g, "\\`") + "`" : e;
         }
-        function S5(e, t) {
+        function M5(e, t) {
           return e === t ? e : e === "nothing" || t === "nothing" ? "nothing" : e === "any" ? t : t === "any" ? e : e === "never" ? t : t === "never" ? e : e === "unknown" ? t : t === "unknown" || ae(e, t) ? e : ae(t, e) ? t : e0(e, t);
         }
-        function M5(e, t) {
+        function C5(e, t) {
           return e === t ? e : e === "any" || t === "any" ? "any" : e === "never" ? t : t === "never" ? e : e === "unknown" ? t : t === "unknown" ? e : e === "nothing" ? t : t === "nothing" ? e : ae(e, t) ? t : ae(t, e) ? e : e0(e, t);
         }
         function zl(...e) {
-          return e.length === 0 ? "nothing" : e.length === 1 ? e[0] : e.reduce((t, i) => S5(t, i));
+          return e.length === 0 ? "nothing" : e.length === 1 ? e[0] : e.reduce((t, i) => M5(t, i));
         }
         function ii(...e) {
-          return e.length === 0 ? "nothing" : e.length === 1 ? e[0] : e.reduce((t, i) => M5(t, i));
+          return e.length === 0 ? "nothing" : e.length === 1 ? e[0] : e.reduce((t, i) => C5(t, i));
         }
         function Qf(e) {
           return e = typeof e == "string" ? $e(e) : e, typeof e != "string" && e.kind === "signature";
@@ -16303,7 +16303,7 @@ Invalid type
             if (e.kind === "record") return $e(`tuple<string, ${et(ii(...Object.values(e.elements)))}>`);
           }
         }
-        function C5(e) {
+        function N5(e) {
           return /^[a-zA-Z_][a-zA-Z0-9_]*$/.test(e);
         }
         function Fl(e) {
@@ -16348,7 +16348,7 @@ Invalid type
             return et(this.type);
           }
         }, D(Le, "unknown", new Le("unknown")), D(Le, "number", new Le("number")), D(Le, "non_finite_number", new Le("non_finite_number")), D(Le, "finite_number", new Le("finite_number")), D(Le, "finite_integer", new Le("finite_integer")), D(Le, "finite_real", new Le("finite_real")), D(Le, "string", new Le("string")), D(Le, "dictionary", new Le("dictionary")), D(Le, "setNumber", new Le("set<number>")), D(Le, "setComplex", new Le("set<complex>")), D(Le, "setImaginary", new Le("set<imaginary>")), D(Le, "setReal", new Le("set<real>")), D(Le, "setRational", new Le("set<rational>")), D(Le, "setFiniteInteger", new Le("set<finite_integer>")), D(Le, "setInteger", new Le("set<integer>")), Le);
-        function N5(e) {
+        function E5(e) {
           let t = [], i = (a, s = []) => {
             if (a.length === 0) t.push(s);
             else for (let c = 0; c < a.length; c++) {
@@ -16358,10 +16358,10 @@ Invalid type
           };
           return i(e), t;
         }
-        function E5(e) {
+        function A5(e) {
           for (let t in e) t.startsWith("_") && e.hasOwnProperty(t) && Object.defineProperty(e, t, { enumerable: !1, configurable: !0, writable: !0, value: e[t] });
         }
-        var A5 = class {
+        var L5 = class {
           constructor() {
             D(this, "_listeners", new Array(300));
             D(this, "_pending", !1);
@@ -16437,8 +16437,8 @@ Invalid type
             return console.error(a.message), null;
           }
         }
-        var L5 = 1125899906842597, jh = /* @__PURE__ */ new Set([2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293, 307, 311, 313, 317, 331, 337, 347, 349, 353, 359, 367, 373, 379, 383, 389, 397, 401, 409, 419, 421, 431, 433, 439, 443, 449, 457, 461, 463, 467, 479, 487, 491, 499, 503, 509, 521, 523, 541, 547, 557, 563, 569, 571, 577, 587, 593, 599, 601, 607, 613, 617, 619, 631, 641, 643, 647, 653, 659, 661, 673, 677, 683, 691, 701, 709, 719, 727, 733, 739, 743, 751, 757, 761, 769, 773, 787, 797, 809, 811, 821, 823, 827, 829, 839, 853, 857, 859, 863, 877, 881, 883, 887, 907, 911, 919, 929, 937, 941, 947, 953, 967, 971, 977, 983, 991, 997, 1009, 1013, 1019, 1021, 1031, 1033, 1039, 1049, 1051, 1061, 1063, 1069, 1087, 1091, 1093, 1097, 1103, 1109, 1117, 1123, 1129, 1151, 1153, 1163, 1171, 1181, 1187, 1193, 1201, 1213, 1217, 1223, 1229, 1231, 1237, 1249, 1259, 1277, 1279, 1283, 1289, 1291, 1297, 1301, 1303, 1307, 1319, 1321, 1327, 1361, 1367, 1373, 1381, 1399, 1409, 1423, 1427, 1429, 1433, 1439, 1447, 1451, 1453, 1459, 1471, 1481, 1483, 1487, 1489, 1493, 1499, 1511, 1523, 1531, 1543, 1549, 1553, 1559, 1567, 1571, 1579, 1583, 1597, 1601, 1607, 1609, 1613, 1619, 1621, 1627, 1637, 1657, 1663, 1667, 1669, 1693, 1697, 1699, 1709, 1721, 1723, 1733, 1741, 1747, 1753, 1759, 1777, 1783, 1787, 1789, 1801, 1811, 1823, 1831, 1847, 1861, 1867, 1871, 1873, 1877, 1879, 1889, 1901, 1907, 1913, 1931, 1933, 1949, 1951, 1973, 1979, 1987, 1993, 1997, 1999, 2003, 2011, 2017, 2027, 2029, 2039, 2053, 2063, 2069, 2081, 2083, 2087, 2089, 2099, 2111, 2113, 2129, 2131, 2137, 2141, 2143, 2153, 2161, 2179, 2203, 2207, 2213, 2221, 2237, 2239, 2243, 2251, 2267, 2269, 2273, 2281, 2287, 2293, 2297, 2309, 2311, 2333, 2339, 2341, 2347, 2351, 2357, 2371, 2377, 2381, 2383, 2389, 2393, 2399, 2411, 2417, 2423, 2437, 2441, 2447, 2459, 2467, 2473, 2477, 2503, 2521, 2531, 2539, 2543, 2549, 2551, 2557, 2579, 2591, 2593, 2609, 2617, 2621, 2633, 2647, 2657, 2659, 2663, 2671, 2677, 2683, 2687, 2689, 2693, 2699, 2707, 2711, 2713, 2719, 2729, 2731, 2741, 2749, 2753, 2767, 2777, 2789, 2791, 2797, 2801, 2803, 2819, 2833, 2837, 2843, 2851, 2857, 2861, 2879, 2887, 2897, 2903, 2909, 2917, 2927, 2939, 2953, 2957, 2963, 2969, 2971, 2999, 3001, 3011, 3019, 3023, 3037, 3041, 3049, 3061, 3067, 3079, 3083, 3089, 3109, 3119, 3121, 3137, 3163, 3167, 3169, 3181, 3187, 3191, 3203, 3209, 3217, 3221, 3229, 3251, 3253, 3257, 3259, 3271, 3299, 3301, 3307, 3313, 3319, 3323, 3329, 3331, 3343, 3347, 3359, 3361, 3371, 3373, 3389, 3391, 3407, 3413, 3433, 3449, 3457, 3461, 3463, 3467, 3469, 3491, 3499, 3511, 3517, 3527, 3529, 3533, 3539, 3541, 3547, 3557, 3559, 3571, 3581, 3583, 3593, 3607, 3613, 3617, 3623, 3631, 3637, 3643, 3659, 3671, 3673, 3677, 3691, 3697, 3701, 3709, 3719, 3727, 3733, 3739, 3761, 3767, 3769, 3779, 3793, 3797, 3803, 3821, 3823, 3833, 3847, 3851, 3853, 3863, 3877, 3881, 3889, 3907, 3911, 3917, 3919, 3923, 3929, 3931, 3943, 3947, 3967, 3989, 4001, 4003, 4007, 4013, 4019, 4021, 4027, 4049, 4051, 4057, 4073, 4079, 4091, 4093, 4099, 4111, 4127, 4129, 4133, 4139, 4153, 4157, 4159, 4177, 4201, 4211, 4217, 4219, 4229, 4231, 4241, 4243, 4253, 4259, 4261, 4271, 4273, 4283, 4289, 4297, 4327, 4337, 4339, 4349, 4357, 4363, 4373, 4391, 4397, 4409, 4421, 4423, 4441, 4447, 4451, 4457, 4463, 4481, 4483, 4493, 4507, 4513, 4517, 4519, 4523, 4547, 4549, 4561, 4567, 4583, 4591, 4597, 4603, 4621, 4637, 4639, 4643, 4649, 4651, 4657, 4663, 4673, 4679, 4691, 4703, 4721, 4723, 4729, 4733, 4751, 4759, 4783, 4787, 4789, 4793, 4799, 4801, 4813, 4817, 4831, 4861, 4871, 4877, 4889, 4903, 4909, 4919, 4931, 4933, 4937, 4943, 4951, 4957, 4967, 4969, 4973, 4987, 4993, 4999, 5003, 5009, 5011, 5021, 5023, 5039, 5051, 5059, 5077, 5081, 5087, 5099, 5101, 5107, 5113, 5119, 5147, 5153, 5167, 5171, 5179, 5189, 5197, 5209, 5227, 5231, 5233, 5237, 5261, 5273, 5279, 5281, 5297, 5303, 5309, 5323, 5333, 5347, 5351, 5381, 5387, 5393, 5399, 5407, 5413, 5417, 5419, 5431, 5437, 5441, 5443, 5449, 5471, 5477, 5479, 5483, 5501, 5503, 5507, 5519, 5521, 5527, 5531, 5557, 5563, 5569, 5573, 5581, 5591, 5623, 5639, 5641, 5647, 5651, 5653, 5657, 5659, 5669, 5683, 5689, 5693, 5701, 5711, 5717, 5737, 5741, 5743, 5749, 5779, 5783, 5791, 5801, 5807, 5813, 5821, 5827, 5839, 5843, 5849, 5851, 5857, 5861, 5867, 5869, 5879, 5881, 5897, 5903, 5923, 5927, 5939, 5953, 5981, 5987, 6007, 6011, 6029, 6037, 6043, 6047, 6053, 6067, 6073, 6079, 6089, 6091, 6101, 6113, 6121, 6131, 6133, 6143, 6151, 6163, 6173, 6197, 6199, 6203, 6211, 6217, 6221, 6229, 6247, 6257, 6263, 6269, 6271, 6277, 6287, 6299, 6301, 6311, 6317, 6323, 6329, 6337, 6343, 6353, 6359, 6361, 6367, 6373, 6379, 6389, 6397, 6421, 6427, 6449, 6451, 6469, 6473, 6481, 6491, 6521, 6529, 6547, 6551, 6553, 6563, 6569, 6571, 6577, 6581, 6599, 6607, 6619, 6637, 6653, 6659, 6661, 6673, 6679, 6689, 6691, 6701, 6703, 6709, 6719, 6733, 6737, 6761, 6763, 6779, 6781, 6791, 6793, 6803, 6823, 6827, 6829, 6833, 6841, 6857, 6863, 6869, 6871, 6883, 6899, 6907, 6911, 6917, 6947, 6949, 6959, 6961, 6967, 6971, 6977, 6983, 6991, 6997, 7001, 7013, 7019, 7027, 7039, 7043, 7057, 7069, 7079, 7103, 7109, 7121, 7127, 7129, 7151, 7159, 7177, 7187, 7193, 7207, 7211, 7213, 7219, 7229, 7237, 7243, 7247, 7253, 7283, 7297, 7307, 7309, 7321, 7331, 7333, 7349, 7351, 7369, 7393, 7411, 7417, 7433, 7451, 7457, 7459, 7477, 7481, 7487, 7489, 7499, 7507, 7517, 7523, 7529, 7537, 7541, 7547, 7549, 7559, 7561, 7573, 7577, 7583, 7589, 7591, 7603, 7607, 7621, 7639, 7643, 7649, 7669, 7673, 7681, 7687, 7691, 7699, 7703, 7717, 7723, 7727, 7741, 7753, 7757, 7759, 7789, 7793, 7817, 7823, 7829, 7841, 7853, 7867, 7873, 7877, 7879, 7883, 7901, 7907, 7919]), i0 = 7919;
-        function D5(e) {
+        var D5 = 1125899906842597, jh = /* @__PURE__ */ new Set([2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293, 307, 311, 313, 317, 331, 337, 347, 349, 353, 359, 367, 373, 379, 383, 389, 397, 401, 409, 419, 421, 431, 433, 439, 443, 449, 457, 461, 463, 467, 479, 487, 491, 499, 503, 509, 521, 523, 541, 547, 557, 563, 569, 571, 577, 587, 593, 599, 601, 607, 613, 617, 619, 631, 641, 643, 647, 653, 659, 661, 673, 677, 683, 691, 701, 709, 719, 727, 733, 739, 743, 751, 757, 761, 769, 773, 787, 797, 809, 811, 821, 823, 827, 829, 839, 853, 857, 859, 863, 877, 881, 883, 887, 907, 911, 919, 929, 937, 941, 947, 953, 967, 971, 977, 983, 991, 997, 1009, 1013, 1019, 1021, 1031, 1033, 1039, 1049, 1051, 1061, 1063, 1069, 1087, 1091, 1093, 1097, 1103, 1109, 1117, 1123, 1129, 1151, 1153, 1163, 1171, 1181, 1187, 1193, 1201, 1213, 1217, 1223, 1229, 1231, 1237, 1249, 1259, 1277, 1279, 1283, 1289, 1291, 1297, 1301, 1303, 1307, 1319, 1321, 1327, 1361, 1367, 1373, 1381, 1399, 1409, 1423, 1427, 1429, 1433, 1439, 1447, 1451, 1453, 1459, 1471, 1481, 1483, 1487, 1489, 1493, 1499, 1511, 1523, 1531, 1543, 1549, 1553, 1559, 1567, 1571, 1579, 1583, 1597, 1601, 1607, 1609, 1613, 1619, 1621, 1627, 1637, 1657, 1663, 1667, 1669, 1693, 1697, 1699, 1709, 1721, 1723, 1733, 1741, 1747, 1753, 1759, 1777, 1783, 1787, 1789, 1801, 1811, 1823, 1831, 1847, 1861, 1867, 1871, 1873, 1877, 1879, 1889, 1901, 1907, 1913, 1931, 1933, 1949, 1951, 1973, 1979, 1987, 1993, 1997, 1999, 2003, 2011, 2017, 2027, 2029, 2039, 2053, 2063, 2069, 2081, 2083, 2087, 2089, 2099, 2111, 2113, 2129, 2131, 2137, 2141, 2143, 2153, 2161, 2179, 2203, 2207, 2213, 2221, 2237, 2239, 2243, 2251, 2267, 2269, 2273, 2281, 2287, 2293, 2297, 2309, 2311, 2333, 2339, 2341, 2347, 2351, 2357, 2371, 2377, 2381, 2383, 2389, 2393, 2399, 2411, 2417, 2423, 2437, 2441, 2447, 2459, 2467, 2473, 2477, 2503, 2521, 2531, 2539, 2543, 2549, 2551, 2557, 2579, 2591, 2593, 2609, 2617, 2621, 2633, 2647, 2657, 2659, 2663, 2671, 2677, 2683, 2687, 2689, 2693, 2699, 2707, 2711, 2713, 2719, 2729, 2731, 2741, 2749, 2753, 2767, 2777, 2789, 2791, 2797, 2801, 2803, 2819, 2833, 2837, 2843, 2851, 2857, 2861, 2879, 2887, 2897, 2903, 2909, 2917, 2927, 2939, 2953, 2957, 2963, 2969, 2971, 2999, 3001, 3011, 3019, 3023, 3037, 3041, 3049, 3061, 3067, 3079, 3083, 3089, 3109, 3119, 3121, 3137, 3163, 3167, 3169, 3181, 3187, 3191, 3203, 3209, 3217, 3221, 3229, 3251, 3253, 3257, 3259, 3271, 3299, 3301, 3307, 3313, 3319, 3323, 3329, 3331, 3343, 3347, 3359, 3361, 3371, 3373, 3389, 3391, 3407, 3413, 3433, 3449, 3457, 3461, 3463, 3467, 3469, 3491, 3499, 3511, 3517, 3527, 3529, 3533, 3539, 3541, 3547, 3557, 3559, 3571, 3581, 3583, 3593, 3607, 3613, 3617, 3623, 3631, 3637, 3643, 3659, 3671, 3673, 3677, 3691, 3697, 3701, 3709, 3719, 3727, 3733, 3739, 3761, 3767, 3769, 3779, 3793, 3797, 3803, 3821, 3823, 3833, 3847, 3851, 3853, 3863, 3877, 3881, 3889, 3907, 3911, 3917, 3919, 3923, 3929, 3931, 3943, 3947, 3967, 3989, 4001, 4003, 4007, 4013, 4019, 4021, 4027, 4049, 4051, 4057, 4073, 4079, 4091, 4093, 4099, 4111, 4127, 4129, 4133, 4139, 4153, 4157, 4159, 4177, 4201, 4211, 4217, 4219, 4229, 4231, 4241, 4243, 4253, 4259, 4261, 4271, 4273, 4283, 4289, 4297, 4327, 4337, 4339, 4349, 4357, 4363, 4373, 4391, 4397, 4409, 4421, 4423, 4441, 4447, 4451, 4457, 4463, 4481, 4483, 4493, 4507, 4513, 4517, 4519, 4523, 4547, 4549, 4561, 4567, 4583, 4591, 4597, 4603, 4621, 4637, 4639, 4643, 4649, 4651, 4657, 4663, 4673, 4679, 4691, 4703, 4721, 4723, 4729, 4733, 4751, 4759, 4783, 4787, 4789, 4793, 4799, 4801, 4813, 4817, 4831, 4861, 4871, 4877, 4889, 4903, 4909, 4919, 4931, 4933, 4937, 4943, 4951, 4957, 4967, 4969, 4973, 4987, 4993, 4999, 5003, 5009, 5011, 5021, 5023, 5039, 5051, 5059, 5077, 5081, 5087, 5099, 5101, 5107, 5113, 5119, 5147, 5153, 5167, 5171, 5179, 5189, 5197, 5209, 5227, 5231, 5233, 5237, 5261, 5273, 5279, 5281, 5297, 5303, 5309, 5323, 5333, 5347, 5351, 5381, 5387, 5393, 5399, 5407, 5413, 5417, 5419, 5431, 5437, 5441, 5443, 5449, 5471, 5477, 5479, 5483, 5501, 5503, 5507, 5519, 5521, 5527, 5531, 5557, 5563, 5569, 5573, 5581, 5591, 5623, 5639, 5641, 5647, 5651, 5653, 5657, 5659, 5669, 5683, 5689, 5693, 5701, 5711, 5717, 5737, 5741, 5743, 5749, 5779, 5783, 5791, 5801, 5807, 5813, 5821, 5827, 5839, 5843, 5849, 5851, 5857, 5861, 5867, 5869, 5879, 5881, 5897, 5903, 5923, 5927, 5939, 5953, 5981, 5987, 6007, 6011, 6029, 6037, 6043, 6047, 6053, 6067, 6073, 6079, 6089, 6091, 6101, 6113, 6121, 6131, 6133, 6143, 6151, 6163, 6173, 6197, 6199, 6203, 6211, 6217, 6221, 6229, 6247, 6257, 6263, 6269, 6271, 6277, 6287, 6299, 6301, 6311, 6317, 6323, 6329, 6337, 6343, 6353, 6359, 6361, 6367, 6373, 6379, 6389, 6397, 6421, 6427, 6449, 6451, 6469, 6473, 6481, 6491, 6521, 6529, 6547, 6551, 6553, 6563, 6569, 6571, 6577, 6581, 6599, 6607, 6619, 6637, 6653, 6659, 6661, 6673, 6679, 6689, 6691, 6701, 6703, 6709, 6719, 6733, 6737, 6761, 6763, 6779, 6781, 6791, 6793, 6803, 6823, 6827, 6829, 6833, 6841, 6857, 6863, 6869, 6871, 6883, 6899, 6907, 6911, 6917, 6947, 6949, 6959, 6961, 6967, 6971, 6977, 6983, 6991, 6997, 7001, 7013, 7019, 7027, 7039, 7043, 7057, 7069, 7079, 7103, 7109, 7121, 7127, 7129, 7151, 7159, 7177, 7187, 7193, 7207, 7211, 7213, 7219, 7229, 7237, 7243, 7247, 7253, 7283, 7297, 7307, 7309, 7321, 7331, 7333, 7349, 7351, 7369, 7393, 7411, 7417, 7433, 7451, 7457, 7459, 7477, 7481, 7487, 7489, 7499, 7507, 7517, 7523, 7529, 7537, 7541, 7547, 7549, 7559, 7561, 7573, 7577, 7583, 7589, 7591, 7603, 7607, 7621, 7639, 7643, 7649, 7669, 7673, 7681, 7687, 7691, 7699, 7703, 7717, 7723, 7727, 7741, 7753, 7757, 7759, 7789, 7793, 7817, 7823, 7829, 7841, 7853, 7867, 7873, 7877, 7879, 7883, 7901, 7907, 7919]), i0 = 7919;
+        function T5(e) {
           if (e <= 3) return { [e]: 1 };
           let t = {}, i = 0;
           for (; e % 2 === 0; ) i += 1, e /= 2;
@@ -16466,15 +16466,15 @@ Invalid type
           if (!Number.isInteger(e) || !Number.isFinite(e) || Number.isNaN(e) || e <= 1) return !1;
           if (e <= i0) return jh.has(e);
           for (let t of jh) if (e % t === 0) return !1;
-          return $5(e, 30) ? void 0 : !1;
+          return I5(e, 30) ? void 0 : !1;
         }
-        function T5(e) {
+        function B5(e) {
           if (e <= 1) return !1;
           if (e <= i0) return r0(Number(e));
           for (let t of jh) if (e % BigInt(t) === BigInt(0)) return !1;
-          return e < L5 && (e = B5(e)), I5(e, 30) ? void 0 : !1;
+          return e < D5 && (e = $5(e)), z5(e, 30) ? void 0 : !1;
         }
-        function B5(e) {
+        function $5(e) {
           if (e === BigInt(1)) return BigInt(1);
           if (e % BigInt(2) === BigInt(0)) return BigInt(2);
           if (e % BigInt(3) === BigInt(0)) return BigInt(3);
@@ -16493,7 +16493,7 @@ Invalid type
           }
           return e;
         }
-        function $5(e, t) {
+        function I5(e, t) {
           let i = 0, a = e - 1;
           for (; a % 2 === 0; ) a /= 2, ++i;
           e: do {
@@ -16508,7 +16508,7 @@ Invalid type
           } while (--t);
           return !0;
         }
-        function I5(e, t) {
+        function z5(e, t) {
           let i = 0, a = e - BigInt(1);
           for (; a % BigInt(2) === BigInt(0); ) a = a / BigInt(2), ++i;
           e: do {
@@ -16524,7 +16524,7 @@ Invalid type
           return !0;
         }
         BigInt(4), BigInt(2), BigInt(4), BigInt(2), BigInt(4), BigInt(6), BigInt(2), BigInt(6);
-        var n0 = 21, z5 = 53, Xn = Math.floor(Math.log10(Math.pow(2, z5))), a0 = 1e-10, We = 1e6, F5 = 1024, ql = 1e6;
+        var n0 = 21, F5 = 53, Xn = Math.floor(Math.log10(Math.pow(2, F5))), a0 = 1e-10, We = 1e6, q5 = 1024, ql = 1e6;
         function Uh(e, t) {
           if (e >= Number.MAX_SAFE_INTEGER) return [1, e];
           if (e === 0) return [0, 0];
@@ -16533,7 +16533,7 @@ Invalid type
             let c = [[0, 0], [1, 1], [1, 2], [1, 3], [2, 1], [1, 5], [1, 6], [1, 7], [1, 8], [3, 1], [1, 10], [1, 11], [2, 3], [1, 13], [1, 14], [1, 15], [4, 1], [1, 17], [3, 2], [1, 19], [1, 20]][e];
             if (c) return c;
           }
-          let i = D5(e), a = 1, s = 1;
+          let i = T5(e), a = 1, s = 1;
           for (let c of Object.keys(i)) {
             let h = parseInt(c);
             a = a * Math.pow(h, Math.floor(i[c] / t)), s = s * Math.pow(h, i[c] % t);
@@ -16557,7 +16557,7 @@ Invalid type
           for (let i = 2; i <= e; i++) t = t * i;
           return t;
         }
-        function q5(e) {
+        function P5(e) {
           if (!Number.isInteger(e) || e < 0) return NaN;
           if (e < 0) return NaN;
           if (e <= 1) return 1;
@@ -16568,7 +16568,7 @@ Invalid type
         function s0(e, t = a0) {
           return typeof e == "number" && Math.abs(e) <= t ? 0 : e;
         }
-        function P5(e, t, i = 0.1) {
+        function O5(e, t, i = 0.1) {
           return (e(t - 4 * i) / 280 - 4 * e(t - 3 * i) / 105 + e(t - 2 * i) / 5 - 4 * e(t - i) / 5 + 4 * e(t + i) / 5 - e(t + 2 * i) / 5 + 4 * e(t + 3 * i) / 105 - e(t + 4 * i) / 280) / i;
         }
         function Oa(e, t, i = 1) {
@@ -16586,14 +16586,14 @@ Invalid type
             i !== 0 && ji(t, i) === 1 && (yield [t, i], yield [-t, i]);
           }
         }
-        function* O5() {
+        function* R5() {
           yield [0, 1];
           for (let e = 1; ; e++) for (let t = 0; t <= e; t++) {
             let i = e - t;
             i !== 0 && ji(t, i) === 1 && (yield [t, i]);
           }
         }
-        function* R5() {
+        function* K5() {
           yield [0, 0];
           for (let e = 1; ; e++) for (let t = 0; t <= e; t++) {
             let i = e - t;
@@ -16607,7 +16607,7 @@ Invalid type
             }
           }
         }
-        function* K5() {
+        function* V5() {
           yield 0;
           for (let e = 1; ; e++) yield e, yield -e;
         }
@@ -16621,10 +16621,10 @@ Invalid type
         function u0(e) {
           return e !== null && typeof e == "object" && "sym" in e;
         }
-        function V5(e) {
+        function j5(e) {
           return e !== null && typeof e == "object" && "str" in e;
         }
-        function j5(e) {
+        function U5(e) {
           return e !== null && typeof e == "object" && "dict" in e && typeof e.dict == "object" && !Array.isArray(e.dict) && e.dict !== null;
         }
         function as(e) {
@@ -16666,7 +16666,7 @@ Invalid type
         }
         function p0(e) {
           if (e === null) return null;
-          if (j5(e)) return e;
+          if (U5(e)) return e;
           let t = d0(e);
           if (t) return { [t[0]]: t[1] };
           if (X(e) === "Dictionary") {
@@ -16682,7 +16682,7 @@ Invalid type
         function m0(e) {
           return { dict: e };
         }
-        function U5(e) {
+        function W5(e) {
           if (e = e.toLowerCase().replace(/[nd]$/, "").replace(/[\u0009-\u000d\u0020\u00a0]/g, ""), e === "nan") return NaN;
           if (/^(infinity|\+infinity|oo|\+oo)$/i.test(e)) return 1 / 0;
           if (/^(-infinity|-oo)$/.test(e)) return -1 / 0;
@@ -16693,7 +16693,7 @@ Invalid type
           return parseFloat(e);
         }
         function De(e) {
-          return typeof e == "number" ? e : typeof e == "string" && un(e) ? U5(e) : e !== void 0 && Ol(e) ? De(e.num) : null;
+          return typeof e == "number" ? e : typeof e == "string" && un(e) ? W5(e) : e !== void 0 && Ol(e) ? De(e.num) : null;
         }
         function os(e) {
           if (e == null) return null;
@@ -16753,7 +16753,7 @@ Invalid type
         }
         function Kl(e) {
           if (e === null) return 0;
-          if (typeof e == "number" || typeof e == "string" || Ra(e) || u0(e) || V5(e)) return 1;
+          if (typeof e == "number" || typeof e == "string" || Ra(e) || u0(e) || j5(e)) return 1;
           if (Array.isArray(e)) return Hh(e);
           if ("fn" in e) return Hh(e.fn);
           let t = p0(e);
@@ -16772,7 +16772,7 @@ Invalid type
         function f0(e) {
           return e.length >= 2 && e[0] === "'" && e[e.length - 1] === "'" ? !0 : !un(e) && !Dr(e);
         }
-        function W5(e) {
+        function Z5(e) {
           let t = [];
           for (let i = 0; i < e.length; i++) {
             let a = e.charCodeAt(i);
@@ -16791,12 +16791,12 @@ Invalid type
         function b0(e) {
           return e === Vl || e === 65038 || e === 65039 || e >= 127995 && e <= 128e3 || e >= 129456 && e <= 129460 || e >= 917536 && e <= 917632;
         }
-        function Z5(e) {
+        function H5(e) {
           return e >= g0[0] && e <= g0[1];
         }
-        function H5(e) {
+        function G5(e) {
           if (/^[\u0020-\u00FF]*$/.test(e)) return e;
-          let t = [], i = W5(e), a = 0;
+          let t = [], i = Z5(e), a = 0;
           for (; a < i.length; ) {
             let s = i[a++], c = i[a];
             if (c === Vl) {
@@ -16807,16 +16807,16 @@ Invalid type
               let h = a - 1;
               for (; b0(i[a]); ) a += i[a] === Vl ? 2 : 1;
               t.push(String.fromCodePoint(...i.slice(h, 2 * a - h - 1)));
-            } else Z5(s) ? (a += 1, t.push(String.fromCodePoint(...i.slice(a - 2, 2)))) : t.push(String.fromCodePoint(s));
+            } else H5(s) ? (a += 1, t.push(String.fromCodePoint(...i.slice(a - 2, 2)))) : t.push(String.fromCodePoint(s));
           }
           return t;
         }
-        var G5 = class {
+        var J5 = class {
           constructor(e) {
             D(this, "s");
             D(this, "pos");
             D(this, "obeyspaces", !1);
-            e = e.replace(/[\u200E\u200F\u2066-\u2069\u202A-\u202E]/g, ""), e = e.replace(/\u2212/g, "-"), this.s = H5(e), this.pos = 0;
+            e = e.replace(/[\u200E\u200F\u2066-\u2069\u202A-\u202E]/g, ""), e = e.replace(/\u2212/g, "-"), this.s = G5(e), this.pos = 0;
           }
           end() {
             return this.pos >= this.s.length;
@@ -16866,7 +16866,7 @@ Invalid type
             return e;
           }
         };
-        function J5(e, t) {
+        function X5(e, t) {
           let i = e.next();
           if (!i) return [];
           let a = [];
@@ -16902,9 +16902,9 @@ Invalid type
             let g = m.match(/((?:\\%)|[^%])*/);
             g !== null && (a += g[0]);
           }
-          let c = new G5(a), h = [];
+          let c = new J5(a), h = [];
           do
-            h.push(...J5(c, t));
+            h.push(...X5(c, t));
           while (!c.end());
           return h;
         }
@@ -16926,10 +16926,10 @@ Invalid type
           return se(t.map((i) => ({ "<space>": " ", "<$$>": "$$", "<$>": "$", "<{>": "{", "<}>": "}" })[i] ?? i));
         }
         var Ie = 245, Ul = 260, Yn = 270, Ct = 275, Ui = 390, cn = 600, v0 = 650, x0 = 700, _0 = 810;
-        function X5(e) {
+        function Y5(e) {
           return !("kind" in e) || e.kind === "expression";
         }
-        function Y5(e) {
+        function Q5(e) {
           return "kind" in e && e.kind === "symbol";
         }
         function Wl(e) {
@@ -16944,20 +16944,20 @@ Invalid type
         function k0(e) {
           return "kind" in e && e.kind === "postfix";
         }
-        function Q5(e) {
+        function e6(e) {
           return "kind" in e && e.kind === "environment";
         }
-        var e6 = [{ name: "To", latexTrigger: ["\\to"], kind: "infix", precedence: 270 }, { latexTrigger: ["\\rightarrow"], kind: "infix", precedence: 270, parse: "To" }];
-        function t6(e, t) {
-          return "normal";
-        }
+        var t6 = [{ name: "To", latexTrigger: ["\\to"], kind: "infix", precedence: 270 }, { latexTrigger: ["\\rightarrow"], kind: "infix", precedence: 270, parse: "To" }];
         function i6(e, t) {
           return "normal";
         }
         function r6(e, t) {
-          return t > 2 ? "solidus" : "radical";
+          return "normal";
         }
         function n6(e, t) {
+          return t > 2 ? "solidus" : "radical";
+        }
+        function a6(e, t) {
           if (t > 3) return "inline-solidus";
           if (X(e) === "Divide") {
             let [i, a] = le(e), [s, c] = [Kl(i), Kl(a)];
@@ -16966,13 +16966,13 @@ Invalid type
           }
           return "quotient";
         }
-        function a6(e, t) {
+        function o6(e, t) {
           return "boolean";
         }
-        function o6(e, t) {
+        function s6(e, t) {
           return "solidus";
         }
-        function s6(e, t) {
+        function l6(e, t) {
           return "compact";
         }
         function ls(e, t, i) {
@@ -16989,7 +16989,7 @@ Invalid type
             }
           }));
         }
-        function l6(e) {
+        function u6(e) {
           if (X(e) !== "Multiply") return [[], []];
           let t = [], i = [];
           for (let a of le(e)) if (X(a) === "Power") {
@@ -17010,14 +17010,14 @@ Invalid type
           }
           return [t, i];
         }
-        function u6(e) {
+        function c6(e) {
           let t = e.parseOptionalGroup(), i = e.parseGroup() ?? e.parseToken();
           return mt(i) ? t !== null ? ["Root", Pl, Ze(t)] : ["Sqrt", Pl] : t !== null ? ["Root", i, t] : ["Sqrt", i];
         }
         function us(e, t, i, a) {
           return i == null ? "\\sqrt{}" : (a = a ?? 2, t === "solidus" ? e.wrapShort(i) + "^{1/" + e.serialize(a) + "}" : t === "quotient" ? e.wrapShort(i) + "^{\\frac{1}{" + e.serialize(a) + "}}" : De(a) === 2 ? "\\sqrt{" + e.serialize(i) + "}" : "\\sqrt[" + e.serialize(a) + "]{" + e.serialize(i) + "}");
         }
-        function c6(e, t) {
+        function h6(e, t) {
           e.level -= 1;
           let i = X(t), a = "", s = I(t, 1);
           if (i === "Negate") a = "-" + e.wrap(s, Ct + 1);
@@ -17054,7 +17054,7 @@ Invalid type
           e.level -= 1;
           let i = "";
           if (e.options.prettify === !0) {
-            let [g, y] = l6(t);
+            let [g, y] = u6(t);
             y.length > 0 && (y.length === 1 && y[0] === 1 ? g.length === 0 ? i = "1" : g.length === 1 ? i = e.serialize(g[0]) : i = S0(e, ["Multiply", ...g]) : i = e.serialize(["Divide", g.length === 1 ? g[0] : ["Multiply", ...g], y.length === 1 ? y[0] : ["Multiply", ...y]]));
           }
           if (i) return e.level += 1, i;
@@ -17091,7 +17091,7 @@ Invalid type
           }
           return e.level += 1, a ? "-" + i : i;
         }
-        function h6(e) {
+        function d6(e) {
           let t = e.parseGroup(), i = null;
           if (t === null ? (t = e.parseToken(), i = e.parseToken()) : i = e.parseGroup(), t = Ze(t), i = Ze(i), X(t) === "PartialDerivative" && (X(i) === "PartialDerivative" || X(i) === "Multiply" && X(I(i, 1)) === "PartialDerivative")) {
             let a = I(t, 3) ?? null, s = I(t, 1);
@@ -17153,18 +17153,18 @@ Invalid type
           }
           return jl("^", e.wrapShort(a), e.serialize(s));
         }
-        var d6 = [{ name: "CatalanConstant", symbolTrigger: "G" }, { name: "GoldenRatio", latexTrigger: "\\varphi" }, { name: "EulerGamma", latexTrigger: "\\gamma" }, { name: "Degrees", latexTrigger: ["\\degree"], kind: "postfix", precedence: 880, parse: (e, t) => ["Degrees", t], serialize: (e, t) => se([e.serialize(I(t, 1)), "\\degree"]) }, { latexTrigger: ["\\degree"], kind: "postfix", precedence: 880, parse: (e, t) => ["Degrees", t] }, { latexTrigger: ["^", "<{>", "\\circ", "<}>"], kind: "postfix", parse: (e, t) => ["Degrees", t] }, { latexTrigger: ["^", "\\circ"], kind: "postfix", parse: (e, t) => ["Degrees", t] }, { latexTrigger: ["°"], kind: "postfix", precedence: 880, parse: (e, t) => ["Degrees", t] }, { latexTrigger: ["\\ang"], parse: (e) => {
+        var p6 = [{ name: "CatalanConstant", symbolTrigger: "G" }, { name: "GoldenRatio", latexTrigger: "\\varphi" }, { name: "EulerGamma", latexTrigger: "\\gamma" }, { name: "Degrees", latexTrigger: ["\\degree"], kind: "postfix", precedence: 880, parse: (e, t) => ["Degrees", t], serialize: (e, t) => se([e.serialize(I(t, 1)), "\\degree"]) }, { latexTrigger: ["\\degree"], kind: "postfix", precedence: 880, parse: (e, t) => ["Degrees", t] }, { latexTrigger: ["^", "<{>", "\\circ", "<}>"], kind: "postfix", parse: (e, t) => ["Degrees", t] }, { latexTrigger: ["^", "\\circ"], kind: "postfix", parse: (e, t) => ["Degrees", t] }, { latexTrigger: ["°"], kind: "postfix", precedence: 880, parse: (e, t) => ["Degrees", t] }, { latexTrigger: ["\\ang"], parse: (e) => {
           let t = e.parseGroup();
           return t === null ? ["Degrees"] : ["Degrees", t];
         } }, { latexTrigger: ["\\infty"], parse: "PositiveInfinity" }, { name: "PositiveInfinity", serialize: (e) => e.options.positiveInfinity }, { name: "NegativeInfinity", serialize: (e) => e.options.negativeInfinity }, { name: "ComplexInfinity", latexTrigger: ["\\tilde", "\\infty"], serialize: "\\tilde\\infty" }, { latexTrigger: ["\\tilde", "<{>", "\\infty", "<}>"], parse: "ComplexInfinity" }, { name: "Pi", kind: "symbol", latexTrigger: ["\\pi"] }, { latexTrigger: ["π"], parse: "Pi" }, { name: "ExponentialE", latexTrigger: ["\\exponentialE"], parse: "ExponentialE", serialize: "\\exponentialE" }, { latexTrigger: "\\operatorname{e}", parse: "ExponentialE" }, { latexTrigger: "\\mathrm{e}", parse: "ExponentialE" }, { kind: "function", symbolTrigger: "exp", parse: "Exp" }, { latexTrigger: "\\exp", parse: "Exp" }, { name: "ImaginaryUnit", latexTrigger: ["\\imaginaryI"] }, { latexTrigger: "\\operatorname{i}", parse: "ImaginaryUnit" }, { latexTrigger: "\\mathrm{i}", parse: "ImaginaryUnit" }, { name: "Abs", kind: "matchfix", openTrigger: "|", closeTrigger: "|", parse: (e, t) => mt(t) ? null : ["Abs", t] }, { kind: "matchfix", openTrigger: ["\\vert"], closeTrigger: ["\\vert"], parse: (e, t) => mt(t) ? null : ["Abs", t] }, { symbolTrigger: "abs", kind: "function", parse: "Abs" }, { name: "Add", latexTrigger: ["+"], kind: "infix", associativity: "any", precedence: Ct, parse: (e, t, i) => {
           let a = e.parseExpression({ ...i, minPrec: Ct });
           return a === null ? null : Rl("Add", t, a);
-        }, serialize: c6 }, { kind: "prefix", latexTrigger: ["+"], precedence: Ct, parse: (e, t) => e.parseExpression({ ...t, minPrec: 400 }) }, { name: "Ceil", kind: "matchfix", openTrigger: "\\lceil", closeTrigger: "\\rceil", parse: (e, t) => mt(t) ? null : ["Ceil", t] }, { kind: "matchfix", openTrigger: ["⌈"], closeTrigger: ["⌉"], parse: (e, t) => mt(t) ? null : ["Ceil", t] }, { symbolTrigger: "ceil", kind: "function", parse: "Ceil" }, { name: "Chop", symbolTrigger: "chop", kind: "function", parse: "Chop" }, { name: "Complex", precedence: Ct - 1, serialize: (e, t) => {
+        }, serialize: h6 }, { kind: "prefix", latexTrigger: ["+"], precedence: Ct, parse: (e, t) => e.parseExpression({ ...t, minPrec: 400 }) }, { name: "Ceil", kind: "matchfix", openTrigger: "\\lceil", closeTrigger: "\\rceil", parse: (e, t) => mt(t) ? null : ["Ceil", t] }, { kind: "matchfix", openTrigger: ["⌈"], closeTrigger: ["⌉"], parse: (e, t) => mt(t) ? null : ["Ceil", t] }, { symbolTrigger: "ceil", kind: "function", parse: "Ceil" }, { name: "Chop", symbolTrigger: "chop", kind: "function", parse: "Chop" }, { name: "Complex", precedence: Ct - 1, serialize: (e, t) => {
           let i = e.serialize(I(t, 1)), a = De(I(t, 2));
           if (a === 0) return i;
           let s = a === 1 ? "\\imaginaryI" : a === -1 ? "-\\imaginaryI" : se([e.serialize(I(t, 2)), "\\imaginaryI"]);
           return De(I(t, 1)) === 0 ? s : a !== null && a < 0 ? se([i, s]) : se([i, "+", s]);
-        } }, { name: "Divide", latexTrigger: "\\frac", precedence: cn, parse: h6, serialize: M0 }, { kind: "infix", latexTrigger: "\\over", associativity: "none", precedence: cn, parse: "Divide" }, { latexTrigger: ["\\/"], kind: "infix", associativity: "left", precedence: cn, parse: "Divide" }, { latexTrigger: ["/"], kind: "infix", associativity: "left", precedence: cn, parse: "Divide" }, { latexTrigger: ["\\div"], kind: "infix", associativity: "left", precedence: cn, parse: "Divide" }, { name: "Exp", serialize: (e, t) => {
+        } }, { name: "Divide", latexTrigger: "\\frac", precedence: cn, parse: d6, serialize: M0 }, { kind: "infix", latexTrigger: "\\over", associativity: "none", precedence: cn, parse: "Divide" }, { latexTrigger: ["\\/"], kind: "infix", associativity: "left", precedence: cn, parse: "Divide" }, { latexTrigger: ["/"], kind: "infix", associativity: "left", precedence: cn, parse: "Divide" }, { latexTrigger: ["\\div"], kind: "infix", associativity: "left", precedence: cn, parse: "Divide" }, { name: "Exp", serialize: (e, t) => {
           let i = I(t, 1);
           return ye(i) || De(i) !== null ? se(["\\exponentialE^{", e.serialize(i), "}"]) : se(["\\exp", e.wrap(Ze(i))]);
         } }, { name: "Factorial", latexTrigger: ["!"], kind: "postfix", precedence: _0 }, { name: "Factorial2", latexTrigger: ["!", "!"], kind: "postfix", precedence: _0 }, { name: "Floor", kind: "matchfix", openTrigger: "\\lfloor", closeTrigger: "\\rfloor", parse: (e, t) => mt(t) ? null : ["Floor", t] }, { kind: "matchfix", openTrigger: ["⌊"], closeTrigger: ["⌋"], parse: (e, t) => mt(t) ? null : ["Floor", t] }, { symbolTrigger: "floor", kind: "function", parse: "Floor" }, { latexTrigger: ["\\Gamma"], parse: "Gamma" }, { name: "GCD", latexTrigger: ["\\gcd"] }, { symbolTrigger: "gcd", kind: "function", parse: "GCD" }, { symbolTrigger: "GCD", kind: "function", parse: "GCD" }, { name: "Half", serialize: "\\frac12" }, { name: "Lg", latexTrigger: ["\\lg"], serialize: (e, t) => "\\log_{10}" + e.wrapArguments(t), parse: (e) => {
@@ -17227,7 +17227,7 @@ Invalid type
           if (!i) return "";
           let a = I(t, 2);
           return ye(a) === "Add" ? `\\sum ${e.serialize(i)}` : ye(a) === "Multiply" ? `\\prod ${e.serialize(i)}` : `\\operatorname{Reduce}\\left(${e.serialize(i)}, ${e.serialize(I(t, 2))}\\right)`;
-        } }, { name: "Root", serialize: Jh }, { name: "Round", symbolTrigger: "round", kind: "function" }, { name: "Square", precedence: 720, serialize: (e, t) => e.wrapShort(I(t, 1)) + "^2" }, { latexTrigger: ["\\sum"], precedence: Ct, name: "Sum", parse: C0("Sum", "Add", Ui), serialize: N0("\\sum") }, { name: "Sign", symbolTrigger: "sgn", kind: "function" }, { name: "Sqrt", latexTrigger: ["\\sqrt"], parse: u6, serialize: Jh }, { name: "Subtract", latexTrigger: ["-"], kind: "infix", associativity: "left", precedence: Ct + 2, parse: (e, t, i) => {
+        } }, { name: "Root", serialize: Jh }, { name: "Round", symbolTrigger: "round", kind: "function" }, { name: "Square", precedence: 720, serialize: (e, t) => e.wrapShort(I(t, 1)) + "^2" }, { latexTrigger: ["\\sum"], precedence: Ct, name: "Sum", parse: C0("Sum", "Add", Ui), serialize: N0("\\sum") }, { name: "Sign", symbolTrigger: "sgn", kind: "function" }, { name: "Sqrt", latexTrigger: ["\\sqrt"], parse: c6, serialize: Jh }, { name: "Subtract", latexTrigger: ["-"], kind: "infix", associativity: "left", precedence: Ct + 2, parse: (e, t, i) => {
           e.index -= 1;
           let a = e.parseExpression({ ...i, minPrec: Ct + 3 });
           return a === null ? null : ["Add", t, a];
@@ -17235,7 +17235,7 @@ Invalid type
           let i = e.wrap(I(t, 1), Ct + 2), a = e.wrap(I(t, 2), Ct + 3);
           return se([i, "-", a]);
         } }];
-        function p6(e, t) {
+        function m6(e, t) {
           if (e !== null) {
             if (ye(e)) return { index: ye(e) ?? "Nothing", upper: t };
             if (X(e) === "GreaterEqual") {
@@ -17252,10 +17252,10 @@ Invalid type
             }
           }
         }
-        function m6(e, t) {
+        function f6(e, t) {
           mt(e) && (e = null), mt(t) && (t = null);
           let i = e === null ? [] : ss(e) ?? [e], a = t === null ? [] : ss(t) ?? [t];
-          return i.map((s, c) => p6(s, a[c])).filter((s) => s !== void 0);
+          return i.map((s, c) => m6(s, a[c])).filter((s) => s !== void 0);
         }
         function C0(e, t, i) {
           return (a) => {
@@ -17266,7 +17266,7 @@ Invalid type
               let y = a.parseExpression({ minPrec: i });
               if (y) return ["Reduce", y, t];
             }
-            let h = m6(c, s);
+            let h = f6(c, s);
             a.pushSymbolTable();
             for (let y of h) a.addSymbol(y.index, "symbol");
             let m = a.parseExpression({ minPrec: i });
@@ -17366,7 +17366,7 @@ Invalid type
             return s.pop(), se(s);
           };
         }
-        var f6 = [{ latexTrigger: ["\\placeholder"], kind: "symbol", parse: (e) => {
+        var g6 = [{ latexTrigger: ["\\placeholder"], kind: "symbol", parse: (e) => {
           for (; e.match("<space>"); ) ;
           if (e.match("[")) for (; !e.match("]") && !e.atBoundary; ) e.nextToken();
           for (; e.match("<space>"); ) ;
@@ -17452,21 +17452,21 @@ Invalid type
         } }, { latexTrigger: ["\\error"], parse: (e) => ["Error", e.parseGroup()] }, { name: "Error", serialize: (e, t) => {
           let i = I(t, 1);
           if (Je(i) === "missing") return `\\error{${e.options.missingSymbol ?? "\\placeholder{}"}}`;
-          let a = y6(e, t) || "\\blacksquare", s = X(i) === "ErrorCode" ? Je(I(i, 1)) : Je(i);
+          let a = v6(e, t) || "\\blacksquare", s = X(i) === "ErrorCode" ? Je(I(i, 1)) : Je(i);
           return s === "incompatible-type" ? ye(I(i, 3)) === "Undefined" ? `\\mathtip{\\error{${a}}}{\\notin ${e.serialize(I(i, 2))}}` : `\\mathtip{\\error{${a}}}{\\in ${e.serialize(I(i, 3))}\\notin ${e.serialize(I(i, 2))}}` : typeof s == "string" ? `\\error{${a}}` : `\\error{${a}}`;
         } }, { name: "ErrorCode", serialize: (e, t) => {
           let i = Je(I(t, 1));
           return i === "missing" ? e.options.missingSymbol ?? "\\placeholder{}" : i === "unexpected-command" || i === "unexpected-operator" || i === "unexpected-token" || i === "invalid-symbol" || i === "unknown-environment" || i === "unexpected-base" || i === "incompatible-type" ? "" : `\\texttip{\\error{\\blacksquare}}{\\mathtt{${i}}}`;
-        } }, { name: "FromLatex", serialize: (e, t) => `\\texttt{${b6(Je(I(t, 1)))}}` }, { name: "Latex", serialize: (e, t) => t === null ? "" : se(Zh(t, (i) => Je(i) ?? e.serialize(i))) }, { name: "LatexString", serialize: (e, t) => t === null ? "" : se(Zh(t, (i) => e.serialize(i))) }, { name: "LatexTokens", serialize: g6 }, { name: "At", kind: "postfix", precedence: 810, latexTrigger: ["["], parse: ed("]"), serialize: (e, t) => se(["\\lbrack", cr(", ")(e, t), "\\rbrack"]) }, { kind: "postfix", precedence: 810, latexTrigger: ["\\lbrack"], parse: ed("\\rbrack") }, { kind: "postfix", precedence: 810, latexTrigger: ["\\left", "\\lbrack"], parse: ed("\\right", "\\rbrack") }, { kind: "postfix", latexTrigger: ["_"], parse: (e, t, i) => {
+        } }, { name: "FromLatex", serialize: (e, t) => `\\texttt{${y6(Je(I(t, 1)))}}` }, { name: "Latex", serialize: (e, t) => t === null ? "" : se(Zh(t, (i) => Je(i) ?? e.serialize(i))) }, { name: "LatexString", serialize: (e, t) => t === null ? "" : se(Zh(t, (i) => e.serialize(i))) }, { name: "LatexTokens", serialize: b6 }, { name: "At", kind: "postfix", precedence: 810, latexTrigger: ["["], parse: ed("]"), serialize: (e, t) => se(["\\lbrack", cr(", ")(e, t), "\\rbrack"]) }, { kind: "postfix", precedence: 810, latexTrigger: ["\\lbrack"], parse: ed("\\rbrack") }, { kind: "postfix", precedence: 810, latexTrigger: ["\\left", "\\lbrack"], parse: ed("\\right", "\\rbrack") }, { kind: "postfix", latexTrigger: ["_"], parse: (e, t, i) => {
           let a = e.parseGroup() ?? e.parseToken();
           return ["Subscript", t, a];
-        } }, { name: "List", kind: "matchfix", openTrigger: "[", closeTrigger: "]", parse: A0, serialize: x6 }, { kind: "matchfix", openTrigger: "(", closeTrigger: ")", parse: v6 }, { latexTrigger: [","], kind: "infix", precedence: 20, parse: (e, t, i) => {
+        } }, { name: "List", kind: "matchfix", openTrigger: "[", closeTrigger: "]", parse: A0, serialize: _6 }, { kind: "matchfix", openTrigger: "(", closeTrigger: ")", parse: x6 }, { latexTrigger: [","], kind: "infix", precedence: 20, parse: (e, t, i) => {
           let a = Yh(e, i, t, 20, ",");
           return a === null ? null : ["Delimiter", ["Sequence", ...a], { str: "," }];
         } }, { latexTrigger: [","], kind: "prefix", precedence: 20, parse: (e, t) => {
           let i = Yh(e, t, null, 20, ",");
           return i === null ? null : ["Delimiter", ["Sequence", ...i], { str: "," }];
-        } }, { name: "Range", latexTrigger: [".", "."], kind: "infix", precedence: 800, parse: _6, serialize: (e, t) => {
+        } }, { name: "Range", latexTrigger: [".", "."], kind: "infix", precedence: 800, parse: w6, serialize: (e, t) => {
           let i = le(t);
           if (i.length === 0) return "";
           if (i.length === 1) return "1.." + e.serialize(I(t, 1));
@@ -17546,16 +17546,16 @@ Invalid type
           let h;
           return i.length === 1 ? h = i[0] : i.every((m) => Je(m) !== null) ? h = "'" + i.map((m) => Je(m)).join() + "'" : h = ["Text", ...i], t ? ["Annotated", h, m0(t)] : h;
         }
-        function g6(e, t) {
+        function b6(e, t) {
           return t === null ? "" : se(Zh(t, (i) => {
             let a = Je(i);
             return a === null ? e.serialize(i) : a === "<{>" ? "{" : a === "<}>" ? "}" : a === "<$>" ? "$" : a === "<$$>" ? "$$" : a === "<space>" ? " " : a;
           }));
         }
-        function b6(e) {
+        function y6(e) {
           return e === null ? "" : e.replace(/[{}\[\]\\:\-\$%]/g, (t) => ({ "{": "\\lbrace ", "}": "\\rbrace ", "[": "\\lbrack ", "]": "\\rbrack ", ":": "\\colon ", "\\": "\\backslash " })[t] ?? "\\" + t);
         }
-        function y6(e, t) {
+        function v6(e, t) {
           let i = I(t, 2);
           return i ? X(i) === "LatexString" ? Je(I(i, 1)) ?? "" : X(i) === "Hold" ? e.serialize(I(i, 1)) : e.serialize(i) : "";
         }
@@ -17568,7 +17568,7 @@ Invalid type
           let s = ye(t);
           return s && e.getSymbolType(s).matches("function") || X(t) ? i === 1 ? ["Derivative", t] : ["Derivative", t, i] : i === 1 ? ["Prime", Ze(t)] : ["Prime", Ze(t), i];
         }
-        function v6(e, t) {
+        function x6(e, t) {
           if (mt(t)) return ["Delimiter"];
           let i = X(t);
           if (i === "Delimiter" && I(t, 2) !== null) {
@@ -17589,13 +17589,13 @@ Invalid type
           }
           return ["List", t];
         }
-        function x6(e, t) {
+        function _6(e, t) {
           return st(t) > 1 && le(t).every((i) => {
             let a = X(i);
             return Hl(a) || Ka(a);
           }) ? se(["\\begin{cases}", cr("\\\\")(e, t), "\\end{cases}"]) : se(["\\bigl\\lbrack", cr(", ")(e, t), "\\bigr\\rbrack"]);
         }
-        function _6(e, t) {
+        function w6(e, t) {
           if (t === null) return null;
           let i = e.parseExpression({ minPrec: 270 });
           if (i === null) return null;
@@ -17655,7 +17655,7 @@ Invalid type
             return e.length === 0 && (a = t.parseGroup()), a ?? (a = t.parseExpression({ minPrec: 0 })), a === null || e.length > 0 && !t.matchAll(e) || Je(a) !== null ? null : (X(a) === "Delimiter" && (a = I(a, 1) ?? "Nothing"), X(a) === "Sequence" ? ["At", i, ...le(a)] : ["At", i, a]);
           };
         }
-        var w6 = [{ name: "Matrix", serialize: (e, t) => {
+        var k6 = [{ name: "Matrix", serialize: (e, t) => {
           let i = le(I(t, 1));
           return L0(e, i, Je(I(t, 2)), Je(I(t, 3)));
         } }, { name: "Vector", serialize: (e, t) => {
@@ -17717,7 +17717,7 @@ Invalid type
 `), y = h.length > 0 ? `[${h}]` : "";
           return se(s === "(" && c === ")" ? ["\\begin{pmatrix}", y, g, "\\end{pmatrix}"] : s === "[" && c === "]" ? ["\\begin{bmatrix}", y, g, "\\end{bmatrix}"] : s === "{" && c === "}" ? ["\\begin{Bmatrix}", y, g, "\\end{Bmatrix}"] : s === "|" && c === "|" ? ["\\begin{vmatrix}", y, g, "\\end{vmatrix}"] : s === "‖" && c === "‖" ? ["\\begin{Vmatrix}", y, g, "\\end{Vmatrix}"] : s === "{" && c === "." ? ["\\begin{dcases}", y, g, "\\end{dcases}"] : s === "." && c === "}" ? ["\\begin{rcases}", y, g, "\\end{rcases}"] : h || s !== "." || c !== "." ? ["\\left", Gl[s] ?? s, "\\begin{array}", `{${h}}`, g, "\\end{array}", "\\right", Gl[c] ?? c] : ["\\begin{matrix}", g, "\\end{matrix}"]);
         }
-        var k6 = [{ name: "True", kind: "symbol", latexTrigger: ["\\top"] }, { kind: "symbol", latexTrigger: "\\mathrm{True}", parse: "True" }, { kind: "symbol", latexTrigger: "\\operatorname{True}", parse: "True" }, { kind: "symbol", latexTrigger: "\\mathsf{T}", parse: "True" }, { name: "False", kind: "symbol", latexTrigger: ["\\bot"] }, { kind: "symbol", latexTrigger: "\\operatorname{False}", parse: "False" }, { kind: "symbol", latexTrigger: "\\mathsf{F}", parse: "False" }, { name: "And", kind: "infix", latexTrigger: ["\\land"], precedence: 317 }, { kind: "infix", latexTrigger: ["\\wedge"], parse: "And", precedence: 317 }, { kind: "infix", latexTrigger: "\\&", parse: "And", precedence: 317 }, { kind: "infix", latexTrigger: "\\operatorname{and}", parse: "And", precedence: 317 }, { name: "Or", kind: "infix", latexTrigger: ["\\lor"], precedence: 310 }, { kind: "infix", latexTrigger: ["\\vee"], parse: "Or", precedence: 310 }, { kind: "infix", latexTrigger: "\\parallel", parse: "Or", precedence: 310 }, { kind: "infix", latexTrigger: "\\operatorname{or}", parse: "Or", precedence: 310 }, { name: "Xor", kind: "infix", latexTrigger: ["\\veebar"], precedence: 315 }, { name: "Not", kind: "prefix", latexTrigger: ["\\lnot"], precedence: 880 }, { kind: "prefix", latexTrigger: ["\\neg"], parse: "Not", precedence: 880 }, { name: "Nand", kind: "infix", latexTrigger: ["\\barwedge"], precedence: 315 }, { name: "Nor", kind: "infix", latexTrigger: ["⊽"], precedence: 315 }, { kind: "function", symbolTrigger: "and", parse: "And" }, { kind: "function", symbolTrigger: "or", parse: "Or" }, { kind: "function", symbolTrigger: "not", parse: "Not" }, { name: "Implies", kind: "infix", precedence: 220, associativity: "right", latexTrigger: ["\\implies"], serialize: "\\implies" }, { latexTrigger: ["\\Rightarrow"], kind: "infix", precedence: 220, associativity: "right", parse: "Implies" }, { name: "Equivalent", latexTrigger: ["\\iff"], kind: "infix", associativity: "right", precedence: 219 }, { latexTrigger: ["\\Leftrightarrow"], kind: "infix", associativity: "right", precedence: 219, parse: "Equivalent" }, { latexTrigger: ["\\equiv"], kind: "infix", associativity: "right", precedence: 219, parse: (e, t, i) => {
+        var S6 = [{ name: "True", kind: "symbol", latexTrigger: ["\\top"] }, { kind: "symbol", latexTrigger: "\\mathrm{True}", parse: "True" }, { kind: "symbol", latexTrigger: "\\operatorname{True}", parse: "True" }, { kind: "symbol", latexTrigger: "\\mathsf{T}", parse: "True" }, { name: "False", kind: "symbol", latexTrigger: ["\\bot"] }, { kind: "symbol", latexTrigger: "\\operatorname{False}", parse: "False" }, { kind: "symbol", latexTrigger: "\\mathsf{F}", parse: "False" }, { name: "And", kind: "infix", latexTrigger: ["\\land"], precedence: 317 }, { kind: "infix", latexTrigger: ["\\wedge"], parse: "And", precedence: 317 }, { kind: "infix", latexTrigger: "\\&", parse: "And", precedence: 317 }, { kind: "infix", latexTrigger: "\\operatorname{and}", parse: "And", precedence: 317 }, { name: "Or", kind: "infix", latexTrigger: ["\\lor"], precedence: 310 }, { kind: "infix", latexTrigger: ["\\vee"], parse: "Or", precedence: 310 }, { kind: "infix", latexTrigger: "\\parallel", parse: "Or", precedence: 310 }, { kind: "infix", latexTrigger: "\\operatorname{or}", parse: "Or", precedence: 310 }, { name: "Xor", kind: "infix", latexTrigger: ["\\veebar"], precedence: 315 }, { name: "Not", kind: "prefix", latexTrigger: ["\\lnot"], precedence: 880 }, { kind: "prefix", latexTrigger: ["\\neg"], parse: "Not", precedence: 880 }, { name: "Nand", kind: "infix", latexTrigger: ["\\barwedge"], precedence: 315 }, { name: "Nor", kind: "infix", latexTrigger: ["⊽"], precedence: 315 }, { kind: "function", symbolTrigger: "and", parse: "And" }, { kind: "function", symbolTrigger: "or", parse: "Or" }, { kind: "function", symbolTrigger: "not", parse: "Not" }, { name: "Implies", kind: "infix", precedence: 220, associativity: "right", latexTrigger: ["\\implies"], serialize: "\\implies" }, { latexTrigger: ["\\Rightarrow"], kind: "infix", precedence: 220, associativity: "right", parse: "Implies" }, { name: "Equivalent", latexTrigger: ["\\iff"], kind: "infix", associativity: "right", precedence: 219 }, { latexTrigger: ["\\Leftrightarrow"], kind: "infix", associativity: "right", precedence: 219, parse: "Equivalent" }, { latexTrigger: ["\\equiv"], kind: "infix", associativity: "right", precedence: 219, parse: (e, t, i) => {
           let a = e.parseExpression({ ...i, minPrec: 219 }), s = e.index, c = e.parseExpression({ ...i, minPrec: 219 });
           return c !== null && X(c) === "Mod" ? ["Congruent", t, a, Ze(I(c, 1))] : (e.index = s, ["Equivalent", t, Ze(a)]);
         } }, { name: "Proves", kind: "infix", latexTrigger: ["\\vdash"], precedence: 220, associativity: "right", serialize: "\\vdash" }, { name: "Entails", kind: "infix", latexTrigger: ["\\vDash"], precedence: 220, associativity: "right", serialize: "\\vDash" }, { name: "Satisfies", kind: "infix", latexTrigger: ["\\models"], precedence: 220, associativity: "right", serialize: "\\models" }, { name: "ForAll", kind: "prefix", latexTrigger: ["\\forall"], precedence: 200, serialize: "\\forall", parse: ds("ForAll") }, { name: "Exists", kind: "prefix", latexTrigger: ["\\exists"], precedence: 200, serialize: "\\exists", parse: ds("Exists") }, { name: "ExistsUnique", kind: "prefix", latexTrigger: ["\\exists", "!"], precedence: 200, serialize: "\\exists!", parse: ds("ExistsUnique") }, { name: "NotForAll", kind: "prefix", latexTrigger: ["\\lnot", "\\forall"], precedence: 200, serialize: "\\lnot\\forall", parse: ds("NotForAll") }, { name: "NotExists", kind: "prefix", latexTrigger: ["\\lnot", "\\exists"], precedence: 200, serialize: "\\lnot\\exists", parse: ds("NotExists") }, { name: "KroneckerDelta", kind: "prefix", latexTrigger: ["\\delta", "_"], precedence: 200, serialize: (e, t) => {
@@ -17769,7 +17769,7 @@ Invalid type
             return i === null ? [e] : [e, i];
           };
         }
-        var S6 = [{ name: "Overscript", latexTrigger: ["\\overset"], kind: "infix", precedence: 700 }, { name: "Underscript", latexTrigger: ["\\underset"], kind: "infix", precedence: 700 }, { name: "Increment", latexTrigger: ["+", "+"], kind: "postfix", precedence: 880, parse: (e, t) => ye(t) === null ? null : ["Decrement", t] }, { name: "Decrement", latexTrigger: ["-", "-"], kind: "postfix", precedence: 880, parse: (e, t) => ye(t) === null ? null : ["Decrement", t] }, { name: "PreIncrement", latexTrigger: ["+", "+"], kind: "prefix", precedence: 880, parse: (e, t) => {
+        var M6 = [{ name: "Overscript", latexTrigger: ["\\overset"], kind: "infix", precedence: 700 }, { name: "Underscript", latexTrigger: ["\\underset"], kind: "infix", precedence: 700 }, { name: "Increment", latexTrigger: ["+", "+"], kind: "postfix", precedence: 880, parse: (e, t) => ye(t) === null ? null : ["Decrement", t] }, { name: "Decrement", latexTrigger: ["-", "-"], kind: "postfix", precedence: 880, parse: (e, t) => ye(t) === null ? null : ["Decrement", t] }, { name: "PreIncrement", latexTrigger: ["+", "+"], kind: "prefix", precedence: 880, parse: (e, t) => {
           let i = e.parseExpression(t);
           return ye(i) === null ? null : ["PreIncrement", i];
         } }, { name: "PreDecrement", latexTrigger: ["-", "-"], kind: "prefix", precedence: 880, parse: (e, t) => {
@@ -17823,7 +17823,7 @@ Invalid type
             return h === null ? g : ["Power", g, h];
           };
         }
-        var M6 = [{ name: "Arcsin", latexTrigger: ["\\arcsin"], parse: pe("Arcsin") }, { name: "Arccos", latexTrigger: ["\\arccos"], parse: pe("Arccos") }, { name: "Arctan", latexTrigger: ["\\arctan"], parse: pe("Arctan") }, { latexTrigger: ["\\arctg"], parse: pe("Arctan") }, { symbolTrigger: "arctg", parse: pe("Arctan") }, { name: "Arccot", symbolTrigger: "arcctg", parse: pe("Arccot") }, { latexTrigger: ["\\arcctg"], parse: pe("Arccot") }, { name: "Arccoth", symbolTrigger: "arccoth", parse: pe("Arccoth") }, { symbolTrigger: "arcoth", parse: pe("Arccoth") }, { symbolTrigger: "arccoth", parse: pe("Arccoth") }, { latexTrigger: ["\\arccoth"], parse: pe("Arccoth") }, { name: "Arcsec", symbolTrigger: "arcsec", parse: pe("Arcsec") }, { latexTrigger: ["\\arcsec"], parse: pe("Arcsec") }, { name: "Arccsc", symbolTrigger: "arccsc", parse: pe("Arccsc") }, { latexTrigger: ["\\arccsc"], parse: pe("Arccsc") }, { name: "Arcsinh", symbolTrigger: "arcsinh", parse: pe("Arcsinh") }, { latexTrigger: ["\\arsinh"], parse: pe("Arcsinh") }, { latexTrigger: ["\\arcsinh"], parse: pe("Arcsinh") }, { name: "Arccosh", symbolTrigger: "arccosh", parse: pe("Arccosh") }, { latexTrigger: "\\arccosh", parse: pe("Arccosh") }, { latexTrigger: "\\arcosh", parse: pe("Arccosh") }, { symbolTrigger: "arcosh", parse: pe("Arccosh") }, { name: "Arctanh", symbolTrigger: "arctanh", parse: pe("Arctanh") }, { symbolTrigger: "artanh", parse: pe("Arctanh") }, { latexTrigger: "\\artanh", parse: pe("Arctanh") }, { latexTrigger: ["\\arctanh"], parse: pe("Arctanh") }, { symbolTrigger: "artanh", parse: pe("Arctanh") }, { name: "Arcsech", symbolTrigger: "arcsech", parse: pe("Arcsech") }, { latexTrigger: ["\\arcsech"], parse: pe("Arcsech") }, { latexTrigger: ["\\arsech"], parse: pe("Arcsech") }, { name: "Arccsch", symbolTrigger: "arccsch", parse: pe("Arccsch") }, { latexTrigger: ["\\arccsch"], parse: pe("Arccsch") }, { latexTrigger: ["\\arcsch"], parse: pe("Arccsch") }, { name: "Cosec", symbolTrigger: "cosec", parse: pe("Cosec") }, { latexTrigger: ["\\cosec"], parse: pe("Cosec") }, { name: "Cosh", latexTrigger: ["\\cosh"], parse: pe("Cosh") }, { latexTrigger: ["\\ch"], parse: pe("Cosh") }, { name: "Cot", latexTrigger: ["\\cot"], parse: pe("Cot") }, { latexTrigger: ["\\cotg"], parse: pe("Cot") }, { latexTrigger: ["\\ctg"], parse: pe("Cot") }, { name: "Csc", latexTrigger: ["\\csc"], parse: pe("Csc") }, { name: "Csch", latexTrigger: ["\\csch"], parse: pe("Csch") }, { name: "Coth", latexTrigger: ["\\coth"], parse: pe("Coth") }, { latexTrigger: ["\\cth"], parse: pe("Coth") }, { symbolTrigger: "cth", parse: pe("Coth") }, { latexTrigger: ["\\coth"], parse: pe("Coth") }, { name: "Sec", latexTrigger: ["\\sec"], parse: pe("Sec") }, { name: "Sech", symbolTrigger: "sech", parse: pe("Sech") }, { latexTrigger: ["\\sech"], parse: pe("Sech") }, { name: "Sinh", latexTrigger: ["\\sinh"], parse: pe("Sinh") }, { latexTrigger: ["\\sh"], parse: pe("Sinh") }, { name: "Tan", latexTrigger: ["\\tan"], parse: pe("Tan") }, { latexTrigger: ["\\tg"], parse: pe("Tan") }, { name: "Tanh", latexTrigger: ["\\tanh"], parse: pe("Tanh") }, { latexTrigger: ["\\th"], parse: pe("Tanh") }, { name: "Cos", latexTrigger: ["\\cos"], parse: pe("Cos") }, { name: "Sin", latexTrigger: ["\\sin"], parse: pe("Sin") }], C6 = [{ name: "AlgebraicNumbers", latexTrigger: "\\overline\\Q" }, { latexTrigger: "\\bar\\Q", parse: "AlgebraicNumbers" }, { name: "ComplexNumbers", latexTrigger: ["\\C"] }, { latexTrigger: "\\mathbb{C}", parse: "ComplexNumbers" }, { name: "ImaginaryNumbers", latexTrigger: ["\\imaginaryI", "\\R"] }, { name: "EmptySet", latexTrigger: ["\\emptyset"] }, { latexTrigger: ["\\varnothing"], parse: "EmptySet" }, { name: "Integers", latexTrigger: ["\\Z"] }, { latexTrigger: "\\mathbb{Z}", parse: "Integers" }, { name: "RationalNumbers", latexTrigger: ["\\Q"] }, { latexTrigger: "\\mathbb{Q}", parse: "RationalNumbers" }, { name: "RealNumbers", latexTrigger: ["\\R"] }, { latexTrigger: "\\mathbb{R}", parse: "RealNumbers" }, { name: "TranscendentalNumbers", latexTrigger: "\\R-\\bar\\Q" }, { latexTrigger: "\\R\\backslash\\bar\\Q", parse: "TranscendentalNumbers" }, { name: "NegativeNumbers", latexTrigger: "\\R_{<0}" }, { latexTrigger: "\\R^-", parse: "NegativeNumbers" }, { latexTrigger: "\\R^{-}", parse: "NegativeNumbers" }, { latexTrigger: "\\R^-", parse: "NegativeNumbers" }, { latexTrigger: "\\R_-", parse: "NegativeNumbers" }, { latexTrigger: "\\R_{-}", parse: "NegativeNumbers" }, { latexTrigger: "\\R^{\\lt}", parse: "NegativeNumbers" }, { latexTrigger: "\\R^{<}", parse: "NegativeNumbers" }, { latexTrigger: "\\R^{\\lt0}", parse: "NegativeNumbers" }, { latexTrigger: "\\R^{<0}", parse: "NegativeNumbers" }, { name: "NonPositiveNumbers", latexTrigger: "\\R_{\\le0}" }, { latexTrigger: "\\R^{\\leq0}", parse: "NonPositiveNumbers" }, { latexTrigger: "\\R^{-0}", parse: "NonPositiveNumbers" }, { latexTrigger: "\\R^{\\leq}", parse: "NonPositiveNumbers" }, { latexTrigger: "\\R^{0-}", parse: "NonPositiveNumbers" }, { name: "PositiveNumbers", latexTrigger: "\\R_{>0}" }, { latexTrigger: "\\R^+", parse: "PositiveNumbers" }, { latexTrigger: "\\R^{+}", parse: "PositiveNumbers" }, { latexTrigger: "\\R_+", parse: "PositiveNumbers" }, { latexTrigger: "\\R_{+}", parse: "PositiveNumbers" }, { latexTrigger: "\\R^{\\gt}", parse: "PositiveNumbers" }, { latexTrigger: "\\R^{\\gt 0}", parse: "PositiveNumbers" }, { latexTrigger: "\\R^{>}", parse: "PositiveNumbers" }, { latexTrigger: "\\R^{>0}", parse: "PositiveNumbers" }, { name: "NonNegativeNumbers", latexTrigger: "\\R_{\\geq0}" }, { latexTrigger: "\\R^{0+}", parse: "NonNegativeNumbers" }, { latexTrigger: "\\R^{\\geq}", parse: "NonNegativeNumbers" }, { name: "ExtendedRealNumbers", latexTrigger: "\\overline\\R" }, { latexTrigger: "\\bar\\R", parse: "ExtendedRealNumbers" }, { name: "NegativeIntegers", latexTrigger: "\\Z_{<0}" }, { latexTrigger: "\\Z_{\\lt0}", parse: "NegativeIntegers" }, { latexTrigger: "\\Z^-", parse: "NegativeIntegers" }, { latexTrigger: "\\Z^{-}", parse: "NegativeIntegers" }, { latexTrigger: "\\Z_-", parse: "NegativeIntegers" }, { latexTrigger: "\\Z_{-}", parse: "NegativeIntegers" }, { latexTrigger: "\\Z^{\\lt}", parse: "NegativeIntegers" }, { name: "NonPositiveIntegers", latexTrigger: "\\Z_{\\le0}" }, { latexTrigger: "\\Z_{\\leq0}", parse: "NonPositiveIntegers" }, { latexTrigger: "\\Z_{<0}", parse: "NonPositiveIntegers" }, { name: "PositiveIntegers", latexTrigger: "\\N^*" }, { latexTrigger: "\\Z_{>0}", parse: "PositiveIntegers" }, { latexTrigger: "\\Z_{\\gt0}", parse: "PositiveIntegers" }, { latexTrigger: "\\Z^{+}", parse: "PositiveIntegers" }, { latexTrigger: "\\Z_+", parse: "PositiveIntegers" }, { latexTrigger: "\\Z_{+}", parse: "PositiveIntegers" }, { latexTrigger: "\\Z^{\\gt}", parse: "PositiveIntegers" }, { latexTrigger: "\\Z^{\\gt0}", parse: "PositiveIntegers" }, { latexTrigger: "\\N^+", parse: "PositiveIntegers" }, { latexTrigger: "\\N^{+}", parse: "PositiveIntegers" }, { latexTrigger: "\\N^*", parse: "PositiveIntegers" }, { latexTrigger: "\\N^{*}", parse: "PositiveIntegers" }, { latexTrigger: "\\N^\\star", parse: "PositiveIntegers" }, { latexTrigger: "\\N^{\\star}", parse: "PositiveIntegers" }, { latexTrigger: "\\N_1", parse: "PositiveIntegers" }, { latexTrigger: "\\N_{1}", parse: "PositiveIntegers" }, { name: "NonNegativeIntegers", latexTrigger: ["\\N"] }, { latexTrigger: "\\Z^{+0}", parse: "NonNegativeIntegers" }, { latexTrigger: "\\Z^{\\geq}", parse: "NonNegativeIntegers" }, { latexTrigger: "\\Z^{\\geq0}", parse: "NonNegativeIntegers" }, { latexTrigger: "\\Z^{0+}", parse: "NonNegativeIntegers" }, { latexTrigger: "\\mathbb{N}", parse: "NonNegativeIntegers" }, { latexTrigger: "\\N_0", parse: "NonNegativeIntegers" }, { latexTrigger: "\\N_{0}", parse: "NonNegativeIntegers" }, { name: "ExtendedIntegers", latexTrigger: "\\overline\\Z" }, { latexTrigger: "\\bar\\Z", parse: "ExtendedIntegers" }, { name: "ExtendedRationalNumbers", latexTrigger: "\\overline\\Q" }, { latexTrigger: "\\bar\\Q", parse: "ExtendedRationalNumbers" }, { name: "ExtendedComplexNumbers", latexTrigger: "\\overline\\C" }, { latexTrigger: "\\bar\\C", parse: "ExtendedComplexNumbers" }, { latexTrigger: ["^", "\\complement"], kind: "postfix", parse: (e, t) => ["Complement", t] }, { name: "Complement", latexTrigger: ["^", "<{>", "\\complement", "<}>"], kind: "postfix" }, { name: "Intersection", latexTrigger: ["\\cap"], kind: "infix", precedence: 350 }, { name: "Interval", serialize: D0 }, { name: "Multiple", serialize: D0 }, { name: "Union", latexTrigger: ["\\cup"], kind: "infix", precedence: 350 }, { name: "Set", kind: "matchfix", openTrigger: "{", closeTrigger: "}", parse: (e, t) => mt(t) ? "EmptySet" : (X(t) == "Delimiter" && Je(I(t, 2)) === "," && (t = I(t, 1)), X(t) !== "Sequence" ? ["Set", t] : ["Set", ...le(t)]), serialize: (e, t) => se(["\\lbrace", le(t).map((i) => e.serialize(i)).join(", "), "\\rbrace"]) }, { name: "SetMinus", latexTrigger: ["\\setminus"], kind: "infix", precedence: 650 }, { name: "SymmetricDifference", latexTrigger: ["\\triangle"], kind: "infix", precedence: Ie }, { latexTrigger: ["\\ni"], kind: "infix", associativity: "none", precedence: 160, parse: (e, t, i) => {
+        var C6 = [{ name: "Arcsin", latexTrigger: ["\\arcsin"], parse: pe("Arcsin") }, { name: "Arccos", latexTrigger: ["\\arccos"], parse: pe("Arccos") }, { name: "Arctan", latexTrigger: ["\\arctan"], parse: pe("Arctan") }, { latexTrigger: ["\\arctg"], parse: pe("Arctan") }, { symbolTrigger: "arctg", parse: pe("Arctan") }, { name: "Arccot", symbolTrigger: "arcctg", parse: pe("Arccot") }, { latexTrigger: ["\\arcctg"], parse: pe("Arccot") }, { name: "Arccoth", symbolTrigger: "arccoth", parse: pe("Arccoth") }, { symbolTrigger: "arcoth", parse: pe("Arccoth") }, { symbolTrigger: "arccoth", parse: pe("Arccoth") }, { latexTrigger: ["\\arccoth"], parse: pe("Arccoth") }, { name: "Arcsec", symbolTrigger: "arcsec", parse: pe("Arcsec") }, { latexTrigger: ["\\arcsec"], parse: pe("Arcsec") }, { name: "Arccsc", symbolTrigger: "arccsc", parse: pe("Arccsc") }, { latexTrigger: ["\\arccsc"], parse: pe("Arccsc") }, { name: "Arcsinh", symbolTrigger: "arcsinh", parse: pe("Arcsinh") }, { latexTrigger: ["\\arsinh"], parse: pe("Arcsinh") }, { latexTrigger: ["\\arcsinh"], parse: pe("Arcsinh") }, { name: "Arccosh", symbolTrigger: "arccosh", parse: pe("Arccosh") }, { latexTrigger: "\\arccosh", parse: pe("Arccosh") }, { latexTrigger: "\\arcosh", parse: pe("Arccosh") }, { symbolTrigger: "arcosh", parse: pe("Arccosh") }, { name: "Arctanh", symbolTrigger: "arctanh", parse: pe("Arctanh") }, { symbolTrigger: "artanh", parse: pe("Arctanh") }, { latexTrigger: "\\artanh", parse: pe("Arctanh") }, { latexTrigger: ["\\arctanh"], parse: pe("Arctanh") }, { symbolTrigger: "artanh", parse: pe("Arctanh") }, { name: "Arcsech", symbolTrigger: "arcsech", parse: pe("Arcsech") }, { latexTrigger: ["\\arcsech"], parse: pe("Arcsech") }, { latexTrigger: ["\\arsech"], parse: pe("Arcsech") }, { name: "Arccsch", symbolTrigger: "arccsch", parse: pe("Arccsch") }, { latexTrigger: ["\\arccsch"], parse: pe("Arccsch") }, { latexTrigger: ["\\arcsch"], parse: pe("Arccsch") }, { name: "Cosec", symbolTrigger: "cosec", parse: pe("Cosec") }, { latexTrigger: ["\\cosec"], parse: pe("Cosec") }, { name: "Cosh", latexTrigger: ["\\cosh"], parse: pe("Cosh") }, { latexTrigger: ["\\ch"], parse: pe("Cosh") }, { name: "Cot", latexTrigger: ["\\cot"], parse: pe("Cot") }, { latexTrigger: ["\\cotg"], parse: pe("Cot") }, { latexTrigger: ["\\ctg"], parse: pe("Cot") }, { name: "Csc", latexTrigger: ["\\csc"], parse: pe("Csc") }, { name: "Csch", latexTrigger: ["\\csch"], parse: pe("Csch") }, { name: "Coth", latexTrigger: ["\\coth"], parse: pe("Coth") }, { latexTrigger: ["\\cth"], parse: pe("Coth") }, { symbolTrigger: "cth", parse: pe("Coth") }, { latexTrigger: ["\\coth"], parse: pe("Coth") }, { name: "Sec", latexTrigger: ["\\sec"], parse: pe("Sec") }, { name: "Sech", symbolTrigger: "sech", parse: pe("Sech") }, { latexTrigger: ["\\sech"], parse: pe("Sech") }, { name: "Sinh", latexTrigger: ["\\sinh"], parse: pe("Sinh") }, { latexTrigger: ["\\sh"], parse: pe("Sinh") }, { name: "Tan", latexTrigger: ["\\tan"], parse: pe("Tan") }, { latexTrigger: ["\\tg"], parse: pe("Tan") }, { name: "Tanh", latexTrigger: ["\\tanh"], parse: pe("Tanh") }, { latexTrigger: ["\\th"], parse: pe("Tanh") }, { name: "Cos", latexTrigger: ["\\cos"], parse: pe("Cos") }, { name: "Sin", latexTrigger: ["\\sin"], parse: pe("Sin") }], N6 = [{ name: "AlgebraicNumbers", latexTrigger: "\\overline\\Q" }, { latexTrigger: "\\bar\\Q", parse: "AlgebraicNumbers" }, { name: "ComplexNumbers", latexTrigger: ["\\C"] }, { latexTrigger: "\\mathbb{C}", parse: "ComplexNumbers" }, { name: "ImaginaryNumbers", latexTrigger: ["\\imaginaryI", "\\R"] }, { name: "EmptySet", latexTrigger: ["\\emptyset"] }, { latexTrigger: ["\\varnothing"], parse: "EmptySet" }, { name: "Integers", latexTrigger: ["\\Z"] }, { latexTrigger: "\\mathbb{Z}", parse: "Integers" }, { name: "RationalNumbers", latexTrigger: ["\\Q"] }, { latexTrigger: "\\mathbb{Q}", parse: "RationalNumbers" }, { name: "RealNumbers", latexTrigger: ["\\R"] }, { latexTrigger: "\\mathbb{R}", parse: "RealNumbers" }, { name: "TranscendentalNumbers", latexTrigger: "\\R-\\bar\\Q" }, { latexTrigger: "\\R\\backslash\\bar\\Q", parse: "TranscendentalNumbers" }, { name: "NegativeNumbers", latexTrigger: "\\R_{<0}" }, { latexTrigger: "\\R^-", parse: "NegativeNumbers" }, { latexTrigger: "\\R^{-}", parse: "NegativeNumbers" }, { latexTrigger: "\\R^-", parse: "NegativeNumbers" }, { latexTrigger: "\\R_-", parse: "NegativeNumbers" }, { latexTrigger: "\\R_{-}", parse: "NegativeNumbers" }, { latexTrigger: "\\R^{\\lt}", parse: "NegativeNumbers" }, { latexTrigger: "\\R^{<}", parse: "NegativeNumbers" }, { latexTrigger: "\\R^{\\lt0}", parse: "NegativeNumbers" }, { latexTrigger: "\\R^{<0}", parse: "NegativeNumbers" }, { name: "NonPositiveNumbers", latexTrigger: "\\R_{\\le0}" }, { latexTrigger: "\\R^{\\leq0}", parse: "NonPositiveNumbers" }, { latexTrigger: "\\R^{-0}", parse: "NonPositiveNumbers" }, { latexTrigger: "\\R^{\\leq}", parse: "NonPositiveNumbers" }, { latexTrigger: "\\R^{0-}", parse: "NonPositiveNumbers" }, { name: "PositiveNumbers", latexTrigger: "\\R_{>0}" }, { latexTrigger: "\\R^+", parse: "PositiveNumbers" }, { latexTrigger: "\\R^{+}", parse: "PositiveNumbers" }, { latexTrigger: "\\R_+", parse: "PositiveNumbers" }, { latexTrigger: "\\R_{+}", parse: "PositiveNumbers" }, { latexTrigger: "\\R^{\\gt}", parse: "PositiveNumbers" }, { latexTrigger: "\\R^{\\gt 0}", parse: "PositiveNumbers" }, { latexTrigger: "\\R^{>}", parse: "PositiveNumbers" }, { latexTrigger: "\\R^{>0}", parse: "PositiveNumbers" }, { name: "NonNegativeNumbers", latexTrigger: "\\R_{\\geq0}" }, { latexTrigger: "\\R^{0+}", parse: "NonNegativeNumbers" }, { latexTrigger: "\\R^{\\geq}", parse: "NonNegativeNumbers" }, { name: "ExtendedRealNumbers", latexTrigger: "\\overline\\R" }, { latexTrigger: "\\bar\\R", parse: "ExtendedRealNumbers" }, { name: "NegativeIntegers", latexTrigger: "\\Z_{<0}" }, { latexTrigger: "\\Z_{\\lt0}", parse: "NegativeIntegers" }, { latexTrigger: "\\Z^-", parse: "NegativeIntegers" }, { latexTrigger: "\\Z^{-}", parse: "NegativeIntegers" }, { latexTrigger: "\\Z_-", parse: "NegativeIntegers" }, { latexTrigger: "\\Z_{-}", parse: "NegativeIntegers" }, { latexTrigger: "\\Z^{\\lt}", parse: "NegativeIntegers" }, { name: "NonPositiveIntegers", latexTrigger: "\\Z_{\\le0}" }, { latexTrigger: "\\Z_{\\leq0}", parse: "NonPositiveIntegers" }, { latexTrigger: "\\Z_{<0}", parse: "NonPositiveIntegers" }, { name: "PositiveIntegers", latexTrigger: "\\N^*" }, { latexTrigger: "\\Z_{>0}", parse: "PositiveIntegers" }, { latexTrigger: "\\Z_{\\gt0}", parse: "PositiveIntegers" }, { latexTrigger: "\\Z^{+}", parse: "PositiveIntegers" }, { latexTrigger: "\\Z_+", parse: "PositiveIntegers" }, { latexTrigger: "\\Z_{+}", parse: "PositiveIntegers" }, { latexTrigger: "\\Z^{\\gt}", parse: "PositiveIntegers" }, { latexTrigger: "\\Z^{\\gt0}", parse: "PositiveIntegers" }, { latexTrigger: "\\N^+", parse: "PositiveIntegers" }, { latexTrigger: "\\N^{+}", parse: "PositiveIntegers" }, { latexTrigger: "\\N^*", parse: "PositiveIntegers" }, { latexTrigger: "\\N^{*}", parse: "PositiveIntegers" }, { latexTrigger: "\\N^\\star", parse: "PositiveIntegers" }, { latexTrigger: "\\N^{\\star}", parse: "PositiveIntegers" }, { latexTrigger: "\\N_1", parse: "PositiveIntegers" }, { latexTrigger: "\\N_{1}", parse: "PositiveIntegers" }, { name: "NonNegativeIntegers", latexTrigger: ["\\N"] }, { latexTrigger: "\\Z^{+0}", parse: "NonNegativeIntegers" }, { latexTrigger: "\\Z^{\\geq}", parse: "NonNegativeIntegers" }, { latexTrigger: "\\Z^{\\geq0}", parse: "NonNegativeIntegers" }, { latexTrigger: "\\Z^{0+}", parse: "NonNegativeIntegers" }, { latexTrigger: "\\mathbb{N}", parse: "NonNegativeIntegers" }, { latexTrigger: "\\N_0", parse: "NonNegativeIntegers" }, { latexTrigger: "\\N_{0}", parse: "NonNegativeIntegers" }, { name: "ExtendedIntegers", latexTrigger: "\\overline\\Z" }, { latexTrigger: "\\bar\\Z", parse: "ExtendedIntegers" }, { name: "ExtendedRationalNumbers", latexTrigger: "\\overline\\Q" }, { latexTrigger: "\\bar\\Q", parse: "ExtendedRationalNumbers" }, { name: "ExtendedComplexNumbers", latexTrigger: "\\overline\\C" }, { latexTrigger: "\\bar\\C", parse: "ExtendedComplexNumbers" }, { latexTrigger: ["^", "\\complement"], kind: "postfix", parse: (e, t) => ["Complement", t] }, { name: "Complement", latexTrigger: ["^", "<{>", "\\complement", "<}>"], kind: "postfix" }, { name: "Intersection", latexTrigger: ["\\cap"], kind: "infix", precedence: 350 }, { name: "Interval", serialize: D0 }, { name: "Multiple", serialize: D0 }, { name: "Union", latexTrigger: ["\\cup"], kind: "infix", precedence: 350 }, { name: "Set", kind: "matchfix", openTrigger: "{", closeTrigger: "}", parse: (e, t) => mt(t) ? "EmptySet" : (X(t) == "Delimiter" && Je(I(t, 2)) === "," && (t = I(t, 1)), X(t) !== "Sequence" ? ["Set", t] : ["Set", ...le(t)]), serialize: (e, t) => se(["\\lbrace", le(t).map((i) => e.serialize(i)).join(", "), "\\rbrace"]) }, { name: "SetMinus", latexTrigger: ["\\setminus"], kind: "infix", precedence: 650 }, { name: "SymmetricDifference", latexTrigger: ["\\triangle"], kind: "infix", precedence: Ie }, { latexTrigger: ["\\ni"], kind: "infix", associativity: "none", precedence: 160, parse: (e, t, i) => {
           let a = e.parseExpression(i);
           return a === null ? null : ["Element", a, t];
         } }, { name: "Element", latexTrigger: ["\\in"], kind: "infix", precedence: 240 }, { name: "NotElement", latexTrigger: ["\\notin"], kind: "infix", precedence: 240 }, { name: "NotSubset", latexTrigger: ["\\nsubset"], kind: "infix", associativity: "none", precedence: 240 }, { name: "NotSuperset", latexTrigger: ["\\nsupset"], kind: "infix", associativity: "none", precedence: 240 }, { name: "NotSubsetNotEqual", latexTrigger: ["\\nsubseteq"], kind: "infix", associativity: "none", precedence: 240 }, { name: "NotSupersetNotEqual", latexTrigger: ["\\nsupseteq"], kind: "infix", associativity: "none", precedence: 240 }, { name: "SquareSubset", latexTrigger: ["\\sqsubset"], kind: "infix", associativity: "none", precedence: 265 }, { name: "SquareSubsetEqual", latexTrigger: ["\\sqsubseteq"], kind: "infix", associativity: "none", precedence: 265 }, { name: "SquareSuperset", latexTrigger: ["\\sqsupset"], kind: "infix", associativity: "none", precedence: 265 }, { name: "SquareSupersetEqual", latexTrigger: ["\\sqsupseteq"], kind: "infix", associativity: "none", precedence: 265 }, { name: "Subset", latexTrigger: ["\\subset"], kind: "infix", associativity: "none", precedence: 240 }, { latexTrigger: ["\\subsetneq"], kind: "infix", associativity: "none", precedence: 240, parse: "Subset" }, { latexTrigger: ["\\varsubsetneqq"], kind: "infix", associativity: "none", precedence: 240, parse: "Subset" }, { name: "SubsetEqual", latexTrigger: ["\\subseteq"], kind: "infix", associativity: "none", precedence: 240 }, { name: "Superset", latexTrigger: ["\\supset"], kind: "infix", associativity: "none", precedence: 240 }, { latexTrigger: ["\\supsetneq"], kind: "infix", associativity: "none", precedence: 240, parse: "Superset" }, { latexTrigger: ["\\varsupsetneq"], kind: "infix", associativity: "none", precedence: 240, parse: "Superset" }, { name: "SupersetEqual", latexTrigger: ["\\supseteq"], kind: "infix", associativity: "none", precedence: 240 }];
@@ -17848,7 +17848,7 @@ Invalid type
               for (; !(g !== null && m !== null) && (t.peek === "_" || t.peek === "^"); ) t.match("_") ? g = t.parseGroup() ?? t.parseToken() : t.match("^") && (m = t.parseGroup() ?? t.parseToken()), t.skipSpace();
               mt(g) && (g = null), mt(m) && (m = null), a.push(g ?? "Nothing"), s.push(m ?? "Nothing"), t.skipVisualSpace(), i = !t.match(e);
             }
-            let [c, h] = N6(t);
+            let [c, h] = E6(t);
             if (c && h.length === 0) {
               if (X(c) === "Add" || X(c) === "Subtract") {
                 let m = [], g = [];
@@ -17880,14 +17880,14 @@ Invalid type
           });
           return [e, t, ...c];
         }
-        function N6(e) {
+        function E6(e) {
           let t = !1, i = e.parseExpression({ minPrec: 266, condition: () => {
             let a = e.index;
             return t = $0(e), e.index = a, t;
           } });
-          return i !== null && !t ? Fr(i) : [i, E6(e)];
+          return i !== null && !t ? Fr(i) : [i, A6(e)];
         }
-        function E6(e) {
+        function A6(e) {
           let t = [];
           for (; $0(e); ) {
             e.skipVisualSpace();
@@ -17904,7 +17904,7 @@ Invalid type
           if (t === "Multiply" || t === "InvisibleOperator") {
             let a = le(e);
             if (a) {
-              let [s, c] = L6(a);
+              let [s, c] = D6(a);
               return s.length > 0 ? [[t, ...s], c] : [null, c];
             }
           } else if (t === "Delimiter") {
@@ -17969,22 +17969,22 @@ Invalid type
             return g.length > 0 && (g = ["\\,", ...g]), m.length === 0 ? `${e}\\,${t.serialize(a)}\\!${g.join(" ")}` : m.reverse().map((y) => `${e}${y}`).join("") + "\\!" + t.serialize(a) + g.join(" ");
           };
         }
-        var A6 = [{ kind: "expression", name: "Integrate", latexTrigger: ["\\int"], parse: Va("Integrate"), serialize: B0("\\int") }, { kind: "expression", latexTrigger: ["\\iint"], parse: Va("Integrate") }, { kind: "expression", latexTrigger: ["\\iiint"], parse: Va("Integrate") }, { kind: "expression", name: "CircularIntegrate", latexTrigger: ["\\oint"], parse: Va("CircularIntegrate"), serialize: B0("\\oint") }, { kind: "expression", latexTrigger: ["\\oiint"], parse: Va("CircularIntegrate") }, { kind: "expression", latexTrigger: ["\\oiiint"], parse: Va("CircularIntegrate") }];
+        var L6 = [{ kind: "expression", name: "Integrate", latexTrigger: ["\\int"], parse: Va("Integrate"), serialize: B0("\\int") }, { kind: "expression", latexTrigger: ["\\iint"], parse: Va("Integrate") }, { kind: "expression", latexTrigger: ["\\iiint"], parse: Va("Integrate") }, { kind: "expression", name: "CircularIntegrate", latexTrigger: ["\\oint"], parse: Va("CircularIntegrate"), serialize: B0("\\oint") }, { kind: "expression", latexTrigger: ["\\oiint"], parse: Va("CircularIntegrate") }, { kind: "expression", latexTrigger: ["\\oiiint"], parse: Va("CircularIntegrate") }];
         function $0(e) {
           let t = e.index;
           for (; e.match("\\cdot") || e.skipVisualSpace(); ) ;
           return e.matchAll(["\\mathrm", "<{>", "d", "<}>"]) || e.matchAll(["\\operatorname", "<{>", "d", "<}>"]) || e.match("d") || e.match("\\differentialD") ? !0 : (e.index = t, !1);
         }
-        function L6(e) {
+        function D6(e) {
           let t = [...e], i = [];
           for (; t.length > 0; ) {
             let a;
-            if ([t, a] = D6(t), !a) break;
+            if ([t, a] = T6(t), !a) break;
             i.push(a);
           }
           return [t, i];
         }
-        function D6(e) {
+        function T6(e) {
           if (e.length < 2) return [e, ""];
           let t = e[e.length - 2];
           if (t === "d" || t === "d_upright") {
@@ -17993,12 +17993,12 @@ Invalid type
           }
           return [e, ""];
         }
-        var qr = [["alpha", "\\alpha", 945], ["beta", "\\beta", 946], ["gamma", "\\gamma", 947], ["delta", "\\delta", 948], ["epsilon", "\\epsilon", 949], ["epsilonSymbol", "\\varepsilon", 1013], ["zeta", "\\zeta", 950], ["eta", "\\eta", 951], ["theta", "\\theta", 952], ["thetaSymbol", "\\vartheta", 977], ["iota", "\\iota", 953], ["kappa", "\\kappa", 954], ["kappaSymbol", "\\varkappa", 1008], ["lambda", "\\lambda", 955], ["mu", "\\mu", 956], ["nu", "\\nu", 957], ["xi", "\\xi", 958], ["omicron", "\\omicron", 959], ["pi", "\\pi", 960], ["piSymbol", "\\varpi", 982], ["rho", "\\rho", 961], ["rhoSymbol", "\\varrho", 1009], ["sigma", "\\sigma", 963], ["finalSigma", "\\varsigma", 962], ["tau", "\\tau", 964], ["phi", "\\phi", 981], ["phiLetter", "\\varphi", 966], ["upsilon", "\\upsilon", 965], ["chi", "\\chi", 967], ["psi", "\\psi", 968], ["omega", "\\omega", 969], ["Alpha", "\\Alpha", 913], ["Beta", "\\Beta", 914], ["Gamma", "\\Gamma", 915], ["Delta", "\\Delta", 916], ["Epsilon", "\\Epsilon", 917], ["Zeta", "\\Zeta", 918], ["Eta", "\\Eta", 919], ["Theta", "\\Theta", 920], ["Iota", "\\Iota", 921], ["Kappa", "\\Kappa", 922], ["Lambda", "\\Lambda", 923], ["Mu", "\\Mu", 924], ["Nu", "\\Nu", 925], ["Xi", "\\Xi", 926], ["Omicron", "\\Omicron", 927], ["Rho", "\\Rho", 929], ["Sigma", "\\Sigma", 931], ["Tau", "\\Tau", 932], ["Phi", "\\Phi", 934], ["Upsilon", "\\Upsilon", 933], ["Chi", "\\Chi", 935], ["Psi", "\\Psi", 936], ["Omega", "\\Omega", 937], ["digamma", "\\digamma", 989], ["aleph", "\\aleph", 8501], ["bet", "\\beth", 8502], ["gimel", "\\gimel", 8503], ["dalet", "\\daleth", 8504], ["ell", "\\ell", 8499], ["turnedCapitalF", "\\Finv", 8498], ["turnedCapitalG", "\\Game", 8513], ["weierstrass", "\\wp", 8472], ["eth", "\\eth", 240], ["invertedOhm", "\\mho", 8487], ["hBar", "\\hbar", 295], ["hSlash", "\\hslash", 8463], ["blackClubSuit", "\\clubsuit", 9827], ["whiteHeartSuit", "\\heartsuit", 9825], ["blackSpadeSuit", "\\spadesuit", 9824], ["whiteDiamondSuit", "\\diamondsuit", 9826], ["sharp", "\\sharp", 9839], ["flat", "\\flat", 9837], ["natural", "\\natural", 9838]], T6 = [...qr.map(([e, t, i]) => ({ kind: "symbol", name: e, latexTrigger: [t], parse: e })), ...qr.map(([e, t, i]) => ({ kind: "symbol", latexTrigger: [String.fromCodePoint(i)], parse: e }))], B6 = [{ name: "Real", kind: "function", latexTrigger: ["\\Re"] }, { name: "Imaginary", kind: "function", latexTrigger: ["\\Im"] }, { name: "Argument", kind: "function", latexTrigger: ["\\arg"] }, { name: "Conjugate", latexTrigger: ["^", "\\star"], kind: "postfix" }], $6 = [{ name: "Mean", kind: "function", symbolTrigger: "mean" }, { name: "Median", kind: "function", symbolTrigger: "median" }, { name: "StandarDeviation", kind: "function", symbolTrigger: "stddev" }, { latexTrigger: ["\\bar"], kind: "expression", parse: (e, t) => {
+        var qr = [["alpha", "\\alpha", 945], ["beta", "\\beta", 946], ["gamma", "\\gamma", 947], ["delta", "\\delta", 948], ["epsilon", "\\epsilon", 949], ["epsilonSymbol", "\\varepsilon", 1013], ["zeta", "\\zeta", 950], ["eta", "\\eta", 951], ["theta", "\\theta", 952], ["thetaSymbol", "\\vartheta", 977], ["iota", "\\iota", 953], ["kappa", "\\kappa", 954], ["kappaSymbol", "\\varkappa", 1008], ["lambda", "\\lambda", 955], ["mu", "\\mu", 956], ["nu", "\\nu", 957], ["xi", "\\xi", 958], ["omicron", "\\omicron", 959], ["pi", "\\pi", 960], ["piSymbol", "\\varpi", 982], ["rho", "\\rho", 961], ["rhoSymbol", "\\varrho", 1009], ["sigma", "\\sigma", 963], ["finalSigma", "\\varsigma", 962], ["tau", "\\tau", 964], ["phi", "\\phi", 981], ["phiLetter", "\\varphi", 966], ["upsilon", "\\upsilon", 965], ["chi", "\\chi", 967], ["psi", "\\psi", 968], ["omega", "\\omega", 969], ["Alpha", "\\Alpha", 913], ["Beta", "\\Beta", 914], ["Gamma", "\\Gamma", 915], ["Delta", "\\Delta", 916], ["Epsilon", "\\Epsilon", 917], ["Zeta", "\\Zeta", 918], ["Eta", "\\Eta", 919], ["Theta", "\\Theta", 920], ["Iota", "\\Iota", 921], ["Kappa", "\\Kappa", 922], ["Lambda", "\\Lambda", 923], ["Mu", "\\Mu", 924], ["Nu", "\\Nu", 925], ["Xi", "\\Xi", 926], ["Omicron", "\\Omicron", 927], ["Rho", "\\Rho", 929], ["Sigma", "\\Sigma", 931], ["Tau", "\\Tau", 932], ["Phi", "\\Phi", 934], ["Upsilon", "\\Upsilon", 933], ["Chi", "\\Chi", 935], ["Psi", "\\Psi", 936], ["Omega", "\\Omega", 937], ["digamma", "\\digamma", 989], ["aleph", "\\aleph", 8501], ["bet", "\\beth", 8502], ["gimel", "\\gimel", 8503], ["dalet", "\\daleth", 8504], ["ell", "\\ell", 8499], ["turnedCapitalF", "\\Finv", 8498], ["turnedCapitalG", "\\Game", 8513], ["weierstrass", "\\wp", 8472], ["eth", "\\eth", 240], ["invertedOhm", "\\mho", 8487], ["hBar", "\\hbar", 295], ["hSlash", "\\hslash", 8463], ["blackClubSuit", "\\clubsuit", 9827], ["whiteHeartSuit", "\\heartsuit", 9825], ["blackSpadeSuit", "\\spadesuit", 9824], ["whiteDiamondSuit", "\\diamondsuit", 9826], ["sharp", "\\sharp", 9839], ["flat", "\\flat", 9837], ["natural", "\\natural", 9838]], B6 = [...qr.map(([e, t, i]) => ({ kind: "symbol", name: e, latexTrigger: [t], parse: e })), ...qr.map(([e, t, i]) => ({ kind: "symbol", latexTrigger: [String.fromCodePoint(i)], parse: e }))], $6 = [{ name: "Real", kind: "function", latexTrigger: ["\\Re"] }, { name: "Imaginary", kind: "function", latexTrigger: ["\\Im"] }, { name: "Argument", kind: "function", latexTrigger: ["\\arg"] }, { name: "Conjugate", latexTrigger: ["^", "\\star"], kind: "postfix" }], I6 = [{ name: "Mean", kind: "function", symbolTrigger: "mean" }, { name: "Median", kind: "function", symbolTrigger: "median" }, { name: "StandarDeviation", kind: "function", symbolTrigger: "stddev" }, { latexTrigger: ["\\bar"], kind: "expression", parse: (e, t) => {
           let i = e.parseGroup() ?? e.parseToken();
           return !i || !ye(i) ? null : ["Mean", i];
         } }], I0 = { "(": "(", ")": ")", "[": "\\lbrack", "]": "\\rbrack", "{": "\\lbrace", "}": "\\rbrace", "<": "\\langle", ">": "\\rangle", "|": "\\vert", "||": "\\Vert", "\\lceil": "\\lceil", "\\lfloor": "\\lfloor", "\\rceil": "\\rceil", "\\rfloor": "\\rfloor" };
         function z0(e, t, i) {
-          let a = I6(t, i);
+          let a = z6(t, i);
           if (a === null) return;
           let s = "kind" in t ? t.kind : "expression", c = a.latexTrigger;
           typeof c == "string" && (e.lookahead = Math.max(e.lookahead, y0(c)));
@@ -18014,16 +18014,16 @@ Invalid type
           for (let a of e) z0(i, a, t);
           return i;
         }
-        function I6(e, t) {
-          if (!q6(e, t)) return null;
+        function z6(e, t) {
+          if (!P6(e, t)) return null;
           let i = { kind: "kind" in e ? e.kind : "expression" }, a = null;
           "latexTrigger" in e && (typeof e.latexTrigger == "string" ? a = zt(e.latexTrigger) : a = e.latexTrigger);
           let s = null;
-          "symbolTrigger" in e && (s = e.symbolTrigger), a !== null && (i.latexTrigger = Tr(a)), s !== null && (i.symbolTrigger = s), e.name && (i.name = e.name, i.serialize = z6(e, a, s)), i.kind === "matchfix" && Wl(e) && (i.openTrigger = e.openTrigger, i.closeTrigger = e.closeTrigger), i.kind === "symbol" && Y5(e) && (i.precedence = e.precedence ?? 1e4), i.kind === "expression" && X5(e) && (i.precedence = e.precedence ?? 1e4), (i.kind === "prefix" || i.kind === "postfix") && (Gh(e) || k0(e)) && (a && (a[0] === "^" || a[0] === "_") ? (i.precedence = 720, e.precedence) : i.precedence = e.precedence ?? 1e4), i.kind === "infix" && w0(e) && (!a || a[0] !== "^" && a[0] !== "_" || !e.associativity || e.associativity, i.associativity = e.associativity ?? "none", i.precedence = e.precedence ?? 1e4);
-          let c = F6(e, a, s);
+          "symbolTrigger" in e && (s = e.symbolTrigger), a !== null && (i.latexTrigger = Tr(a)), s !== null && (i.symbolTrigger = s), e.name && (i.name = e.name, i.serialize = F6(e, a, s)), i.kind === "matchfix" && Wl(e) && (i.openTrigger = e.openTrigger, i.closeTrigger = e.closeTrigger), i.kind === "symbol" && Q5(e) && (i.precedence = e.precedence ?? 1e4), i.kind === "expression" && Y5(e) && (i.precedence = e.precedence ?? 1e4), (i.kind === "prefix" || i.kind === "postfix") && (Gh(e) || k0(e)) && (a && (a[0] === "^" || a[0] === "_") ? (i.precedence = 720, e.precedence) : i.precedence = e.precedence ?? 1e4), i.kind === "infix" && w0(e) && (!a || a[0] !== "^" && a[0] !== "_" || !e.associativity || e.associativity, i.associativity = e.associativity ?? "none", i.precedence = e.precedence ?? 1e4);
+          let c = q6(e, a, s);
           return c && (i.parse = c), i;
         }
-        function z6(e, t, i) {
+        function F6(e, t, i) {
           if (typeof e.serialize == "function") return e.serialize;
           let a = e.kind ?? "expression";
           if (a === "environment") {
@@ -18047,7 +18047,7 @@ Invalid type
           let c = i ?? e.name ?? "unknown";
           return a === "postfix" ? (h, m) => se([h.serialize(I(m, 1)), h.serializeSymbol(c)]) : a === "prefix" ? (h, m) => se([h.serializeSymbol(c), h.serialize(I(m, 1))]) : a === "infix" ? (h, m) => se([h.serialize(I(m, 1)), h.serializeSymbol(c), h.serialize(I(m, 2))]) : (h, m) => X(m) ? se([h.serializeSymbol(c), h.wrapArguments(m)]) : h.serializeSymbol(c);
         }
-        function F6(e, t, i) {
+        function q6(e, t, i) {
           if ("parse" in e && typeof e.parse == "function") return e.parse;
           let a = ("kind" in e ? e.kind : "expression") ?? "expression";
           if (a === "environment") {
@@ -18122,7 +18122,7 @@ Invalid type
             return () => s;
           }
         }
-        function q6(e, t) {
+        function P6(e, t) {
           let i = e.name ?? e.latexTrigger ?? e.symbolTrigger ?? e.openTrigger;
           if (!i) try {
             i = JSON.stringify(e);
@@ -18140,10 +18140,10 @@ Invalid type
               if (e.precedence !== void 0 || e.associativity !== void 0) return t({ severity: "warning", message: ["invalid-dictionary-entry", i, 'Unexpected "precedence" or "associativity" for superscript/subscript operator'] }), !1;
             } else if (e.precedence === void 0) return t({ severity: "warning", message: ["invalid-dictionary-entry", i, `Expected a "precedence" for ${e.kind} operator`] }), !1;
           } else if (e.associativity !== void 0) return t({ severity: "warning", message: ["invalid-dictionary-entry", i, 'Unexpected "associativity" operator'] }), !1;
-          return !Wl(e) && !Q5(e) && !e.latexTrigger && !e.symbolTrigger && !e.name ? (t({ severity: "warning", message: ["invalid-dictionary-entry", i, "Expected a 'name', a 'latexTrigger' or a 'symbolTrigger'"] }), !1) : e.parse === void 0 && e.name === void 0 ? (t({ severity: "warning", message: ["invalid-dictionary-entry", i, "Expected a 'parse' or 'name'"] }), !1) : !0;
+          return !Wl(e) && !e6(e) && !e.latexTrigger && !e.symbolTrigger && !e.name ? (t({ severity: "warning", message: ["invalid-dictionary-entry", i, "Expected a 'name', a 'latexTrigger' or a 'symbolTrigger'"] }), !1) : e.parse === void 0 && e.name === void 0 ? (t({ severity: "warning", message: ["invalid-dictionary-entry", i, "Expected a 'parse' or 'name'"] }), !1) : !0;
         }
-        var ps = { symbols: T6, algebra: e6, arithmetic: d6, calculus: A6, complex: B6, core: f6, "linear-algebra": w6, logic: k6, relop: Zl, other: S6, physics: [{ name: "mu0", kind: "symbol", latexTrigger: "\\mu_0" }], sets: C6, statistics: $6, trigonometry: M6 };
-        function P6(e = "all") {
+        var ps = { symbols: B6, algebra: t6, arithmetic: p6, calculus: L6, complex: $6, core: g6, "linear-algebra": k6, logic: S6, relop: Zl, other: M6, physics: [{ name: "mu0", kind: "symbol", latexTrigger: "\\mu_0" }], sets: N6, statistics: I6, trigonometry: C6 };
+        function O6(e = "all") {
           if (e === "all") {
             let t = [];
             for (let i of Object.keys(ps)) ps[i] && t.push(...ps[i]);
@@ -18151,7 +18151,7 @@ Invalid type
           }
           return ps[e] ? Object.freeze([...ps[e]]) : [];
         }
-        var O6 = { "\\mathord": "", "\\mathop": "", "\\mathbin": "", "\\mathrel": "", "\\mathopen": "", "\\mathclose": "", "\\mathpunct": "", "\\mathinner": "", "\\operatorname": "", "\\mathrm": "_upright", "\\mathit": "_italic", "\\mathbf": "_bold", "\\mathscr": "_script", "\\mathcal": "_calligraphic", "\\mathfrak": "_fraktur", "\\mathsf": "_sansserif", "\\mathtt": "_monospace", "\\mathbb": "_doublestruck" }, R6 = { "\\mathring": "_ring", "\\hat": "_hat", "\\tilde": "_tilde", "\\vec": "_vec", "\\overline": "_bar", "\\underline": "_underbar", "\\dot": "_dot", "\\ddot": "_ddot", "\\dddot": "_dddot", "\\ddddot": "_ddddot", "\\acute": "_acute", "\\grave": "_grave", "\\breve": "_breve", "\\check": "_check" };
+        var R6 = { "\\mathord": "", "\\mathop": "", "\\mathbin": "", "\\mathrel": "", "\\mathopen": "", "\\mathclose": "", "\\mathpunct": "", "\\mathinner": "", "\\operatorname": "", "\\mathrm": "_upright", "\\mathit": "_italic", "\\mathbf": "_bold", "\\mathscr": "_script", "\\mathcal": "_calligraphic", "\\mathfrak": "_fraktur", "\\mathsf": "_sansserif", "\\mathtt": "_monospace", "\\mathbb": "_doublestruck" }, K6 = { "\\mathring": "_ring", "\\hat": "_hat", "\\tilde": "_tilde", "\\vec": "_vec", "\\overline": "_bar", "\\underline": "_underbar", "\\dot": "_dot", "\\ddot": "_ddot", "\\dddot": "_dddot", "\\ddddot": "_ddddot", "\\acute": "_acute", "\\grave": "_grave", "\\breve": "_breve", "\\check": "_check" };
         function q0(e, t) {
           if (e.atEnd) return null;
           let i = e.peek, a = { "\\_": "_", "\\#": "hash" }[i];
@@ -18160,7 +18160,7 @@ Invalid type
           return s >= 0 ? (e.nextToken(), qr[s][0]) : e.parseChar() ?? e.nextToken();
         }
         function Xl(e) {
-          let t = td(e), i = R6[e.peek] ?? null;
+          let t = td(e), i = K6[e.peek] ?? null;
           if (i) {
             if (e.nextToken(), !e.match("<{>")) return null;
             let c = Xl(e);
@@ -18197,7 +18197,7 @@ Invalid type
           return a.length > 0 && (t += "__" + a.join("")), s.length > 0 && (t += "_" + s.join("")), t;
         }
         function td(e) {
-          let t = O6[e.peek] ?? null;
+          let t = R6[e.peek] ?? null;
           if (t === null) return null;
           if (e.nextToken(), e.match("<{>")) {
             let i = "", a = { 0: "zero", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine" }[e.peek] ?? "";
@@ -18219,7 +18219,7 @@ Invalid type
           let i = e.index;
           return t ?? (t = q0(e, { toplevel: !0 })), t && (t = t.normalize(), bi(t)) ? t : (e.index = i, null);
         }
-        var K6 = { "(": ["\\lparen", "("], ")": ["\\rparen", ")"], "[": ["\\lbrack", "\\[", "["], "]": ["\\rbrack", "\\]", "]"], "<": ["<", "\\langle"], ">": [">", "\\rangle"], "{": ["\\{", "\\lbrace"], "}": ["\\}", "\\rbrace"], ":": [":", "\\colon"], "|": ["|", "\\|", "\\lvert", "\\rvert"], "||": ["||", "\\Vert", "\\lVert", "\\rVert"] }, id = { "\\left": "\\right", "\\bigl": "\\bigr", "\\Bigl": "\\Bigr", "\\biggl": "\\biggr", "\\Biggl": "\\Biggr", "\\big": "\\big", "\\Big": "\\Big", "\\bigg": "\\bigg", "\\Bigg": "\\Bigg" }, rd = { "(": ")", "[": "]", "|": "|", "\\{": "\\}", "\\[": "\\]", "\\lbrace": "\\rbrace", "\\lparen": "\\rparen", "\\langle": "\\rangle", "\\lfloor": "\\rfloor", "\\lceil": "\\rceil", "\\vert": "\\vert", "\\lvert": "\\rvert", "\\Vert": "\\Vert", "\\lVert": "\\rVert", "\\lbrack": "\\rbrack", "\\ulcorner": "\\urcorner", "\\llcorner": "\\lrcorner", "\\lgroup": "\\rgroup", "\\lmoustache": "\\rmoustache", "\\llbracket": "\\rrbracket" }, V6 = class {
+        var V6 = { "(": ["\\lparen", "("], ")": ["\\rparen", ")"], "[": ["\\lbrack", "\\[", "["], "]": ["\\rbrack", "\\]", "]"], "<": ["<", "\\langle"], ">": [">", "\\rangle"], "{": ["\\{", "\\lbrace"], "}": ["\\}", "\\rbrace"], ":": [":", "\\colon"], "|": ["|", "\\|", "\\lvert", "\\rvert"], "||": ["||", "\\Vert", "\\lVert", "\\rVert"] }, id = { "\\left": "\\right", "\\bigl": "\\bigr", "\\Bigl": "\\Bigr", "\\biggl": "\\biggr", "\\Biggl": "\\Biggr", "\\big": "\\big", "\\Big": "\\Big", "\\bigg": "\\bigg", "\\Bigg": "\\Bigg" }, rd = { "(": ")", "[": "]", "|": "|", "\\{": "\\}", "\\[": "\\]", "\\lbrace": "\\rbrace", "\\lparen": "\\rparen", "\\langle": "\\rangle", "\\lfloor": "\\rfloor", "\\lceil": "\\rceil", "\\vert": "\\vert", "\\lvert": "\\rvert", "\\Vert": "\\Vert", "\\lVert": "\\rVert", "\\lbrack": "\\rbrack", "\\ulcorner": "\\urcorner", "\\llcorner": "\\lrcorner", "\\lgroup": "\\rgroup", "\\lmoustache": "\\rmoustache", "\\llbracket": "\\rrbracket" }, j6 = class {
           constructor(e, t, i) {
             D(this, "options");
             D(this, "_index", 0);
@@ -18322,7 +18322,7 @@ Invalid type
             for (let a of i) a.latexTrigger === "" && t.push([a, 0]);
             for (let [a, s] of this.lookAhead()) for (let c of i) c.latexTrigger === s && t.push([c, a]);
             for (let a of i) if (a.symbolTrigger) {
-              let s = j6(this, a.symbolTrigger);
+              let s = U6(this, a.symbolTrigger);
               s > 0 && t.push([a, s]);
             }
             return t;
@@ -18398,7 +18398,7 @@ Invalid type
           matchDelimiter(e, t) {
             if (Array.isArray(e)) return this.matchAll(e) ? (this.addBoundary(t), !0) : !1;
             let i = this.index, a = id[this.peek];
-            return a && this.nextToken(), e === "||" && this.matchAll(["|", "|"]) ? (this.addBoundary(["|", "|"]), !0) : (K6[e] ?? [e]).includes(this.peek) ? (e = this.nextToken(), t = rd[e] ?? t, this.addBoundary(a ? [a, t] : [t]), !0) : (this.index = i, !1);
+            return a && this.nextToken(), e === "||" && this.matchAll(["|", "|"]) ? (this.addBoundary(["|", "|"]), !0) : (V6[e] ?? [e]).includes(this.peek) ? (e = this.nextToken(), t = rd[e] ?? t, this.addBoundary(a ? [a, t] : [t]), !0) : (this.index = i, !1);
           }
           parseGroup() {
             let e = this.index;
@@ -18542,7 +18542,7 @@ Invalid type
             let i = "", a = "", s = !1;
             if (this.match(".") || this.matchAll(this._decimalSeparatorTokens)) {
               let y = this.peek;
-              (/^[\d]$/.test(y) || W6(this)) && (s = !0, i = "0");
+              (/^[\d]$/.test(y) || Z6(this)) && (s = !0, i = "0");
             } else i = this.parseDecimalDigits("whole");
             if (!i) return this.index = e, null;
             let c = this.index, h = !1;
@@ -18738,7 +18738,7 @@ Invalid type
             if (a = Yl(this), a !== null) return this.error(["unexpected-symbol", { str: a }], i);
             let s = this.peek;
             if (!s) return this.error("syntax-error", e);
-            if (U6(this)) return this.error("unexpected-delimiter", e);
+            if (W6(this)) return this.error("unexpected-delimiter", e);
             if (s[0] !== "\\") return this.error(["unexpected-token", { str: Tr(s) }], e);
             let c = this.nextToken();
             if (this.skipSpaceTokens(), c === "\\end") {
@@ -18823,14 +18823,14 @@ Invalid type
             }
           }
         };
-        function j6(e, t) {
+        function U6(e, t) {
           var c;
           let i = e.index, a = (c = Yl(e)) == null ? void 0 : c.trim();
           if (a === null) return 0;
           let s = a !== t ? 0 : e.index - i;
           return e.index = i, s;
         }
-        function U6(e) {
+        function W6(e) {
           let t = e.peek;
           return Object.values(rd).includes(t) || rd[t] ? (e.nextToken(), !0) : id[t] || Object.values(id).includes(t) ? (e.nextToken(), e.nextToken(), !0) : !1;
         }
@@ -18842,12 +18842,12 @@ Invalid type
           }
           return e.index = t, null;
         }
-        function W6(e) {
+        function Z6(e) {
           let t = e.peek;
           return t === "\\overline" || t === "\\overset" || t === "\\wideparent" || t === "\\overarc" || t === "(" || t === "\\left";
         }
-        function Z6(e, t, i) {
-          let a = new V6(zt(e), t, i), s = a.parseExpression();
+        function H6(e, t, i) {
+          let a = new j6(zt(e), t, i), s = a.parseExpression();
           if (!a.atEnd) {
             let c = a.parseSyntaxError();
             s = s !== null ? ["Sequence", s, c] : c;
@@ -18867,11 +18867,11 @@ Invalid type
         function nd(e) {
           return e === 0 ? { num: "0" } : Number.isInteger(e) && Math.abs(e) < We ? e : { num: e.toString() };
         }
-        var H6 = 100;
+        var G6 = 100;
         function Gt(e) {
           return (e.isFiniteCollection ?? !1) && e.isIndexedCollection;
         }
-        function G6(e, t) {
+        function J6(e, t) {
           return typeof t == "number" ? (t < 0 && (t = 0), { next() {
             return t === 0 ? { done: !0, value: void 0 } : (t--, { done: !1, value: e });
           } }) : { next() {
@@ -18899,7 +18899,7 @@ Invalid type
           if (t === 0) return { next() {
             return { done: !0, value: void 0 };
           } };
-          let i = e.map((s) => s.isCollection ? s.each() : G6(s)), a = 0;
+          let i = e.map((s) => s.isCollection ? s.each() : J6(s)), a = 0;
           return { next() {
             if (a >= t) return { done: !0, value: void 0 };
             let s = i.map((c) => c.next());
@@ -18918,10 +18918,10 @@ Invalid type
             return !0;
           }
         }
-        function J6(e, t) {
+        function X6(e, t) {
           for (let i = 0; i !== e.nops; i += 1) if (t(e.ops[i])) return i + 1;
         }
-        function X6(e, t) {
+        function Y6(e, t) {
           if (e.isIndexedCollection !== !0) return;
           let i = 1, a = e.at(i);
           for (; a !== void 0; ) {
@@ -18929,7 +18929,7 @@ Invalid type
             i += 1, a = e.at(i);
           }
         }
-        function Y6(e, t) {
+        function Q6(e, t) {
           if (e.isFiniteCollection === !0) {
             if (e.isIndexedCollection) return e.indexWhere((i) => i.isSame(t)) !== void 0;
             for (let i of e.each()) if (i.isSame(t)) return !0;
@@ -18942,20 +18942,20 @@ Invalid type
             return { next: () => t === i + 1 ? { value: void 0, done: !0 } : (t += 1, { value: e.ops[t - 1 - 1], done: !1 }) };
           }, subsetOf: K0, at: (e, t) => {
             if (typeof t == "number" && (t < 0 && (t = e.nops + t + 1), !(t < 1 || t > e.nops))) return e.ops[t - 1];
-          }, indexWhere: J6, eltsgn: (e) => {
+          }, indexWhere: X6, eltsgn: (e) => {
           }, elttype: (e) => e.nops === 0 ? "unknown" : e.nops === 1 ? e.ops[0].type.type : ii(...e.ops.map((t) => t.type.type)) };
         }
         function V0(e) {
           if (!e) return;
           if (!e.count || !e.iterator) throw new Error('A collection must have at least an "iterator" and a "count" handler');
           if (e.indexWhere && e.at === void 0) throw new Error('A collection with an "indexWhere" handler must also have an "at" handler');
-          let t = { iterator: e.iterator, count: e.count, contains: e.contains ?? Y6, isEmpty: e.isEmpty ?? ((i) => {
+          let t = { iterator: e.iterator, count: e.count, contains: e.contains ?? Q6, isEmpty: e.isEmpty ?? ((i) => {
             if (e.count(i) !== void 0) return e.count(i) === 0;
           }), isFinite: e.isFinite ?? ((i) => {
             let a = e.count(i);
             if (a !== void 0) return Number.isFinite(a);
           }), subsetOf: e.subsetOf ?? K0 };
-          return e.isLazy && (t.isLazy = e.isLazy), e.eltsgn && (t.eltsgn = e.eltsgn), e.elttype && (t.elttype = e.elttype), e.at && (t.at = e.at, t.indexWhere = e.indexWhere ?? X6), t;
+          return e.isLazy && (t.isLazy = e.isLazy), e.eltsgn && (t.eltsgn = e.eltsgn), e.elttype && (t.elttype = e.elttype), e.at && (t.at = e.at, t.indexWhere = e.indexWhere ?? Y6), t;
         }
         function Nt(e, t) {
           let i = e.every((s) => s.isCanonical) ? e : e.map((s) => s.canonical);
@@ -19019,7 +19019,7 @@ Invalid type
           let i = typeof t != "number" ? t.N() : e.engine.box(t);
           if (e.ops || i.ops) {
             let R = (m = (h = e.operatorDefinition) == null ? void 0 : h.eq) == null ? void 0 : m.call(h, e, i);
-            return R !== void 0 || (R = (y = (g = i.operatorDefinition) == null ? void 0 : g.eq) == null ? void 0 : y.call(g, i, e), R !== void 0) ? R : e.isSame(i) ? !0 : e.unknowns.length === 0 && i.unknowns.length === 0 ? e.isFinite && i.isFinite ? W0(e.sub(i).simplify().N()) : e.isNaN || i.isNaN ? !1 : !!(e.isInfinity && i.isInfinity && e.sgn === i.sgn) : (e = e.expand().simplify(), i = i.expand().simplify(), Q6(e, i) ? ms(e, i) : void 0);
+            return R !== void 0 || (R = (y = (g = i.operatorDefinition) == null ? void 0 : g.eq) == null ? void 0 : y.call(g, i, e), R !== void 0) ? R : e.isSame(i) ? !0 : e.unknowns.length === 0 && i.unknowns.length === 0 ? e.isFinite && i.isFinite ? W0(e.sub(i).simplify().N()) : e.isNaN || i.isNaN ? !1 : !!(e.isInfinity && i.isInfinity && e.sgn === i.sgn) : (e = e.expand().simplify(), i = i.expand().simplify(), e8(e, i) ? ms(e, i) : void 0);
           }
           if (e.symbol) {
             let R = (M = (w = e.valueDefinition) == null ? void 0 : w.eq) == null ? void 0 : M.call(w, i);
@@ -19074,7 +19074,7 @@ Invalid type
           let t = e.numericValue, i = e.engine;
           return typeof t == "number" ? i.chop(t) === 0 : t.isZeroWithTolerance(i.tolerance);
         }
-        function Q6(e, t) {
+        function e8(e, t) {
           let i = e.unknowns, a = t.unknowns;
           if (i.length !== a.length) return !1;
           for (let s of i) if (!a.includes(s)) return !1;
@@ -19139,7 +19139,7 @@ Invalid type
         function vt(e) {
           return od(e) ?? ((t) => e.engine.function("Apply", [e, ...t]).evaluate());
         }
-        function e8(e) {
+        function t8(e) {
           let t = od(e), i = e.engine;
           return t ? (a) => {
             var s;
@@ -19159,7 +19159,7 @@ Invalid type
           for (; t !== BigInt(0); ) [e, t] = [t, e % t];
           return e < 0 ? -e : e;
         }
-        function t8(e, t) {
+        function i8(e, t) {
           return e * t / fs(e, t);
         }
         function* sd(e) {
@@ -19194,13 +19194,13 @@ Invalid type
         function gs(e) {
           return e[1] == 1;
         }
-        function i8(e) {
+        function r8(e) {
           return Number(e[0]);
         }
-        function r8(e) {
+        function n8(e) {
           return Number(e[1]);
         }
-        function n8(e) {
+        function a8(e) {
           return Number(e[0]) / Number(e[1]);
         }
         function bs(e, t) {
@@ -19221,14 +19221,14 @@ Invalid type
         function tu(e) {
           return [-e[0], e[1]];
         }
-        function a8(e) {
+        function o8(e) {
           return e[0] < 0 ? [-e[1], -e[0]] : [e[1], e[0]];
         }
-        function o8(e) {
+        function s8(e) {
           return [Number(e[0]), Number(e[1])];
         }
         function J0(e, t) {
-          return ft(e) && ft(t) ? e[1] === 1 && t[1] === 1 ? [ji(e[0], t[0]), 1] : [ji(e[0], t[0]), Wh(e[1], t[1])] : e[1] === 1 && t[1] === 1 ? [fs(BigInt(e[0]), BigInt(t[0])), BigInt(1)] : [fs(BigInt(e[0]), BigInt(t[0])), t8(BigInt(e[1]), BigInt(t[1]))];
+          return ft(e) && ft(t) ? e[1] === 1 && t[1] === 1 ? [ji(e[0], t[0]), 1] : [ji(e[0], t[0]), Wh(e[1], t[1])] : e[1] === 1 && t[1] === 1 ? [fs(BigInt(e[0]), BigInt(t[0])), BigInt(1)] : [fs(BigInt(e[0]), BigInt(t[0])), i8(BigInt(e[1]), BigInt(t[1]))];
         }
         function ud(e) {
           if (ft(e)) {
@@ -19241,7 +19241,7 @@ Invalid type
           let t = fs(e[0], e[1]), [i, a] = t <= 1 ? e : [e[0] / t, e[1] / t];
           return i <= Number.MAX_SAFE_INTEGER && i >= Number.MIN_SAFE_INTEGER && a <= Number.MAX_SAFE_INTEGER ? [Number(i), Number(a)] : [i, a];
         }
-        function s8(e) {
+        function l8(e) {
           if (!Number.isFinite(e) || e % 1 === 0) return e;
           let t = 1e-15, i = Math.floor(e), a = 1, s = 0, c = i, h = 1;
           for (; e - i > t * h * h; ) {
@@ -19282,7 +19282,7 @@ Invalid type
             e == null || e(this.toString());
           }
         };
-        function l8(e) {
+        function u8(e) {
           if (e === "N") return [0, ""];
           let t = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1e3 }, i = 0, a = 0;
           e = e.toUpperCase();
@@ -19304,7 +19304,7 @@ Invalid type
           if (typeof t == "string" && (t = t.toLowerCase()), e.startsWith("0x")) i = 16, e = e.slice(2);
           else if (e.startsWith("0b")) i = 2, e = e.slice(2);
           else {
-            if (t === "roman") return l8(e);
+            if (t === "roman") return u8(e);
             if (t === "base64" || t === "base-64") try {
               return [parseInt(btoa(e)), ""];
             } catch {
@@ -19335,7 +19335,7 @@ Invalid type
           }
           return i;
         }
-        function u8(e) {
+        function c8(e) {
           if (typeof e == "number") return Number.isInteger(e) ? BigInt(e) : null;
           if (e == null || !Ra(e)) return null;
           let t = Ol(e) ? e.num : e;
@@ -19405,7 +19405,7 @@ Invalid type
             return hn(this.rational) ? 0 : G0(this.rational) ? 1 : -1;
           }
           get re() {
-            return n8(this.rational) * Math.sqrt(this.radical);
+            return a8(this.rational) * Math.sqrt(this.radical);
           }
           get bignumRe() {
             let i, a = this.rational;
@@ -19664,7 +19664,7 @@ Invalid type
             let i = t.bignumRe;
             return i != null && i.isInteger() ? It(i) : Number.isInteger(t.re) ? BigInt(t.re) : null;
           }
-          return e instanceof Oe || typeof e == "string" ? It(e) : e instanceof B ? e.im === 0 ? It(e.re) : null : u8(e);
+          return e instanceof Oe || typeof e == "string" ? It(e) : e instanceof B ? e.im === 0 ? It(e.re) : null : c8(e);
         }
         function X0(e) {
           if (e == null) return null;
@@ -19899,9 +19899,9 @@ Invalid type
           }
           return e.engine._fn("Root", [e, t]);
         }
-        var Ga = 1e5, c8 = { Sin: !0, Cos: !0, Tan: !0, Cot: !0, Sec: !0, Csc: !0, Sinh: !0, Cosh: !0, Tanh: !0, Coth: !0, Sech: !0, Csch: !0, Arcsin: !0, Arccos: !0, Arctan: !0, Arccot: !0, Arcsec: !0, Arccsc: !0, Arcsinh: !0, Arccosh: !0, Arctanh: !0, Arccoth: !0, Arccsch: !0, Arcsech: !0 };
-        function h8(e) {
-          return !e || typeof e != "string" ? !1 : e in c8;
+        var Ga = 1e5, h8 = { Sin: !0, Cos: !0, Tan: !0, Cot: !0, Sec: !0, Csc: !0, Sinh: !0, Cosh: !0, Tanh: !0, Coth: !0, Sech: !0, Csch: !0, Arcsin: !0, Arccos: !0, Arctan: !0, Arccot: !0, Arcsec: !0, Arccsc: !0, Arcsinh: !0, Arccosh: !0, Arctanh: !0, Arccoth: !0, Arccsch: !0, Arcsech: !0 };
+        function d8(e) {
+          return !e || typeof e != "string" ? !1 : e in h8;
         }
         function hd(e, t) {
           let i = yi(e), a = yi(t);
@@ -19923,7 +19923,7 @@ Invalid type
             let t = e.numericValue.type;
             return t === "integer" || t === "finite_integer" ? "integer" : t === "rational" || t === "finite_rational" ? "rational" : t === "real" || t === "finite_real" ? "real" : t === "complex" || t === "finite_complex" || t === "imaginary" || t === "finite_number" ? "complex" : t === "non_finite_number" ? "constant" : t === "number" ? "real" : "other";
           }
-          return e.symbol === "ImaginaryUnit" ? "complex" : tg(e) ? "radical" : e.symbol && e.isConstant ? "constant" : e.symbol ? "symbol" : h8(e.operator) ? "trig" : e.operator === "Add" ? "add" : e.operator === "Power" || e.operator === "Root" ? "power" : e.operator === "Multiply" || e.operator === "Negate" ? "multiply" : e.operator === "Divide" ? "divide" : e.operator === "Rational" ? "rational" : e.operator === "Complex" ? e.im !== 0 ? "complex" : "real" : e.operator === "Sqrt" ? e.op1.isNumberLiteral && (e.op1.isInteger || e.op1.isRational) ? "radical" : "power" : e.ops ? "fn" : e.string ? "string" : "other";
+          return e.symbol === "ImaginaryUnit" ? "complex" : tg(e) ? "radical" : e.symbol && e.isConstant ? "constant" : e.symbol ? "symbol" : d8(e.operator) ? "trig" : e.operator === "Add" ? "add" : e.operator === "Power" || e.operator === "Root" ? "power" : e.operator === "Multiply" || e.operator === "Negate" ? "multiply" : e.operator === "Divide" ? "divide" : e.operator === "Rational" ? "rational" : e.operator === "Complex" ? e.im !== 0 ? "complex" : "real" : e.operator === "Sqrt" ? e.op1.isNumberLiteral && (e.op1.isInteger || e.op1.isRational) ? "radical" : "power" : e.ops ? "fn" : e.string ? "string" : "other";
         }
         function Vt(e, t) {
           var s, c;
@@ -20018,7 +20018,7 @@ Invalid type
           }
           return [0, 0];
         }
-        var d8 = /* @__PURE__ */ new Set(["engine", "name", "description", "examples", "wikidata", "url", "lazy", "scoped", "broadcastable", "associative", "commutative", "commutativeOrder", "idempotent", "involution", "pure", "inferredSignature", "signature", "type", "sgn", "even", "complexity", "canonical", "evaluate", "evaluateAsync", "evalDimension", "compile", "eq", "neq", "cmp", "collection"]), md = class {
+        var p8 = /* @__PURE__ */ new Set(["engine", "name", "description", "examples", "wikidata", "url", "lazy", "scoped", "broadcastable", "associative", "commutative", "commutativeOrder", "idempotent", "involution", "pure", "inferredSignature", "signature", "type", "sgn", "even", "complexity", "canonical", "evaluate", "evaluateAsync", "evalDimension", "compile", "eq", "neq", "cmp", "collection"]), md = class {
           constructor(e, t, i) {
             D(this, "engine");
             D(this, "name");
@@ -20061,7 +20061,7 @@ Invalid type
           }
           update(e) {
             if (this.engine.strict) {
-              for (let s in e) if (!d8.has(s)) throw new Error(`Operator Definition "${this.name}": unexpected key "${s}"`);
+              for (let s in e) if (!p8.has(s)) throw new Error(`Operator Definition "${this.name}": unexpected key "${s}"`);
             }
             if ("name" in e && e.name !== this.name) throw new Error(`Operator Definition "${this.name}": cannot change name to "${e.name}"`);
             if ("engine" in e && e.engine !== this.engine) throw new Error(`Operator Definition "${this.name}": cannot change engine`);
@@ -20139,9 +20139,9 @@ Invalid type
         function Pr(e, t, i) {
           return t.every((a) => a.isCanonical) ? t : t.map((a) => e.box(a, { scope: i }));
         }
-        var vs = 50, p8 = { List: { complexity: 8200, signature: "(any*) -> list", type: (e, { engine: t }) => $e(`list<${fe.widen(...e.map((i) => i.type))}>`), canonical: f8, lazy: !0, evaluate: (e, { engine: t, materialization: i }) => {
+        var vs = 50, m8 = { List: { complexity: 8200, signature: "(any*) -> list", type: (e, { engine: t }) => $e(`list<${fe.widen(...e.map((i) => i.type))}>`), canonical: g8, lazy: !0, evaluate: (e, { engine: t, materialization: i }) => {
           if (i) return t._fn("List", fd(e).map((a) => a.evaluate({ materialization: i })));
-        }, eq: sg, collection: ad() }, Set: { complexity: 8200, signature: "(any*) -> set", type: (e, { engine: t }) => $e(`set<${fe.widen(...e.map((i) => i.type))}>`), canonical: g8, eq: (e, t) => {
+        }, eq: sg, collection: ad() }, Set: { complexity: 8200, signature: "(any*) -> set", type: (e, { engine: t }) => $e(`set<${fe.widen(...e.map((i) => i.type))}>`), canonical: b8, eq: (e, t) => {
           if (e.operator !== t.operator || e.nops !== t.nops) return !1;
           let i = (a) => t.ops.some((s) => a.isSame(s));
           return e.ops.every(i);
@@ -20312,7 +20312,7 @@ Invalid type
           let s = vt(t), c = i, h = !0;
           for (let m of e.each()) h ? c = m : c = s([c, m]) ?? a.Nothing, h = !1;
           return c;
-        } }, Join: { description: ["Join the elements of some collections into a flat collection."], complexity: 8200, signature: "(collection*) -> collection", type: y8, collection: { isLazy: (e) => !0, count: (e) => {
+        } }, Join: { description: ["Join the elements of some collections into a flat collection."], complexity: 8200, signature: "(collection*) -> collection", type: v8, collection: { isLazy: (e) => !0, count: (e) => {
           let t = 0;
           for (let i of e.ops) {
             let a = i.xsize;
@@ -20359,7 +20359,7 @@ Invalid type
           if (t.isFiniteCollection === !1) return !1;
           let a = Math.max(0, Te(i) ?? 0), s = t.xsize;
           if (s !== void 0) return Number.isFinite(a) ? Math.min(s, a) === 0 : !1;
-        }, isFinite: (e) => e.op1.isFiniteCollection, iterator: v8, at: (e, t) => {
+        }, isFinite: (e) => e.op1.isFiniteCollection, iterator: x8, at: (e, t) => {
           if (typeof t != "number" || t === 0) return;
           let i = Math.max(0, Te(e.op2) ?? 0);
           if (i === 0) return;
@@ -20764,11 +20764,11 @@ Invalid type
           let a = e.op3.re;
           return isFinite(a) ? a = Math.abs(Math.round(a)) : a = 1, [t, i, t < i ? a : -a];
         }
-        function m8(e) {
+        function f8(e) {
           let [t, i, a] = e;
           return Number.isFinite(i) ? a > 0 ? i - (i - t) % a : i + (t - i) % a : a > 0 ? 1 / 0 : -1 / 0;
         }
-        function f8(e, { engine: t }) {
+        function g8(e, { engine: t }) {
           let i = e[0];
           if (e.length === 1 && i.operator === "Matrix") {
             let [a, s, c] = i.ops;
@@ -20779,7 +20779,7 @@ Invalid type
             return a.operator === "Delimiter" ? a.op1.operator === "Sequence" ? t._fn("List", Pr(t, a.op1.ops)) : t._fn("List", [((s = a.op1) == null ? void 0 : s.canonical) ?? t.Nothing]) : a.canonical;
           }), t._fn("List", e);
         }
-        function g8(e, { engine: t }) {
+        function b8(e, { engine: t }) {
           let i = [], a = (s) => i.some((c) => c.isSame(s));
           for (let s of e) a(s) || i.push(s);
           return t._fn("Set", i);
@@ -20795,7 +20795,7 @@ Invalid type
           }
           return [t, i];
         }
-        function* b8(e, t, i) {
+        function* y8(e, t, i) {
           let a = i, s = 0;
           for (let c of e.each()) {
             let h = t(a, c);
@@ -20804,7 +20804,7 @@ Invalid type
           }
           return a;
         }
-        function y8(e) {
+        function v8(e) {
           return e.some((t) => t.type.matches("record")) ? "record" : e.some((t) => t.type.matches("dictionary")) ? "dictionary" : e.some((t) => t.type.matches("set")) ? "set" : "list";
         }
         function sg(e, t) {
@@ -20831,7 +20831,7 @@ Invalid type
           for (let i of e) i.symbol !== "Nothing" && (i.operator === "Sequence" ? t.push(...fd(i.ops)) : i.string ? t.push(i) : i.isCollection ? t.push(...fd([...i.each()])) : t.push(i));
           return t;
         }
-        function v8(e) {
+        function x8(e) {
           let t = Math.max(0, Te(e.op2) ?? 0);
           if (t === 0) return { next: () => ({ value: void 0, done: !0 }) };
           let i = 1, a = 0;
@@ -20856,10 +20856,10 @@ Invalid type
           let t = 1, i = t + ql, a, s = !0;
           return a = e.op1.symbol, t = Math.floor(e.op2.re), isNaN(t) && (t = 1), Number.isFinite(t) || (s = !1), e.op3.symbol === "Nothing" || e.op3.isInfinity ? s = !1 : (isNaN(e.op3.re) || (i = Math.floor(e.op3.re ?? i)), Number.isFinite(i) || (s = !1)), !s && Number.isFinite(t) && (i = t + ql), { index: a, lower: t, upper: i, isFinite: s };
         }
-        function x8(e) {
+        function _8(e) {
           return e.map((t) => bd(t));
         }
-        function _8(e) {
+        function w8(e) {
           e.length > 0;
           let { index: t, lower: i, upper: a, isFinite: s } = e[0];
           s || (a = i + ql);
@@ -20867,14 +20867,14 @@ Invalid type
           if (e.length === 1) return c;
           for (let h = 1; h < e.length; h++) {
             let { index: m, lower: g, upper: y, isFinite: w } = e[h];
-            w || (y = g + ql), c = w8(c.map((M) => M[0]), lg(g, y));
+            w || (y = g + ql), c = k8(c.map((M) => M[0]), lg(g, y));
           }
           return c;
         }
-        function w8(e, t) {
+        function k8(e, t) {
           return e.flatMap((i) => t.map((a) => [i, a]));
         }
-        function k8(e, t) {
+        function S8(e, t) {
           var s, c;
           let i = t.engine, a = [];
           for (let h = 0; h < e.length; h++) {
@@ -20894,7 +20894,7 @@ Invalid type
           }
           return null;
         }
-        function S8(e) {
+        function M8(e) {
           var c, h;
           let t = e.engine, i, a = null, s = null;
           if (e.operator === "Tuple" || e.operator === "Triple" || e.operator === "Pair" || e.operator === "Single" ? (i = e.op1, s = ((c = e.ops[1]) == null ? void 0 : c.canonical) ?? null, a = ((h = e.ops[2]) == null ? void 0 : h.canonical) ?? null) : i = e, i.operator === "Hold" && (i = i.op1), !!i.symbol) return i.symbol && i.symbol !== "Nothing" && t.declare(i.symbol, "integer"), a && s ? t.function("Limits", [i, s, a]) : a ? t.function("Limits", [i, t.One, a]) : s ? t.function("Limits", [i, s]) : t.function("Limits", [i]);
@@ -20902,17 +20902,17 @@ Invalid type
         function hg(e, t, i, a) {
           let s = t.engine;
           s.pushScope(a);
-          let c = i.map((h) => S8(h)).filter((h) => h ?? s.error("missing"));
+          let c = i.map((h) => M8(h)).filter((h) => h ?? s.error("missing"));
           return t = (t == null ? void 0 : t.canonical) ?? s.error("missing"), s.popScope(), t.isCollection ? e === "Sum" ? s.box(["Reduce", t, "Add", 0]) : s.box(["Reduce", t, "Multiply", 1]) : s._fn(e, [t, ...c], { scope: a });
         }
         function* au(e, t, i, a) {
-          if (e.isCollection) return yield* b8(e.evaluate(), i, a);
+          if (e.isCollection) return yield* y8(e.evaluate(), i, a);
           if (t.length === 0) return i(a, e) ?? void 0;
-          let s = e.engine, c = x8(t), h = _8(c), m = a, g = 0;
+          let s = e.engine, c = _8(t), h = w8(c), m = a, g = 0;
           for (let y of h) if (c.forEach((w, M) => s.assign(w.index, y[M])), m = i(m, e) ?? void 0, g += 1, g % 1e3 === 0 && (yield m), m === void 0) break;
           return m ?? void 0;
         }
-        function M8(e, t) {
+        function C8(e, t) {
           if (t === 0) return { estimate: e, error: t };
           let i = Math.abs(t), a = Math.floor(Math.log10(i)), s = 2, c = Math.pow(10, a - (s - 1)), h = Math.round(t / c) * c, m = Math.max(0, -(a - (s - 1)));
           return { estimate: Number(e.toFixed(m)), error: h };
@@ -20936,7 +20936,7 @@ Invalid type
             s += T, c += T * T;
           }
           let h = s / a, m = (c - a * h * h) / (a - 1), g = Math.sqrt(m / a), y = i - t, w = h * y, M = g * y;
-          return M8(w, M);
+          return C8(w, M);
         }
         var dg = [0.9999999999998099, 676.5203681218851, -1259.1392167224028, 771.3234287776531, -176.6150291621406, 12.507343278686905, -0.13857109526572012, 9984369578019572e-21, 15056327351493116e-23];
         function su(e) {
@@ -20953,7 +20953,7 @@ Invalid type
           let i = e + 7 + 0.5;
           return Math.sqrt(2 * Math.PI) * Math.pow(i, e + 0.5) * Math.exp(-i) * t;
         }
-        function C8(e) {
+        function N8(e) {
           let t = Math.PI, i = t * t, a = i * t, s = e * e, c = e * s, h = c * s, m = h * s;
           return Math.sqrt(t) / 2 * (e + t / 12 * c + 7 * i / 480 * h + 127 * a / 40320 * m + 4369 * i * i / 5806080 * m * s + 34807 * a * i / 182476800 * m * s * s);
         }
@@ -20987,7 +20987,7 @@ Invalid type
           for (let a of e) t += a, i++;
           return i === 0 ? NaN : t / i;
         }
-        function N8(e, t) {
+        function E8(e, t) {
           let i = e(0), a = 0;
           for (let s of t) i = i.add(s), a++;
           return a === 0 ? e(NaN) : i.div(a);
@@ -21037,7 +21037,7 @@ Invalid type
           let c = (i - t * t / s) / (s - 1);
           return (a - 4 * t * i / s + 6 * t * t * t / s / s - 3 * t * t * t * t / s / s / s) / (c * c);
         }
-        function E8(e, t) {
+        function A8(e, t) {
           let i = e(0), a = e(0), s = e(0), c = 0;
           for (let m of t) {
             let g = m;
@@ -21059,7 +21059,7 @@ Invalid type
           let c = (i - t * t / s) / (s - 1);
           return (a - i * t / s) / (s - 1) / Math.pow(c, 1.5) * Math.sqrt(s * 1);
         }
-        function A8(e, t) {
+        function L8(e, t) {
           let i = e(0), a = e(0), s = e(0), c = 0;
           for (let m of t) {
             let g = m;
@@ -21080,7 +21080,7 @@ Invalid type
           }
           return a;
         }
-        function L8(e, t) {
+        function D8(e, t) {
           let i = {};
           for (let c of t) i[c.toString()] = (i[c.toString()] ?? 0) + 1;
           let a = 0, s = e(NaN);
@@ -21094,7 +21094,7 @@ Invalid type
           let t = [...e].sort((h, m) => h - m), i = Math.floor(t.length / 2), a = mn(t.slice(0, i)), s = mn(t), c = mn(t.slice(i));
           return [a, s, c];
         }
-        function D8(e) {
+        function T8(e) {
           let t = [...e].sort((h, m) => h.cmp(m)), i = Math.floor(t.length / 2), a = Xa(t.slice(0, i)), s = Xa(t), c = Xa(t.slice(i));
           return [a, s, c];
         }
@@ -21102,11 +21102,11 @@ Invalid type
           let t = [...e].sort((c, h) => c - h), i = Math.floor(t.length / 2), a = t.slice(0, i), s = t.slice(i + 1);
           return mn(s) - mn(a);
         }
-        function T8(e) {
+        function B8(e) {
           let t = [...e].sort((c, h) => c.cmp(h)), i = Math.floor(t.length / 2), a = t.slice(0, i), s = t.slice(i + 1);
           return Xa(s).sub(Xa(a));
         }
-        var B8 = { Add: ["+", 11], Negate: ["-", 14], Subtract: ["-", 11], Multiply: ["*", 12], Divide: ["/", 13], Equal: ["===", 8], NotEqual: ["!==", 8], LessEqual: ["<=", 9], GreaterEqual: [">=", 9], Less: ["<", 9], Greater: [">", 9], And: ["&&", 4], Or: ["||", 3], Not: ["!", 14] }, $8 = { Abs: "Math.abs", Add: (e, t) => e.length === 1 ? t(e[0]) : `(${e.map((i) => t(i)).join(" + ")})`, Arccos: "Math.acos", Arccosh: "Math.acosh", Arccot: ([e], t) => {
+        var $8 = { Add: ["+", 11], Negate: ["-", 14], Subtract: ["-", 11], Multiply: ["*", 12], Divide: ["/", 13], Equal: ["===", 8], NotEqual: ["!==", 8], LessEqual: ["<=", 9], GreaterEqual: [">=", 9], Less: ["<", 9], Greater: [">", 9], And: ["&&", 4], Or: ["||", 3], Not: ["!", 14] }, I8 = { Abs: "Math.abs", Add: (e, t) => e.length === 1 ? t(e[0]) : `(${e.map((i) => t(i)).join(" + ")})`, Arccos: "Math.acos", Arccosh: "Math.acosh", Arccot: ([e], t) => {
           if (e === null) throw new Error("Arccot: no argument");
           return `Math.atan(1 / (${t(e)}))`;
         }, Arccoth: ([e], t) => {
@@ -21136,7 +21136,7 @@ Invalid type
         }, Csch: ([e], t) => {
           if (e === null) throw new Error("Csch: no argument");
           return `1 / Math.sinh(${t(e)})`;
-        }, Exp: "Math.exp", Floor: "Math.floor", Gamma: "_SYS.gamma", GCD: "_SYS.gcd", Integrate: (e, t, i) => P8(e, t, i), LCM: "_SYS.lcm", Limit: (e, t) => `_SYS.limit(${t(e[0])}, ${t(e[1])})`, Ln: "Math.log", List: (e, t) => `[${e.map((i) => t(i)).join(", ")}]`, Log: (e, t) => e.length === 1 ? `Math.log10(${t(e[0])})` : `(Math.log(${t(e[0])}) / Math.log(${t(e[1])}))`, LogGamma: "_SYS.lngamma", Lb: "Math.log2", Max: "Math.max", Mean: (e, t) => e.length === 0 ? "NaN" : e.length === 1 ? `_SYS.mean(${t(e[0])})` : `_SYS.mean([${e.map((i) => t(i)).join(", ")}])`, Median: (e, t) => e.length === 0 ? "NaN" : e.length === 1 ? `_SYS.median(${t(e[0])})` : `_SYS.median([${e.map((i) => t(i)).join(", ")}])`, Variance: (e, t) => e.length === 0 ? "NaN" : e.length === 1 ? `_SYS.variance(${t(e[0])})` : `_SYS.variance([${e.map((i) => t(i)).join(", ")}])`, PopulationVariance: (e, t) => e.length === 0 ? "NaN" : e.length === 1 ? `_SYS.populationVariance(${t(e[0])})` : `_SYS.populationVariance([${e.map((i) => t(i)).join(", ")}])`, StandardDeviation: (e, t) => e.length === 0 ? "NaN" : e.length === 1 ? `_SYS.standardDeviation(${t(e[0])})` : `_SYS.standardDeviation([${e.map((i) => t(i)).join(", ")}])`, PopulationStandardDeviation: (e, t) => e.length === 0 ? "NaN" : e.length === 1 ? `_SYS.populationStandardDeviation(${t(e[0])})` : `_SYS.populationStandardDeviation([${e.map((i) => t(i)).join(", ")}])`, Kurtosis: (e, t) => e.length === 0 ? "NaN" : e.length === 1 ? `_SYS.kurtosis(${t(e[0])})` : `_SYS.kurtosis([${e.map((i) => t(i)).join(", ")}])`, Skewness: (e, t) => e.length === 0 ? "NaN" : e.length === 1 ? `_SYS.skewness(${t(e[0])})` : `_SYS.skewness([${e.map((i) => t(i)).join(", ")}])`, Mode: (e, t) => e.length === 0 ? "NaN" : e.length === 1 ? `_SYS.mode(${t(e[0])})` : `_SYS.mode([${e.map((i) => t(i)).join(", ")}])`, Quartiles: (e, t) => e.length === 0 ? "NaN" : e.length === 1 ? `_SYS.quartiles(${t(e[0])})` : `_SYS.quartiles([${e.map((i) => t(i)).join(", ")}])`, InterquartileRange: (e, t) => e.length === 0 ? "NaN" : e.length === 1 ? `_SYS.interquartileRange(${t(e[0])})` : `_SYS.interquartileRange([${e.map((i) => t(i)).join(", ")}])`, Min: "Math.min", Power: (e, t) => {
+        }, Exp: "Math.exp", Floor: "Math.floor", Gamma: "_SYS.gamma", GCD: "_SYS.gcd", Integrate: (e, t, i) => O8(e, t, i), LCM: "_SYS.lcm", Limit: (e, t) => `_SYS.limit(${t(e[0])}, ${t(e[1])})`, Ln: "Math.log", List: (e, t) => `[${e.map((i) => t(i)).join(", ")}]`, Log: (e, t) => e.length === 1 ? `Math.log10(${t(e[0])})` : `(Math.log(${t(e[0])}) / Math.log(${t(e[1])}))`, LogGamma: "_SYS.lngamma", Lb: "Math.log2", Max: "Math.max", Mean: (e, t) => e.length === 0 ? "NaN" : e.length === 1 ? `_SYS.mean(${t(e[0])})` : `_SYS.mean([${e.map((i) => t(i)).join(", ")}])`, Median: (e, t) => e.length === 0 ? "NaN" : e.length === 1 ? `_SYS.median(${t(e[0])})` : `_SYS.median([${e.map((i) => t(i)).join(", ")}])`, Variance: (e, t) => e.length === 0 ? "NaN" : e.length === 1 ? `_SYS.variance(${t(e[0])})` : `_SYS.variance([${e.map((i) => t(i)).join(", ")}])`, PopulationVariance: (e, t) => e.length === 0 ? "NaN" : e.length === 1 ? `_SYS.populationVariance(${t(e[0])})` : `_SYS.populationVariance([${e.map((i) => t(i)).join(", ")}])`, StandardDeviation: (e, t) => e.length === 0 ? "NaN" : e.length === 1 ? `_SYS.standardDeviation(${t(e[0])})` : `_SYS.standardDeviation([${e.map((i) => t(i)).join(", ")}])`, PopulationStandardDeviation: (e, t) => e.length === 0 ? "NaN" : e.length === 1 ? `_SYS.populationStandardDeviation(${t(e[0])})` : `_SYS.populationStandardDeviation([${e.map((i) => t(i)).join(", ")}])`, Kurtosis: (e, t) => e.length === 0 ? "NaN" : e.length === 1 ? `_SYS.kurtosis(${t(e[0])})` : `_SYS.kurtosis([${e.map((i) => t(i)).join(", ")}])`, Skewness: (e, t) => e.length === 0 ? "NaN" : e.length === 1 ? `_SYS.skewness(${t(e[0])})` : `_SYS.skewness([${e.map((i) => t(i)).join(", ")}])`, Mode: (e, t) => e.length === 0 ? "NaN" : e.length === 1 ? `_SYS.mode(${t(e[0])})` : `_SYS.mode([${e.map((i) => t(i)).join(", ")}])`, Quartiles: (e, t) => e.length === 0 ? "NaN" : e.length === 1 ? `_SYS.quartiles(${t(e[0])})` : `_SYS.quartiles([${e.map((i) => t(i)).join(", ")}])`, InterquartileRange: (e, t) => e.length === 0 ? "NaN" : e.length === 1 ? `_SYS.interquartileRange(${t(e[0])})` : `_SYS.interquartileRange([${e.map((i) => t(i)).join(", ")}])`, Min: "Math.min", Power: (e, t) => {
           let i = e[0];
           if (i === null) throw new Error("Power: no argument");
           let a = e[1].re;
@@ -21169,7 +21169,7 @@ Invalid type
           let i = e[0];
           if (i === null) throw new Error("Sech: no argument");
           return `1 / Math.cosh(${t(i)})`;
-        }, Sgn: "Math.sign", Sin: "Math.sin", Sinh: "Math.sinh", Sqrt: "Math.sqrt", Tan: "Math.tan", Tanh: "Math.tanh" }, I8 = class extends Function {
+        }, Sgn: "Math.sign", Sin: "Math.sin", Sinh: "Math.sinh", Sqrt: "Math.sqrt", Tan: "Math.tan", Tanh: "Math.tanh" }, z8 = class extends Function {
           constructor(t, i = "") {
             super("_SYS", "_", i ? `${i};return ${t}` : `return ${t}`);
             D(this, "SYS", { chop: s0, factorial: o0, gamma: Ja, gcd: ji, integrate: (t, i, a) => ou(t, i, a, 1e7).estimate, lcm: Wh, lngamma: su, limit: Oa, mean: yd, median: mn, variance: xs, populationVariance: _s, standardDeviation: yg, populationStandardDeviation: vg, kurtosis: vd, skewness: xd, mode: _d, quartiles: wd, interquartileRange: kd });
@@ -21182,7 +21182,7 @@ Invalid type
             return new Proxy(this, { apply: (a, s, c) => super.apply(s, [this.SYS, ...c]), get: (a, s) => s === "toString" ? () => `(${i.join(", ")}) => ${t}` : s === "isCompiled" ? !0 : a[s] });
           }
         };
-        function z8(e, t) {
+        function F8(e, t) {
           var a;
           if (e.operator === "Function") {
             let s = e.ops, c = s.slice(1).map((m) => m.symbol ?? "_"), h = _t(s[0].canonical, { ...t, var: (m) => c.includes(m) ? m : t.var(m) });
@@ -21193,18 +21193,18 @@ Invalid type
             if (s) return new xg(`a ${s[0]} b`, ["a", "b"]);
           }
           let i = _t(e, t);
-          return new I8(i, t.preamble);
+          return new z8(i, t.preamble);
         }
-        function F8(e, t, i, a = [], s) {
+        function q8(e, t, i, a = [], s) {
           let c = e.unknowns, h = a.map((g) => {
             if (typeof g == "function") return g.toString();
             throw new Error(`Unsupported import \`${g}\``);
           }).join(`
 `), m = t ? Object.fromEntries(Object.entries(t).filter((g, y) => typeof y != "string")) : {};
-          if (t) for (let [g, y] of Object.entries(t)) typeof y == "function" && (O8(y) ? (h += `${y.toString()};
+          if (t) for (let [g, y] of Object.entries(t)) typeof y == "function" && (R8(y) ? (h += `${y.toString()};
 `, m[g] = y.name) : (h += `const ${g} = ${y.toString()};
 `, m[g] = g));
-          return z8(e, { operators: (g) => B8[g], functions: (g) => m != null && m[g] ? m[g] : $8[g], var: (g) => {
+          return F8(e, { operators: (g) => $8[g], functions: (g) => m != null && m[g] ? m[g] : I8[g], var: (g) => {
             if (i && g in i) return JSON.stringify(i[g]);
             let y = { Pi: "Math.PI", ExponentialE: "Math.E", NaN: "Number.NaN", ImaginaryUnit: "Number.NaN", Half: "0.5", MachineEpsilon: "Number.EPSILON", GoldenRatio: "((1 + Math.sqrt(5)) / 2)", CatalanConstant: "0.91596559417721901", EulerGamma: "0.57721566490153286" }[g];
             if (y !== void 0) return y;
@@ -21215,7 +21215,7 @@ Invalid type
           var h, m;
           if (t === "Error") throw new Error("Error");
           if (t === "Sequence") return i.length === 0 ? "" : `(${i.map((g) => _t(g, s, a)).join(", ")})`;
-          if (t === "Sum" || t === "Product") return q8(t, i, s);
+          if (t === "Sum" || t === "Product") return P8(t, i, s);
           if (i.every((g) => !g.isCollection)) {
             let g = (h = s.operators) == null ? void 0 : h.call(s, t);
             if (Qn(t) && i.length > 2 && g) {
@@ -21277,7 +21277,7 @@ Invalid type
           }
           return e.string !== null ? t.string(a) : _g(e.engine, e.operator, e.ops, i, t);
         }
-        function q8(e, t, i) {
+        function P8(e, t, i) {
           if (t === null) throw new Error("Sum/Product: no arguments");
           if (!t[0]) throw new Error("Sum/Product: no body");
           let { index: a, lower: s, upper: c, isFinite: h } = bd(t[1]), m = e === "Sum" ? "+" : "*";
@@ -21306,11 +21306,11 @@ Invalid type
         function ws() {
           return `_${Math.random().toString(36).substring(4)}`;
         }
-        function P8(e, t, i) {
+        function O8(e, t, i) {
           let { index: a, lower: s, upper: c } = bd(e[1]), h = _t(e[0], { ...i, var: (m) => m === a ? m : i.var(m) });
           return `_SYS.integrate((${a}) => (${h}), ${s}, ${c})`;
         }
-        function O8(e) {
+        function R8(e) {
           let t = e.toString();
           return t.includes("=>") ? !1 : t.startsWith("function ") && t.includes(e.name);
         }
@@ -21338,7 +21338,7 @@ Invalid type
         function Sg(e, t) {
           return !e || e === "0" ? "" : t.beginExponentMarker ? t.beginExponentMarker + e + (t.endExponentMarker ?? "") : `10^{${e}}`;
         }
-        function R8(e, t) {
+        function K8(e, t) {
           if (e === null) return "";
           let i;
           if (typeof e == "number" || typeof e == "string") i = e;
@@ -21403,7 +21403,7 @@ Invalid type
           let s = (i == null ? void 0 : i[1]) ?? e, c = "";
           i = e.match(/^(.*)\.(.*)$/), i != null && i[1] && i[2] && (s = i[1], c = i[2]), a !== 0 && c && (s += c, a -= c.length, c = "");
           let h = t.avoidExponentsInRange;
-          a !== 0 && h && a >= h[0] && a <= h[1] && ([s, c] = j8(s, c, a), a = 0);
+          a !== 0 && h && a >= h[0] && a <= h[1] && ([s, c] = U8(s, c, a), a = 0);
           let m = Sg(a.toString(), t);
           if (c && (c = t.decimalSeparator + kg(c, s.length, t)), s = Ng(s, t), !m) return s + c;
           if (!c) {
@@ -21416,11 +21416,11 @@ Invalid type
           let a = new RegExp(`(\\d{${t}})(?=\\d)`, "g");
           return e.replace(a, `$1${i}`);
         }
-        function K8(e, t, i) {
+        function V8(e, t, i) {
           let a = new RegExp(`(\\d{${t}})(?=\\d)`, "g"), s = i.split("").reverse().join("");
           return e.split("").reverse().join("").replace(a, `$1${s}`).split("").reverse().join("");
         }
-        function V8(e, t) {
+        function j8(e, t) {
           let i = e.split("").reverse().join(""), a = t.split("").reverse().join(""), s = i.replace(/(\d{3})(?=\d)/, `$1${a}`);
           return s = s.replace(/(\d{2})(?=(\d{2})+,)/g, `$1${a}`), s.split("").reverse().join("");
         }
@@ -21428,7 +21428,7 @@ Invalid type
           let a = t.digitGroup;
           typeof a != "string" && Array.isArray(a) && (a = a[i]);
           let s = typeof t.digitGroupSeparator == "string" ? t.digitGroupSeparator : t.digitGroupSeparator[i];
-          return s ? a === "lakh" ? i === 0 ? V8(e, s) : Mg(e, 3, s) : a === !1 || a <= 0 ? e : i === 1 ? Mg(e, a, s) : K8(e, a, s) : e;
+          return s ? a === "lakh" ? i === 0 ? j8(e, s) : Mg(e, 3, s) : a === !1 || a <= 0 ? e : i === 1 ? Mg(e, a, s) : V8(e, a, s) : e;
         }
         function Md(e, t) {
           return Cg(e, t, 1);
@@ -21436,11 +21436,11 @@ Invalid type
         function Ng(e, t) {
           return Cg(e, t, 0);
         }
-        function j8(e, t, i) {
+        function U8(e, t, i) {
           let a = e + t, s = e.length + i, c, h;
           return s > 0 ? s >= a.length ? (a = a + "0".repeat(s - a.length), c = a, h = "") : (c = a.slice(0, s), h = a.slice(s)) : (c = "0", h = "0".repeat(-s) + a), [c, h];
         }
-        var Cd = { deg: (e) => `${e}\\degree`, prime: (e) => `${e}^{\\prime}`, dprime: (e) => `${e}^{\\doubleprime}`, ring: (e) => `\\mathring{${e}}`, hat: (e) => `\\hat{${e}}`, tilde: (e) => `\\tilde{${e}}`, vec: (e) => `\\vec{${e}}`, bar: (e) => `\\overline{${e}}`, underbar: (e) => `\\underline{${e}}`, dot: (e) => `\\dot{${e}}`, ddot: (e) => `\\ddot{${e}}`, tdot: (e) => `\\dddot{${e}}`, qdot: (e) => `\\ddddot{${e}}`, acute: (e) => `\\acute{${e}}`, grave: (e) => `\\grave{${e}}`, breve: (e) => `\\breve{${e}}`, check: (e) => `\\check{${e}}` }, Nd = { upright: (e) => `\\mathrm{${e}}`, italic: (e) => `\\mathit{${e}}`, bold: (e) => `\\mathbf{${e}}`, script: (e) => `\\mathscr{${e}}`, fraktur: (e) => `\\mathfrak{${e}}`, doublestruck: (e) => `\\mathbb{${e}}`, blackboard: (e) => `\\mathbb{${e}}`, calligraphic: (e) => `\\mathcal{${e}}`, gothic: (e) => `\\mathfrak{${e}}`, sansserif: (e) => `\\mathsf{${e}}`, monospace: (e) => `\\mathtt{${e}}` }, U8 = class {
+        var Cd = { deg: (e) => `${e}\\degree`, prime: (e) => `${e}^{\\prime}`, dprime: (e) => `${e}^{\\doubleprime}`, ring: (e) => `\\mathring{${e}}`, hat: (e) => `\\hat{${e}}`, tilde: (e) => `\\tilde{${e}}`, vec: (e) => `\\vec{${e}}`, bar: (e) => `\\overline{${e}}`, underbar: (e) => `\\underline{${e}}`, dot: (e) => `\\dot{${e}}`, ddot: (e) => `\\ddot{${e}}`, tdot: (e) => `\\dddot{${e}}`, qdot: (e) => `\\ddddot{${e}}`, acute: (e) => `\\acute{${e}}`, grave: (e) => `\\grave{${e}}`, breve: (e) => `\\breve{${e}}`, check: (e) => `\\check{${e}}` }, Nd = { upright: (e) => `\\mathrm{${e}}`, italic: (e) => `\\mathit{${e}}`, bold: (e) => `\\mathbf{${e}}`, script: (e) => `\\mathscr{${e}}`, fraktur: (e) => `\\mathfrak{${e}}`, doublestruck: (e) => `\\mathbb{${e}}`, blackboard: (e) => `\\mathbb{${e}}`, calligraphic: (e) => `\\mathcal{${e}}`, gothic: (e) => `\\mathfrak{${e}}`, sansserif: (e) => `\\mathsf{${e}}`, monospace: (e) => `\\mathtt{${e}}` }, W8 = class {
           constructor(e, t) {
             D(this, "options");
             D(this, "dictionary");
@@ -21491,7 +21491,7 @@ Invalid type
             this.level += 1;
             try {
               let t = (() => {
-                let i = R8(e, this.options);
+                let i = K8(e, this.options);
                 if (i) return i;
                 let a = Je(e);
                 if (a !== null) return `\\text{${a}}`;
@@ -21531,7 +21531,7 @@ Invalid type
             return this.options.numericSetStyle(e, t);
           }
         };
-        function W8(e) {
+        function Z8(e) {
           var h;
           let t = ((h = e.match(/^([^_]+)/)) == null ? void 0 : h[1]) ?? "", i = qr.findIndex((m) => t === m[0]);
           if (i >= 0) return [qr[i][1], e.substring(qr[i][0].length)];
@@ -21549,8 +21549,8 @@ Invalid type
           }
           return [t, e.substring(t.length)];
         }
-        function Z8(e) {
-          let [t, i] = W8(e), a = [];
+        function H8(e) {
+          let [t, i] = Z8(e), a = [];
           for (; i.length > 0; ) {
             let c = i.match(/^_([a-zA-Z]+)(.*)/);
             if (!c || !Cd[c[1]]) break;
@@ -21565,7 +21565,7 @@ Invalid type
           return [t, a, s, i];
         }
         function uu(e, t = !0, i = "auto") {
-          let [a, s, c, h] = Z8(e);
+          let [a, s, c, h] = H8(e);
           for (let m of s) Cd[m] && (a = Cd[m](a));
           if (t) {
             let m = [], g = [], y = a.match(/^([^\d].*?)(\d+)$/);
@@ -21606,8 +21606,8 @@ Invalid type
           let [a, s] = uu(e, !0, t);
           return s.length > 0 ? `\\operatorname{${e}}` : a;
         }
-        function H8(e, t, i) {
-          return new U8(t, i).serialize(e);
+        function G8(e, t, i) {
+          return new W8(t, i).serialize(e);
         }
         var Eg = { PositiveInfinity: "+oo", NegativeInfinity: "-oo", ComplexInfinity: "~oo", NaN: "NaN", Pi: "pi", ExponentialE: "e", ImaginaryUnit: "i", ContinuationPlaceholder: "...", alpha: "alpha", beta: "beta", gamma: "gamma", delta: "delta", epsilon: "epsilon", epsilonSymbol: "varepsilon", zeta: "zeta", eta: "eta", theta: "theta", thetaSymbol: "vartheta", iota: "iota", kappa: "kappa", lambda: "lambda", mu: "mu", nu: "nu", xi: "xi", omicron: "omicron", pi: "pi", rho: "rho", sigma: "sigma", tau: "tau", upsilon: "upsilon", phi: "phi", phiSymbol: "varphi", chi: "chi", psi: "psi", omega: "omega", Gamma: "Gamma", Delta: "Delta", Theta: "Theta", Lambda: "Lambda", Xi: "Xi", Sigma: "Sigma", Upsilon: "Upsilon", Phi: "Phi", Psi: "Psi", Omega: "Omega" }, Ag = { Add: [(e, t) => {
           var i;
@@ -21670,7 +21670,7 @@ Invalid type
           return "lim";
         }, Delimiter: (e, t) => {
           var i;
-          return G8(e.ops[0], (i = e.ops[1]) == null ? void 0 : i.string, t);
+          return J8(e.ops[0], (i = e.ops[1]) == null ? void 0 : i.string, t);
         }, Sequence: (e, t) => e.nops === 0 ? "" : e.ops.map((i) => t(i)).join(" "), List: (e, t) => {
           var i;
           return `[${((i = e.ops) == null ? void 0 : i.map((a) => t(a))) ?? ""}]`;
@@ -21706,7 +21706,7 @@ Invalid type
           }
           return t === "int" ? g += ni(h + m.map((y) => ` d${i(y)}`).join(" ")) : g += ni(h), g;
         }
-        function G8(e, t, i) {
+        function J8(e, t, i) {
           t || (t = "(,)");
           let a = "", s = "", c = "";
           if (t.length === 1 && (a = t), t.length === 2 && (s = t[0], c = t[1]), t.length === 3 && (s = t[0], a = t[1], c = t[2]), !e) return `${s}${c}`;
@@ -21755,10 +21755,10 @@ Invalid type
           for (e.isInteger() && t.isInteger(); !t.isZero(); ) [e, t] = [t, e.modulo(t)];
           return e.abs();
         }
-        function J8(e, t) {
+        function X8(e, t) {
           return e.mul(t).div(Dg(e, t));
         }
-        function X8(e, t) {
+        function Y8(e, t) {
           if (!t.isInteger() || t.isNegative()) return e._BIGNUM_NAN;
           if (t.lessThan(1)) return e._BIGNUM_ONE;
           let i = t;
@@ -21768,7 +21768,7 @@ Invalid type
         function du(e) {
           return e.isFinite() ? e.d.length > 3 || e.d.length === 3 && e.d[0] >= 90 ? !1 : (e.precision() <= 16, e.e < 308 && e.e > -306) : !0;
         }
-        var Dd = class J4 extends Et {
+        var Dd = class X4 extends Et {
           constructor(i, a) {
             super();
             D(this, "__brand");
@@ -21805,7 +21805,7 @@ Invalid type
             return this.im === 1 ? i = "+ i" : this.im === -1 ? i = "- i" : this.im > 0 ? i = `+ ${this.im}i` : i = `- ${-this.im}i`, `(${pu(this.decimal)} ${i})`;
           }
           clone(i) {
-            return new J4(i, this.bignum);
+            return new X4(i, this.bignum);
           }
           _makeExact(i) {
             return new Kt(i, (a) => this.clone(a), this.bignum);
@@ -22027,7 +22027,7 @@ Invalid type
         function Qa(e) {
           return Math.abs(e) <= 1e-14 ? 0 : e;
         }
-        var Td = class X4 extends Et {
+        var Td = class Y4 extends Et {
           constructor(i, a) {
             super();
             D(this, "__brand");
@@ -22067,7 +22067,7 @@ Invalid type
             return this.im === 1 ? i = "+ i" : this.im === -1 ? i = "- i" : this.im > 0 ? i = `+ ${di(this.im)}i` : i = `- ${di(-this.im)}i`, `(${di(this.decimal)} ${i})`;
           }
           clone(i) {
-            return new X4(i, this.bignum);
+            return new Y4(i, this.bignum);
           }
           get re() {
             return this.decimal;
@@ -22351,7 +22351,7 @@ Invalid type
               if (m.isZero) continue;
               m.eq(1) ? i.push(h.N()) : m.eq(-1) ? i.push(h.N().neg()) : i.push(h.N().mul(e.box(m)));
             }
-            let s = Y8(e, a);
+            let s = Q8(e, a);
             if (!s.isZero) {
               if (i.length === 0) return e.box(s);
               i.push(e.box(s));
@@ -22374,7 +22374,7 @@ Invalid type
           let i = (c) => e.bignum(c), a = (c) => new Kt(c, s, i), s = e.precision > Xn ? (c) => new Dd(c, i) : (c) => new Td(c, a);
           return Kt.sum(t, s, i);
         }
-        function Y8(e, t) {
+        function Q8(e, t) {
           let i = (h) => e.bignum(h), a = (h) => new Kt(h, s, i), s = e.precision > Xn ? (h) => new Dd(h, i) : (h) => new Td(h, a), c = Kt.sum(t, s, i);
           return c.length === 0 ? a(0) : c.length === 1 ? c[0].N() : c.reduce((h, m) => h.add(m).N());
         }
@@ -22406,13 +22406,13 @@ Invalid type
           }
           return i.length === 1 ? i[0] : e._fn("Add", [...i].sort(hd));
         }
-        function Q8(e) {
+        function e_(e) {
           return e.length === 0 ? "finite_integer" : e.length === 1 ? e[0].type : ii(...e.map((t) => t.type.type));
         }
         function Lt(...e) {
           return e.length > 0, e.every((t) => t.isValid) ? new Bg(e[0].engine, e).asExpression() : e[0].engine._fn("Add", e);
         }
-        function e_(...e) {
+        function t_(...e) {
           return e.length > 0, e.every((t) => t.isValid) ? (e = e.map((t) => t.isNumberLiteral ? t.evaluate() : t.N()), new Bg(e[0].engine, e).N()) : e[0].engine._fn("Add", e);
         }
         function dr(e, t) {
@@ -22442,7 +22442,7 @@ Invalid type
           }
           return ks[e][t];
         }
-        function t_(e) {
+        function i_(e) {
           let t = e.reduce((a, s) => a + s, 0), i = 1;
           for (let a = 0; a < e.length; a += 1) i *= Ig(t, e[a]), t -= e[a];
           return i;
@@ -22469,13 +22469,13 @@ Invalid type
           if (e.operator, e.operator !== "Add") return null;
           let a = e.ops, s = zg(a.length, t), c = [];
           for (let h of s) {
-            let m = [i.number(t_(h))];
+            let m = [i.number(i_(h))];
             for (let g = 0; g < h.length; g += 1) h[g] !== 0 && (h[g] === 1 ? m.push(a[g]) : m.push(a[g].pow(h[g])));
             c.push(vi(...m));
           }
           return Lt(...c);
         }
-        function i_(e, t, i) {
+        function r_(e, t, i) {
           var s;
           let a = null;
           if (t === "Divide") {
@@ -22492,14 +22492,14 @@ Invalid type
           return a;
         }
         function pr(e) {
-          return e = e == null ? void 0 : e.canonical, !e || typeof e.operator != "string" ? null : Qn(e.operator) ? e.engine._fn(e.operator, e.ops.map((t) => pr(t) ?? t)) : i_(e.engine, e.operator, e.ops ?? []);
+          return e = e == null ? void 0 : e.canonical, !e || typeof e.operator != "string" ? null : Qn(e.operator) ? e.engine._fn(e.operator, e.ops.map((t) => pr(t) ?? t)) : r_(e.engine, e.operator, e.ops ?? []);
         }
         function $d(e) {
           if (!e.operator || !e.ops) return null;
           let t = e.ops.map((a) => $d(a) ?? a), i = e.engine.function(e.operator, t);
           return pr(i) ?? i;
         }
-        function r_(e) {
+        function n_(e) {
           let t = -1;
           for (; e.operator === "Negate"; ) e = e.op1, t = -t;
           return t === 1 ? e : e.isNumberLiteral ? e.neg() : e.engine._fn("Negate", [e]);
@@ -22614,7 +22614,7 @@ Invalid type
         function ai(e, t) {
           let i = 1, a = [];
           for (let c of t) {
-            let [h, m] = n_(c);
+            let [h, m] = a_(c);
             i *= m, a.push(h);
           }
           a = a.filter((c) => !c.is(1));
@@ -22667,7 +22667,7 @@ Invalid type
           }
           return i < 0 ? s.length === 0 ? e.number(-1) : s.length === 1 ? s[0].neg() : Fg(e, s) : s.length === 0 ? e.number(1) : s.length === 1 ? s[0] : e._fn("Multiply", [...s].sort(Vt));
         }
-        function n_(e) {
+        function a_(e) {
           let t = 1;
           for (; e.operator === "Negate"; ) t = -t, e = e.op1;
           return e.isNumberLiteral && e.isNegative && (t = -t, e = e.neg()), [e, t];
@@ -22681,7 +22681,7 @@ Invalid type
           }
           return new Rr(t, e).asRationalExpression();
         }
-        function a_(...e) {
+        function o_(...e) {
           e.length > 0;
           let t = e[0].engine;
           e = e.map((a) => a.N());
@@ -22692,7 +22692,7 @@ Invalid type
           }
           return new Rr(t, e).asExpression({ numericApproximation: !0 });
         }
-        var Rr = class Y4 {
+        var Rr = class Q4 {
           constructor(t, i, a) {
             D(this, "engine");
             D(this, "coefficient");
@@ -22701,7 +22701,7 @@ Invalid type
             if (this.options = a, a = a ? { ...a } : {}, "canonical" in a || (a.canonical = !0), this._isCanonical = a.canonical, this.engine = t, this.coefficient = t._numericValue(1), i) for (let s of i) this.mul(s);
           }
           static from(t) {
-            return new Y4(t.engine, [t]);
+            return new Q4(t.engine, [t]);
           }
           mul(t, i) {
             if (t.isCanonical || t.isStructural, this.coefficient.isNaN) return;
@@ -22768,7 +22768,7 @@ Invalid type
             if (t.operator === "Root") {
               let c = dn(t.op2);
               if (c) {
-                this.mul(t.op1, Wa(a, a8(c)));
+                this.mul(t.op1, Wa(a, o8(c)));
                 return;
               }
             }
@@ -22850,7 +22850,7 @@ Invalid type
             return fn(t, i);
           }
         };
-        function o_(e, t) {
+        function s_(e, t) {
           let i = e.engine, a = e.coefficient.gcd(t.coefficient);
           if (a.isOne) return [i._numericValue(1), i.One];
           let s = [];
@@ -22860,7 +22860,7 @@ Invalid type
             let m = J0(c.exponent, h.exponent);
             if (Ni(m)) s.push(c.term);
             else {
-              let [g, y] = o8(m);
+              let [g, y] = s8(m);
               y === 1 ? s.push(c.term.pow(g)) : g === 1 ? s.push(c.term.root(y)) : s.push(c.term.pow(g).root(y));
             }
           }
@@ -22881,7 +22881,7 @@ Invalid type
           }
           return t.operator === "Negate" && i.operator !== "Negate" ? Ae(e, "Subtract", [i, t.op1], a, s) : null;
         }
-        function s_(e, t, i, a, s) {
+        function l_(e, t, i, a, s) {
           var h, m, g, y, w;
           let c = a.exclude;
           if (t === "Add" && i.length === 2 && !c.includes("Subtract")) {
@@ -22904,7 +22904,7 @@ Invalid type
               if (!c.includes("Sqrt") && C === 0.5) return Ae(e, "Sqrt", [i[0]], a, s);
               if (!c.includes("Sqrt") && C === -0.5) return Ae(e, "Divide", [e.One, e._fn("Sqrt", [i[0]])], a, s);
               if (Ua(C)) {
-                let T = i8(C), R = r8(C);
+                let T = r8(C), R = n8(C);
                 if (T === 1) {
                   if (!c.includes("Sqrt") && R === 2) return Ae(e, "Sqrt", [i[0]], a, s);
                   if (!c.includes("Root")) return Ae(e, "Root", [i[0], e.number(C[1])], a, s);
@@ -22969,7 +22969,7 @@ Invalid type
           let h = [t, ...i.map((w) => w ? Og(e, w, a) : "Undefined")], m = { ...s ?? {} };
           return a.metadata.includes("latex") ? m.latex = m.latex ?? e.box({ fn: h }).latex : m.latex = "", a.metadata.includes("wikidata") || (m.wikidata = ""), !m.latex && !m.wikidata && a.shorthands.includes("function") ? h : m.latex && m.wikidata ? { fn: h, latex: m.latex, wikidata: m.wikidata } : m.latex ? { fn: h, latex: m.latex } : m.wikidata ? { fn: h, wikidata: m.wikidata } : { fn: h };
         }
-        function l_(e, t) {
+        function u_(e, t) {
           return e = e, t.shorthands.includes("string") ? un(e) || Dr(e) ? `'${e}'` : e : { str: e };
         }
         function gn(e, t, i, a) {
@@ -23057,7 +23057,7 @@ Invalid type
         }
         function Og(e, t, i) {
           let a = t.wikidata;
-          return t.numericValue !== null ? Zi(e, t.numericValue, i, { latex: t.verbatimLatex }) : t.rank > 0 ? t.json : t.string !== null ? l_(t.string, i) : t.symbol !== null ? gn(e, t.symbol, i, { latex: t.verbatimLatex, wikidata: a }) : t.ops ? t.isValid && (t.isCanonical || t.isStructural) && i.prettify ? s_(e, t.operator, t.structural.ops, i, { latex: t.verbatimLatex, wikidata: a }) : Ae(e, t.operator, t.structural.ops, i, { latex: t.verbatimLatex, wikidata: a }) : t.json;
+          return t.numericValue !== null ? Zi(e, t.numericValue, i, { latex: t.verbatimLatex }) : t.rank > 0 ? t.json : t.string !== null ? u_(t.string, i) : t.symbol !== null ? gn(e, t.symbol, i, { latex: t.verbatimLatex, wikidata: a }) : t.ops ? t.isValid && (t.isCanonical || t.isStructural) && i.prettify ? l_(e, t.operator, t.structural.ops, i, { latex: t.verbatimLatex, wikidata: a }) : Ae(e, t.operator, t.structural.ops, i, { latex: t.verbatimLatex, wikidata: a }) : t.json;
         }
         var Dt = class {
           constructor(e, t) {
@@ -23104,8 +23104,8 @@ Invalid type
               let a = this.evaluate({ materialization: (e == null ? void 0 : e.materialization) ?? !0 });
               if (!a.isLazyCollection) return a.toLatex(e);
             }
-            let t = this.toMathJson({ prettify: (e == null ? void 0 : e.prettify) ?? !0 }), i = { imaginaryUnit: "\\imaginaryI", positiveInfinity: "\\infty", negativeInfinity: "-\\infty", notANumber: "\\operatorname{NaN}", decimalSeparator: this.engine.decimalSeparator, digitGroupSeparator: "\\,", exponentProduct: "\\cdot", beginExponentMarker: "10^{", endExponentMarker: "}", digitGroup: 3, truncationMarker: "\\ldots", repeatingDecimal: "vinculum", fractionalDigits: "max", notation: "auto", avoidExponentsInRange: [-7, 20], prettify: !0, materialization: !1, invisibleMultiply: "", invisiblePlus: "", multiply: "\\times", missingSymbol: "\\blacksquare", applyFunctionStyle: t6, groupStyle: i6, rootStyle: r6, fractionStyle: n6, logicStyle: a6, powerStyle: o6, numericSetStyle: s6 };
-            return (e == null ? void 0 : e.fractionalDigits) === "auto" ? i.fractionalDigits = -this.engine.precision : i.fractionalDigits = (e == null ? void 0 : e.fractionalDigits) ?? "max", typeof i.fractionalDigits == "number" && i.fractionalDigits > this.engine.precision && (i.fractionalDigits = this.engine.precision), i = { ...i, ...e ?? {}, fractionalDigits: i.fractionalDigits }, !i.prettify && this.verbatimLatex ? this.verbatimLatex : H8(t, this.engine._indexedLatexDictionary, i);
+            let t = this.toMathJson({ prettify: (e == null ? void 0 : e.prettify) ?? !0 }), i = { imaginaryUnit: "\\imaginaryI", positiveInfinity: "\\infty", negativeInfinity: "-\\infty", notANumber: "\\operatorname{NaN}", decimalSeparator: this.engine.decimalSeparator, digitGroupSeparator: "\\,", exponentProduct: "\\cdot", beginExponentMarker: "10^{", endExponentMarker: "}", digitGroup: 3, truncationMarker: "\\ldots", repeatingDecimal: "vinculum", fractionalDigits: "max", notation: "auto", avoidExponentsInRange: [-7, 20], prettify: !0, materialization: !1, invisibleMultiply: "", invisiblePlus: "", multiply: "\\times", missingSymbol: "\\blacksquare", applyFunctionStyle: i6, groupStyle: r6, rootStyle: n6, fractionStyle: a6, logicStyle: o6, powerStyle: s6, numericSetStyle: l6 };
+            return (e == null ? void 0 : e.fractionalDigits) === "auto" ? i.fractionalDigits = -this.engine.precision : i.fractionalDigits = (e == null ? void 0 : e.fractionalDigits) ?? "max", typeof i.fractionalDigits == "number" && i.fractionalDigits > this.engine.precision && (i.fractionalDigits = this.engine.precision), i = { ...i, ...e ?? {}, fractionalDigits: i.fractionalDigits }, !i.prettify && this.verbatimLatex ? this.verbatimLatex : G8(t, this.engine._indexedLatexDictionary, i);
           }
           get latex() {
             return this.toLatex();
@@ -23384,9 +23384,9 @@ Invalid type
           compile(e) {
             try {
               if (e != null && e.to && e.to !== "javascript") throw new Error(`Unexpected compilation target "${e.to}"`);
-              return e ?? (e = {}), F8(this, e.functions, e.vars, e.imports, e.preamble);
+              return e ?? (e = {}), q8(this, e.functions, e.vars, e.imports, e.preamble);
             } catch (t) {
-              if ((e == null ? void 0 : e.fallback) ?? !0) return e8(this);
+              if ((e == null ? void 0 : e.fallback) ?? !0) return t8(this);
               throw t;
             }
           }
@@ -23472,7 +23472,7 @@ Invalid type
               this._type = new fe(a, e._typeResolver), this.inferredType = i.inferred ?? !1, e.listenToConfigurationChange(this);
             }
             if (this._value = jg(this._engine, i.value), this._value) {
-              if (!this._type || this._type.isUnknown) this.isConstant ? (this._type = this._value.type, this.inferredType = !1) : (this._type = u_(e, this._value), this.inferredType = !0);
+              if (!this._type || this._type.isUnknown) this.isConstant ? (this._type = this._value.type, this.inferredType = !1) : (this._type = c_(e, this._value), this.inferredType = !0);
               else if (!this._value.type.matches(this._type)) throw new Error([`Symbol "${this.name}"`, `The value "${this._value.toString()}" of type "${this._value.type}" is not compatible with the type "${this._type}"`].join(`
 |   `));
             }
@@ -23504,10 +23504,10 @@ Invalid type
         function jg(e, t) {
           if (t !== void 0) return Xh(t) ? e.parse(t) ?? e.symbol("Undefined") : typeof t == "function" ? e.box(t(e) ?? "Undefined") : t instanceof Dt ? t : e.box(t);
         }
-        function u_(e, t) {
+        function c_(e, t) {
           return t ? t.type.matches("integer") ? e.type("integer") : t.type.matches("rational") || t.type.matches("real") ? e.type("real") : t.type.matches("complex") ? e.type("number") : t.type : e.type("unknown");
         }
-        function c_(e) {
+        function h_(e) {
           return e != null && e instanceof Dt && e.type.matches("dictionary");
         }
         function to(e) {
@@ -23527,14 +23527,14 @@ Invalid type
         function Fd(e) {
           return e.symbol === "Numbers" ? "number" : e.symbol === "ComplexNumbers" ? "complex" : e.symbol === "ImaginaryNumbers" ? "imaginary" : e.symbol === "RealNumbers" ? "real" : e.symbol === "RationalNumbers" ? "rational" : e.symbol === "Integers" ? "integer" : "unknown";
         }
-        function h_(e) {
+        function d_(e) {
           if (!e) return e;
           let t = e.engine, i = t.angularUnit;
           return i === "rad" || (i === "deg" && (e = e.mul(t.Pi).div(180)), i === "grad" && (e = e.mul(t.Pi).div(200)), i === "turn" && (e = e.mul(t.Pi).mul(2))), e;
         }
         function Ug(e) {
           if (!e) return e;
-          let t = h_(e);
+          let t = d_(e);
           if (!t) return;
           if (t.N().im !== 0) return t;
           let i = t.engine, [a, s] = na(t);
@@ -23793,7 +23793,7 @@ Invalid type
           return null;
         }
         function Wg(e) {
-          let t = {}, i = p_(e.engine), a = d_(e.engine);
+          let t = {}, i = m_(e.engine), a = p_(e.engine);
           if (e.symbol && !t[e.symbol] && !e.symbol.startsWith("_")) {
             if (!i.includes(e.symbol)) {
               let s = Vh(e.symbol, i);
@@ -23809,7 +23809,7 @@ Invalid type
           }
           return t;
         }
-        function d_(e) {
+        function p_(e) {
           let t = [], i = e.context.lexicalScope;
           for (; i; ) {
             for (let a of i.bindings.keys()) {
@@ -23820,7 +23820,7 @@ Invalid type
           }
           return t;
         }
-        function p_(e) {
+        function m_(e) {
           let t = [], i = e.context.lexicalScope;
           for (; i; ) {
             for (let a of i.bindings.keys()) {
@@ -23858,12 +23858,12 @@ ${i.join(`
           if (e.is(1)) return "zero";
           if (e.isNegative || e.isReal === !1) return "unsigned";
         }
-        var m_ = [{ Abs: { wikidata: "Q3317982", broadcastable: !0, idempotent: !0, complexity: 1200, signature: "(number) -> number", type: ([e]) => e.type, sgn: ([e]) => e.is(0) ? "zero" : e.isNumberLiteral ? "positive" : "non-negative", evaluate: ([e]) => f_(e) }, Add: { wikidata: "Q32043", associative: !0, commutative: !0, commutativeOrder: hd, broadcastable: !0, idempotent: !0, complexity: 1300, lazy: !0, signature: "(number+) -> number", type: Q8, sgn: (e) => {
+        var f_ = [{ Abs: { wikidata: "Q3317982", broadcastable: !0, idempotent: !0, complexity: 1200, signature: "(number) -> number", type: ([e]) => e.type, sgn: ([e]) => e.is(0) ? "zero" : e.isNumberLiteral ? "positive" : "non-negative", evaluate: ([e]) => g_(e) }, Add: { wikidata: "Q32043", associative: !0, commutative: !0, commutativeOrder: hd, broadcastable: !0, idempotent: !0, complexity: 1300, lazy: !0, signature: "(number+) -> number", type: e_, sgn: (e) => {
           if (e.some((t) => t.isNaN)) return "unsigned";
           if (e.every((t) => t.is(0))) return "zero";
           if (e.every((t) => t.isNonNegative)) return e.some((t) => t.isPositive) ? "positive" : "non-negative";
           if (e.every((t) => t.isNonPositive)) return e.some((t) => t.isNegative) ? "negative" : "non-positive";
-        }, evaluate: (e, { numericApproximation: t }) => t ? e_(...e) : Lt(...e.map((i) => i.evaluate())) }, Ceil: { description: "Rounds a number up to the next largest integer", complexity: 1250, broadcastable: !0, signature: "(real) -> integer", sgn: ([e]) => {
+        }, evaluate: (e, { numericApproximation: t }) => t ? t_(...e) : Lt(...e.map((i) => i.evaluate())) }, Ceil: { description: "Rounds a number up to the next largest integer", complexity: 1250, broadcastable: !0, signature: "(real) -> integer", sgn: ([e]) => {
           if (e.isLessEqual(-1)) return "negative";
           if (e.isPositive) return "positive";
           if (e.isNonNegative) return "non-negative";
@@ -23919,7 +23919,7 @@ ${i.join(`
           let t = e[0], i = Te(t);
           if (i === null) return;
           let a = t.engine;
-          return Ft(a) ? a.number(X8(a, a.bignum(i))) : a.number(q5(i));
+          return Ft(a) ? a.number(Y8(a, a.bignum(i))) : a.number(P5(i));
         } }, Floor: { wikidata: "Q56860783", complexity: 1250, broadcastable: !0, signature: "(number) -> integer", sgn: ([e]) => {
           if (e.isNegative) return "negative";
           if (e.isGreaterEqual(1)) return "positive";
@@ -23964,7 +23964,7 @@ ${i.join(`
               if (e.every((t) => t.sgn === "not-zero" || t.sgn === "positive" || t.sgn === "negative")) return "not-zero";
             }
           }
-        }, evaluate: (e, { numericApproximation: t }) => t ? a_(...e) : vi(...e.map((i) => i.evaluate())) }, Negate: { description: "Additive Inverse", wikidata: "Q715358", complexity: 2e3, broadcastable: !0, signature: "(number) -> number", type: ([e]) => e.type, sgn: ([e]) => Vd(e.sgn), canonical: (e, { engine: t }) => (e = Ai(t, e), e.length === 0 ? t.error("missing") : e[0].neg()), evaluate: ([e]) => e.neg() }, PlusMinus: { description: "Plus or Minus", wikidata: "Q120812", complexity: 1200, signature: "(value, value) -> tuple", canonical: (e, { engine: t }) => (e = Ai(t, e, 2), e.length === 0 ? t.error("missing") : t._fn("PlusMinus", [e[0], e[1].abs()])), type: ([e, t]) => $e(`tuple<${e.type}, ${t.type}>`), evaluate: ([e, t], { engine: i }) => i.tuple(e.add(t.neg()), e.add(t)) }, Power: { wikidata: "Q33456", broadcastable: !0, complexity: 3500, signature: "(number, number) -> number", type: ([e, t]) => e.isNaN || t.isNaN ? "number" : t.isFinite ? e.isInteger && t.isInteger ? "finite_integer" : e.isRational && t.isInteger ? "finite_rational" : e.isReal && t.isReal ? "finite_real" : "finite_number" : "non_finite_number", canonical: (e, { engine: t }) => {
+        }, evaluate: (e, { numericApproximation: t }) => t ? o_(...e) : vi(...e.map((i) => i.evaluate())) }, Negate: { description: "Additive Inverse", wikidata: "Q715358", complexity: 2e3, broadcastable: !0, signature: "(number) -> number", type: ([e]) => e.type, sgn: ([e]) => Vd(e.sgn), canonical: (e, { engine: t }) => (e = Ai(t, e), e.length === 0 ? t.error("missing") : e[0].neg()), evaluate: ([e]) => e.neg() }, PlusMinus: { description: "Plus or Minus", wikidata: "Q120812", complexity: 1200, signature: "(value, value) -> tuple", canonical: (e, { engine: t }) => (e = Ai(t, e, 2), e.length === 0 ? t.error("missing") : t._fn("PlusMinus", [e[0], e[1].abs()])), type: ([e, t]) => $e(`tuple<${e.type}, ${t.type}>`), evaluate: ([e, t], { engine: i }) => i.tuple(e.add(t.neg()), e.add(t)) }, Power: { wikidata: "Q33456", broadcastable: !0, complexity: 3500, signature: "(number, number) -> number", type: ([e, t]) => e.isNaN || t.isNaN ? "number" : t.isFinite ? e.isInteger && t.isInteger ? "finite_integer" : e.isRational && t.isInteger ? "finite_rational" : e.isReal && t.isReal ? "finite_real" : "finite_number" : "non_finite_number", canonical: (e, { engine: t }) => {
           if (e = Ai(t, e, 2), e.length !== 2) return t._fn("Power", e);
           let [i, a] = e;
           return Ha(i, a);
@@ -23990,7 +23990,7 @@ ${i.join(`
           let a = i;
           if (e.length === 1) {
             let h = e[0].N();
-            return h.numericValue === null || h.im !== 0 ? void 0 : a.number(s8(h.re));
+            return h.numericValue === null || h.im !== 0 ? void 0 : a.number(l8(h.re));
           }
           if (t) return ta(e[0], e[1], (h, m) => h / m, (h, m) => h.div(m), (h, m) => h.div(m));
           let [s, c] = [xt(e[0]), xt(e[1])];
@@ -24142,7 +24142,7 @@ ${i.join(`
           let i = (s, c) => (c = c.evaluate(t), c.isNumberLiteral ? s.mul(c.numericValue) : null), a = await ru(au(e[0], e.slice(1), i, t.engine._numericValue(1)), t.engine._timeRemaining, t.signal);
           return t.engine.number(a ?? NaN);
         } }, Sum: { description: "`Sum(f, [a, b])` computes the sum of `f` from `a` to `b`", wikidata: "Q218005", complexity: 1e3, broadcastable: !1, scoped: !0, lazy: !0, signature: "((number) -> number, bounds:tuple+) -> number", canonical: ([e, ...t], { scope: i }) => hg("Sum", e, t, i), evaluate: ([e, ...t], { engine: i }) => i.number(nu(au(e, t, (a, s) => (s = s.evaluate(), s.isNumberLiteral ? a.add(s.numericValue) : null), i._numericValue(0)), i._timeRemaining)), evaluateAsync: async (e, { engine: t, signal: i }) => t.number(await ru(au(e[0], e.slice(1), (a, s) => (s = s.evaluate(), s.isNumberLiteral ? a.add(s.numericValue) : null), t._numericValue(0)), t._timeRemaining, i)) } }];
-        function f_(e) {
+        function g_(e) {
           let t = e.engine, i = e.numericValue;
           if (i !== null) return typeof i == "number" ? t.number(Math.abs(i)) : t.number(i.abs());
           if (e.isNonNegative) return e;
@@ -24155,7 +24155,7 @@ ${i.join(`
             return !s.isNumber || s.numericValue === null ? [void 0, [e]] : [s, []];
           }
           if (e.operator === "Range") if (a) {
-            let s = Wi(e), c = m8(s);
+            let s = Wi(e), c = f8(s);
             return [i.number(Math.max(s[0], c)), []];
           } else return [i.number(Wi(e)[0]), []];
           if (e.operator === "Linspace") return e.nops === 1 ? e = a ? e.op1 : i.One : a ? e = e.op2 : e = e.op1, [e, []];
@@ -24180,7 +24180,7 @@ ${i.join(`
           return c.length > 0 ? e.box(s ? [i, s, ...c] : [i, ...c]) : s ?? (a ? e.NegativeInfinity : e.PositiveInfinity);
         }
         function Hg(e, t) {
-          let i = e[0].engine, a = t === "LCM" ? J8 : Dg, s = [];
+          let i = e[0].engine, a = t === "LCM" ? X8 : Dg, s = [];
           if (Ft(i)) {
             let c = null;
             for (let h of e) if (c === null) c = X0(h), (c === null || !c.isInteger()) && s.push(h);
@@ -24198,10 +24198,10 @@ ${i.join(`
           let t = Te(e);
           if (t !== null) return r0(t);
           let i = Za(e);
-          if (i !== null) return T5(i);
+          if (i !== null) return B5(i);
         }
-        var g_ = { Sin: ["Cos", "_"], Cos: ["Negate", ["Sin", "_"]], Tan: ["Power", ["Sec", "_"], 2], Sec: ["Multiply", ["Tan", "_"], ["Sec", "_"]], Csc: ["Multiply", ["Negate", ["Cot", "_"]], ["Csc", "_"]], Cot: ["Negate", ["Power", ["Csc", "_"], 2]], Arcsin: ["Power", ["Subtract", 1, ["Power", "_", 2]], ["Negate", "Half"]], Arccos: ["Negate", ["Power", ["Subtract", 1, ["Power", "_", 2]], ["Negate", "Half"]]], Arctan: ["Power", ["Add", 1, ["Power", "_", 2]], -1], Arcsec: ["Multiply", ["Power", ["Subtract", 1, ["Power", "_", 2]], ["Negate", "Half"]], ["Negate", ["Power", "_", 2]]], Arccsc: ["Multiply", ["Power", ["Subtract", 1, ["Power", "_", 2]], ["Negate", "Half"]], ["Negate", ["Power", "_", 2]]], Arccot: ["Negate", ["Power", ["Add", 1, ["Power", "_", 2]], -1]], Sinh: ["Cosh", "_"], Cosh: ["Sinh", "_"], Tanh: ["Power", ["Sech", "_"], 2], Sech: ["Multiply", ["Tanh", "_"], "Sech"], Csch: ["Multiply", ["Coth", "_"], "Csch"], Coth: ["Negate", ["Power", ["Csch", "_"], 2]], Arcsinh: ["Power", ["Add", ["Power", "_", 2], 1], ["Negate", "Half"]], Arccosh: ["Power", ["Subtract", ["Power", "_", 2], 1], ["Negate", "Half"]], Arctanh: ["Power", ["Subtract", 1, ["Power", "_", 2]], -1], Arcsech: ["Negate", ["Power", ["Multiply", "2", "Subtract", ["Power", "_", 2]], ["Negate", "Half"]]], Arccsch: ["Negate", ["Power", ["Multiply", "2", "Add", ["Power", "_", 2]], ["Negate", "Half"]]], Arccoth: ["Negate", ["Power", ["Subtract", 1, ["Power", "_", 2]], -1]], Ln: ["Divide", 1, "_"], Log: ["Power", ["Multiply", "_", ["Ln", "10"]], -1], Sqrt: ["Multiply", ["Power", "_", ["Negate", "Half"]], "Half"], Abs: ["Which", ["Equal", "_", 0], NaN, ["Less", "_", 0], -1, ["Greater", "_", 0], 1, "True", ["D", ["Abs", "_"], "_"]], Erf: ["Multiply", ["Divide", "2", ["Sqrt", "Pi"]], ["Exp", ["Negate", ["Square", "_"]]]], Gamma: ["Multiply", ["Gamma", "_"], ["Digamma", "_"]], Digamma: ["Add", ["Multiply", ["Digamma", "_"], ["Gamma", "_"]], ["Multiply", ["Power", "_", -1], ["Gamma", "_"]]], Zeta: ["Multiply", ["Multiply", -1, ["Zeta", "_"]], ["Digamma", "_"]], PolyGamma: ["Add", ["Multiply", ["PolyGamma", "_"], ["Gamma", "_"]], ["Multiply", ["Power", "_", -1], ["Gamma", "_"]]], Beta: ["Multiply", ["Add", ["Multiply", ["Beta", "_"], ["Digamma", "_"]], ["Multiply", ["Power", "_", -1], ["Beta", "_"]]], ["Beta", "_"]], Erfc: ["Multiply", ["Negate", ["Erfc", "_"]], ["Exp", ["Negate", ["Power", "_", 2]]], ["Power", "_", -1]], LambertW: ["Multiply", ["Power", "_", -1], ["Multiply", ["Add", "_", ["LambertW", "_"]], ["Add", ["LambertW", "_"], 1]]], AiryAi: ["Multiply", ["AiryAi", "_"], ["AiryBi", "_"]], AiryBi: ["Multiply", ["AiryAi", "_"], ["AiryBi", "_"]], BesselJ: ["Multiply", ["BesselJ", "_"], ["BesselY", "_"]], BesselY: ["Multiply", ["BesselJ", "_"], ["BesselY", "_"]], BesselI: ["Multiply", ["BesselI", "_"], ["BesselK", "_"]], BesselK: ["Multiply", ["BesselI", "_"], ["BesselK", "_"]], FresnelS: ["Multiply", ["FresnelS", "_"], ["FresnelC", "_"]], FresnelC: ["Multiply", ["FresnelS", "_"], ["FresnelC", "_"]], Erfi: ["Multiply", ["Erfi", "_"], ["Erf", "_"]] };
-        function b_(e, t) {
+        var b_ = { Sin: ["Cos", "_"], Cos: ["Negate", ["Sin", "_"]], Tan: ["Power", ["Sec", "_"], 2], Sec: ["Multiply", ["Tan", "_"], ["Sec", "_"]], Csc: ["Multiply", ["Negate", ["Cot", "_"]], ["Csc", "_"]], Cot: ["Negate", ["Power", ["Csc", "_"], 2]], Arcsin: ["Power", ["Subtract", 1, ["Power", "_", 2]], ["Negate", "Half"]], Arccos: ["Negate", ["Power", ["Subtract", 1, ["Power", "_", 2]], ["Negate", "Half"]]], Arctan: ["Power", ["Add", 1, ["Power", "_", 2]], -1], Arcsec: ["Multiply", ["Power", ["Subtract", 1, ["Power", "_", 2]], ["Negate", "Half"]], ["Negate", ["Power", "_", 2]]], Arccsc: ["Multiply", ["Power", ["Subtract", 1, ["Power", "_", 2]], ["Negate", "Half"]], ["Negate", ["Power", "_", 2]]], Arccot: ["Negate", ["Power", ["Add", 1, ["Power", "_", 2]], -1]], Sinh: ["Cosh", "_"], Cosh: ["Sinh", "_"], Tanh: ["Power", ["Sech", "_"], 2], Sech: ["Multiply", ["Tanh", "_"], "Sech"], Csch: ["Multiply", ["Coth", "_"], "Csch"], Coth: ["Negate", ["Power", ["Csch", "_"], 2]], Arcsinh: ["Power", ["Add", ["Power", "_", 2], 1], ["Negate", "Half"]], Arccosh: ["Power", ["Subtract", ["Power", "_", 2], 1], ["Negate", "Half"]], Arctanh: ["Power", ["Subtract", 1, ["Power", "_", 2]], -1], Arcsech: ["Negate", ["Power", ["Multiply", "2", "Subtract", ["Power", "_", 2]], ["Negate", "Half"]]], Arccsch: ["Negate", ["Power", ["Multiply", "2", "Add", ["Power", "_", 2]], ["Negate", "Half"]]], Arccoth: ["Negate", ["Power", ["Subtract", 1, ["Power", "_", 2]], -1]], Ln: ["Divide", 1, "_"], Log: ["Power", ["Multiply", "_", ["Ln", "10"]], -1], Sqrt: ["Multiply", ["Power", "_", ["Negate", "Half"]], "Half"], Abs: ["Which", ["Equal", "_", 0], NaN, ["Less", "_", 0], -1, ["Greater", "_", 0], 1, "True", ["D", ["Abs", "_"], "_"]], Erf: ["Multiply", ["Divide", "2", ["Sqrt", "Pi"]], ["Exp", ["Negate", ["Square", "_"]]]], Gamma: ["Multiply", ["Gamma", "_"], ["Digamma", "_"]], Digamma: ["Add", ["Multiply", ["Digamma", "_"], ["Gamma", "_"]], ["Multiply", ["Power", "_", -1], ["Gamma", "_"]]], Zeta: ["Multiply", ["Multiply", -1, ["Zeta", "_"]], ["Digamma", "_"]], PolyGamma: ["Add", ["Multiply", ["PolyGamma", "_"], ["Gamma", "_"]], ["Multiply", ["Power", "_", -1], ["Gamma", "_"]]], Beta: ["Multiply", ["Add", ["Multiply", ["Beta", "_"], ["Digamma", "_"]], ["Multiply", ["Power", "_", -1], ["Beta", "_"]]], ["Beta", "_"]], Erfc: ["Multiply", ["Negate", ["Erfc", "_"]], ["Exp", ["Negate", ["Power", "_", 2]]], ["Power", "_", -1]], LambertW: ["Multiply", ["Power", "_", -1], ["Multiply", ["Add", "_", ["LambertW", "_"]], ["Add", ["LambertW", "_"], 1]]], AiryAi: ["Multiply", ["AiryAi", "_"], ["AiryBi", "_"]], AiryBi: ["Multiply", ["AiryAi", "_"], ["AiryBi", "_"]], BesselJ: ["Multiply", ["BesselJ", "_"], ["BesselY", "_"]], BesselY: ["Multiply", ["BesselJ", "_"], ["BesselY", "_"]], BesselI: ["Multiply", ["BesselI", "_"], ["BesselK", "_"]], BesselK: ["Multiply", ["BesselI", "_"], ["BesselK", "_"]], FresnelS: ["Multiply", ["FresnelS", "_"], ["FresnelC", "_"]], FresnelC: ["Multiply", ["FresnelS", "_"], ["FresnelC", "_"]], Erfi: ["Multiply", ["Erfi", "_"], ["Erf", "_"]] };
+        function y_(e, t) {
           var c;
           if (t === 0) return e;
           let i = e.engine, a = "_";
@@ -24244,7 +24244,7 @@ ${i.join(`
             let [h, m] = e.ops, g = Hi(h, t) ?? i._fn("D", [h, i.symbol(t)]), y = Hi(m, t) ?? i._fn("D", [m, i.symbol(t)]);
             return g.mul(m).sub(y.mul(h)).div(m.pow(2)).evaluate();
           }
-          let a = g_[e.operator];
+          let a = b_[e.operator];
           if (!a) {
             if (e.nops > 1) return;
             let h = i._fn("Derivative", [i.symbol(e.operator), i.One]);
@@ -24266,21 +24266,21 @@ ${i.join(`
           var t;
           return !(((t = e.valueDefinition) == null ? void 0 : t.isConstant) ?? !0);
         }, function: (e) => e.operatorDefinition !== void 0, relation: (e) => Qn(e.operator), equation: (e) => e.operator === "Equal", inequality: (e) => Ka(e.operator), collection: (e) => e.isCollection, list: (e) => e.operator === "List", set: (e) => e.operator === "Set", tuple: (e) => e.operator === "Tuple" || e.operator === "Single" || e.operator === "Pair" || e.operator === "Triple", single: (e) => e.operator === "Single", pair: (e) => e.operator === "Pair", triple: (e) => e.operator === "Triple", scalar: (e) => e.rank === 0, tensor: (e) => e.rank > 0, vector: (e) => e.rank === 1, matrix: (e) => e.rank === 2, unit: (e) => e.operator === "Unit", dimension: (e) => e.operator === "Dimension", angle: (e) => e.operator === "Angle", polynomial: (e) => e.unknowns.length === 1 };
-        function y_(e, t) {
+        function v_(e, t) {
           for (let i of t) if (Gg[i](e) !== !0) return !1;
           return !0;
         }
-        function v_(e) {
+        function x_(e) {
           let t = /\\[a-zA-Z]+|[{}]|[\d]+|[+\-*/^_=()><,.;]|[a-zA-Z]/g, i = e.match(t);
           return i ? i.filter((a) => !/^[ \f\n\r\t\v\xA0\u2028\u2029]+$/.test(a)) : [];
         }
-        function x_(e) {
+        function __(e) {
           let t = e.peek, i = null;
           if (t === "\\mathrm") e.nextToken(), i = e.parseStringGroup();
           else if (/^[a-z]$/.test(t)) for (i = e.nextToken(); /^[a-z]$/.test(e.peek); ) i += e.nextToken();
           else {
             let a = { ">0": "positive", "\\gt0": "positive", "<0": "negative", "\\lt0": "negative", ">=0": "nonnegative", "\\geq0": "nonnegative", "<=0": "nonpositive", "\\leq0": "nonpositive", "!=0": "notzero", "\\neq0": "notzero", "\\neq1": "notone", "!=1": "notone", "\\in\\R": "real", "\\in\\mathbb{R}": "real", "\\in\\C": "complex", "\\in\\mathbb{C}": "complex", "\\in\\Q": "rational", "\\in\\mathbb{Q}": "rational", "\\in\\Z^+": "integer,positive", "\\in\\Z^-": "intger,negative", "\\in\\Z^*": "nonzero", "\\in\\R^+": "positive", "\\in\\R^-": "negative", "\\in\\R^*": "real,nonzero", "\\in\\Z": "integer", "\\in\\mathbb{Z}": "integer", "\\in\\N": "integer,nonnegative", "\\in\\mathbb{N}": "integer,nonnegative", "\\in\\N^*": "integer,positive", "\\in\\N_0": "integer,nonnegative", "\\in\\R\\backslash\\Q": "irrational" };
-            for (let s in a) if (e.matchAll(v_(s))) {
+            for (let s in a) if (e.matchAll(x_(s))) {
               i = a[s];
               break;
             }
@@ -24292,7 +24292,7 @@ ${i.join(`
         function Jg(e) {
           let t = [];
           do {
-            let i = x_(e);
+            let i = __(e);
             if (!i) break;
             t.push(i);
           } while (e.match(","));
@@ -24313,7 +24313,7 @@ ${i.join(`
             return e.box(t, { canonical: (i == null ? void 0 : i.canonical) ?? !1 });
           }
         }
-        function __(e, t, i) {
+        function w_(e, t, i) {
           let a = (T) => ({ kind: "symbol", latexTrigger: T, parse: (R, j) => {
             c[T] || (c[T] = `_${T}`);
             let Q = Ud(R);
@@ -24379,8 +24379,8 @@ ${i.join(`
         }
         function Yg(e, t, i) {
           if (t == null) throw new Error("Expected a rule, not " + t);
-          if (k_(t)) return t;
-          if (typeof t == "string") return __(e, t, i);
+          if (S_(t)) return t;
+          if (typeof t == "string") return w_(e, t, i);
           if (typeof t == "function") return { _tag: "boxed-rule", match: void 0, replace: t, condition: void 0, id: t.toString().replace(/\n/g, " ") };
           let { match: a, replace: s, condition: c, id: h, onMatch: m, onBeforeMatch: g } = t;
           if (s === void 0) throw new Error(`Invalid rule "${h ?? JSON.stringify(t, void 0, 4)}"
@@ -24464,7 +24464,7 @@ ${c.message}
             }
           }
           let j = typeof m == "function" ? m(t, R) : m.subs(R, { canonical: s });
-          return j ? (w == null || w(e, t, j), w_(j) ? s ? { ...j, value: j.value.canonical } : j : { value: s ? j.canonical : j, because: C }) : null;
+          return j ? (w == null || w(e, t, j), k_(j) ? s ? { ...j, value: j.value.canonical } : j : { value: s ? j.canonical : j, because: C }) : null;
         }
         function Ms(e, t, i) {
           if (!t) throw new Error("replace(): Expected one or more rules");
@@ -24515,17 +24515,17 @@ ${w.message}`), g;
           let i = Ns(e), a = Ns(t);
           return i.every((s) => a.includes(s));
         }
-        function w_(e) {
+        function k_(e) {
           return e && typeof e == "object" && "because" in e && "value" in e;
         }
-        function k_(e) {
+        function S_(e) {
           return e && typeof e == "object" && e._tag === "boxed-rule";
         }
         function qe(e) {
           for (let [t, i] of Object.entries(e)) if (t !== "x" && t !== "_x" && i.has("_x")) return !1;
           return !0;
         }
-        var S_ = [{ match: ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], "_n"], replace: ["Divide", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Add", "_n", 1]], ["Multiply", "_a", ["Add", "_n", 1]]], condition: (e) => qe(e) && !e._n.is(-1) }, { match: ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 1 / 2], replace: ["Divide", ["Multiply", 2, ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 3]], ["Multiply", 3, "_a"]], condition: (e) => qe(e) && e._a.isNumberLiteral }, { match: ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 1 / 3], replace: ["Divide", ["Multiply", 3, ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 4]], ["Multiply", 4, "_a"]], condition: (e) => qe(e) && e._a.isNumberLiteral }, { match: ["Power", "__a", "_x"], replace: ["Divide", ["Power", "__a", "_x"], ["Ln", ["Abs", "__a"]]], condition: (e) => qe(e) && e._x.isNumberLiteral }, { match: ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], -1], replace: ["Divide", ["Ln", ["Abs", ["Add", ["Multiply", "_a", "_x"], "__b"]]], "_a"], condition: qe }, { match: ["Divide", 1, ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Add", ["Multiply", "_a", "_x"], "__b"]]], "_a"], condition: qe }, { match: ["Ln", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Subtract", ["Multiply", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Ln", "_x"]], ["Subtract", ["Multiply", "_a", "_x"], "__b"]], condition: qe }, { match: ["Exp", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Exp", ["Add", ["Multiply", "_a", "_x"], "__b"]], "_a"], condition: qe }, { match: ["Power", ["Sech", ["Add", ["Multiply", "_a", "_x"], "__b"]], 2], replace: ["Divide", ["Tanh", ["Add", ["Multiply", "_a", "_x"], "__b"]], "_a"], condition: qe }, { match: ["Power", ["Sin", ["Add", ["Multiply", "_a", "_x"], "__b"]], 2], replace: ["Divide", ["Add", "_x", ["Divide", ["Sin", ["Multiply", 2, "_a", "_x"]], 2]], 2], condition: qe }, { match: ["Power", ["Cos", ["Add", ["Multiply", "_a", "_x"], "__b"]], 2], replace: ["Divide", ["Add", "_x", ["Divide", ["Sin", ["Multiply", 2, "_a", "_x"]], 2]], 2], condition: qe }, { match: ["Sin", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Cos", ["Add", ["Multiply", "_a", "_x"], "__b"]]], "_a"], condition: qe }, { match: ["Cos", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Sin", ["Add", ["Multiply", "_a", "_x"], "__b"]], "_a"], condition: qe }, { match: ["Tan", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Sec", ["Add", ["Multiply", "_a", "_x"], "__b"]]]], "_a"], condition: qe }, { match: ["Sec", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Add", ["Sec", ["Add", ["Multiply", "_a", "_x"], "__b"]], ["Tan", ["Add", ["Multiply", "_a", "_x"], "__b"]]]]], "_a"], condition: qe }, { match: ["Csc", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Abs", ["Add", ["Csc", ["Add", ["Multiply", "_a", "_x"], "__b"]], ["Cot", ["Add", ["Multiply", "_a", "_x"], "__b"]]]]]], "_a"], condition: qe }, { match: ["Cot", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Abs", ["Sin", ["Add", ["Multiply", "_a", "_x"], "__b"]]]]], "_a"], condition: qe }, { match: ["Sinh", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Cosh", ["Add", ["Multiply", "_a", "_x"], "__b"]]]], "_a"], condition: qe }, { match: ["Cosh", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Sinh", ["Add", ["Multiply", "_a", "_x"], "__b"]]]], "_a"], condition: qe }, { match: ["Tanh", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Sech", ["Add", ["Multiply", "_a", "_x"], "__b"]]]], "_a"], condition: qe }, { match: ["Sech", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Tanh", ["Add", ["Multiply", "_a", "_x"], "__b"]]]], "_a"], condition: qe }, { match: ["Csch", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Abs", ["Coth", ["Add", ["Multiply", "_a", "_x"], "__b"]]]]], "_a"], condition: qe }, { match: ["Coth", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Abs", ["Csch", ["Add", ["Multiply", "_a", "_x"], "__b"]]]]], "_a"], condition: qe }, { match: ["Arcsinh", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Add", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]], "_a"], condition: qe }, { match: ["Arccosh", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Subtract", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]], "_a"], condition: qe }, { match: ["Arctanh", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Divide", ["Add", 1, ["Add", ["Multiply", "_a", "_x"], "__b"]], ["Subtract", 1, ["Add", ["Multiply", "_a", "_x"], "__b"]]]], ["Multiply", 2, "_a"]], condition: qe }, { match: ["Arcsech", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Subtract", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]]], "_a"], condition: qe }, { match: ["Arccsch", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Add", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]]], "_a"], condition: qe }, { match: ["Arccoth", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Divide", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], 1], ["Subtract", ["Add", ["Multiply", "_a", "_x"], "__b"], 1]]], ["Multiply", 2, "_a"]], condition: qe }, { match: ["Arccsch", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Add", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]]], "_a"], condition: qe }, { match: ["Arccoth", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Subtract", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]]], "_a"], condition: qe }, { match: ["Arctan", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Add", ["Sec", ["Add", ["Multiply", "_a", "_x"], "__b"]], ["Tan", ["Add", ["Multiply", "_a", "_x"], "__b"]]]], "_a"], condition: qe }, { match: ["Arccos", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Subtract", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]], "_a"], condition: qe }, { match: ["Arcsin", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Subtract", 1, ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2]]]]], "_a"], condition: qe }];
+        var M_ = [{ match: ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], "_n"], replace: ["Divide", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Add", "_n", 1]], ["Multiply", "_a", ["Add", "_n", 1]]], condition: (e) => qe(e) && !e._n.is(-1) }, { match: ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 1 / 2], replace: ["Divide", ["Multiply", 2, ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 3]], ["Multiply", 3, "_a"]], condition: (e) => qe(e) && e._a.isNumberLiteral }, { match: ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 1 / 3], replace: ["Divide", ["Multiply", 3, ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 4]], ["Multiply", 4, "_a"]], condition: (e) => qe(e) && e._a.isNumberLiteral }, { match: ["Power", "__a", "_x"], replace: ["Divide", ["Power", "__a", "_x"], ["Ln", ["Abs", "__a"]]], condition: (e) => qe(e) && e._x.isNumberLiteral }, { match: ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], -1], replace: ["Divide", ["Ln", ["Abs", ["Add", ["Multiply", "_a", "_x"], "__b"]]], "_a"], condition: qe }, { match: ["Divide", 1, ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Add", ["Multiply", "_a", "_x"], "__b"]]], "_a"], condition: qe }, { match: ["Ln", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Subtract", ["Multiply", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Ln", "_x"]], ["Subtract", ["Multiply", "_a", "_x"], "__b"]], condition: qe }, { match: ["Exp", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Exp", ["Add", ["Multiply", "_a", "_x"], "__b"]], "_a"], condition: qe }, { match: ["Power", ["Sech", ["Add", ["Multiply", "_a", "_x"], "__b"]], 2], replace: ["Divide", ["Tanh", ["Add", ["Multiply", "_a", "_x"], "__b"]], "_a"], condition: qe }, { match: ["Power", ["Sin", ["Add", ["Multiply", "_a", "_x"], "__b"]], 2], replace: ["Divide", ["Add", "_x", ["Divide", ["Sin", ["Multiply", 2, "_a", "_x"]], 2]], 2], condition: qe }, { match: ["Power", ["Cos", ["Add", ["Multiply", "_a", "_x"], "__b"]], 2], replace: ["Divide", ["Add", "_x", ["Divide", ["Sin", ["Multiply", 2, "_a", "_x"]], 2]], 2], condition: qe }, { match: ["Sin", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Cos", ["Add", ["Multiply", "_a", "_x"], "__b"]]], "_a"], condition: qe }, { match: ["Cos", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Sin", ["Add", ["Multiply", "_a", "_x"], "__b"]], "_a"], condition: qe }, { match: ["Tan", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Sec", ["Add", ["Multiply", "_a", "_x"], "__b"]]]], "_a"], condition: qe }, { match: ["Sec", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Add", ["Sec", ["Add", ["Multiply", "_a", "_x"], "__b"]], ["Tan", ["Add", ["Multiply", "_a", "_x"], "__b"]]]]], "_a"], condition: qe }, { match: ["Csc", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Abs", ["Add", ["Csc", ["Add", ["Multiply", "_a", "_x"], "__b"]], ["Cot", ["Add", ["Multiply", "_a", "_x"], "__b"]]]]]], "_a"], condition: qe }, { match: ["Cot", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Abs", ["Sin", ["Add", ["Multiply", "_a", "_x"], "__b"]]]]], "_a"], condition: qe }, { match: ["Sinh", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Cosh", ["Add", ["Multiply", "_a", "_x"], "__b"]]]], "_a"], condition: qe }, { match: ["Cosh", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Sinh", ["Add", ["Multiply", "_a", "_x"], "__b"]]]], "_a"], condition: qe }, { match: ["Tanh", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Sech", ["Add", ["Multiply", "_a", "_x"], "__b"]]]], "_a"], condition: qe }, { match: ["Sech", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Tanh", ["Add", ["Multiply", "_a", "_x"], "__b"]]]], "_a"], condition: qe }, { match: ["Csch", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Abs", ["Coth", ["Add", ["Multiply", "_a", "_x"], "__b"]]]]], "_a"], condition: qe }, { match: ["Coth", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Abs", ["Csch", ["Add", ["Multiply", "_a", "_x"], "__b"]]]]], "_a"], condition: qe }, { match: ["Arcsinh", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Add", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]], "_a"], condition: qe }, { match: ["Arccosh", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Subtract", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]], "_a"], condition: qe }, { match: ["Arctanh", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Divide", ["Add", 1, ["Add", ["Multiply", "_a", "_x"], "__b"]], ["Subtract", 1, ["Add", ["Multiply", "_a", "_x"], "__b"]]]], ["Multiply", 2, "_a"]], condition: qe }, { match: ["Arcsech", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Subtract", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]]], "_a"], condition: qe }, { match: ["Arccsch", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Add", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]]], "_a"], condition: qe }, { match: ["Arccoth", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Divide", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], 1], ["Subtract", ["Add", ["Multiply", "_a", "_x"], "__b"], 1]]], ["Multiply", 2, "_a"]], condition: qe }, { match: ["Arccsch", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Add", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]]], "_a"], condition: qe }, { match: ["Arccoth", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Subtract", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]]], "_a"], condition: qe }, { match: ["Arctan", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Add", ["Sec", ["Add", ["Multiply", "_a", "_x"], "__b"]], ["Tan", ["Add", ["Multiply", "_a", "_x"], "__b"]]]], "_a"], condition: qe }, { match: ["Arccos", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Subtract", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]], "_a"], condition: qe }, { match: ["Arcsin", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Subtract", 1, ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2]]]]], "_a"], condition: qe }];
         function no(e, t) {
           if (e.operator === "Function" || e.operator === "Block" || e.operator === "Delimiter") return no(e.op1, t);
           let i = e.engine;
@@ -24552,14 +24552,14 @@ ${w.message}`), g;
             }
             return e1(e, t);
           }
-          let a = i.rules(S_), s = ($d(e) ?? e).subs({ [t]: "_x" }, { canonical: !0 }), c = Cs(s, a, { _x: i.symbol("_x") }, { useVariations: !0, canonical: !0 });
+          let a = i.rules(M_), s = ($d(e) ?? e).subs({ [t]: "_x" }, { canonical: !0 }), c = Cs(s, a, { _x: i.symbol("_x") }, { useVariations: !0, canonical: !0 });
           return c && c[0] ? c[0].subs({ _x: t }) : e1(e, t);
         }
         function e1(e, t) {
           let i = e.engine;
           return i.function("Integrate", [e, i.symbol(t, { canonical: !1 })]);
         }
-        var M_ = [{ Derivative: { broadcastable: !1, lazy: !0, signature: "(function, order:number?) -> function", canonical: (e, { engine: t }) => {
+        var C_ = [{ Derivative: { broadcastable: !1, lazy: !0, signature: "(function, order:number?) -> function", canonical: (e, { engine: t }) => {
           var s;
           let i = Jt(e[0].canonical);
           if (!i) return null;
@@ -24569,7 +24569,7 @@ ${w.message}`), g;
         }, evaluate: (e) => {
           var a;
           let t = e[0].evaluate(), i = Math.floor((a = e[1]) == null ? void 0 : a.N().re);
-          return b_(t, isNaN(i) ? 1 : i);
+          return y_(t, isNaN(i) ? 1 : i);
         } }, D: { broadcastable: !1, scoped: !0, lazy: !0, signature: "(expression, variable:symbol, variables:symbol+) -> expression", canonical: (e, { engine: t, scope: i }) => {
           let a = eu(t, e);
           return a ? t._fn("D", [a, ...e.slice(1)], { scope: i }) : null;
@@ -24594,12 +24594,12 @@ ${w.message}`), g;
           return t._fn("ND", [i, a]);
         }, evaluate: ([e, t], { engine: i }) => {
           let a = t.N().re;
-          if (!isNaN(a)) return i.number(P5(e.compile(), a));
+          if (!isNaN(a)) return i.number(O5(e.compile(), a));
         } }, Integrate: { wikidata: "Q80091", broadcastable: !1, lazy: !0, signature: "(function, limits+) -> number", canonical: (e, { engine: t }) => {
           if (!e[0]) return null;
           let i = Jt(e[0]);
           if (!i) return null;
-          let a = k8(e.slice(1), { engine: t });
+          let a = S8(e.slice(1), { engine: t });
           return t._fn("Integrate", [i, ...a]);
         }, evaluate: (e, { engine: t, numericApproximation: i }) => {
           var h, m;
@@ -24656,16 +24656,16 @@ ${w.message}`), g;
           if (Number.isNaN(s)) return;
           let c = e.compile();
           return a.number(Oa(c, s, i ? i.re : 1));
-        } } }], C_ = [{ Block: { lazy: !0, scoped: !0, signature: "(unknown*) -> unknown", type: (e) => e.length === 0 ? "nothing" : e[e.length - 1].type, canonical: A_, evaluate: E_ }, Condition: { lazy: !0, signature: "(value, symbol) -> boolean", evaluate: ([e, t], { engine: i }) => {
+        } } }], N_ = [{ Block: { lazy: !0, scoped: !0, signature: "(unknown*) -> unknown", type: (e) => e.length === 0 ? "nothing" : e[e.length - 1].type, canonical: L_, evaluate: A_ }, Condition: { lazy: !0, signature: "(value, symbol) -> boolean", evaluate: ([e, t], { engine: i }) => {
           let a = [];
-          return t.symbol ? a = [t.symbol] : t.operator === "And" && (a = t.ops.map((s) => s.symbol ?? "")), y_(e, a) ? i.True : i.False;
+          return t.symbol ? a = [t.symbol] : t.operator === "And" && (a = t.ops.map((s) => s.symbol ?? "")), v_(e, a) ? i.True : i.False;
         } }, If: { lazy: !0, signature: "(expression, expression, expression) -> any", type: ([e, t, i]) => ii(t.type.type, i.type.type), canonical: ([e, t, i], { engine: a }) => a._fn("If", [e.canonical, t.canonical, i.canonical]), evaluate: ([e, t, i], { engine: a }) => {
           let s = e.evaluate().symbol;
           if (s === "True") return (t == null ? void 0 : t.evaluate()) ?? a.Nothing;
           if (s === "False") return (i == null ? void 0 : i.evaluate()) ?? a.Nothing;
           throw new Error(`Condition must evaluate to "True" or "False". ${mr(e)}`);
-        } }, Loop: { lazy: !0, signature: "(body:expression, collection:expression) -> any", type: ([e]) => e.type, evaluate: ([e, t], { engine: i }) => nu(t1(e, t, i), i._timeRemaining), evaluateAsync: async ([e, t], { engine: i, signal: a }) => ru(t1(e, t, i), i._timeRemaining, a) }, Which: { lazy: !0, signature: "(expression+) -> unknown", type: (e) => e.length % 2 !== 0 ? "nothing" : ii(...e.filter((t, i) => i % 2 === 1).map((t) => t.type.type)), canonical: (e, t) => e.length % 2 !== 0 ? t.engine.Nothing : t.engine._fn("Which", e.map((i) => i.canonical)), evaluate: (e, t) => N_(e, t) }, FixedPoint: { lazy: !0, signature: "(any) -> unknown" } }];
-        function N_(e, t) {
+        } }, Loop: { lazy: !0, signature: "(body:expression, collection:expression) -> any", type: ([e]) => e.type, evaluate: ([e, t], { engine: i }) => nu(t1(e, t, i), i._timeRemaining), evaluateAsync: async ([e, t], { engine: i, signal: a }) => ru(t1(e, t, i), i._timeRemaining, a) }, Which: { lazy: !0, signature: "(expression+) -> unknown", type: (e) => e.length % 2 !== 0 ? "nothing" : ii(...e.filter((t, i) => i % 2 === 1).map((t) => t.type.type)), canonical: (e, t) => e.length % 2 !== 0 ? t.engine.Nothing : t.engine._fn("Which", e.map((i) => i.canonical)), evaluate: (e, t) => E_(e, t) }, FixedPoint: { lazy: !0, signature: "(any) -> unknown" } }];
+        function E_(e, t) {
           let i = 0;
           for (; i < e.length - 1; ) {
             let a = e[i].evaluate().symbol;
@@ -24675,7 +24675,7 @@ ${w.message}`), g;
           }
           return t.engine.symbol("Undefined");
         }
-        function E_(e, { engine: t }) {
+        function A_(e, { engine: t }) {
           if (e.length === 0) return t.Nothing;
           let i;
           for (let a of e) {
@@ -24692,7 +24692,7 @@ ${w.message}`), g;
           }
           return i ?? t.Nothing;
         }
-        function A_(e, t) {
+        function L_(e, t) {
           let { engine: i, scope: a } = t;
           return e.length === 0 ? null : i._fn("Block", i._inScope(a, () => e.map((s) => s.canonical)), { scope: a });
         }
@@ -24715,7 +24715,7 @@ ${w.message}`), g;
             if (a += 1, a % 1e3 === 0 && (yield s), a > i.iterationLimit) throw new pn({ cause: "iteration-limit-exceeded" });
           }
         }
-        var L_ = [{ Choose: { complexity: 1200, signature: "(n:number, m:number) -> number", evaluate: (e, { engine: t }) => {
+        var D_ = [{ Choose: { complexity: 1200, signature: "(n:number, m:number) -> number", evaluate: (e, { engine: t }) => {
           let i = e[0].re, a = e[1].re;
           if (!(!Number.isFinite(i) || !Number.isFinite(a))) return i < 0 || a < 0 || a > i ? t.NaN : t.number(Ig(i, a));
         } } }, { Fibonacci: { description: "Compute the nth Fibonacci number.", wikidata: "Q47577", signature: "(integer) -> integer", evaluate: ([e], { engine: t }) => {
@@ -24744,13 +24744,13 @@ ${w.message}`), g;
         }, count: (e) => {
           let t = e.ops.map((i) => i.xsize);
           return t.includes(1 / 0) ? 1 / 0 : t.reduce((i, a) => i * a, 1);
-        }, iterator: D_ } }, PowerSet: { description: "Return the power set of a set (set of all subsets).", wikidata: "Q205170", signature: "(set) -> set", collection: { contains: (e, t) => {
+        }, iterator: T_ } }, PowerSet: { description: "Return the power set of a set (set of all subsets).", wikidata: "Q205170", signature: "(set) -> set", collection: { contains: (e, t) => {
           let i = e.ops[0];
           return t.isCollection ? t.ops.every((a) => i.xcontains(a) ?? !1) : !1;
         }, count: (e) => {
           let t = e.ops[0];
           return t.isEmptyCollection ? 1 : t.isFiniteCollection === !1 ? 1 / 0 : 2 ** t.xsize;
-        }, iterator: T_ } }, Permutations: { description: "Return all permutations of length k (default full length) of a collection.", signature: "(collection, integer?) -> list<list>", evaluate: ([e, t], { engine: i }) => {
+        }, iterator: B_ } }, Permutations: { description: "Return all permutations of length k (default full length) of a collection.", signature: "(collection, integer?) -> list<list>", evaluate: ([e, t], { engine: i }) => {
           if (!e.isFiniteCollection) return;
           let a = Array.from(e.each()), s = t ? Te(t) : a.length;
           if (s === null || s < 0 || s > a.length) return;
@@ -24796,12 +24796,12 @@ ${w.message}`), g;
           let a = [1];
           for (let s = 1; s <= i; s++) {
             let c = 0;
-            for (let h = 0; h < s; h++) c += B_(s - 1, h) * a[h];
+            for (let h = 0; h < s; h++) c += $_(s - 1, h) * a[h];
             a[s] = c;
           }
           return t.number(a[i]);
         } } }];
-        function* D_(e) {
+        function* T_(e) {
           let t = e.ops, i = t.map((c) => [...c.each()]), a = i.map((c) => c.length);
           if (a.some((c) => c === 0)) return;
           let s = Array(t.length).fill(0);
@@ -24813,7 +24813,7 @@ ${w.message}`), g;
             if (h < 0) break;
           }
         }
-        function* T_(e) {
+        function* B_(e) {
           let t = [...e.ops[0].each()], i = t.length, a = e.engine, s = 1 << i;
           for (let c = 0; c < s; c++) {
             let h = [];
@@ -24821,14 +24821,14 @@ ${w.message}`), g;
             yield h.length === 0 ? a.symbol("EmptySet") : a._fn("Set", h);
           }
         }
-        function B_(e, t) {
+        function $_(e, t) {
           if (t < 0 || t > e) return 0;
           if (t === 0 || t === e) return 1;
           let i = 1;
           for (let a = 1; a <= t; a++) i *= e - (t - a), i /= a;
           return i;
         }
-        var $_ = [{ Real: { broadcastable: !0, complexity: 1200, signature: "(number) -> real", sgn: ([e]) => {
+        var I_ = [{ Real: { broadcastable: !0, complexity: 1200, signature: "(number) -> real", sgn: ([e]) => {
           let t = e.re;
           if (!isNaN(t)) return t === 0 ? "zero" : t > 0 ? "positive" : "negative";
         }, evaluate: (e, { engine: t }) => {
@@ -25017,9 +25017,9 @@ ${w.message}`), g;
             for (; a > 0; ) i.push(Vr(t + 1)), a -= 1;
             return [e, ...i];
           }
-          return e === "Divide" || e === "Power" ? [e, Vr(t + 1), Vr(t + 1)] : e === "Root" ? [e, Vr(t + 1), Vr(10)] : e === "trig" ? I_() : [e, Vr(t + 1)];
+          return e === "Divide" || e === "Power" ? [e, Vr(t + 1), Vr(t + 1)] : e === "Root" ? [e, Vr(t + 1), Vr(10)] : e === "trig" ? z_() : [e, Vr(t + 1)];
         }
-        function I_() {
+        function z_() {
           return [As(["Cos", "Sin", "Tan", "Sinh", "Arccos", "Arcsinh"]), As(["Pi", "-1", "0", "1", ["Divide", "Pi", -5], ["Multiply", -2, ["Divide", "Pi", 11]], ["Multiply", "Half", "Pi"], ["Multiply", 5, "Pi"], ["Multiply", 12, "Pi"], ["Divide", "Pi", 5], ["Divide", "Pi", 9], ["Multiply", 5, ["Divide", "Pi", 9]], ["Multiply", 2, ["Divide", "Pi", 11]], ["Multiply", 2, ["Divide", "Pi", 3]]])];
         }
         function Vr(e) {
@@ -25036,7 +25036,7 @@ ${w.message}`), g;
           }
           return As([-12345e-9, -2, -2, -2, -3, -5, -6, -12, -1654e-60, 0, 0, 12345e-8, 1654e-60, 1, 2, 2, 2, 2, 3, 3, 5, 5, 6, 6, 1234.5678, 5678.1234, 10, 15, 18, 30, 60, 1234e54, "123456789.12345678912345e200", "987654321.12345678912345", ["Rational", -6, 10], ["Rational", -12, 15], ["Rational", -15, 12], ["Rational", 3, 5], ["Rational", 12, 15], ["Rational", 15, 12], "ExponentialE", ["Sqrt", 3], ["Sqrt", 5], ["Sqrt", 15], ["Sqrt", 25], ["Complex", -1.1, 1.1], ["Complex", 4, 5], "x", "x", "x", "x", ["Add", "x", 1], ["Divide", "x", 3], ["Square", "x"], ["Power", "x", 3], ["Power", "x", 4], ["Subtract", "x", 1], ["Add", "x", 1], "Pi"]);
         }
-        var z_ = [{ Nothing: { type: "nothing" } }, { InvisibleOperator: { complexity: 9e3, lazy: !0, signature: "function", canonical: (e, { engine: t }) => {
+        var F_ = [{ Nothing: { type: "nothing" } }, { InvisibleOperator: { complexity: 9e3, lazy: !0, signature: "function", canonical: (e, { engine: t }) => {
           let i = i1(e, { engine: t });
           return i ? i.operator === "Multiply" ? ai(t, i.ops) : i : t.Nothing;
         } }, Sequence: { lazy: !0, signature: "function", type: (e) => e.length === 0 ? "nothing" : e.length === 1 ? e[0].type : "any", canonical: (e, { engine: t }) => {
@@ -25059,7 +25059,7 @@ ${w.message}`), g;
         } }, Error: { lazy: !0, complexity: 500, signature: "((string|expression<ErrorCode>), expression?) -> nothing", canonical: (e, { engine: t }) => t._fn("Error", e) }, ErrorCode: { complexity: 500, lazy: !0, signature: "(string, any*) -> error", canonical: (e, { engine: t }) => {
           let i = jt(t, e[0], "string").string;
           return i === "incompatible-type" ? t._fn("ErrorCode", [t.string(i), e[1], e[2]]) : t._fn("ErrorCode", e);
-        } }, Unevaluated: { description: "Prevent an expression from being evaluated", lazy: !0, signature: "(any) -> unknown", type: ([e]) => e.type, canonical: (e, { engine: t, scope: i }) => t._fn("Unevaluated", Pr(t, e, i)), evaluate: ([e], t) => e.evaluate(t) }, Hold: { description: "Hold an expression, preventing it from being canonicalized or evaluated until `ReleaseHold` is applied to it", lazy: !0, signature: "(any) -> unknown", type: ([e]) => e.symbol ? "symbol" : e.string ? "string" : e.isNumberLiteral ? e.type : e.ops ? ln(e.type.type) ?? "unknown" : "unknown", eq: (e, t) => (t.operator === "Hold" && (t = t.ops[0]), e.ops[0].isSame(t)), evaluate: ([e], { engine: t }) => t.hold(e) }, ReleaseHold: { description: "Release an expression held by `Hold`", lazy: !0, signature: "(any) -> unknown", type: ([e]) => e.operator === "Hold" ? e.op1.type : e.type, evaluate: ([e], t) => (e.operator === "Hold" && (e = e.op1), e.canonical.evaluate(t)) }, HorizontalSpacing: { signature: "(number) -> nothing", canonical: (e, { engine: t }) => e.length === 2 ? e[0].canonical : t.Nothing }, Annotated: { signature: "(expression, dictionary) -> expression", type: ([e]) => e.type, complexity: 9e3, lazy: !0, canonical: ([e, t], { engine: i }) => (e = e.canonical, t = t.canonical, !c_(t) || t.keys.length === 0 ? e : i._fn("Annotated", [e, t])), evaluate: ([e, t], i) => e.evaluate(i) }, Text: { description: "A sequence of strings, annotated expressions and other Text expressions", signature: "(any*) -> expression" } }, { About: { description: "Return information about an expression", lazy: !0, signature: "(any) -> string", evaluate: ([e], { engine: t }) => {
+        } }, Unevaluated: { description: "Prevent an expression from being evaluated", lazy: !0, signature: "(any) -> unknown", type: ([e]) => e.type, canonical: (e, { engine: t, scope: i }) => t._fn("Unevaluated", Pr(t, e, i)), evaluate: ([e], t) => e.evaluate(t) }, Hold: { description: "Hold an expression, preventing it from being canonicalized or evaluated until `ReleaseHold` is applied to it", lazy: !0, signature: "(any) -> unknown", type: ([e]) => e.symbol ? "symbol" : e.string ? "string" : e.isNumberLiteral ? e.type : e.ops ? ln(e.type.type) ?? "unknown" : "unknown", eq: (e, t) => (t.operator === "Hold" && (t = t.ops[0]), e.ops[0].isSame(t)), evaluate: ([e], { engine: t }) => t.hold(e) }, ReleaseHold: { description: "Release an expression held by `Hold`", lazy: !0, signature: "(any) -> unknown", type: ([e]) => e.operator === "Hold" ? e.op1.type : e.type, evaluate: ([e], t) => (e.operator === "Hold" && (e = e.op1), e.canonical.evaluate(t)) }, HorizontalSpacing: { signature: "(number) -> nothing", canonical: (e, { engine: t }) => e.length === 2 ? e[0].canonical : t.Nothing }, Annotated: { signature: "(expression, dictionary) -> expression", type: ([e]) => e.type, complexity: 9e3, lazy: !0, canonical: ([e, t], { engine: i }) => (e = e.canonical, t = t.canonical, !h_(t) || t.keys.length === 0 ? e : i._fn("Annotated", [e, t])), evaluate: ([e, t], i) => e.evaluate(i) }, Text: { description: "A sequence of strings, annotated expressions and other Text expressions", signature: "(any*) -> expression" } }, { About: { description: "Return information about an expression", lazy: !0, signature: "(any) -> string", evaluate: ([e], { engine: t }) => {
           let i = [e.toString()];
           if (i.push(""), e.string) i.push("string");
           else if (e.symbol) if (e.valueDefinition) {
@@ -25216,10 +25216,10 @@ ${w.message}`), g;
               return new d1(e);
             case "complex128":
             case "complex64":
-              return new q_(e);
+              return new P_(e);
             case "bool":
             case "expression":
-              return new F_(e);
+              return new q_(e);
             case void 0:
               return new d1(e);
           }
@@ -25289,7 +25289,7 @@ ${w.message}`), g;
           conjugate(e) {
             return e;
           }
-        }, F_ = class {
+        }, q_ = class {
           constructor(e) {
             D(this, "one");
             D(this, "zero");
@@ -25360,7 +25360,7 @@ ${w.message}`), g;
           conjugate(e) {
             return this.ce.function("Conjugate", [e]).evaluate();
           }
-        }, q_ = class {
+        }, P_ = class {
           constructor(e) {
             D(this, "one");
             D(this, "zero");
@@ -25435,7 +25435,7 @@ ${w.message}`), g;
         function p1(e, t) {
           return e === void 0 ? t : e === t ? e : e === "expression" || t === "expression" ? "expression" : e === "complex128" || t === "complex128" ? "complex128" : e === "complex64" || t === "complex64" ? "complex64" : e === "float64" || t === "float64" ? "float64" : e === "float32" || t === "float32" ? "float32" : e === "int32" || t === "int32" ? "int32" : e === "uint8" || t === "uint8" ? "uint8" : e === "bool" || t === "bool" ? "bool" : "expression";
         }
-        function P_(e) {
+        function O_(e) {
           if (e.symbol === "True" || e.symbol === "False") return "bool";
           if (e.symbol === "NaN" || e.symbol === "PositiveInfinity" || e.symbol === "NegativeInfinity") return "float64";
           if (e.symbol === "ComplexInfinity" || e.symbol === "ImaginaryUnit") return "complex128";
@@ -25465,7 +25465,7 @@ ${w.message}`), g;
             D(this, "shape");
             D(this, "rank");
             D(this, "_strides");
-            this.ce = t, this.shape = i.shape, this.rank = this.shape.length, this._strides = O_(this.shape), this.field = h1(t, i.dtype);
+            this.ce = t, this.shape = i.shape, this.rank = this.shape.length, this._strides = R_(this.shape), this.field = h1(t, i.dtype);
           }
           static align(t, i) {
             if (t.dtype === i.dtype) return [t, i];
@@ -25727,12 +25727,12 @@ ${w.message}`), g;
             return this.dtype !== t.dtype ? !!this.data.every((c, h) => i(c, a(t.data[h], s))) : this.data.every((c, h) => i(c, t.data[h]));
           }
         };
-        function O_(e) {
+        function R_(e) {
           let t = new Array(e.length);
           for (let i = e.length - 1, a = 1; i >= 0; i--) t[i] = a, a *= e[i];
           return t;
         }
-        var R_ = class extends ku {
+        var K_ = class extends ku {
           constructor(t, i) {
             super(t, i);
             D(this, "dtype", "float64");
@@ -25742,21 +25742,21 @@ ${w.message}`), g;
           get isZero() {
             return this.data.every((t) => t === 0);
           }
-        }, K_ = class extends ku {
+        }, V_ = class extends ku {
           constructor(t, i) {
             super(t, i);
             D(this, "dtype", "complex128");
             D(this, "data");
             this.data = i.data;
           }
-        }, V_ = class extends ku {
+        }, j_ = class extends ku {
           constructor(t, i) {
             super(t, i);
             D(this, "dtype", "bool");
             D(this, "data");
             this.data = i.data;
           }
-        }, j_ = class extends ku {
+        }, U_ = class extends ku {
           constructor(t, i) {
             super(t, i);
             D(this, "dtype", "expression");
@@ -25766,7 +25766,7 @@ ${w.message}`), g;
         };
         function Gi(e, t) {
           let i = t.dtype;
-          return i === "float64" || i === "float32" || i === "uint8" || i === "int32" ? new R_(e, t) : i === "bool" ? new V_(e, t) : i === "complex64" || i === "complex128" ? new K_(e, t) : new j_(e, t);
+          return i === "float64" || i === "float32" || i === "uint8" || i === "int32" ? new K_(e, t) : i === "bool" ? new j_(e, t) : i === "complex64" || i === "complex128" ? new V_(e, t) : new U_(e, t);
         }
         function ao(e) {
           var t;
@@ -25789,7 +25789,7 @@ ${w.message}`), g;
             D(this, "_tensor");
             D(this, "_expression");
             this.input = a, this.options = s;
-            let c = W_(i, "List", a.ops, a.shape, a.dtype);
+            let c = Z_(i, "List", a.ops, a.shape, a.dtype);
             if (!c) throw new Error("Invalid tensor");
             this._tensor = Gi(i, c);
           }
@@ -25954,7 +25954,7 @@ ${w.message}`), g;
         function Ji(e) {
           return e instanceof m1;
         }
-        function U_(e, t) {
+        function W_(e, t) {
           let i, a = [], s = !0, c = (h, m = 0) => {
             if (!s) return;
             let g = h.length;
@@ -25973,11 +25973,11 @@ ${w.message}`), g;
             }
             if (y === g) {
               for (let M of h) if (c(M.ops, m + 1), !s) return;
-            } else for (let M of h) i = p1(i, P_(M));
+            } else for (let M of h) i = p1(i, O_(M));
           };
           return c(t), s ? { shape: a, dtype: i } : void 0;
         }
-        function W_(e, t, i, a, s) {
+        function Z_(e, t, i, a, s) {
           let c = !0, h = [], m = h1(e, "expression"), g = m.cast.bind(m), y = (w, M = 0) => {
             if (w.length !== 0) {
               if (a[M] === void 0) a[M] = w.length;
@@ -26001,7 +26001,7 @@ ${w.message}`), g;
           };
           if (y(i), !!c) return { shape: a, rank: a.length, data: h, dtype: s };
         }
-        var Z_ = [{ Matrix: { complexity: 9e3, lazy: !0, signature: "(matrix, string?, string?) -> matrix", type: ([e]) => e.type, canonical: H_, evaluate: (e, t) => e[0].evaluate(t) }, Vector: { complexity: 9e3, lazy: !0, signature: "(number+) -> vector", type: (e) => $e(`vector<${e.length}>`, e[0].engine._typeResolver), canonical: (e, { engine: t }) => t._fn("Matrix", [t.function("List", e.map((i) => t.function("List", [i])))]) } }, { Shape: { complexity: 8200, signature: "(value) -> tuple", evaluate: ([e], { engine: t }) => t.tuple(...e.shape) }, Rank: { description: "The length of the shape of the expression. Note this is not the matrix rank (the number of linearly independent rows or columns in the matrix)", complexity: 8200, signature: "(value) -> number", sgn: () => "positive", evaluate: ([e], { engine: t }) => t.number(e.rank) }, Reshape: { complexity: 8200, signature: "(list<number>, tuple) -> value", type: ([e, t]) => {
+        var H_ = [{ Matrix: { complexity: 9e3, lazy: !0, signature: "(matrix, string?, string?) -> matrix", type: ([e]) => e.type, canonical: G_, evaluate: (e, t) => e[0].evaluate(t) }, Vector: { complexity: 9e3, lazy: !0, signature: "(number+) -> vector", type: (e) => $e(`vector<${e.length}>`, e[0].engine._typeResolver), canonical: (e, { engine: t }) => t._fn("Matrix", [t.function("List", e.map((i) => t.function("List", [i])))]) } }, { Shape: { complexity: 8200, signature: "(value) -> tuple", evaluate: ([e], { engine: t }) => t.tuple(...e.shape) }, Rank: { description: "The length of the shape of the expression. Note this is not the matrix rank (the number of linearly independent rows or columns in the matrix)", complexity: 8200, signature: "(value) -> number", sgn: () => "positive", evaluate: ([e], { engine: t }) => t.number(e.rank) }, Reshape: { complexity: 8200, signature: "(list<number>, tuple) -> value", type: ([e, t]) => {
           if (!e.type.matches("list")) return "nothing";
           let i = e.type.type;
           return ae(i.elements, "number") ? $e(`list<number^${t.ops.map((a) => a.toString()).join("x")}>`) : "nothing";
@@ -26038,14 +26038,14 @@ ${w.message}`), g;
           let t = e[0];
           if (Ji(t)) return t.tensor.trace();
         } } }];
-        function H_(e, { engine: t }) {
+        function G_(e, { engine: t }) {
           var h, m;
           let i = "Matrix";
           if (e.length === 0) return t._fn(i, []);
           let a = e[0].operator === "Vector" ? e[0].canonical.ops[0] : e[0].canonical, s = (h = e[1]) == null ? void 0 : h.canonical, c = (m = e[2]) == null ? void 0 : m.canonical;
           return e.length > 3 ? t._fn(i, Kr(t, e, 3)) : c ? t._fn(i, [a, s, c]) : s ? t._fn(i, [a, s]) : t._fn(i, [a]);
         }
-        var G_ = { True: { wikidata: "Q16751793", type: "boolean", isConstant: !0 }, False: { wikidata: "Q5432619", type: "boolean", isConstant: !0 }, And: { wikidata: "Q191081", broadcastable: !0, associative: !0, commutative: !0, idempotent: !0, complexity: 1e4, signature: "(boolean+) -> boolean", evaluate: f1 }, Or: { wikidata: "Q1651704", broadcastable: !0, associative: !0, commutative: !0, idempotent: !0, complexity: 1e4, signature: "(boolean+) -> boolean", evaluate: g1 }, Not: { wikidata: "Q190558", broadcastable: !0, involution: !0, complexity: 10100, signature: "(boolean) -> boolean", evaluate: b1 }, Equivalent: { wikidata: "Q220433", broadcastable: !0, complexity: 10200, signature: "(boolean, boolean) -> boolean", canonical: (e, { engine: t }) => {
+        var J_ = { True: { wikidata: "Q16751793", type: "boolean", isConstant: !0 }, False: { wikidata: "Q5432619", type: "boolean", isConstant: !0 }, And: { wikidata: "Q191081", broadcastable: !0, associative: !0, commutative: !0, idempotent: !0, complexity: 1e4, signature: "(boolean+) -> boolean", evaluate: f1 }, Or: { wikidata: "Q1651704", broadcastable: !0, associative: !0, commutative: !0, idempotent: !0, complexity: 1e4, signature: "(boolean+) -> boolean", evaluate: g1 }, Not: { wikidata: "Q190558", broadcastable: !0, involution: !0, complexity: 10100, signature: "(boolean) -> boolean", evaluate: b1 }, Equivalent: { wikidata: "Q220433", broadcastable: !0, complexity: 10200, signature: "(boolean, boolean) -> boolean", canonical: (e, { engine: t }) => {
           let i = e[0].symbol, a = e[1].symbol;
           return i === "True" && a === "True" || i === "False" && a === "False" ? t.True : i === "True" && a === "False" || i === "False" && a === "True" ? t.False : t._fn("Equivalent", e);
         }, evaluate: y1 }, Implies: { wikidata: "Q7881229", broadcastable: !0, complexity: 10200, signature: "(boolean, boolean) -> boolean", evaluate: v1 }, Exists: { signature: "function", lazy: !0 }, NotExists: { signature: "function", lazy: !0 }, ExistsUnique: { signature: "function", lazy: !0 }, ForAll: { signature: "function", lazy: !0 }, NotForAll: { signature: "function", lazy: !0 }, KroneckerDelta: { description: "Return 1 if the arguments are equal, 0 otherwise", signature: "(value+) -> integer", evaluate: (e, { engine: t }) => {
@@ -26098,12 +26098,12 @@ ${w.message}`), g;
           if (i === "True" && a === "True" || i === "False" && a === "False" || i === "False" && a === "True") return t.True;
           if (i === "True" && a === "False") return t.False;
         }
-        function J_(e) {
+        function X_(e) {
           var i, a;
           let t = (a = (i = { And: f1, Or: g1, Not: b1, Equivalent: y1, Implies: v1 })[e.operator]) == null ? void 0 : a.call(i, e.engine, e.ops);
           if (t) return { value: t, because: "logic" };
         }
-        var X_ = [{ Totient: { wikidata: "Q190026", description: "Euler’s totient function φ(n): count of positive integers ≤ n that are coprime to n.", signature: "(integer) -> integer", evaluate: ([e], { engine: t }) => {
+        var Y_ = [{ Totient: { wikidata: "Q190026", description: "Euler’s totient function φ(n): count of positive integers ≤ n that are coprime to n.", signature: "(integer) -> integer", evaluate: ([e], { engine: t }) => {
           let i = At(e);
           if (i === null || i < 1) return;
           let a = 1n;
@@ -26185,7 +26185,7 @@ ${w.message}`), g;
           if (a === null) return t.False;
           for (; !i.has(a); ) {
             if (a === 1n) return t.True;
-            i.add(a), a = Y_(a);
+            i.add(a), a = Q_(a);
           }
           return t.False;
         } }, IsAbundant: { description: "True if n is an abundant number (sum of divisors > 2n).", signature: "(integer) -> boolean", evaluate: ([e], { engine: t }) => {
@@ -26199,7 +26199,7 @@ ${w.message}`), g;
           }
           return t.symbol(a > i ? "True" : "False");
         } } }];
-        function Y_(e) {
+        function Q_(e) {
           return e.toString().split("").map((t) => BigInt(t)).reduce((t, i) => t + i * i, 0n);
         }
         function Su(e) {
@@ -26216,7 +26216,7 @@ ${w.message}`), g;
         function Ls(e) {
           let t = e.operator;
           if (Qn(t)) {
-            let i = Rr.from(e.op1), a = Rr.from(e.op2), [s, c] = o_(i, a), h = s.sgn() === -1;
+            let i = Rr.from(e.op1), a = Rr.from(e.op2), [s, c] = s_(i, a), h = s.sgn() === -1;
             return s.isOne || (i.div(s), a.div(s)), c.is(1) || (c.isPositive ? (i.div(c), a.div(c)) : c.isNegative && (i.div(c.neg()), a.div(c.neg()), h = !h)), h && ([i, a] = [a, i]), e.engine.function(t, [i.asExpression(), a.asExpression()]);
           }
           if (t === "Negate") return Ls(e.ops[0]).neg();
@@ -26236,12 +26236,12 @@ ${w.message}`), g;
           let s = e.engine;
           return e.operator === i ? s.box([a, ...e.ops.map((c) => Gd(c, t, i, a))]) : t.operator === i ? s.box([a, ...t.ops.map((c) => Gd(e, c, i, a))]) : s.box([a, e, t]);
         }
-        function Q_(e, t = "Add", i = "Multiply") {
+        function e7(e, t = "Add", i = "Multiply") {
           if (e.operator !== i) return e;
           let a = e.ops;
           return !a || a.length < 2 ? e : e.engine.box([t, a.slice(1).reduce((s, c) => Gd(s, c, t, i), a[0])]);
         }
-        var e7 = [{ Expand: { description: "Expand out products and positive integer powers", lazy: !0, signature: "(value)-> value", evaluate: ([e]) => pr(e.canonical) ?? e.canonical }, ExpandAll: { description: "Recursively expand out products and positive integer powers", lazy: !0, signature: "(value)-> value", evaluate: ([e]) => $d(e.canonical) ?? e.canonical }, Factor: { description: "Factors an algebraic expression into a product of irreducible factors", lazy: !0, signature: "(value)-> value", evaluate: ([e]) => Ls(e.canonical) ?? e.canonical }, Together: { description: "Combine rational expressions into a single fraction", lazy: !0, signature: "(value)-> value", evaluate: ([e]) => Su(e.canonical) }, Distribute: { description: "Distribute multiplication over addition", lazy: !0, signature: "(value)-> value", evaluate: ([e]) => e && Q_(e.canonical) } }], t7 = { Congruent: { description: "Indicate that two expressions are congruent modulo a number", complexity: 11e3, signature: "(number, number, modulo: integer) -> boolean", evaluate: (e, { engine: t }) => {
+        var t7 = [{ Expand: { description: "Expand out products and positive integer powers", lazy: !0, signature: "(value)-> value", evaluate: ([e]) => pr(e.canonical) ?? e.canonical }, ExpandAll: { description: "Recursively expand out products and positive integer powers", lazy: !0, signature: "(value)-> value", evaluate: ([e]) => $d(e.canonical) ?? e.canonical }, Factor: { description: "Factors an algebraic expression into a product of irreducible factors", lazy: !0, signature: "(value)-> value", evaluate: ([e]) => Ls(e.canonical) ?? e.canonical }, Together: { description: "Combine rational expressions into a single fraction", lazy: !0, signature: "(value)-> value", evaluate: ([e]) => Su(e.canonical) }, Distribute: { description: "Distribute multiplication over addition", lazy: !0, signature: "(value)-> value", evaluate: ([e]) => e && e7(e.canonical) } }], i7 = { Congruent: { description: "Indicate that two expressions are congruent modulo a number", complexity: 11e3, signature: "(number, number, modulo: integer) -> boolean", evaluate: (e, { engine: t }) => {
           if (e.length < 3) return;
           let [i, a, s] = e, c = i.value, h = a.value, m = s.value;
           if (typeof c == "number" && typeof h == "number" && typeof m == "number") return c % m === h % m ? t.True : t.False;
@@ -26301,8 +26301,8 @@ ${w.message}`), g;
         function x1(e, t, i) {
           return e.operator === t.operator ? e.nops !== t.nops ? !1 : e.ops.every((a, s) => a.isEqual(t.ops[s])) : t.operator === i ? e.nops !== t.nops ? !1 : e.ops.every((a, s) => a.isEqual(t.ops[t.nops - 1 - s])) : !1;
         }
-        var i7 = { EmptySet: { type: "set", isConstant: !0, wikidata: "Q226183", description: "The empty set, a set containing no elements.", eq: (e) => e.type.matches("set") && e.xsize === 0, collection: { iterator: () => ({ next: () => ({ value: void 0, done: !0 }) }), count: () => 0, isEmpty: () => !0, isFinite: () => !0, contains: () => !1, subsetOf: () => !0, eltsgn: () => {
-        }, elttype: () => "never" } }, Numbers: { type: "set<number>", isConstant: !0, description: "The set of all numbers.", collection: { iterator: Jd, count: () => 1 / 0, isEmpty: () => !1, isFinite: () => !1, contains: (e, t) => t.type.matches("number"), subsetOf: (e, t, i) => t.operator === "Range" || t.operator === "Linspace" ? !0 : t.type.matches(fe.setNumber) && (!i || t.symbol !== "Numbers"), eltsgn: () => "unsigned", elttype: () => "number" } }, ComplexNumbers: { type: "set<finite_complex>", isConstant: !0, description: "The set of all finite complex numbers.", collection: { iterator: Jd, count: () => 1 / 0, isEmpty: () => !1, isFinite: () => !1, contains: (e, t) => t.type.matches("finite_complex"), subsetOf: (e, t, i) => t.operator === "Range" || t.operator === "Linspace" ? !0 : t.type.matches(fe.setComplex) && (!i || t.symbol !== "ComplexNumbers"), eltsgn: () => "unsigned", elttype: () => "finite_complex" } }, ExtendedComplexNumbers: { type: "set<complex>", isConstant: !0, description: "The set of all complex numbers, including infinities.", collection: { iterator: Jd, count: () => 1 / 0, isEmpty: () => !1, isFinite: () => !1, contains: (e, t) => t.type.matches("complex"), subsetOf: (e, t, i) => t.operator === "Range" || t.operator === "Linspace" ? !0 : t.type.matches(fe.setComplex) && (!i || t.symbol !== "ComplexNumbers"), eltsgn: () => "unsigned", elttype: () => "complex" } }, ImaginaryNumbers: { type: "set<imaginary>", isConstant: !0, description: "The set of all imaginary numbers.", collection: { iterator: o7, count: () => 1 / 0, isEmpty: () => !1, isFinite: () => !1, contains: (e, t) => t.type.matches(fe.setImaginary), subsetOf: (e, t, i) => t.type.matches(fe.setImaginary) && (!i || t.symbol !== "ImaginaryNumbers"), eltsgn: () => "unsigned", elttype: () => "imaginary" } }, RealNumbers: { type: "set<finite_real>", isConstant: !0, description: "The set of all finite real numbers.", collection: { iterator: (e) => bn(e), contains: (e, t) => t.type.matches("finite_real"), count: () => 1 / 0, isEmpty: () => !1, isFinite: () => !1, subsetOf: (e, t, i) => t.type.matches(fe.setReal) && (!i || t.symbol !== "RealNumbers"), eltsgn: () => {
+        var r7 = { EmptySet: { type: "set", isConstant: !0, wikidata: "Q226183", description: "The empty set, a set containing no elements.", eq: (e) => e.type.matches("set") && e.xsize === 0, collection: { iterator: () => ({ next: () => ({ value: void 0, done: !0 }) }), count: () => 0, isEmpty: () => !0, isFinite: () => !0, contains: () => !1, subsetOf: () => !0, eltsgn: () => {
+        }, elttype: () => "never" } }, Numbers: { type: "set<number>", isConstant: !0, description: "The set of all numbers.", collection: { iterator: Jd, count: () => 1 / 0, isEmpty: () => !1, isFinite: () => !1, contains: (e, t) => t.type.matches("number"), subsetOf: (e, t, i) => t.operator === "Range" || t.operator === "Linspace" ? !0 : t.type.matches(fe.setNumber) && (!i || t.symbol !== "Numbers"), eltsgn: () => "unsigned", elttype: () => "number" } }, ComplexNumbers: { type: "set<finite_complex>", isConstant: !0, description: "The set of all finite complex numbers.", collection: { iterator: Jd, count: () => 1 / 0, isEmpty: () => !1, isFinite: () => !1, contains: (e, t) => t.type.matches("finite_complex"), subsetOf: (e, t, i) => t.operator === "Range" || t.operator === "Linspace" ? !0 : t.type.matches(fe.setComplex) && (!i || t.symbol !== "ComplexNumbers"), eltsgn: () => "unsigned", elttype: () => "finite_complex" } }, ExtendedComplexNumbers: { type: "set<complex>", isConstant: !0, description: "The set of all complex numbers, including infinities.", collection: { iterator: Jd, count: () => 1 / 0, isEmpty: () => !1, isFinite: () => !1, contains: (e, t) => t.type.matches("complex"), subsetOf: (e, t, i) => t.operator === "Range" || t.operator === "Linspace" ? !0 : t.type.matches(fe.setComplex) && (!i || t.symbol !== "ComplexNumbers"), eltsgn: () => "unsigned", elttype: () => "complex" } }, ImaginaryNumbers: { type: "set<imaginary>", isConstant: !0, description: "The set of all imaginary numbers.", collection: { iterator: s7, count: () => 1 / 0, isEmpty: () => !1, isFinite: () => !1, contains: (e, t) => t.type.matches(fe.setImaginary), subsetOf: (e, t, i) => t.type.matches(fe.setImaginary) && (!i || t.symbol !== "ImaginaryNumbers"), eltsgn: () => "unsigned", elttype: () => "imaginary" } }, RealNumbers: { type: "set<finite_real>", isConstant: !0, description: "The set of all finite real numbers.", collection: { iterator: (e) => bn(e), contains: (e, t) => t.type.matches("finite_real"), count: () => 1 / 0, isEmpty: () => !1, isFinite: () => !1, subsetOf: (e, t, i) => t.type.matches(fe.setReal) && (!i || t.symbol !== "RealNumbers"), eltsgn: () => {
         }, elttype: () => "finite_real" } }, ExtendedRealNumbers: { type: "set<real>", isConstant: !0, description: "The set of all real numbers, including infinities.", collection: { iterator: (e) => bn(e), contains: (e, t) => t.type.matches("real"), count: () => 1 / 0, isEmpty: () => !1, isFinite: () => !1, subsetOf: (e, t, i) => t.type.matches(fe.setReal) && (!i || t.symbol !== "ExtendedRealNumbers"), eltsgn: () => {
         }, elttype: () => "real" } }, Integers: { type: "set<finite_integer>", isConstant: !0, description: "The set of all finite integers.", collection: { iterator: _1, contains: (e, t) => t.type.matches("finite_integer"), count: () => 1 / 0, isEmpty: () => !1, isFinite: () => !1, subsetOf: (e, t, i) => t.operator === "Range" ? !0 : t.type.matches(fe.setFiniteInteger) && (!i || t.symbol !== "Integers"), eltsgn: () => {
         }, elttype: () => "finite_integer" } }, ExtendedIntegers: { type: "set<integer>", isConstant: !0, description: "The set of all integers, including infinities.", collection: { iterator: _1, contains: (e, t) => t.type.matches("integer"), count: () => 1 / 0, isEmpty: () => !1, isFinite: () => !1, subsetOf: (e, t, i) => t.operator === "Range" ? !0 : t.type.matches(fe.setInteger) && (!i || t.symbol !== "ExtendedIntegers"), eltsgn: () => {
@@ -26403,39 +26403,39 @@ ${w.message}`), g;
         } }, Complement: { wikidata: "Q242767", signature: "(set+) -> set", description: "Return the elements of the first set that are not in any of the subsequent sets.", collection: { contains: (e, t) => {
           let [i, ...a] = e.ops;
           return (i.xcontains(t) ?? !1) && a.every((s) => !s.xcontains(t));
-        }, count: (e) => Cu(e, (t) => e.ops.slice(1).every((i) => !i.xcontains(t))), iterator: u7 } }, Intersection: { wikidata: "Q185837", signature: "(set+) -> set", description: "Return the intersection of two or more sets.", canonical: (e, { engine: t }) => e.length === 0 || e.length === 1 ? t.symbol("EmptySet") : (e = yu(t, Nt(e, "Intersection"), $e("(set+) -> set")) ?? e, t._fn("Intersection", e)), evaluate: n7, collection: { contains: p7, count: (e) => Cu(e, (t) => e.ops.slice(1).every((i) => i.xcontains(t))), iterator: c7 } }, Union: { wikidata: "Q185359", signature: "(collection+) -> set", description: "Return the union of two or more collections as a set.", canonical: (e, { engine: t }) => e.length === 0 ? t.symbol("EmptySet") : (e = yu(t, Nt(e, "Union"), $e("(collection+) -> set")) ?? e, t._fn("Union", e)), evaluate: r7, collection: { contains: (e, t) => e.ops.some((i) => i.xcontains(t)), count: (e) => d7(e, (t, i) => i.every((a) => !a.xcontains(t))), isEmpty: (e) => e.ops.every((t) => t.isEmptyCollection), isFinite: (e) => e.ops.every((t) => t.isFiniteCollection), iterator: s7 } }, SetMinus: { wikidata: "Q18192442", signature: "(set, value*) -> set", description: "Return the set difference between the first set and subsequent values.", evaluate: a7, collection: { contains: (e, t) => {
+        }, count: (e) => Cu(e, (t) => e.ops.slice(1).every((i) => !i.xcontains(t))), iterator: c7 } }, Intersection: { wikidata: "Q185837", signature: "(set+) -> set", description: "Return the intersection of two or more sets.", canonical: (e, { engine: t }) => e.length === 0 || e.length === 1 ? t.symbol("EmptySet") : (e = yu(t, Nt(e, "Intersection"), $e("(set+) -> set")) ?? e, t._fn("Intersection", e)), evaluate: a7, collection: { contains: m7, count: (e) => Cu(e, (t) => e.ops.slice(1).every((i) => i.xcontains(t))), iterator: h7 } }, Union: { wikidata: "Q185359", signature: "(collection+) -> set", description: "Return the union of two or more collections as a set.", canonical: (e, { engine: t }) => e.length === 0 ? t.symbol("EmptySet") : (e = yu(t, Nt(e, "Union"), $e("(collection+) -> set")) ?? e, t._fn("Union", e)), evaluate: n7, collection: { contains: (e, t) => e.ops.some((i) => i.xcontains(t)), count: (e) => p7(e, (t, i) => i.every((a) => !a.xcontains(t))), isEmpty: (e) => e.ops.every((t) => t.isEmptyCollection), isFinite: (e) => e.ops.every((t) => t.isFiniteCollection), iterator: l7 } }, SetMinus: { wikidata: "Q18192442", signature: "(set, value*) -> set", description: "Return the set difference between the first set and subsequent values.", evaluate: o7, collection: { contains: (e, t) => {
           let [i, ...a] = e.ops;
           return (i.xcontains(t) ?? !1) && !a.some((s) => s.isSame(t));
         }, count: (e) => Cu(e, (t) => {
           let [i, ...a] = e.ops;
           return !a.some((s) => s.isSame(t));
-        }), iterator: l7 } }, SymmetricDifference: { wikidata: "Q1147242", signature: "(set, set) -> set", description: "Return the symmetric difference of two sets (elements in either set but not both).", collection: { contains: (e, t) => {
+        }), iterator: u7 } }, SymmetricDifference: { wikidata: "Q1147242", signature: "(set, set) -> set", description: "Return the symmetric difference of two sets (elements in either set but not both).", collection: { contains: (e, t) => {
           let [i, a] = e.ops, s = i.xcontains(t) ?? !1, c = a.xcontains(t) ?? !1;
           return s && !c || !s && c;
         }, count: (e) => Cu(e, (t) => {
           let [i, a] = e.ops, s = i.xcontains(t) ?? !1, c = a.xcontains(t) ?? !1;
           return s && !c || !s && c;
-        }), iterator: h7 } } };
+        }), iterator: d7 } } };
         function aa(e, t, i = !0) {
           var a, s, c;
           return !e.isCollection || !t.isCollection ? !1 : !!((c = (s = (a = e.baseDefinition) == null ? void 0 : a.collection) == null ? void 0 : s.subsetOf) != null && c.call(s, e, t, i));
         }
-        function r7(e, { engine: t }) {
+        function n7(e, { engine: t }) {
           let i = e.map((s) => s.isCollection ? s : t.function("Set", [s]));
-          if (i.reduce((s, c) => s + (c.xsize ?? 0), 0) > H6) return t._fn("Union", i);
+          if (i.reduce((s, c) => s + (c.xsize ?? 0), 0) > G6) return t._fn("Union", i);
           let a = [];
           for (let s of i) for (let c of s.each()) a.every((h) => !h.isSame(c)) && a.push(c);
           return a.length === 0 ? t.symbol("EmptySet") : t._fn("Set", a);
         }
-        function n7(e, { engine: t }) {
+        function a7(e, { engine: t }) {
           let i = [...e[0].ops ?? []];
           for (let a of e.slice(1)) Gt(a) ? i = i.filter((s) => [...a.each()].some((c) => s.isSame(c))) : i = i.filter((s) => s.isSame(a));
           return i.length === 0 ? t.symbol("EmptySet") : t._fn("Set", i);
         }
-        function a7(e, { engine: t }) {
+        function o7(e, { engine: t }) {
           return t.symbol("EmptySet");
         }
-        function o7(e) {
+        function s7(e) {
           let t = l0();
           return { next: () => {
             let { value: i, done: a } = t.next();
@@ -26445,7 +26445,7 @@ ${w.message}`), g;
           } };
         }
         function Jd(e) {
-          let t = R5();
+          let t = K5();
           return { next: () => {
             let { value: i, done: a } = t.next();
             if (a) return { value: void 0, done: !0 };
@@ -26454,7 +26454,7 @@ ${w.message}`), g;
           } };
         }
         function* bn(e, t) {
-          let i = (t == null ? void 0 : t.sign) ?? "+-", a = (t == null ? void 0 : t.includeZero) ?? !0, s = i === "+-" ? l0() : O5();
+          let i = (t == null ? void 0 : t.sign) ?? "+-", a = (t == null ? void 0 : t.includeZero) ?? !0, s = i === "+-" ? l0() : R5();
           a || s.next();
           for (let c of s) if (i === "+-") yield e.engine.number(c);
           else {
@@ -26463,31 +26463,31 @@ ${w.message}`), g;
           }
         }
         function* _1(e) {
-          for (let t of K5()) yield e.engine.number(t);
+          for (let t of V5()) yield e.engine.number(t);
         }
         function* Mu(e, t, i) {
           let a = t;
           for (; ; ) yield e.number(a), a += i;
         }
-        function* s7(e) {
+        function* l7(e) {
           let t = [];
           for (let i of e.ops) {
             for (let a of i.each()) t.every((s) => !s.xcontains(a)) && (yield a);
             t.push(i);
           }
         }
-        function* l7(e) {
+        function* u7(e) {
           let [t, ...i] = e.ops;
           for (let a of t.each()) i.some((s) => s.isSame(a)) || (yield a);
         }
-        function* u7(e) {
+        function* c7(e) {
           let [t, ...i] = e.ops;
           for (let a of t.each()) i.every((s) => !s.xcontains(a)) && (yield a);
         }
-        function* c7(e) {
+        function* h7(e) {
           for (let t of e.ops[0].each()) e.ops.slice(1).every((i) => i.xcontains(t)) && (yield t);
         }
-        function* h7(e) {
+        function* d7(e) {
           let [t, i] = e.ops;
           for (let a of t.each()) (i.xcontains(a) ?? !1) || (yield a);
           for (let a of i.each()) (t.xcontains(a) ?? !1) || (yield a);
@@ -26498,7 +26498,7 @@ ${w.message}`), g;
           for (let a of e.ops[0].each()) t(a) && (i += 1);
           return i;
         }
-        function d7(e, t) {
+        function p7(e, t) {
           if (e.ops.some((s) => s.xsize === 1 / 0)) return 1 / 0;
           let i = [], a = 0;
           for (let s of e.ops) {
@@ -26507,10 +26507,10 @@ ${w.message}`), g;
           }
           return a;
         }
-        function p7(e, t) {
+        function m7(e, t) {
           return e.ops.every((i) => i.xcontains(t) ?? !1);
         }
-        var m7 = [{ Erf: { complexity: 7500, signature: "(number) -> number", evaluate: (e, { engine: t }) => {
+        var f7 = [{ Erf: { complexity: 7500, signature: "(number) -> number", evaluate: (e, { engine: t }) => {
           let i = e[0].re;
           if (Number.isFinite(i)) return t.number(pg(i));
         } }, Erfc: { complexity: 7500, signature: "(number) -> number", evaluate: (e, { engine: t }) => {
@@ -26518,11 +26518,11 @@ ${w.message}`), g;
           if (Number.isFinite(i)) return t.number(1 - pg(i));
         } }, ErfInv: { complexity: 7500, signature: "(number) -> number", evaluate: (e, { engine: t }) => {
           let i = e[0].re;
-          if (Number.isFinite(i)) return t.number(C8(i));
-        } } }, { Mean: { complexity: 1200, broadcastable: !1, signature: "((collection|number)+) -> number", description: "The most frequently occurring value in the collection.", evaluate: (e, { engine: t }) => t.number(Ft(t) ? N8(t.bignum.bind(t), Yi(e)) : yd(Xi(e))) }, Median: { complexity: 1200, broadcastable: !1, signature: "((collection|number)+) -> number", description: "The most frequently occurring value in the collection.", examples: ["Mode([1, 2, 2, 3])  // Returns 2"], evaluate: (e, { engine: t }) => t.number(Ft(t) ? Xa(Yi(e)) : mn(Xi(e))) }, Variance: { complexity: 1200, broadcastable: !1, signature: "((collection|number)+) -> number", evaluate: (e, { engine: t }) => t.number(Ft(t) ? gg(t.bignum.bind(t), Yi(e)) : xs(Xi(e))) }, PopulationVariance: { complexity: 1200, broadcastable: !1, signature: "((collection|number)+) -> number", evaluate: (e, { engine: t }) => t.number(Ft(t) ? bg(t.bignum.bind(t), Yi(e)) : _s(Xi(e))) }, StandardDeviation: { complexity: 1200, broadcastable: !1, description: "Sample Standard Deviation of a collection of numbers.", signature: "((collection|number)+) -> number", evaluate: (e, { engine: t }) => t.number(Ft(t) ? gg(t.bignum.bind(t), Yi(e)).sqrt() : Math.sqrt(xs(Xi(e)))) }, PopulationStandardDeviation: { complexity: 1200, broadcastable: !1, description: "Population Standard Deviation of a collection of numbers.", signature: "((collection|number)+) -> number", evaluate: (e, { engine: t }) => t.number(Ft(t) ? bg(t.bignum.bind(t), Yi(e)).sqrt() : Math.sqrt(_s(Xi(e)))) }, Kurtosis: { complexity: 1200, broadcastable: !1, signature: "((collection|number)+) -> number", evaluate: (e, { engine: t }) => t.number(Ft(t) ? E8(t.bignum.bind(t), Yi(e)) : vd(Xi(e))) }, Skewness: { complexity: 1200, broadcastable: !1, signature: "((collection|number)+) -> number", evaluate: (e, { engine: t }) => t.number(Ft(t) ? A8(t.bignum.bind(t), Yi(e)) : xd(Xi(e))) }, Mode: { complexity: 1200, broadcastable: !1, signature: "((collection|number)+) -> number", evaluate: (e, { engine: t }) => t.number(Ft(t) ? L8(t.bignum.bind(t), Yi(e)) : _d(Xi(e))) }, Quartiles: { complexity: 1200, broadcastable: !1, signature: "((collection|number)+) -> tuple<mid:number, lower:number, upper:number>", examples: ["Quartiles([1, 2, 3, 4, 5])  // Returns (3, 2, 4)"], evaluate: (e, { engine: t }) => {
-          let [i, a, s] = (Ft(t) ? D8(Yi(e)) : wd(Xi(e))).map((c) => t.number(c));
+          if (Number.isFinite(i)) return t.number(N8(i));
+        } } }, { Mean: { complexity: 1200, broadcastable: !1, signature: "((collection|number)+) -> number", description: "The most frequently occurring value in the collection.", evaluate: (e, { engine: t }) => t.number(Ft(t) ? E8(t.bignum.bind(t), Yi(e)) : yd(Xi(e))) }, Median: { complexity: 1200, broadcastable: !1, signature: "((collection|number)+) -> number", description: "The most frequently occurring value in the collection.", examples: ["Mode([1, 2, 2, 3])  // Returns 2"], evaluate: (e, { engine: t }) => t.number(Ft(t) ? Xa(Yi(e)) : mn(Xi(e))) }, Variance: { complexity: 1200, broadcastable: !1, signature: "((collection|number)+) -> number", evaluate: (e, { engine: t }) => t.number(Ft(t) ? gg(t.bignum.bind(t), Yi(e)) : xs(Xi(e))) }, PopulationVariance: { complexity: 1200, broadcastable: !1, signature: "((collection|number)+) -> number", evaluate: (e, { engine: t }) => t.number(Ft(t) ? bg(t.bignum.bind(t), Yi(e)) : _s(Xi(e))) }, StandardDeviation: { complexity: 1200, broadcastable: !1, description: "Sample Standard Deviation of a collection of numbers.", signature: "((collection|number)+) -> number", evaluate: (e, { engine: t }) => t.number(Ft(t) ? gg(t.bignum.bind(t), Yi(e)).sqrt() : Math.sqrt(xs(Xi(e)))) }, PopulationStandardDeviation: { complexity: 1200, broadcastable: !1, description: "Population Standard Deviation of a collection of numbers.", signature: "((collection|number)+) -> number", evaluate: (e, { engine: t }) => t.number(Ft(t) ? bg(t.bignum.bind(t), Yi(e)).sqrt() : Math.sqrt(_s(Xi(e)))) }, Kurtosis: { complexity: 1200, broadcastable: !1, signature: "((collection|number)+) -> number", evaluate: (e, { engine: t }) => t.number(Ft(t) ? A8(t.bignum.bind(t), Yi(e)) : vd(Xi(e))) }, Skewness: { complexity: 1200, broadcastable: !1, signature: "((collection|number)+) -> number", evaluate: (e, { engine: t }) => t.number(Ft(t) ? L8(t.bignum.bind(t), Yi(e)) : xd(Xi(e))) }, Mode: { complexity: 1200, broadcastable: !1, signature: "((collection|number)+) -> number", evaluate: (e, { engine: t }) => t.number(Ft(t) ? D8(t.bignum.bind(t), Yi(e)) : _d(Xi(e))) }, Quartiles: { complexity: 1200, broadcastable: !1, signature: "((collection|number)+) -> tuple<mid:number, lower:number, upper:number>", examples: ["Quartiles([1, 2, 3, 4, 5])  // Returns (3, 2, 4)"], evaluate: (e, { engine: t }) => {
+          let [i, a, s] = (Ft(t) ? T8(Yi(e)) : wd(Xi(e))).map((c) => t.number(c));
           return t.tuple(i, a, s);
-        } }, InterquartileRange: { complexity: 1200, broadcastable: !1, signature: "((collection|number)+) -> number", evaluate: (e, { engine: t }) => t.number(Ft(t) ? T8(Yi(e)) : kd(Xi(e))) }, Histogram: { description: "Compute a histogram of the values in a collection. Returns a list of (bin start, count) tuples.", complexity: 8200, signature: "(collection, integer | list<number>) -> list<tuple<number, integer>>", examples: ["Histogram([1, 2, 2, 3], 3)  // Returns [(1,1), (1.6667,2), (2.3333,1)]"], evaluate: ([e, t], { engine: i }) => {
+        } }, InterquartileRange: { complexity: 1200, broadcastable: !1, signature: "((collection|number)+) -> number", evaluate: (e, { engine: t }) => t.number(Ft(t) ? B8(Yi(e)) : kd(Xi(e))) }, Histogram: { description: "Compute a histogram of the values in a collection. Returns a list of (bin start, count) tuples.", complexity: 8200, signature: "(collection, integer | list<number>) -> list<tuple<number, integer>>", examples: ["Histogram([1, 2, 2, 3], 3)  // Returns [(1,1), (1.6667,2), (2.3333,1)]"], evaluate: ([e, t], { engine: i }) => {
           if (!e.isFiniteCollection) return;
           let a = Array.from(e.each()).map((g) => g.re).filter(Number.isFinite);
           if (a.length === 0) return;
@@ -26587,7 +26587,7 @@ ${w.message}`), g;
         function* Yi(e) {
           for (let t of w1(e)) yield t.bignumRe ?? t.engine.bignum(t.re);
         }
-        var f7 = { Sin: [[1, "Sin"], [1, "Cos"], [-1, "Sin"], [-1, "Cos"]], Cos: [[1, "Cos"], [-1, "Sin"], [-1, "Cos"], [1, "Sin"]], Sec: [[1, "Sec"], [-1, "Csc"], [-1, "Sec"], [1, "Csc"]], Csc: [[1, "Csc"], [1, "Sec"], [-1, "Csc"], [-1, "Sec"]], Tan: [[1, "Tan"], [-1, "Cot"], [1, "Tan"], [-1, "Cot"]], Cot: [[1, "Cot"], [-1, "Tan"], [1, "Cot"], [-1, "Tan"]] }, yn = ["Sqrt", 2], so = ["Sqrt", 3], lo = ["Sqrt", 5], Nu = ["Sqrt", 6], g7 = [[[0, 1], { Sin: 0, Cos: 1, Tan: 0, Cot: "ComplexInfinity", Sec: 1, Csc: "ComplexInfinity" }], [[1, 12], { Sin: ["Divide", ["Subtract", Nu, yn], 4], Cos: ["Divide", ["Add", Nu, yn], 4], Tan: ["Subtract", 2, so], Cot: ["Add", 2, so], Sec: ["Subtract", Nu, yn], Csc: ["Add", Nu, yn] }], [[1, 10], { Sin: ["Divide", ["Subtract", lo, 1], 4], Cos: ["Divide", ["Sqrt", ["Add", 10, ["Multiply", 2, lo]]], 4], Tan: ["Divide", ["Sqrt", ["Subtract", 25, ["Multiply", 10, lo]]], 5], Cot: ["Sqrt", ["Add", 5, ["Multiply", 2, lo]]], Sec: ["Divide", ["Sqrt", ["Subtract", 50, ["Multiply", 10, lo]]], 5], Csc: ["Add", 1, lo] }], [[1, 8], { Sin: "$\\frac{\\sqrt{2-\\sqrt2}}{2}$", Cos: "$\\frac{\\sqrt {2+{\\sqrt {2}}}}{2}$", Tan: "$\\sqrt{2} - 1$", Cot: "$\\sqrt{2} + 1$", Sec: "$\\sqrt{ 4 - 2\\sqrt{2}}$", Csc: "$\\sqrt{ 4 + 2\\sqrt{2}}$" }], [[1, 6], { Sin: "$\\frac{1}{2}$", Cos: "$\\frac{\\sqrt{3}}{2}$", Tan: "$\\frac{\\sqrt{3}}{3}$", Cot: "$\\sqrt{3}$", Sec: "$\\frac{2\\sqrt{3}}{3}$", Csc: 2 }], [[1, 5], { Sin: "$\\frac{\\sqrt{10- 2\\sqrt{5}}} {4}$", Cos: "$\\frac{1+ \\sqrt{5}} {4}$", Tan: "$\\sqrt{5-2\\sqrt5}$", Cot: "$\\frac{\\sqrt{25+10\\sqrt5}} {5}$", Sec: "$\\sqrt{5} - 1$", Csc: "$\\frac{\\sqrt{50+10\\sqrt{5}}} {5}$" }], [[1, 4], { Sin: ["Divide", yn, 2], Cos: ["Divide", yn, 2], Tan: 1, Cot: 1, Sec: yn, Csc: yn }], [[3, 10], { Sin: "$\\frac{1+ \\sqrt5} {4}$", Cos: "$\\frac{\\sqrt{10- 2\\sqrt5}} {4}$", Tan: "$\\frac{\\sqrt{25+10\\sqrt5}} {5}$", Cot: "$\\sqrt{5-2\\sqrt5}$", Sec: "$\\frac{\\sqrt{50+10\\sqrt5}} {5}$", Csc: "$\\sqrt5-1$" }], [[1, 3], { Sin: ["Divide", so, 2], Cos: "Half", Tan: so, Cot: ["Divide", so, 3], Sec: 2, Csc: ["Divide", ["Multiply", 2, so], 3] }], [[3, 8], { Sin: "$\\frac{ \\sqrt{2 + \\sqrt{2}} } {2}$", Cos: "$\\frac{ \\sqrt{2 - \\sqrt{2}} } {2}$", Tan: "$\\sqrt{2} + 1$", Cot: "$\\sqrt{2} - 1$", Sec: "$\\sqrt{ 4 + 2 \\sqrt{2} }$", Csc: "$\\sqrt{ 4 - 2 \\sqrt{2} }$" }], [[2, 5], { Sin: "$\\frac{\\sqrt{10+ 2\\sqrt{5}}} {4}$", Cos: "$\\frac{\\sqrt{5}-1} {4}$", Tan: "$\\sqrt{5+2\\sqrt{5}}$", Cot: "$\\frac{\\sqrt{25-10\\sqrt{5}}} {5}$", Sec: "$1 + \\sqrt{5}$", Csc: "$\\frac{\\sqrt{50-10\\sqrt{5}}} {5}$" }], [[5, 12], { Sin: "$\\frac{\\sqrt{6} + \\sqrt{2}} {4}$", Cos: "$\\frac{ \\sqrt{6} - \\sqrt{2}} {4}$", Tan: "$2+\\sqrt{3}$", Cot: "$2-\\sqrt{3}$", Sec: "$\\sqrt{6}+\\sqrt{2}$", Csc: "$\\sqrt{6} - \\sqrt{2}$" }], [[1, 2], { Sin: 1, Cos: 0, Tan: "ComplexInfinity", Cot: 0, Sec: "ComplexInfinity", Csc: 1 }]];
+        var g7 = { Sin: [[1, "Sin"], [1, "Cos"], [-1, "Sin"], [-1, "Cos"]], Cos: [[1, "Cos"], [-1, "Sin"], [-1, "Cos"], [1, "Sin"]], Sec: [[1, "Sec"], [-1, "Csc"], [-1, "Sec"], [1, "Csc"]], Csc: [[1, "Csc"], [1, "Sec"], [-1, "Csc"], [-1, "Sec"]], Tan: [[1, "Tan"], [-1, "Cot"], [1, "Tan"], [-1, "Cot"]], Cot: [[1, "Cot"], [-1, "Tan"], [1, "Cot"], [-1, "Tan"]] }, yn = ["Sqrt", 2], so = ["Sqrt", 3], lo = ["Sqrt", 5], Nu = ["Sqrt", 6], b7 = [[[0, 1], { Sin: 0, Cos: 1, Tan: 0, Cot: "ComplexInfinity", Sec: 1, Csc: "ComplexInfinity" }], [[1, 12], { Sin: ["Divide", ["Subtract", Nu, yn], 4], Cos: ["Divide", ["Add", Nu, yn], 4], Tan: ["Subtract", 2, so], Cot: ["Add", 2, so], Sec: ["Subtract", Nu, yn], Csc: ["Add", Nu, yn] }], [[1, 10], { Sin: ["Divide", ["Subtract", lo, 1], 4], Cos: ["Divide", ["Sqrt", ["Add", 10, ["Multiply", 2, lo]]], 4], Tan: ["Divide", ["Sqrt", ["Subtract", 25, ["Multiply", 10, lo]]], 5], Cot: ["Sqrt", ["Add", 5, ["Multiply", 2, lo]]], Sec: ["Divide", ["Sqrt", ["Subtract", 50, ["Multiply", 10, lo]]], 5], Csc: ["Add", 1, lo] }], [[1, 8], { Sin: "$\\frac{\\sqrt{2-\\sqrt2}}{2}$", Cos: "$\\frac{\\sqrt {2+{\\sqrt {2}}}}{2}$", Tan: "$\\sqrt{2} - 1$", Cot: "$\\sqrt{2} + 1$", Sec: "$\\sqrt{ 4 - 2\\sqrt{2}}$", Csc: "$\\sqrt{ 4 + 2\\sqrt{2}}$" }], [[1, 6], { Sin: "$\\frac{1}{2}$", Cos: "$\\frac{\\sqrt{3}}{2}$", Tan: "$\\frac{\\sqrt{3}}{3}$", Cot: "$\\sqrt{3}$", Sec: "$\\frac{2\\sqrt{3}}{3}$", Csc: 2 }], [[1, 5], { Sin: "$\\frac{\\sqrt{10- 2\\sqrt{5}}} {4}$", Cos: "$\\frac{1+ \\sqrt{5}} {4}$", Tan: "$\\sqrt{5-2\\sqrt5}$", Cot: "$\\frac{\\sqrt{25+10\\sqrt5}} {5}$", Sec: "$\\sqrt{5} - 1$", Csc: "$\\frac{\\sqrt{50+10\\sqrt{5}}} {5}$" }], [[1, 4], { Sin: ["Divide", yn, 2], Cos: ["Divide", yn, 2], Tan: 1, Cot: 1, Sec: yn, Csc: yn }], [[3, 10], { Sin: "$\\frac{1+ \\sqrt5} {4}$", Cos: "$\\frac{\\sqrt{10- 2\\sqrt5}} {4}$", Tan: "$\\frac{\\sqrt{25+10\\sqrt5}} {5}$", Cot: "$\\sqrt{5-2\\sqrt5}$", Sec: "$\\frac{\\sqrt{50+10\\sqrt5}} {5}$", Csc: "$\\sqrt5-1$" }], [[1, 3], { Sin: ["Divide", so, 2], Cos: "Half", Tan: so, Cot: ["Divide", so, 3], Sec: 2, Csc: ["Divide", ["Multiply", 2, so], 3] }], [[3, 8], { Sin: "$\\frac{ \\sqrt{2 + \\sqrt{2}} } {2}$", Cos: "$\\frac{ \\sqrt{2 - \\sqrt{2}} } {2}$", Tan: "$\\sqrt{2} + 1$", Cot: "$\\sqrt{2} - 1$", Sec: "$\\sqrt{ 4 + 2 \\sqrt{2} }$", Csc: "$\\sqrt{ 4 - 2 \\sqrt{2} }$" }], [[2, 5], { Sin: "$\\frac{\\sqrt{10+ 2\\sqrt{5}}} {4}$", Cos: "$\\frac{\\sqrt{5}-1} {4}$", Tan: "$\\sqrt{5+2\\sqrt{5}}$", Cot: "$\\frac{\\sqrt{25-10\\sqrt{5}}} {5}$", Sec: "$1 + \\sqrt{5}$", Csc: "$\\frac{\\sqrt{50-10\\sqrt{5}}} {5}$" }], [[5, 12], { Sin: "$\\frac{\\sqrt{6} + \\sqrt{2}} {4}$", Cos: "$\\frac{ \\sqrt{6} - \\sqrt{2}} {4}$", Tan: "$2+\\sqrt{3}$", Cot: "$2-\\sqrt{3}$", Sec: "$\\sqrt{6}+\\sqrt{2}$", Csc: "$\\sqrt{6} - \\sqrt{2}$" }], [[1, 2], { Sin: 1, Cos: 0, Tan: "ComplexInfinity", Cot: 0, Sec: "ComplexInfinity", Csc: 1 }]];
         function Li(e, t, i, a) {
           var c;
           let s = (c = Ug(e)) == null ? void 0 : c.N();
@@ -26660,7 +26660,7 @@ ${w.message}`), g;
               return Li(t, Math.tanh, (a) => a.tanh(), (a) => a.tanh());
           }
         }
-        function b7(e) {
+        function y7(e) {
           return !!(e.startsWith("Ar") && Xd(e));
         }
         function Xd(e) {
@@ -26678,7 +26678,7 @@ ${w.message}`), g;
         function k1(e) {
           return e !== "Cos" && e !== "Sec" ? -1 : 1;
         }
-        function y7(e, t, i, a) {
+        function v7(e, t, i, a) {
           if (!i) return;
           let s = i.N().re;
           if (Number.isNaN(s)) return;
@@ -26703,7 +26703,7 @@ ${w.message}`), g;
         }
         function S1(e, t) {
           var s;
-          let [i, a] = v7(t);
+          let [i, a] = x7(t);
           if (i !== void 0) return a !== void 0 && ((e === "Sin" || e === "Tan") && (a === 0 || a === 2) || (e === "Cos" || e === "Cot") && (a === 1 || a === 3)) ? "zero" : (s = { Sin: ["positive", "positive", "negative", "negative"], Cos: ["positive", "negative", "negative", "positive"], Sec: ["positive", "negative", "negative", "positive"], Csc: ["positive", "positive", "negative", "negative"], Tan: ["positive", "negative", "positive", "negative"], Cot: ["positive", "negative", "positive", "negative"] }[e]) == null ? void 0 : s[i];
         }
         function M1(e) {
@@ -26716,11 +26716,11 @@ ${w.message}`), g;
           if (t = t.N(), t.im !== 0) return;
           let a = t.re;
           if (Number.isNaN(a)) return;
-          let s = i._cache("constructible-trigonometric-values", () => g7.map(([w, M]) => [w, Object.fromEntries(Object.entries(M).map(([C, T]) => [C, (i.parse(hs(T)) ?? i.box(T)).simplify()]))]), (w) => {
+          let s = i._cache("constructible-trigonometric-values", () => b7.map(([w, M]) => [w, Object.fromEntries(Object.entries(M).map(([C, T]) => [C, (i.parse(hs(T)) ?? i.box(T)).simplify()]))]), (w) => {
             for (let [M, C] of w) for (let T of Object.values(C)) T.reset();
             return w;
           });
-          if (b7(e)) return y7(i, e, t, s);
+          if (y7(e)) return v7(i, e, t, s);
           let c = i.angularUnit;
           c !== "rad" && (c === "deg" && (a *= Math.PI / 180), c === "grad" && (a *= Math.PI / 200), c === "turn" && (a *= 2 * Math.PI));
           let h = k1(e) == -1 ? Math.sign(a) : 1;
@@ -26728,13 +26728,13 @@ ${w.message}`), g;
           let m = Math.floor(a * 2 / Math.PI);
           a = a % (Math.PI / 2);
           let g;
-          [g, e] = ((y = f7[e]) == null ? void 0 : y[m]) ?? [1, e];
+          [g, e] = ((y = g7[e]) == null ? void 0 : y[m]) ?? [1, e];
           for (let [[w, M], C] of s) {
             let T = C[e];
             if (T && Math.abs(a - Math.PI * w / M) <= 1e-12) return T.symbol === "ComplexInfinity" ? T : h * g < 0 ? T.neg() : T;
           }
         }
-        function v7(e) {
+        function x7(e) {
           if (!e.isValid || !e.isNumberLiteral) return [void 0, void 0];
           if (e.im !== 0) return [void 0, void 0];
           let t = e.re;
@@ -26742,7 +26742,7 @@ ${w.message}`), g;
           let i = (t % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
           return Math.abs(i) < 1e-12 ? [1, 0] : Math.abs(i - Math.PI / 2) < 1e-12 ? [2, 1] : Math.abs(i - Math.PI) < 1e-12 ? [3, 2] : Math.abs(i - 3 * Math.PI / 2) < 1e-12 ? [4, 3] : [Math.floor(i / (Math.PI / 2)) + 1, void 0];
         }
-        var x7 = [{ Pi: { type: "finite_real", isConstant: !0, holdUntil: "N", wikidata: "Q167", value: (e) => e.number(Ft(e) ? e._BIGNUM_PI : Math.PI) } }, { Degrees: { signature: "(real) -> real", canonical: (e, { engine: t }) => {
+        var _7 = [{ Pi: { type: "finite_real", isConstant: !0, holdUntil: "N", wikidata: "Q167", value: (e) => e.number(Ft(e) ? e._BIGNUM_PI : Math.PI) } }, { Degrees: { signature: "(real) -> real", canonical: (e, { engine: t }) => {
           let i = t;
           if (i.angularUnit === "deg") return e[0];
           if (e.length !== 1) return i._fn("Degrees", e);
@@ -26764,14 +26764,14 @@ ${w.message}`), g;
           typeof e == "string" && (e = [e]);
           let t = [];
           for (let i of e) {
-            let a = _7[i];
+            let a = w7[i];
             if (!a) throw Error(`Unknown library category ${i}`);
             Array.isArray(a) ? t.push(...a) : t.push(a);
           }
           return Object.freeze(t);
         }
-        var _7 = { algebra: [], arithmetic: [...m_, ...$_], calculus: M_, collections: [i7, p8], combinatorics: L_, "control-structures": C_, core: z_, dimensions: [], domains: [], "linear-algebra": Z_, logic: G_, "number-theory": X_, numeric: [], other: [], relop: t7, polynomials: e7, physics: { Mu0: { description: "Vaccum permeability", isConstant: !0, wikidata: "Q1515261", type: "real", value: 125663706212e-17 } }, statistics: m7, trigonometry: x7, units: [] };
-        function w7(e) {
+        var w7 = { algebra: [], arithmetic: [...f_, ...I_], calculus: C_, collections: [r7, m8], combinatorics: D_, "control-structures": N_, core: F_, dimensions: [], domains: [], "linear-algebra": H_, logic: J_, "number-theory": Y_, numeric: [], other: [], relop: i7, polynomials: t7, physics: { Mu0: { description: "Vaccum permeability", isConstant: !0, wikidata: "Q1515261", type: "real", value: 125663706212e-17 } }, statistics: f7, trigonometry: _7, units: [] };
+        function k7(e) {
           if (e = e.normalize(), bi(e)) return e;
           throw new Error(`Invalid definition name "${e}": ${Jn(e)}`);
         }
@@ -26779,7 +26779,7 @@ ${w.message}`), g;
           let i = e.context.lexicalScope.bindings;
           e.strict;
           for (let [a, s] of Object.entries(t)) try {
-            if (a = w7(a), Pd(s)) try {
+            if (a = k7(a), Pd(s)) try {
               if (i.has(a)) throw new Error(`Duplicate operator definition: "${a}"
 ${JSON.stringify(i.get(a), void 0, 4)}
 `);
@@ -26831,7 +26831,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           for (let [t, i] of Object.entries(e)) if (t !== "x" && t !== "_x" && i.has("_x")) return !1;
           return !0;
         }
-        var k7 = [{ match: ["Multiply", "_x", "__a"], replace: 0, id: "ax", condition: qt }, { match: ["Add", ["Divide", "_a", "_x"], "__b"], replace: 1 / 0, useVariations: !0, condition: qt }, { match: ["Add", ["Multiply", "_x", "__a"], "__b"], replace: ["Divide", ["Negate", "__b"], "__a"], useVariations: !0, condition: qt }, { match: ["Add", ["Multiply", "_a", ["Power", "_x", "_n"]], "__b"], replace: ["Power", ["Divide", ["Negate", "__b"], "_a"], ["Divide", 1, "_n"]], useVariations: !0, condition: (e) => qt(e) && !e._n.is(0) }, { match: ["Add", ["Multiply", "_a", ["Power", "_x", "_n"]], "__b"], replace: ["Negate", ["Power", ["Divide", ["Negate", "__b"], "_a"], ["Divide", 1, "_n"]]], useVariations: !0, condition: (e) => qt(e) && !e._n.is(0) && (e._n.isEven ?? !1) }, { match: ["Add", ["Multiply", "__a", ["Power", "_x", 2]], ["Multiply", "__b", "_x"], "__c"], replace: ["Divide", ["Add", ["Negate", "__b"], ["Sqrt", ["Subtract", ["Square", "__b"], ["Multiply", 4, "__a", "__c"]]]], ["Multiply", 2, "__a"]], useVariations: !0, condition: qt }, { match: ["Add", ["Multiply", "__a", ["Power", "_x", 2]], ["Multiply", "__b", "_x"], "__c"], replace: ["Divide", ["Subtract", ["Negate", "__b"], ["Sqrt", ["Subtract", ["Square", "__b"], ["Multiply", 4, "__a", "__c"]]]], ["Multiply", 2, "__a"]], useVariations: !0, condition: qt }, { id: "a^x + b = 0", match: ["Add", ["Power", "_a", "_x"], "__b"], replace: ["Ln", ["Negate", "__b"], "_a"], useVariations: !0, onBeforeMatch: () => {
+        var S7 = [{ match: ["Multiply", "_x", "__a"], replace: 0, id: "ax", condition: qt }, { match: ["Add", ["Divide", "_a", "_x"], "__b"], replace: 1 / 0, useVariations: !0, condition: qt }, { match: ["Add", ["Multiply", "_x", "__a"], "__b"], replace: ["Divide", ["Negate", "__b"], "__a"], useVariations: !0, condition: qt }, { match: ["Add", ["Multiply", "_a", ["Power", "_x", "_n"]], "__b"], replace: ["Power", ["Divide", ["Negate", "__b"], "_a"], ["Divide", 1, "_n"]], useVariations: !0, condition: (e) => qt(e) && !e._n.is(0) }, { match: ["Add", ["Multiply", "_a", ["Power", "_x", "_n"]], "__b"], replace: ["Negate", ["Power", ["Divide", ["Negate", "__b"], "_a"], ["Divide", 1, "_n"]]], useVariations: !0, condition: (e) => qt(e) && !e._n.is(0) && (e._n.isEven ?? !1) }, { match: ["Add", ["Multiply", "__a", ["Power", "_x", 2]], ["Multiply", "__b", "_x"], "__c"], replace: ["Divide", ["Add", ["Negate", "__b"], ["Sqrt", ["Subtract", ["Square", "__b"], ["Multiply", 4, "__a", "__c"]]]], ["Multiply", 2, "__a"]], useVariations: !0, condition: qt }, { match: ["Add", ["Multiply", "__a", ["Power", "_x", 2]], ["Multiply", "__b", "_x"], "__c"], replace: ["Divide", ["Subtract", ["Negate", "__b"], ["Sqrt", ["Subtract", ["Square", "__b"], ["Multiply", 4, "__a", "__c"]]]], ["Multiply", 2, "__a"]], useVariations: !0, condition: qt }, { id: "a^x + b = 0", match: ["Add", ["Power", "_a", "_x"], "__b"], replace: ["Ln", ["Negate", "__b"], "_a"], useVariations: !0, onBeforeMatch: () => {
         }, condition: (e) => qt(e) && (e._a.isPositive ?? !1) && (e.__b.isNegative ?? !1) }, { match: ["Add", ["Multiply", "__a", ["Exp", ["Multiply", "__b", "_x"]]], "__c"], replace: ["Divide", ["Ln", ["Negate", ["Divide", "__c", "__a"]]], "__b"], useVariations: !0, condition: (e) => qt(e) && ((!e.__a.is(0) && e.__c.div(e.__a).isNegative) ?? !1) }, { match: ["Add", ["Multiply", "__a", ["Exp", "_x"]], "__c"], replace: ["Ln", ["Negate", ["Divide", "__c", "__a"]]], useVariations: !0, condition: (e) => qt(e) && ((!e.__a.is(0) && e.__c.div(e.__a).isNegative) ?? !1) && !e.__a.has("_x") && !e.__c.has("_x") }, { match: ["Add", ["Exp", "_x"], "__c"], replace: ["Ln", ["Negate", "__c"]], useVariations: !0, condition: (e) => qt(e) && (e.__c.isNegative ?? !1) }, { match: ["Add", ["Exp", ["Multiply", "__b", "_x"]], "__c"], replace: ["Divide", ["Ln", ["Negate", "__c"]], "__b"], useVariations: !0, condition: (e) => qt(e) && (e.__c.isNegative ?? !1) }, { match: ["Add", ["Multiply", "__a", ["Log", "_x", "__b"]], "__c"], replace: ["Power", "__b", ["Negate", ["Divide", "__c", "__a"]]], useVariations: !0, condition: (e) => (qt(e) && !e.__a.is(0) && e.__b.isPositive) ?? !1 }, { match: ["Multiply", "__a", ["Log", "_x", "__b"]], replace: ["Power", "__b", ["Negate", ["Divide", "__c", "__a"]]], useVariations: !0, condition: (e) => (qt(e) && !e.__a.is(0) && e.__b.isPositive) ?? !1 }, { match: ["Add", ["Abs", ["Add", ["Multiply", "__a", "_x"], "__b"]], "__c"], replace: ["Divide", ["Subtract", "__b", "__c"], "__a"], condition: qt }, { match: ["Add", ["Abs", ["Add", ["Multiply", "__a", "_x"], "__b"]], "__c"], replace: ["Divide", ["Negate", ["Add", "__b", "__c"], "__a"]], condition: qt }, { match: "ax + \\mathrm{__b} \\sqrt{cx + \\mathrm{__d}} + \\mathrm{__g}", replace: "\\frac{-(2 a g - \\mathrm{__b}^2 c) + \\sqrt{(2 a \\mathrm{__g} - \\mathrm{__b}^2 c)^2 - 4 a^2(g^2 - b^2 \\mathrm{__d})}}{2 a^2}", useVariations: !0, condition: qt }, { match: "ax + \\mathrm{__b} \\sqrt{cx + \\mathrm{__d}} + \\mathrm{__g}", replace: "\\frac{-(2 a g - \\mathrm{__b}^2 c) - \\sqrt{(2 a \\mathrm{__g} - \\mathrm{__b}^2 c)^2 - 4 a^2(g^2 - b^2 \\mathrm{__d})}}{2 a^2}", useVariations: !0, condition: qt }];
         function A1(e, t) {
           let i = e.engine;
@@ -26839,14 +26839,14 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           let a = i.getRuleSet("solve-univariate"), s = [e.subs({ [t]: "_x" }, { canonical: !1 })];
           i.pushScope(), i.declare("_x", "number");
           let c = s.flatMap((h) => Cs(h, a, { _x: i.symbol("_x") }, { useVariations: !0, canonical: !0 }));
-          return c.length === 0 && (s = s.flatMap((h) => L1(h)), c = s.flatMap((h) => Cs(h, a, { _x: i.symbol(t) }, { useVariations: !0, canonical: !0 }))), c.length === 0 && (s = s.flatMap((h) => pr(h.canonical)).filter((h) => h !== null), s = s.flatMap((h) => L1(h)), c = s.flatMap((h) => Cs(h, a, { _x: i.symbol(t) }, { useVariations: !0, canonical: !0 }))), i.popScope(), M7(e, t, c.map((h) => h.evaluate().simplify()));
+          return c.length === 0 && (s = s.flatMap((h) => L1(h)), c = s.flatMap((h) => Cs(h, a, { _x: i.symbol(t) }, { useVariations: !0, canonical: !0 }))), c.length === 0 && (s = s.flatMap((h) => pr(h.canonical)).filter((h) => h !== null), s = s.flatMap((h) => L1(h)), c = s.flatMap((h) => Cs(h, a, { _x: i.symbol(t) }, { useVariations: !0, canonical: !0 }))), i.popScope(), C7(e, t, c.map((h) => h.evaluate().simplify()));
         }
-        var S7 = [{ match: ["Add", ["Abs", ["Add", ["Multiply", "__a", "_x"], "__b"]], "__c"], replace: ["Add", ["Multiply", "__a", "_x"], "__b", "__c"] }, { match: ["Add", ["Abs", ["Add", ["Multiply", "__a", "_x"], "__b"]], "__c"], replace: ["Add", ["Negate", ["Multiply", "__a", "_x"]], ["Negate", "__b"], "__c"] }, { match: ["Multiply", "__a", ["Power", "_b", "_n"]], replace: "_b", condition: ({ __a: e, _b: t, _n: i }) => !e.has("_x") && t.has("_x") && !i.is(0) && !i.has("_x") }, { match: ["Multiply", "__a", ["Sqrt", "_b"]], replace: ["Multiply", ["Square", "_a"], "__b"], condition: ({ _b: e }) => e.has("_x") }, { match: ["Divide", "_a", "_b"], replace: "_a", condition: ({ _a: e, _b: t }) => e.has("_x") && !t.is(0) }, { match: ["Multiply", "__a", "_b"], replace: "_b", condition: ({ __a: e, _b: t }) => !e.has("_x") && t.has("_x") }, { match: ["Add", ["Ln", "_a"], ["Ln", "_b"], "__c"], replace: ["Add", ["Ln", ["Multiply", "_a", "_b"]], "__c"] }, { match: ["Multiply", ["Exp", "__a"], ["Exp", "__b"], "__c"], replace: ["Multiply", ["Exp", ["Add", "_a", "_b"]], "__c"] }, { match: ["Ln", "_a"], replace: ["Subtract", "_a", 1], condition: ({ _a: e }) => e.has("_x") }, { match: ["Sin", "_a"], replace: "_a", condition: ({ _a: e }) => e.has("_x") }, { match: ["Cos", "_a"], replace: ["Subtract", "_a", ["Divide", "Pi", 2]], condition: ({ _a: e }) => e.has("_x") }, { match: ["Tan", "_a"], replace: "_a", condition: ({ _a: e }) => e.has("_x") }, { match: ["Add", ["Sin", "_a"], ["Cos", "_a"]], replace: 1, condition: ({ _a: e }) => e.has("_x") }, { match: ["Subtract", ["Square", ["Sin", "_a"]], ["Square", ["Cos", "_a"]]], replace: ["PlusMinus", ["Sin", "_a"], ["Divide", ["Sqrt", 2], 2]], condition: ({ _a: e }) => e.has("_x") }];
+        var M7 = [{ match: ["Add", ["Abs", ["Add", ["Multiply", "__a", "_x"], "__b"]], "__c"], replace: ["Add", ["Multiply", "__a", "_x"], "__b", "__c"] }, { match: ["Add", ["Abs", ["Add", ["Multiply", "__a", "_x"], "__b"]], "__c"], replace: ["Add", ["Negate", ["Multiply", "__a", "_x"]], ["Negate", "__b"], "__c"] }, { match: ["Multiply", "__a", ["Power", "_b", "_n"]], replace: "_b", condition: ({ __a: e, _b: t, _n: i }) => !e.has("_x") && t.has("_x") && !i.is(0) && !i.has("_x") }, { match: ["Multiply", "__a", ["Sqrt", "_b"]], replace: ["Multiply", ["Square", "_a"], "__b"], condition: ({ _b: e }) => e.has("_x") }, { match: ["Divide", "_a", "_b"], replace: "_a", condition: ({ _a: e, _b: t }) => e.has("_x") && !t.is(0) }, { match: ["Multiply", "__a", "_b"], replace: "_b", condition: ({ __a: e, _b: t }) => !e.has("_x") && t.has("_x") }, { match: ["Add", ["Ln", "_a"], ["Ln", "_b"], "__c"], replace: ["Add", ["Ln", ["Multiply", "_a", "_b"]], "__c"] }, { match: ["Multiply", ["Exp", "__a"], ["Exp", "__b"], "__c"], replace: ["Multiply", ["Exp", ["Add", "_a", "_b"]], "__c"] }, { match: ["Ln", "_a"], replace: ["Subtract", "_a", 1], condition: ({ _a: e }) => e.has("_x") }, { match: ["Sin", "_a"], replace: "_a", condition: ({ _a: e }) => e.has("_x") }, { match: ["Cos", "_a"], replace: ["Subtract", "_a", ["Divide", "Pi", 2]], condition: ({ _a: e }) => e.has("_x") }, { match: ["Tan", "_a"], replace: "_a", condition: ({ _a: e }) => e.has("_x") }, { match: ["Add", ["Sin", "_a"], ["Cos", "_a"]], replace: 1, condition: ({ _a: e }) => e.has("_x") }, { match: ["Subtract", ["Square", ["Sin", "_a"]], ["Square", ["Cos", "_a"]]], replace: ["PlusMinus", ["Sin", "_a"], ["Divide", ["Sqrt", 2], 2]], condition: ({ _a: e }) => e.has("_x") }];
         function L1(e) {
           let t = e.engine, i = t.getRuleSet("harmonization");
           return Cs(e, i, { _x: t.symbol("_x") });
         }
-        function M7(e, t, i) {
+        function C7(e, t, i) {
           return i.filter((a) => {
             let s = e.subs({ [t]: a }).canonical.evaluate();
             return s === null || !s.isValid || s.isNaN || s.has(t) ? !1 : s.isEqual(0);
@@ -26872,7 +26872,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           }
           return ja(c, s);
         }
-        async function C7(e, t) {
+        async function N7(e, t) {
           if (!e.ops) return [];
           let i = e.ops, a = e.operatorDefinition;
           if (!a || i.length === 0) return i;
@@ -26901,13 +26901,13 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           let a = e.engine, s = t != null && t.rules ? a.rules(t.rules, { canonical: !0 }) : a.getRuleSet("standard-simplification");
           t = { ...t, rules: s };
           do {
-            let c = E7(e, s, t, i);
+            let c = A7(e, s, t, i);
             if (c.length <= i.length) break;
             e = c.at(-1).value, i = c;
           } while (!i.slice(0, -1).some((c) => c.value.isSame(e)));
           return i;
         }
-        function N7(e, t, i) {
+        function E7(e, t, i) {
           if (t == null || e === t || e.isSame(t)) return !1;
           let a = e.engine;
           return i ?? (i = (s) => a.costFunction(s)), i(t) <= 1.2 * i(e);
@@ -26915,7 +26915,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
         function T1(e, t) {
           return e.ops ? e.engine.function(e.operator, D1(e, (i) => Ds(i, t).at(-1).value)) : e;
         }
-        function E7(e, t, i, a) {
+        function A7(e, t, i, a) {
           if (e.isNumberLiteral || e.string) return a;
           if (e.symbol) {
             let h = Ms(e, t, { recursive: !1, canonical: !0, useVariations: !1 });
@@ -26923,14 +26923,14 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           }
           let s = T1(e, i);
           s.isSame(e) || (a = [...a, { value: s, because: "simplified operands" }], e = s);
-          let c = A7(e, t, i, a);
+          let c = L7(e, t, i, a);
           return c.length > a.length ? c : a;
         }
-        function A7(e, t, i, a) {
+        function L7(e, t, i, a) {
           let s = Ms(e, t, { recursive: !1, canonical: !0, useVariations: i.useVariations ?? !1 });
           if (s.length === 0) return a;
           let c = s.at(-1).value;
-          return c.isSame(e) || (c = T1(c), !N7(e, c, i == null ? void 0 : i.costFunction)) ? a : (s.at(-1).value = c, [...a, ...s]);
+          return c.isSame(e) || (c = T1(c), !E7(e, c, i == null ? void 0 : i.costFunction)) ? a : (s.at(-1).value = c, [...a, ...s]);
         }
         function tp(e) {
           return typeof e == "string" ? e.startsWith("_") : ao(e) ? !0 : e.ops ? tp(e.operator) || e.ops.some(tp) : !1;
@@ -26948,15 +26948,15 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           if (h !== null) return h === e.symbol ? i : s ? ip(e, t, i, a) : null;
           if (t.ops) {
             let m = a.useVariations ?? !1, g = e.engine, y = null, w = t.operator;
-            if (w.startsWith("_") ? (y = Lu(w, g.box(e.operator), i), y !== null && (y = rp(e, t.ops, y, a))) : w === e.operator && (y = t.operatorDefinition.commutative ? D7(e, t, i, a) : rp(e, t.ops, i, a)), y === null && m) {
+            if (w.startsWith("_") ? (y = Lu(w, g.box(e.operator), i), y !== null && (y = rp(e, t.ops, y, a))) : w === e.operator && (y = t.operatorDefinition.commutative ? T7(e, t, i, a) : rp(e, t.ops, i, a)), y === null && m) {
               if (!s) return null;
               y = ip(e, t, i, a);
             }
-            return y !== null && (i = y), a.recursive && e.ops && (y = L7(e, t, i, { ...a, acceptVariants: s }) ?? y), y;
+            return y !== null && (i = y), a.recursive && e.ops && (y = D7(e, t, i, { ...a, acceptVariants: s }) ?? y), y;
           }
           return null;
         }
-        function L7(e, t, i, a) {
+        function D7(e, t, i, a) {
           e.ops;
           let s = null;
           for (let c of e.ops) {
@@ -27009,9 +27009,9 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           }
           return null;
         }
-        function D7(e, t, i, a) {
+        function T7(e, t, i, a) {
           e.operator, t.operator;
-          let s = N5(t.ops);
+          let s = E5(t.ops);
           for (let c of s) {
             let h = rp(e, c, i, a);
             if (h !== null) return h;
@@ -27061,7 +27061,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           let a = (i == null ? void 0 : i.useVariations) ?? !1, s = { recursive: (i == null ? void 0 : i.recursive) ?? !1, useVariations: a, acceptVariants: a }, c = (i == null ? void 0 : i.substitution) ?? {};
           return oa(e.structural, t.structural, c, s);
         }
-        function T7(e) {
+        function B7(e) {
           let t = e.engine;
           if (e.operator === "Hold") return;
           let i;
@@ -27098,7 +27098,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
         function B1(e, t, i) {
           return e.generation = t, e.value = i(), e.value;
         }
-        var B7 = [5, 5], Pt = class extends Dt {
+        var $7 = [5, 5], Pt = class extends Dt {
           constructor(t, i, a, s) {
             super(t, s == null ? void 0 : s.metadata);
             D(this, "_operator");
@@ -27270,7 +27270,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           get sgn() {
             let t = this.isPure && this._ops.every((i) => i.isConstant) ? void 0 : this.engine._generation;
             return B1(this._sgn, t, () => {
-              if (!(!this.isValid || this.isNumber !== !0)) return T7(this);
+              if (!(!this.isValid || this.isNumber !== !0)) return B7(this);
             });
           }
           get isNaN() {
@@ -27481,17 +27481,17 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           }
           get type() {
             let t = this.isPure && this._ops.every((i) => i.isConstant) ? void 0 : this.engine._generation;
-            return B1(this._type, t, () => new fe($7(this), this.engine._typeResolver)) ?? fe.unknown;
+            return B1(this._type, t, () => new fe(I7(this), this.engine._typeResolver)) ?? fe.unknown;
           }
           simplify(t) {
             var i;
             return ((i = Ds(this, t).at(-1)) == null ? void 0 : i.value) ?? this;
           }
           evaluate(t) {
-            return I7(this.engine, this._computeValue(t))();
+            return z7(this.engine, this._computeValue(t))();
           }
           evaluateAsync(t) {
-            return z7(this.engine, this._computeValueAsync(t))();
+            return F7(this.engine, this._computeValueAsync(t))();
           }
           N() {
             return this.evaluate({ numericApproximation: !0 });
@@ -27582,7 +27582,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
                 }
                 return M.length === 0 ? this.engine.Nothing : M.length === 1 ? M[0] : this.engine._fn("List", M);
               }
-              if (a !== !1 && !s.evaluate && this.isLazyCollection) return F7(this, s, t);
+              if (a !== !1 && !s.evaluate && this.isLazyCollection) return q7(this, s, t);
               let c = D1(this, (w) => w.evaluate(t)), h = this._localScope !== void 0 || (t == null ? void 0 : t.withArguments);
               if (h && (this.engine._pushEvalContext(this._localScope ?? { parent: (g = this.engine.context) == null ? void 0 : g.lexicalScope, bindings: /* @__PURE__ */ new Map() }), t == null ? void 0 : t.withArguments)) for (let [w, M] of Object.entries(t.withArguments)) this.engine.context.values[w] = M;
               let m = (y = s.evaluate) == null ? void 0 : y.call(s, c, { numericApproximation: i, engine: this.engine, materialization: a });
@@ -27607,14 +27607,14 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
                 }
                 return T.length === 0 ? this.engine.Nothing : T.length === 1 ? T[0] : Promise.all(T).then((R) => this.engine._fn("List", R));
               }
-              let s = await C7(this, async (C) => await C.evaluateAsync(t)), c = this._localScope !== void 0 || (t == null ? void 0 : t.withArguments);
+              let s = await N7(this, async (C) => await C.evaluateAsync(t)), c = this._localScope !== void 0 || (t == null ? void 0 : t.withArguments);
               if (c && (this.engine._pushEvalContext(this._localScope ?? { parent: (y = this.engine.context) == null ? void 0 : y.lexicalScope, bindings: /* @__PURE__ */ new Map() }), t == null ? void 0 : t.withArguments)) for (let [C, T] of Object.entries(t.withArguments)) this.engine.context.values[C] = T;
               let h = this.engine, m = { numericApproximation: i, engine: h, signal: t == null ? void 0 : t.signal, eager: t == null ? void 0 : t.materialization }, g = ((w = a.evaluateAsync) == null ? void 0 : w.call(a, s, m)) ?? ((M = a.evaluate) == null ? void 0 : M.call(a, s, m));
               return c && this.engine._popEvalContext(), Promise.resolve(g).then((C) => C ?? h.function(this._operator, s));
             };
           }
         };
-        function $7(e) {
+        function I7(e) {
           if (!e.isValid) return "error";
           if (e.operator === "Function") {
             let i = e.ops[0].type, a = e.ops.slice(1);
@@ -27631,7 +27631,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           }
           return e.valueDefinition ? ln(e.valueDefinition.type.type) ?? "unknown" : "unknown";
         }
-        function I7(e, t) {
+        function z7(e, t) {
           return () => {
             if (e._deadline === void 0) {
               e._deadline = Date.now() + e.timeLimit;
@@ -27641,7 +27641,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
             return t();
           };
         }
-        function z7(e, t) {
+        function F7(e, t) {
           return async () => {
             if (e._deadline === void 0) {
               e._deadline = Date.now() + e.timeLimit;
@@ -27657,11 +27657,11 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           let s = e.ops.map((c) => c.evaluate(i));
           return !a || a.type.isUnknown ? e.engine.function(e.operator, s) : ea(a, s);
         }
-        function F7(e, t, i) {
+        function q7(e, t, i) {
           var g, y;
           if (!e.isValid || (i == null ? void 0 : i.materialization) === !1) return e;
           let a = (i == null ? void 0 : i.materialization) ?? !1;
-          typeof a == "boolean" && (a = B7);
+          typeof a == "boolean" && (a = $7);
           let s = e.isIndexedCollection, c = e.isFiniteCollection, h = [];
           if (!e.isEmptyCollection) if (!s || !c) {
             let w = typeof a == "number" ? a : a[0], M = e.each();
@@ -27689,7 +27689,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           let m = (y = (g = t.collection) == null ? void 0 : g.elttype) == null ? void 0 : y.call(g, e);
           return m && ae(m, "tuple<string, any>") ? e.engine.function("Dictionary", h) : s ? e.engine._fn("List", h) : e.engine.function("Set", [...h]);
         }
-        var Du = class Q4 extends (U1 = Dt, j1 = Symbol.toStringTag, U1) {
+        var Du = class ex extends (U1 = Dt, j1 = Symbol.toStringTag, U1) {
           constructor(i, a, s) {
             super(i, s);
             D(this, j1, "[BoxedString]");
@@ -27735,13 +27735,13 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
             return this._utf8Buffer;
           }
           get unicodeScalars() {
-            return this._unicodeScalarValues === void 0 && (this._unicodeScalarValues = q7(this._string)), this._unicodeScalarValues;
+            return this._unicodeScalarValues === void 0 && (this._unicodeScalarValues = P7(this._string)), this._unicodeScalarValues;
           }
           match(i, a) {
-            return to(i) || (i = this.engine.box(i, { canonical: !1 })), ao(i) ? { [oo(i)]: this } : i instanceof Q4 && this._string === i._string ? {} : null;
+            return to(i) || (i = this.engine.box(i, { canonical: !1 })), ao(i) ? { [oo(i)]: this } : i instanceof ex && this._string === i._string ? {} : null;
           }
         };
-        function q7(e) {
+        function P7(e) {
           let t = [];
           for (let i = 0; i < e.length; i++) {
             let a = e.codePointAt(i);
@@ -27925,11 +27925,11 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
               i = [h];
             }
           }
-          return a.canonical === !0 ? P7(e, t, i, a.metadata, a.scope) : Es(new Pt(e, t, i.map((c) => fr(e, c, { canonical: a.canonical, structural: s, scope: a.scope })), { metadata: a.metadata, canonical: !1, structural: s, scope: a.scope }), a.canonical ?? !1, a.scope);
+          return a.canonical === !0 ? O7(e, t, i, a.metadata, a.scope) : Es(new Pt(e, t, i.map((c) => fr(e, c, { canonical: a.canonical, structural: s, scope: a.scope })), { metadata: a.metadata, canonical: !1, structural: s, scope: a.scope }), a.canonical ?? !1, a.scope);
         }
         function fr(e, t, i) {
           if (t == null) return e.error("missing");
-          if (t instanceof Et) return R7(e, t);
+          if (t instanceof Et) return K7(e, t);
           if (t instanceof Dt) return Es(t, (i == null ? void 0 : i.canonical) ?? !0, i == null ? void 0 : i.scope);
           i = i ? { ...i } : {}, "canonical" in i || (i.canonical = !0);
           let a = i.canonical === !0, s = i.structural ?? !1;
@@ -27960,11 +27960,11 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           }
           return e.symbol("Undefined");
         }
-        function P7(e, t, i, a, s) {
-          let c = O7(e, t, i, a, s);
+        function O7(e, t, i, a, s) {
+          let c = R7(e, t, i, a, s);
           if (c) return c;
           if (t === "List") {
-            let M = i.map((T) => e.box(T, { canonical: !1 })), C = U_("List", M);
+            let M = i.map((T) => e.box(T, { canonical: !1 })), C = W_("List", M);
             return C && C.dtype ? new m1(e, { ops: Pr(e, M, s), shape: C.shape, dtype: C.dtype }, { metadata: a }) : new Pt(e, "List", Pr(e, M, s), { canonical: !0 });
           }
           if (t === "Dictionary") {
@@ -28005,7 +28005,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           }
           return new Pt(e, t, dd(t, y), { metadata: a, canonical: !0, scope: s });
         }
-        function O7(e, t, i, a, s) {
+        function R7(e, t, i, a, s) {
           let c = [];
           if (t === "Add" || t === "Multiply") c = Ai(e, sa(e, i, s), { flatten: t });
           else if (t === "Negate" || t === "Square" || t === "Sqrt" || t === "Exp") c = Ai(e, sa(e, i, s), 1);
@@ -28015,7 +28015,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           else return null;
           if (!c.every((h) => h.isValid)) return new Pt(e, t, c, { metadata: a, canonical: !0 });
           if (t === "Add") return Or(e, c);
-          if (t === "Negate") return r_(c[0]);
+          if (t === "Negate") return n_(c[0]);
           if (t === "Multiply") return ai(e, c);
           if (t === "Divide") return c.length === 2 ? fn(...c) : c.slice(1).reduce((h, m) => fn(h, m), c[0]);
           if (t === "Exp") return Ha(e.E, c[0]);
@@ -28032,7 +28032,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           }
           return null;
         }
-        function R7(e, t) {
+        function K7(e, t) {
           if (t.isZero) return e.Zero;
           if (t.isOne) return e.One;
           if (t.isNegativeOne) return e.NegativeOne;
@@ -28059,10 +28059,10 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
         function sa(e, t, i) {
           return t.every((a) => a instanceof Dt && a.isCanonical) ? t : t.map((a) => e.box(a, { scope: i }));
         }
-        var z1 = class ex {
+        var z1 = class tx {
           constructor(t) {
             D(this, "_items");
-            t ? t instanceof ex ? this._items = new Map(t._items) : this._items = new Map(t) : this._items = /* @__PURE__ */ new Map();
+            t ? t instanceof tx ? this._items = new Map(t._items) : this._items = new Map(t) : this._items = /* @__PURE__ */ new Map();
           }
           has(t) {
             for (let i of this._items.keys()) if (i.isSame(t)) return !0;
@@ -28667,7 +28667,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
             var a, s, c, h;
             return ((s = (a = this._asCollection) == null ? void 0 : a.subsetOf) == null ? void 0 : s.call(a, this._value ?? this, t, i)) ?? ((h = (c = this._value) == null ? void 0 : c.subsetOf) == null ? void 0 : h.call(c, t, i)) ?? !1;
           }
-        }, K7 = ["\\varphi -> \\frac{1+\\sqrt{5}}{2}", V7, j7, (e) => {
+        }, V7 = ["\\varphi -> \\frac{1+\\sqrt{5}}{2}", j7, U7, (e) => {
           let t = pr(e);
           return t ? { value: t, because: "expand" } : void 0;
         }, (e) => {
@@ -28748,8 +28748,8 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           if (e.operator !== "Arctan2") return;
           let [t, i] = e.ops, a = e.engine;
           return t.isFinite === !1 && i.isFinite === !1 ? { value: a.NaN, because: "arctan2" } : t.is(0) && i.is(0) ? { value: a.Zero, because: "arctan2" } : i.isFinite === !1 ? { value: i.isPositive ? a.Zero : a.Pi, because: "arctan2" } : t.isFinite === !1 ? { value: t.isPositive ? a.Pi.div(2) : a.Pi.div(-2), because: "arctan2" } : t.is(0) ? { value: i.isPositive ? a.Zero : a.Pi, because: "arctan2" } : { value: a.function("Arctan", [t.div(i)]).simplify(), because: "arctan2" };
-        }, "\\arcsinh(x) -> \\ln(x+\\sqrt{x^2+1})", "\\arccosh(x) -> \\ln(x+\\sqrt{x^2-1})", "\\arctanh(x) -> \\frac{1}{2}\\ln(\\frac{1+x}{1-x})", "\\arccoth(x) -> \\frac{1}{2}\\ln(\\frac{x+1}{x-1})", "\\arcsech(x) -> \\ln(\\frac{1+\\sqrt{1-x^2}}{x})", "\\arccsch(x) -> \\ln(\\frac{1}{x} + \\sqrt{\\frac{1}{x^2}+1})", J_];
-        function V7(e) {
+        }, "\\arcsinh(x) -> \\ln(x+\\sqrt{x^2+1})", "\\arccosh(x) -> \\ln(x+\\sqrt{x^2-1})", "\\arctanh(x) -> \\frac{1}{2}\\ln(\\frac{1+x}{1-x})", "\\arccoth(x) -> \\frac{1}{2}\\ln(\\frac{x+1}{x-1})", "\\arcsech(x) -> \\ln(\\frac{1+\\sqrt{1-x^2}}{x})", "\\arccsch(x) -> \\ln(\\frac{1}{x} + \\sqrt{\\frac{1}{x^2}+1})", X_];
+        function j7(e) {
           let t = e.operator;
           if (!Ka(t) && !Hl(t)) return;
           let i = e, a = e.engine, s = e.op1.simplify(), c = e.op2.simplify();
@@ -28759,19 +28759,19 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           }
           if (!e.isSame(i)) return { value: e, because: "simplify-relational-operator" };
         }
-        function j7(e) {
+        function U7(e) {
           return e.operator !== "List" || !e.ops.every((t) => Hl(t.operator) || Ka(t.operator)) ? void 0 : { value: e.engine.function("List", e.ops.map((t) => t.simplify())), because: "simplify-system-of-equations" };
         }
         function q1(e) {
           return e === null ? !1 : typeof e == "number" ? Number.isInteger(e) : e.isExact;
         }
-        function U7(e) {
-          if (e.operator === "Element") return H7(e);
-          if (e.operator === "Equal") return W7(e);
-          if (Ka(e.operator)) return Z7(e);
+        function W7(e) {
+          if (e.operator === "Element") return G7(e);
+          if (e.operator === "Equal") return Z7(e);
+          if (Ka(e.operator)) return H7(e);
           throw new Error("Unsupported assumption. Use `Element`, `Equal` or an inequality");
         }
-        function W7(e) {
+        function Z7(e) {
           e.operator;
           let t = e.unknowns;
           if (t.length === 0) {
@@ -28779,7 +28779,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
             return s.symbol === "True" ? "tautology" : s.symbol === "False" ? "contradiction" : (e.canonical.evaluate(), "not-a-predicate");
           }
           let i = e.engine, a = e.op1.symbol;
-          if (a && !J7(i, a) && !e.op2.has(a)) {
+          if (a && !X7(i, a) && !e.op2.has(a)) {
             let s = e.op2.evaluate();
             if (!s.isValid) return "not-a-predicate";
             let c = i.lookupDefinition(a);
@@ -28793,7 +28793,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           }
           return i.context.assumptions.set(e, !0), "ok";
         }
-        function Z7(e) {
+        function H7(e) {
           let t = e.engine, i = "", a, s;
           if (e.operator === "Less" ? (a = e.op1, s = e.op2, i = "<") : e.operator === "LessEqual" ? (a = e.op1, s = e.op2, i = "<=") : e.operator === "Greater" ? (a = e.op2, s = e.op1, i = "<") : e.operator === "GreaterEqual" && (a = e.op2, s = e.op1, i = "<="), !i) return "internal-error";
           let c = a.sub(s), h = t.box([i === "<" ? "Less" : "LessEqual", c, 0]).evaluate();
@@ -28802,10 +28802,10 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           let m = h.unknowns;
           return m.length === 0 ? "not-a-predicate" : (m.length === 1 && (t.lookupDefinition(m[0]) || t.declare(m[0], { type: "real" })), h.operator === "Less" || h.operator, t.context.assumptions.set(h, !0), "ok");
         }
-        function H7(e) {
+        function G7(e) {
           var s, c;
           e.operator;
-          let t = e.engine, i = G7(e.op1);
+          let t = e.engine, i = J7(e.op1);
           if (i.length === 1) {
             let h = e.op2.evaluate();
             if (!h.isValid) return "not-a-predicate";
@@ -28828,10 +28828,10 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
         function P1(e, t) {
           return e.lookupDefinition(t) !== void 0;
         }
-        function G7(e) {
+        function J7(e) {
           return e.symbols.filter((t) => !P1(e.engine, t));
         }
-        function J7(e, t) {
+        function X7(e, t) {
           let i = e.lookupDefinition(t);
           return i ? !!(wt(i) && i.value.isConstant || e._getSymbolValue(t) !== void 0) : !1;
         }
@@ -28866,7 +28866,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
             D(this, "_bignumTolerance");
             D(this, "_negBignumTolerance");
             D(this, "__cache", {});
-            D(this, "_configurationChangeTracker", new A5());
+            D(this, "_configurationChangeTracker", new L5());
             D(this, "_cost");
             D(this, "_commonSymbols", { Pi: null, True: null, False: null, All: null, Nothing: null, None: null, Undefined: null, ImaginaryUnit: null, ExponentialE: null });
             D(this, "_commonNumbers", { "-5": null, "-4": null, "-3": null, "-2": null, 2: null, 3: null, 4: null, 5: null, 6: null, 7: null, 8: null, 9: null, 10: null, 11: null, 12: null, 36: null });
@@ -28890,7 +28890,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
             let a = (t == null ? void 0 : t.ids) ?? vn.getStandardLibrary();
             for (let s of a) N1(this, s);
             for (let s of Object.keys(this._commonSymbols)) this._commonSymbols[s] = new Tu(this, s, { def: this.lookupDefinition(s) });
-            this.True = this._commonSymbols.True, this.False = this._commonSymbols.False, this.Pi = this._commonSymbols.Pi, this.E = this._commonSymbols.ExponentialE, this.Nothing = this._commonSymbols.Nothing, this.pushScope(void 0, "global"), E5(this);
+            this.True = this._commonSymbols.True, this.False = this._commonSymbols.False, this.Pi = this._commonSymbols.Pi, this.E = this._commonSymbols.ExponentialE, this.Nothing = this._commonSymbols.Nothing, this.pushScope(void 0, "global"), A5(this);
           }
           get context() {
             return this._evalContextStack[this._evalContextStack.length - 1];
@@ -28922,7 +28922,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           }
           declareType(t, i, { alias: a } = {}) {
             var h;
-            if (!C5(t)) throw Error(`The type name "${t}" is invalid`);
+            if (!N5(t)) throw Error(`The type name "${t}" is invalid`);
             let s = this.context.lexicalScope;
             if ((h = s.types) != null && h[t]) throw Error(`The type "${t}" is already defined in the current scope`);
             s.types ?? (s.types = {}), a ?? (a = !1), s.types[t] = { kind: "reference", name: t, alias: a, def: void 0 };
@@ -28936,7 +28936,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
             return C1(t);
           }
           static getLatexDictionary(t = "all") {
-            return P6(t);
+            return O6(t);
           }
           toJSON() {
             return "[ComputeEngine]";
@@ -29029,7 +29029,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
             if (typeof t == "number") return Number.isInteger(t) ? new Kt(t, a, i) : a(t);
             if (typeof t == "bigint") return new Kt(t, a, i);
             if (Ua(t)) return new Kt({ rational: t }, a, i);
-            if (t instanceof Oe) return t.isInteger() && t.e <= F5 ? new Kt(It(t.toString()), a, i) : a(t);
+            if (t instanceof Oe) return t.isInteger() && t.e <= q5 ? new Kt(It(t.toString()), a, i) : a(t);
             if (t instanceof B) return t.im === 0 ? this._numericValue(t.re) : a({ re: t.re, im: t.im });
             if ("im" in t || "re" in t) return t.im !== void 0 && t.im !== 0 ? a(t) : t.re instanceof Oe && t.re.isInteger() ? new Kt({ rational: [It(t.re.toString()), BigInt(1)] }, a, i) : typeof t.re == "number" && Number.isInteger(t.re) ? new Kt({ rational: [t.re, 1] }, a, i) : a(t);
             if ("radical" in t || "rational" in t) {
@@ -29274,9 +29274,9 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
             return xu(this, t, i);
           }
           getRuleSet(t) {
-            if (t ?? (t = "standard-simplification"), t === "standard-simplification") return this._cache("standard-simplification-rules", () => xu(this, K7, { canonical: !0 }));
-            if (t === "solve-univariate") return this._cache("univariate-roots-rules", () => xu(this, k7));
-            if (t === "harmonization") return this._cache("harmonization-rules", () => xu(this, S7));
+            if (t ?? (t = "standard-simplification"), t === "standard-simplification") return this._cache("standard-simplification-rules", () => xu(this, V7, { canonical: !0 }));
+            if (t === "solve-univariate") return this._cache("univariate-roots-rules", () => xu(this, S7));
+            if (t === "harmonization") return this._cache("harmonization-rules", () => xu(this, M7));
           }
           _fn(t, i, a) {
             let s = (a == null ? void 0 : a.canonical) ?? !0;
@@ -29288,7 +29288,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
             let a = { imaginaryUnit: "\\imaginaryI", positiveInfinity: "\\infty", negativeInfinity: "-\\infty", notANumber: "\\operatorname{NaN}", decimalSeparator: this.decimalSeparator, digitGroup: 3, digitGroupSeparator: "\\,", exponentProduct: "\\cdot", beginExponentMarker: "10^{", endExponentMarker: "}", truncationMarker: "\\ldots", repeatingDecimal: "auto", skipSpace: !0, parseNumbers: "auto", getSymbolType: (c) => {
               let h = this.lookupDefinition(c);
               return h ? kt(h) ? h.operator.signature : wt(h) ? h.value.type : fe.unknown : fe.unknown;
-            }, parseUnexpectedToken: (c, h) => null, preserveLatex: !1 }, s = Z6(hs(t) ?? t, this._indexedLatexDictionary, { ...a, ...i });
+            }, parseUnexpectedToken: (c, h) => null, preserveLatex: !1 }, s = H6(hs(t) ?? t, this._indexedLatexDictionary, { ...a, ...i });
             if (s === null) throw Error("Failed to parse LaTeX string");
             return this.box(s, { canonical: (i == null ? void 0 : i.canonical) ?? !0 });
           }
@@ -29306,7 +29306,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           assume(t) {
             try {
               let i = Xh(t) ? this.parse(t, { canonical: !1 }) : this.box(t, { canonical: !1 });
-              return this._generation += 1, U7(i);
+              return this._generation += 1, W7(i);
             } catch (i) {
               throw console.error(i.message.toString()), i;
             }
@@ -29357,9 +29357,9 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
             g.length > 0 && (a += `
    └ ${g}`);
           } else a = "unknown";
-          return i && (i.isValid ? i.isCanonical ? a += ` = ${rs}${i.toString()}${ci}` : a += ` = ${t5}${i.toString()}${ci} (not canonical)` : a += ` = ${i5}${i.toString()}${ci} (not valid)`), a;
+          return i && (i.isValid ? i.isCanonical ? a += ` = ${rs}${i.toString()}${ci}` : a += ` = ${i5}${i.toString()}${ci} (not canonical)` : a += ` = ${r5}${i.toString()}${ci} (not valid)`), a;
         }
-        var X7 = "0.30.2";
+        var Y7 = "0.30.2";
         return globalThis[Symbol.for("io.cortexjs.compute-engine")] = { ComputeEngine: O1.prototype.constructor, version: "0.30.2" }, x(_);
       })();
       /*! Bundled license information:
@@ -29385,8 +29385,8 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
     }));
   })(nl, nl.exports)), nl.exports;
 }
-var VM = KM();
-const jM = [
+var jM = VM();
+const UM = [
   [/\\(?:text|operatorname)\s*\{\s*ReLU\s*\}/gi, "\\operatorname{ReLU}"],
   [/\\(?:text|operatorname)\s*\{\s*relu\s*\}/gi, "\\operatorname{ReLU}"],
   [/\\(?:text|operatorname)\s*\{\s*sigmoid\s*\}/gi, "\\operatorname{sigmoid}"],
@@ -29396,9 +29396,9 @@ const jM = [
   [/\\(?:text|operatorname)\s*\{\s*max\s*\}/gi, "\\max"],
   [/\\(?:text|operatorname)\s*\{\s*min\s*\}/gi, "\\min"]
 ];
-function tx(r) {
+function ix(r) {
   let n = r;
-  for (const [o, l] of jM)
+  for (const [o, l] of UM)
     n = n.replace(o, l);
   return n;
 }
@@ -29435,7 +29435,7 @@ function z2(r, n, o) {
   }
   return l;
 }
-const ix = {
+const rx = {
   α: "\\alpha",
   β: "\\beta",
   γ: "\\gamma",
@@ -29464,12 +29464,12 @@ const ix = {
   Σ: "\\Sigma",
   Ω: "\\Omega",
   π: "\\pi"
-}, UM = new RegExp(`[${Object.keys(ix).join("")}]`, "g");
-function WM(r) {
-  return r.replace(UM, (n) => `${ix[n]} `);
-}
+}, WM = new RegExp(`[${Object.keys(rx).join("")}]`, "g");
 function ZM(r) {
-  let n = WM(r);
+  return r.replace(WM, (n) => `${rx[n]} `);
+}
+function HM(r) {
+  let n = ZM(r);
   return n = n.replace(/ŷ/g, "\\hat{y}"), n = n.replace(/x̄/g, "\\bar{x}"), n = n.replace(/ȳ/g, "\\bar{y}"), n = n.replace(/ỹ/g, "\\tilde{y}"), n = n.replace(/([a-zA-Z])\u0302/g, "\\hat{$1}"), n = n.replace(/([a-zA-Z])\u0304/g, "\\bar{$1}"), n = n.replace(/([a-zA-Z])\u0303/g, "\\tilde{$1}"), n = n.replace(/\\(?:hat|widehat)\s*\{\s*([a-zA-Z][a-zA-Z0-9]*)\s*\}/g, "\\mathrm{mrwhat$1}"), n = n.replace(/\\(?:bar|overline)\s*\{\s*([a-zA-Z][a-zA-Z0-9]*)\s*\}/g, "\\mathrm{mrwbar$1}"), n = n.replace(/\\(?:tilde|widetilde)\s*\{\s*([a-zA-Z][a-zA-Z0-9]*)\s*\}/g, "\\mathrm{mrwtilde$1}"), n = n.replace(/\\(?:vec|overrightarrow)\s*\{\s*([a-zA-Z][a-zA-Z0-9]*)\s*\}/g, "\\mathrm{mrwvec$1}"), n = n.replace(/\b([a-zA-Z])\s*\^\s*(?:\*|\\ast|\{\s*(?:\*|\\ast)\s*\})/g, "\\mathrm{mrwstar$1}"), n = n.replace(
     /\b([a-zA-Z])\s*\^\s*\{\s*\(\s*([a-zA-Z0-9]+)\s*\)\s*\}/g,
     "\\mathrm{mrwlayer$1L$2}"
@@ -29484,7 +29484,7 @@ function ZM(r) {
     }
   ), n;
 }
-function HM(r) {
+function GM(r) {
   const n = r.match(/\bmrw(?:what|bar|tilde|vec|star|layer|sub)[a-zA-Z0-9]+\b/g);
   return n ? Array.from(new Set(n)) : [];
 }
@@ -29501,7 +29501,7 @@ function F2(r) {
   const l = r.match(/^mrwsub([a-zA-Z])S([a-zA-Z0-9]+)$/);
   return l ? `${l[1]}_{${l[2].replace(/C/g, ",")}}` : r;
 }
-function rx(r) {
+function nx(r) {
   return r.replace(
     /\\mathrm\{(mrw(?:what|bar|tilde|vec|star|layer|sub)[a-zA-Z0-9]+)\}/g,
     (n, o) => F2(o)
@@ -29511,7 +29511,7 @@ function rx(r) {
   );
 }
 const q2 = 2e3, mm = /\\(?:text|textrm|textsf|texttt|mbox)\s*\{/g;
-function nx(r) {
+function ax(r) {
   const n = (r ?? "").trim();
   if (!n) return [];
   const o = [];
@@ -29527,7 +29527,7 @@ function nx(r) {
   }
   return (/\\textasciicircum\b/.test(n) || /\\\^\{\}/.test(n) || /\\\^(?:\s|$)/.test(n)) && (o.some((u) => u.includes("^") || u.includes("textasciicircum")) || o.push("^ (acento literal)")), o;
 }
-function GM(r) {
+function JM(r) {
   let n = (r ?? "").trim();
   if (!n) return "";
   let o = !0;
@@ -29537,9 +29537,9 @@ function GM(r) {
 }
 function Lo(r, n) {
   let o = (r ?? "").trim();
-  return o ? (o = tx(o), o = ZM(o), o = o.replace(/\\left\s*([(\[{|])/g, "$1"), o = o.replace(/\\right\s*([)\]}|])/g, "$1"), o = o.replace(/\\left\s*\./g, ""), o = o.replace(/\\right\s*\./g, ""), o = o.replace(new RegExp("(?<!\\\\)\\\\(?:,|;|:|!|quad|qquad| )+", "g"), " "), o = o.replace(/\^\{\\prime\}/g, "'"), o = o.replace(/\^\\prime/g, "'"), o = o.replace(/\\prime/g, "'"), o = o.replace(/\\cdot/g, "\\cdot "), o = o.replace(/\\times/g, "\\cdot "), o = o.replace(/\\mathbin\{\/\}/g, "/"), o = o.replace(/\\slash\b/g, "/"), o = o.replace(/\\mathrm\{e\}/g, "e"), (n == null ? void 0 : n.decimalSeparator) === "," && (o = JM(o, n.multiArgFunctions)), o.replace(/\s+/g, " ").trim()) : "";
+  return o ? (o = ix(o), o = HM(o), o = o.replace(/\\left\s*([(\[{|])/g, "$1"), o = o.replace(/\\right\s*([)\]}|])/g, "$1"), o = o.replace(/\\left\s*\./g, ""), o = o.replace(/\\right\s*\./g, ""), o = o.replace(new RegExp("(?<!\\\\)\\\\(?:,|;|:|!|quad|qquad| )+", "g"), " "), o = o.replace(/\^\{\\prime\}/g, "'"), o = o.replace(/\^\\prime/g, "'"), o = o.replace(/\\prime/g, "'"), o = o.replace(/\\cdot/g, "\\cdot "), o = o.replace(/\\times/g, "\\cdot "), o = o.replace(/\\mathbin\{\/\}/g, "/"), o = o.replace(/\\slash\b/g, "/"), o = o.replace(/\\mathrm\{e\}/g, "e"), (n == null ? void 0 : n.decimalSeparator) === "," && (o = XM(o, n.multiArgFunctions)), o.replace(/\s+/g, " ").trim()) : "";
 }
-function JM(r, n) {
+function XM(r, n) {
   let o = "", l = 0;
   const u = [];
   for (; l < r.length; ) {
@@ -29564,7 +29564,7 @@ function JM(r, n) {
   }
   return o;
 }
-function ax(r, n) {
+function ox(r, n) {
   const o = (r ?? "").trim();
   if (!o)
     return { valid: !1, normalized: "", error: "Digite uma expressão matemática antes de adicionar." };
@@ -29574,7 +29574,7 @@ function ax(r, n) {
       normalized: "",
       error: `A expressão excede o limite de ${q2} caracteres.`
     };
-  const l = tx(o), u = nx(l);
+  const l = ix(o), u = ax(l);
   if (u.length > 0) {
     const k = u[0].slice(0, 40);
     return {
@@ -29609,7 +29609,7 @@ function ax(r, n) {
       normalized: d,
       error: "Há parênteses vazios na expressão."
     };
-  if (XM(d) > 1)
+  if (YM(d) > 1)
     return {
       valid: !1,
       normalized: d,
@@ -29639,7 +29639,7 @@ function ax(r, n) {
   }
   return { valid: !0, normalized: d };
 }
-function XM(r) {
+function YM(r) {
   let n = 0, o = 0;
   for (let l = 0; l < r.length; l++) {
     const u = r[l];
@@ -29671,7 +29671,7 @@ function Rn(r) {
   const u = r.slice(l).trim();
   return u && n.push(u), n;
 }
-function ox(r) {
+function sx(r) {
   var _, k, S, N, $;
   const n = r.trim(), o = n.match(/^\\nabla\s*([a-zA-Z]+)(?:\s*\((.+)\))?$/);
   if (o) {
@@ -29794,14 +29794,14 @@ function ox(r) {
   }
   return null;
 }
-function sx(r) {
+function lx(r) {
   const o = r.trim().match(/^([a-zA-Z]+)\s*\((.+)\)$/);
   if (!o || (/* @__PURE__ */ new Set(["sin", "cos", "tan", "ln", "log", "exp", "sqrt", "abs", "relu", "sigmoid", "max", "min"])).has(o[1].toLowerCase())) return null;
   const u = Rn(o[2]);
   return { fnName: o[1], argLatex: o[2].trim(), argsLatex: u };
 }
-const YM = /^\\(alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|vartheta|iota|kappa|lambda|mu|nu|xi|rho|sigma|tau|upsilon|phi|varphi|chi|psi|omega|Gamma|Delta|Theta|Lambda|Xi|Sigma|Phi|Psi|Omega)(?:\s*_\s*(?:\{([a-zA-Z0-9])\}|([a-zA-Z0-9])))?$/;
-function lx(r) {
+const QM = /^\\(alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|vartheta|iota|kappa|lambda|mu|nu|xi|rho|sigma|tau|upsilon|phi|varphi|chi|psi|omega|Gamma|Delta|Theta|Lambda|Xi|Sigma|Phi|Psi|Omega)(?:\s*_\s*(?:\{([a-zA-Z0-9])\}|([a-zA-Z0-9])))?$/;
+function ux(r) {
   const n = r.trim(), o = n.match(/^(?:\\mathrm\{(mrw[a-zA-Z0-9]+)\}|(mrw[a-zA-Z0-9]+))$/);
   if (o)
     return o[1] || o[2];
@@ -29810,7 +29810,7 @@ function lx(r) {
     const d = l[1], p = l[2] || l[3];
     return !p && d === "e" ? null : p ? `${d}_${p}` : d;
   }
-  const u = n.match(YM);
+  const u = n.match(QM);
   if (u) {
     const d = u[1], p = u[2] || u[3];
     return p ? `${d}_${p}` : d;
@@ -29826,12 +29826,12 @@ function ht(r, n = {}) {
     return null;
   }
 }
-function QM(r) {
+function eC(r) {
   if (r.remaining -= 1, r.remaining < 0)
     throw new Error("Evaluation node budget exceeded");
 }
 function Xe(r, n, o) {
-  if (QM(o), typeof r == "number")
+  if (eC(o), typeof r == "number")
     return r;
   if (typeof r == "string")
     return r in n ? n[r] : r === "Pi" ? Math.PI : r === "ExponentialE" || r === "e" ? Math.E : r === "ImaginaryUnit" ? NaN : NaN;
@@ -29943,20 +29943,20 @@ function Mr(r) {
   }
   return l(r), n;
 }
-function wC(r, n, o, l = {}) {
+function kC(r, n, o, l = {}) {
   const d = ht(r, { env: { ...l, [n]: o + 1e-5 } }), p = ht(r, { env: { ...l, [n]: o - 1e-5 } });
   if (d === null || p === null) return null;
   const f = (d - p) / (2 * 1e-5);
   return Number.isFinite(f) ? f : null;
 }
-function ux(r) {
+function cx(r) {
   if (!Array.isArray(r)) return 1;
   let n = 1;
   for (let o = 1; o < r.length; o++)
-    n += ux(r[o]);
+    n += cx(r[o]);
   return n;
 }
-const eC = 400, tC = [-3, -1.5, -0.5, 0.5, 1, 2, 3.5];
+const tC = 400, iC = [-3, -1.5, -0.5, 0.5, 1, 2, 3.5];
 class Fi {
   constructor() {
     D(this, "id", "cortex-compute-engine");
@@ -29968,10 +29968,10 @@ class Fi {
     });
     D(this, "ce");
     D(this, "declaredSymbols", /* @__PURE__ */ new Set());
-    this.ce = new VM.ComputeEngine();
+    this.ce = new jM.ComputeEngine();
   }
   ensureSymbolsDeclared(n) {
-    for (const o of HM(n))
+    for (const o of GM(n))
       if (!this.declaredSymbols.has(o))
         try {
           this.ce.declare(o, "number"), this.declaredSymbols.add(o);
@@ -29979,7 +29979,7 @@ class Fi {
         }
   }
   async parse(n, o) {
-    const l = ax(n, {
+    const l = ox(n, {
       decimalSeparator: o == null ? void 0 : o.decimalSeparator,
       multiArgFunctions: o == null ? void 0 : o.multiArgFunctions
     });
@@ -29997,7 +29997,7 @@ class Fi {
         valid: !1,
         normalized: l.normalized,
         error: "Expressão matemática não reconhecida. Verifique a sintaxe."
-      } : ux(b) > eC ? {
+      } : cx(b) > tC ? {
         valid: !1,
         normalized: l.normalized,
         error: "Expressão muito extensa para validação simbólica."
@@ -30058,7 +30058,7 @@ class Fi {
     ), p = l && d.includes(l) ? l : d[0];
     if (d.length <= 1) {
       let f = 0;
-      for (const b of tC) {
+      for (const b of iC) {
         if (u != null && u.aborted) break;
         const v = p ? { [p]: b } : {}, x = ht(n, { env: v }), _ = ht(o, { env: v });
         if (x === null || _ === null) continue;
@@ -30156,7 +30156,7 @@ class Fi {
   toLatex(n) {
     try {
       const o = this.ce.box(n).latex;
-      return rx(o);
+      return nx(o);
     } catch {
       return "";
     }
@@ -30168,7 +30168,7 @@ class Fi {
    *   blocks obvious unreduced artifacts like `1*x`, `0+x`, `x^1`, `2x + 10 + 2`).
    */
   isSimplified(n, o) {
-    return o ? Jr(n) : cx(n);
+    return o ? Jr(n) : hx(n);
   }
   dispose() {
   }
@@ -30183,7 +30183,7 @@ function Do(r) {
 function kr(r) {
   return typeof r == "number" ? !0 : typeof r == "object" && r !== null && !Array.isArray(r) ? r.num !== void 0 : typeof r == "string" ? r === "Pi" || r === "ExponentialE" : !1;
 }
-function cx(r) {
+function hx(r) {
   if (kr(r)) return !0;
   if (!Array.isArray(r) || r.length === 0) return !1;
   const [n, ...o] = r;
@@ -30191,7 +30191,7 @@ function cx(r) {
     return kr(o[0]);
   if ((n === "Rational" || n === "Divide") && o.length === 2) {
     const l = fm(o[0]), u = fm(o[1]);
-    return l !== null && u !== null && u !== 0 && u !== 1 ? iC(Math.abs(l), Math.abs(u)) === 1 : !1;
+    return l !== null && u !== null && u !== 0 && u !== 1 ? rC(Math.abs(l), Math.abs(u)) === 1 : !1;
   }
   if (n === "Sqrt" && o.length === 1) {
     const l = fm(o[0]);
@@ -30200,7 +30200,7 @@ function cx(r) {
       return !Number.isInteger(u);
     }
   }
-  return n === "Delimiter" && o.length === 1 ? cx(o[0]) : !1;
+  return n === "Delimiter" && o.length === 1 ? hx(o[0]) : !1;
 }
 function Jr(r) {
   if (typeof r == "number" || typeof r == "string" || !Array.isArray(r) || r.length === 0) return !0;
@@ -30239,7 +30239,7 @@ function P2(r) {
 function O2(r) {
   return Array.isArray(r) && r[0] === "Negate" && kr(r[1]);
 }
-function iC(r, n) {
+function rC(r, n) {
   let o = r, l = n;
   for (; l !== 0; ) {
     const u = o % l;
@@ -30292,7 +30292,7 @@ function al(r) {
   const o = n.match(/^(-?[a-zA-Z0-9]+)/);
   return o ? { value: o[1], rest: n.slice(o[0].length) } : null;
 }
-async function rC(r, n, o, l) {
+async function nC(r, n, o, l) {
   if (n.includes("\\int"))
     return {
       handled: !0,
@@ -30334,7 +30334,7 @@ async function rC(r, n, o, l) {
   if (d.valid && p.valid && f.valid && d.canonicalJson !== void 0 && p.canonicalJson !== void 0 && f.canonicalJson !== void 0) {
     const v = ht(d.canonicalJson), x = ht(p.canonicalJson), _ = ht(u.canonicalJson);
     if (v !== null && x !== null && _ !== null) {
-      const k = nC(f.canonicalJson, r.varName, v, x, 256);
+      const k = aC(f.canonicalJson, r.varName, v, x, 256);
       if (k !== null) {
         const S = 1e-4 * Math.max(1, Math.abs(k));
         return Math.abs(k - _) <= S ? {
@@ -30375,7 +30375,7 @@ async function rC(r, n, o, l) {
     message: "Não foi possível validar a integral definida."
   };
 }
-function nC(r, n, o, l, u) {
+function aC(r, n, o, l, u) {
   if (o === l) return 0;
   const d = (l - o) / u, p = ht(r, { env: { [n]: o } }), f = ht(r, { env: { [n]: l } });
   if (p === null || f === null) return null;
@@ -30408,7 +30408,7 @@ function K2(r) {
     bodyLatex: v
   } : null;
 }
-async function aC(r, n, o, l) {
+async function oC(r, n, o, l) {
   const u = n.trim(), d = /^\+?\\infty$/.test(u), p = /^-\\infty$/.test(u);
   let f = null;
   if (!d && !p) {
@@ -30428,7 +30428,7 @@ async function aC(r, n, o, l) {
       });
       if (_ !== null && Math.abs(_ - f) <= 1e-6 * Math.max(1, Math.abs(f)))
         return { handled: !0, valid: !0, method: "symbolic", message: "Limite correto." };
-      const k = await oC(
+      const k = await sC(
         b.canonicalJson,
         r.varName,
         x,
@@ -30500,7 +30500,7 @@ async function aC(r, n, o, l) {
     message: "O valor informado para o limite não confere."
   };
 }
-async function oC(r, n, o, l, u) {
+async function sC(r, n, o, l, u) {
   if (!Array.isArray(r) || r[0] !== "Divide" || r.length !== 3)
     return null;
   let d = l.toLatex(r[1]), p = l.toLatex(r[2]);
@@ -30514,12 +30514,12 @@ async function oC(r, n, o, l, u) {
   }
   return null;
 }
-const sC = /^\\begin\{([bpv]matrix)\}([\s\S]*?)\\end\{\1\}$/;
+const lC = /^\\begin\{([bpv]matrix)\}([\s\S]*?)\\end\{\1\}$/;
 function In(r) {
   return /\\begin\{[bpv]matrix\}/.test(r) || /\\det\b/.test(r) || /\^\s*(?:T|\\top|\\mathsf\{T\}|\{\s*(?:T|\\top|\\mathsf\{T\})\s*\})/.test(r);
 }
-function lC(r) {
-  const n = r.trim().match(sC);
+function uC(r) {
+  const n = r.trim().match(lC);
   return !n || n[1] === "vmatrix" ? null : rf(n[2]);
 }
 function rf(r) {
@@ -30534,7 +30534,7 @@ function rf(r) {
   };
 }
 function tl(r, n) {
-  const o = dC(r.trim());
+  const o = pC(r.trim());
   if (!o)
     return { ok: !1, error: "Expressão matricial inválida." };
   let l = 0;
@@ -30636,7 +30636,7 @@ function tl(r, n) {
       const N = k.value;
       if (N.kind !== "matrix")
         return { ok: !1, error: "Transposta (^T) só pode ser aplicada a matrizes ou vetores." };
-      k = { ok: !0, value: uC(N) };
+      k = { ok: !0, value: cC(N) };
     }
     return k;
   }
@@ -30663,7 +30663,7 @@ function tl(r, n) {
     if (k.type === "atom") {
       const N = n.getVariable(k.value);
       if (N) {
-        const $ = lC(N.rhsLatex);
+        const $ = uC(N.rhsLatex);
         if ($) return { ok: !0, value: $ };
       }
       return { ok: !0, value: { kind: "scalar", latex: k.value } };
@@ -30681,7 +30681,7 @@ function gm(r, n) {
     rows: r.rows.map((o) => o.map((l) => `(${n}) \\cdot (${l})`))
   };
 }
-function uC(r) {
+function cC(r) {
   const n = [];
   for (let o = 0; o < r.numCols; o++) {
     const l = [];
@@ -30705,10 +30705,10 @@ function V2(r) {
     error: "Determinante simbólico nativo suporta matrizes de até 4×4."
   } : {
     ok: !0,
-    value: { kind: "scalar", latex: hx(r.rows) }
+    value: { kind: "scalar", latex: dx(r.rows) }
   };
 }
-function hx(r) {
+function dx(r) {
   const n = r.length;
   if (n === 1) return `(${r[0][0]})`;
   if (n === 2)
@@ -30716,7 +30716,7 @@ function hx(r) {
   const o = [];
   for (let l = 0; l < n; l++) {
     const u = r.slice(1).map((p) => p.filter((f, b) => b !== l)), d = l % 2 === 0 ? "+" : "-";
-    o.push(`${d} (${r[0][l]}) \\cdot (${hx(u)})`);
+    o.push(`${d} (${r[0][l]}) \\cdot (${dx(u)})`);
   }
   return `(${o.join(" ").replace(/^\+\s*/, "")})`;
 }
@@ -30746,7 +30746,7 @@ async function bm(r, n, o, l) {
     }
   return { equivalent: !0, method: "symbolic" };
 }
-async function cC(r, n) {
+async function hC(r, n) {
   for (const o of r.rows)
     for (const l of o) {
       const u = await n.parse(l);
@@ -30758,10 +30758,10 @@ async function cC(r, n) {
     }
   return !0;
 }
-function hC(r) {
+function dC(r) {
   return ["Matrix", ["List", ...r.rows.map((n) => ["List", ...n])]];
 }
-function dC(r) {
+function pC(r) {
   const n = [];
   let o = 0;
   for (; o < r.length; ) {
@@ -30812,7 +30812,7 @@ function dC(r) {
   }
   return n;
 }
-class pC {
+class mC {
   constructor() {
     D(this, "functions", /* @__PURE__ */ new Map());
     D(this, "variables", /* @__PURE__ */ new Map());
@@ -30896,12 +30896,12 @@ class pC {
     return n;
   }
 }
-function mC(r, n) {
+function fC(r, n) {
   var v;
   const o = Pi(r);
   if (!o)
     return { intent: "expression" };
-  const { lhs: l, rhs: u } = o, d = ox(l);
+  const { lhs: l, rhs: u } = o, d = sx(l);
   if (d) {
     const x = d.kind === "gradient" ? `nabla_${d.fnName}(${d.evalAtLatex ?? ""})` : d.fnName ? `${d.fnName}_d${(d.vars ?? [d.varName]).join("")}(${d.evalAtLatex ?? ""})` : `d/d${d.varName}(${d.innerExprLatex ?? ""})`;
     return {
@@ -30936,7 +30936,7 @@ function mC(r, n) {
       };
     }
   }
-  const f = sx(l);
+  const f = lx(l);
   if (f) {
     const x = f.argsLatex.every((k) => /^[a-zA-Z]$/.test(k));
     return !n.getFunction(f.fnName) && x ? {
@@ -30957,7 +30957,7 @@ function mC(r, n) {
       argsLatex: f.argsLatex
     };
   }
-  const b = lx(l);
+  const b = ux(l);
   return b ? n.getVariable(b) ? {
     intent: "equality",
     lhs: l,
@@ -30975,7 +30975,7 @@ function mC(r, n) {
     rhs: u
   };
 }
-async function fC(r, n, o, l, u, d) {
+async function gC(r, n, o, l, u, d) {
   if (!r)
     return { coherent: !0 };
   for (const p of o) {
@@ -31075,10 +31075,10 @@ let U2 = 0;
 function W2(r) {
   return U2 += 1, `${r}_${Date.now().toString(36)}_${U2}`;
 }
-class gC {
+class bC {
   constructor(n = {}) {
     D(this, "adapter");
-    D(this, "scope", new pC());
+    D(this, "scope", new mC());
     D(this, "exercise", {
       id: "scratchpad",
       statement: "",
@@ -31133,7 +31133,7 @@ class gC {
         decimalSeparator: this.resolveDecimalSeparator()
       }), u = Pi(l);
       if (!u) continue;
-      const d = sx(u.lhs), f = In(u.rhs) ? { canonicalJson: void 0 } : await this.adapter.parse(u.rhs, {
+      const d = lx(u.lhs), f = In(u.rhs) ? { canonicalJson: void 0 } : await this.adapter.parse(u.rhs, {
         decimalSeparator: this.resolveDecimalSeparator()
       });
       if (d)
@@ -31156,7 +31156,7 @@ class gC {
     }
   }
   extractVarNameFromLhs(n) {
-    return lx(n);
+    return ux(n);
   }
   getMultiArgFunctions() {
     const n = /* @__PURE__ */ new Set();
@@ -31217,12 +31217,12 @@ class gC {
     return d === 0 ? n : (u += n.slice(d), u);
   }
   async parseAssertionInput(n) {
-    const o = this.resolveDecimalSeparator(), l = this.getMultiArgFunctions(), u = ax(n, { decimalSeparator: o, multiArgFunctions: l });
+    const o = this.resolveDecimalSeparator(), l = this.getMultiArgFunctions(), u = ox(n, { decimalSeparator: o, multiArgFunctions: l });
     if (!u.valid)
       return { valid: !1, error: u.error };
     const d = Pi(u.normalized);
     if (d) {
-      const f = !!ox(d.lhs) || !!R2(d.lhs) || !!K2(d.lhs);
+      const f = !!sx(d.lhs) || !!R2(d.lhs) || !!K2(d.lhs);
       if (In(u.normalized))
         return { valid: !0, canonicalJson: void 0 };
       if (f) {
@@ -31377,7 +31377,7 @@ class gC {
   }
   async validateSingleAssertion(n, o, l) {
     var te, G, W;
-    const u = this.resolveDecimalSeparator(), d = this.getMultiArgFunctions(), p = Lo(n.latex, { decimalSeparator: u, multiArgFunctions: d }), f = mC(p, this.scope);
+    const u = this.resolveDecimalSeparator(), d = this.getMultiArgFunctions(), p = Lo(n.latex, { decimalSeparator: u, multiArgFunctions: d }), f = fC(p, this.scope);
     if (n.intent = f.intent, f.intent === "expression") {
       if (this.variant === "scratchpad") {
         let K = "";
@@ -31433,7 +31433,7 @@ class gC {
         return;
       }
       if (K.value.kind === "matrix")
-        E = K.value, n.canonical = hC(E);
+        E = K.value, n.canonical = dC(E);
       else {
         const U = await this.adapter.parse(K.value.latex, { decimalSeparator: u });
         if (!U.valid) {
@@ -31465,7 +31465,7 @@ class gC {
         S !== void 0 ? this.expandWithScope(S) : void 0,
         n.sequence
       );
-      const K = ((W = (G = Pi(n.latex)) == null ? void 0 : G.lhs) == null ? void 0 : W.trim()) || rx(b);
+      const K = ((W = (G = Pi(n.latex)) == null ? void 0 : G.lhs) == null ? void 0 : W.trim()) || nx(b);
       n.status = "correct", n.stepKind = "intermediate", n.feedback = {
         message: this.variant === "scratchpad" ? `Definição $${K}$ registrada no rascunho.` : `Definição auxiliar $${K}$ registrada.`,
         severity: "success"
@@ -31681,7 +31681,7 @@ class gC {
     else if (f.intent === "equality") {
       const K = R2(b), U = K ? null : K2(b);
       if (K && this.adapter instanceof Fi) {
-        const q = await rC(K, x, this.adapter, l);
+        const q = await nC(K, x, this.adapter, l);
         if (B = q.method || "symbolic", !q.valid) {
           n.status = "incorrect", n.stepKind = null, n.feedback = {
             message: q.message || "O resultado da integral não confere.",
@@ -31695,7 +31695,7 @@ class gC {
         }
         z = !0;
       } else if (U && this.adapter instanceof Fi) {
-        const q = await aC(U, x, this.adapter, l);
+        const q = await oC(U, x, this.adapter, l);
         if (B = q.method || "symbolic", !q.valid) {
           n.status = "incorrect", n.stepKind = null, n.feedback = {
             message: q.message || "O valor do limite não confere.",
@@ -31782,7 +31782,7 @@ class gC {
     }
     if (!z) return;
     if ($ !== void 0) {
-      const K = await fC(
+      const K = await gC(
         f.targetKey,
         $,
         o,
@@ -31839,7 +31839,7 @@ class gC {
             this.adapter,
             p
           )).equivalent) continue;
-          return x.requireSimplified && !await cC(d, this.adapter) ? (n.stepKind = "intermediate", n.feedback = _i("unsimplified"), !0) : (n.stepKind = "goal_match", n.validation = {
+          return x.requireSimplified && !await hC(d, this.adapter) ? (n.stepKind = "intermediate", n.feedback = _i("unsimplified"), !0) : (n.stepKind = "goal_match", n.validation = {
             engineId: this.adapter.id,
             ...n.validation,
             matchedExpectedResultId: x.id
@@ -31905,7 +31905,7 @@ class gC {
 function No(r) {
   return r.replace(/\s+/g, "");
 }
-function bC(r, n) {
+function yC(r, n) {
   var u;
   const o = [], l = r.title || (n.exerciseId === "scratchpad" ? "Rascunho Matemático" : "Resolução Passo a Passo");
   if (o.push(`## ${l}`), r.statement && o.push("", r.statement), r.definitions && r.definitions.length > 0) {
@@ -31923,7 +31923,7 @@ function bC(r, n) {
   return o.join(`
 `);
 }
-const yC = `
+const vC = `
 :host {
   --mrw-bg: #ffffff;
   --mrw-surface: #ffffff;
@@ -32578,7 +32578,7 @@ math-field.mrw-static-math {
   }
 }
 `;
-class dx extends HTMLElement {
+class px extends HTMLElement {
   constructor() {
     super();
     D(this, "core");
@@ -32590,7 +32590,7 @@ class dx extends HTMLElement {
     D(this, "isSubmitting", !1);
     D(this, "initializedFromChildJson", !1);
     D(this, "liveMessage", "");
-    this.core = new gC(), this.shadow = this.attachShadow({ mode: "open" }), bt && (bt.soundsDirectory = null);
+    this.core = new bC(), this.shadow = this.attachShadow({ mode: "open" }), bt && (bt.soundsDirectory = null);
   }
   static setFontsDirectory(o) {
     bt && (bt.fontsDirectory = o);
@@ -32734,7 +32734,7 @@ class dx extends HTMLElement {
     (o = this.mathInput) == null || o.focus();
   }
   exportMarkdown() {
-    return bC(this.core.getExercise(), this.core.getResult());
+    return yC(this.core.getExercise(), this.core.getResult());
   }
   async copyMarkdownToClipboard(o) {
     const l = this.exportMarkdown();
@@ -32781,7 +32781,7 @@ class dx extends HTMLElement {
     const o = (($ = this.mathInput) == null ? void 0 : $.value) ?? "", l = this.core.getExercise(), u = this.core.getAssertions(), d = this.core.getResult(), p = this.variant === "scratchpad", f = this.readonly;
     this.shadow.innerHTML = "";
     const b = document.createElement("style");
-    b.textContent = yC, this.shadow.appendChild(b);
+    b.textContent = vC, this.shadow.appendChild(b);
     const v = document.createElement("div");
     v.className = `mrw-shell${p ? " is-scratchpad" : ""}`;
     const x = document.createElement("div");
@@ -32889,7 +32889,7 @@ class dx extends HTMLElement {
       const z = document.createElement("div");
       z.className = "mrw-editor-row";
       const B = typeof bt == "function" ? new bt() : document.createElement("math-field");
-      B.className = "mrw-math-input", B.setAttribute("aria-label", "Editor de expressão matemática"), "defaultMode" in B && (B.defaultMode = "math"), B.value = o, B.addEventListener("mode-change", () => {
+      Z2(B, !1), B.className = "mrw-math-input", B.setAttribute("aria-label", "Editor de expressão matemática"), "defaultMode" in B && (B.defaultMode = "math"), B.value = o, B.addEventListener("mode-change", () => {
         B.mode === "text" && (B.mode = "math", this.announce("Modo matemático mantido para evitar texto comum."));
       }), B.addEventListener("input", () => {
         this.updateLiveTextWarning(B);
@@ -32928,7 +32928,7 @@ class dx extends HTMLElement {
     f.className = "mrw-step-num", f.textContent = `#${o.sequence}`, p.appendChild(f), p.appendChild(this.createStaticMath(o.latex, "mrw-static-math")), d.appendChild(p);
     const b = document.createElement("div");
     b.className = "mrw-step-actions";
-    const v = document.createElement("span"), x = vC(o);
+    const v = document.createElement("span"), x = xC(o);
     v.className = `mrw-status-pill ${x.cls}`, v.textContent = x.label;
     const _ = (N = o.feedback) != null && N.message ? o.feedback.detail ? `${o.feedback.message} (${o.feedback.detail})` : o.feedback.message : "";
     if (_ && (v.title = _.replace(/\$/g, "")), b.appendChild(v), !l) {
@@ -32971,7 +32971,7 @@ class dx extends HTMLElement {
   updateLiveTextWarning(o) {
     const l = this.liveWarningEl;
     if (!l) return;
-    const u = nx(o.value ?? "");
+    const u = ax(o.value ?? "");
     if (u.length === 0) {
       o.classList.remove("has-text-warning"), l.hidden = !0, l.innerHTML = "";
       return;
@@ -32981,7 +32981,7 @@ class dx extends HTMLElement {
     p.className = "mrw-editor-warning-text", p.textContent = `⚠ Trecho em texto comum detectado ("${d}"). Expoentes e operadores precisam ficar em modo fórmula.`, l.appendChild(p);
     const f = document.createElement("button");
     f.type = "button", f.className = "mrw-editor-warning-btn", f.textContent = "Converter para fórmula", f.addEventListener("click", () => {
-      o.value = GM(o.value ?? ""), this.editorError = null, this.updateLiveTextWarning(o), o.focus();
+      o.value = JM(o.value ?? ""), this.editorError = null, this.updateLiveTextWarning(o), o.focus();
     }), l.appendChild(f);
   }
   collectUsedSymbols(o, l) {
@@ -33027,7 +33027,7 @@ class dx extends HTMLElement {
   }
   createStaticMath(o, l) {
     const u = typeof bt == "function" ? new bt() : document.createElement("math-field");
-    return u.className = l, u.setAttribute("read-only", ""), u.value = o, u;
+    return Z2(u, !0), u.className = l, u.setAttribute("read-only", ""), u.value = o, u;
   }
   appendRichMathText(o, l) {
     const u = l.split(/\$([^$]+)\$/g);
@@ -33035,7 +33035,7 @@ class dx extends HTMLElement {
       d % 2 === 0 ? u[d] && o.appendChild(document.createTextNode(u[d])) : o.appendChild(this.createStaticMath(u[d], "mrw-inline-math"));
   }
 }
-D(dx, "observedAttributes", [
+D(px, "observedAttributes", [
   "mode",
   "variant",
   "readonly",
@@ -33043,47 +33043,51 @@ D(dx, "observedAttributes", [
   "theme",
   "fonts-directory"
 ]);
-function vC(r) {
+function Z2(r, n) {
+  const o = typeof window < "u" && (!window.origin || window.origin === "null"), l = r;
+  n ? l.mathVirtualKeyboardPolicy = "manual" : o && (l.mathVirtualKeyboardPolicy = "sandboxed"), o && (l.virtualKeyboardTargetOrigin = "*");
+}
+function xC(r) {
   return r.status === "correct" ? r.stepKind === "goal_match" ? { label: "✓ Meta concluída", cls: "is-goal" } : { label: "✓ Passo válido", cls: "is-intermediate" } : r.status === "incorrect" ? r.stepKind === "contradiction" ? { label: "✕ Contradição", cls: "is-error" } : { label: "✕ Incorreta", cls: "is-error" } : r.status === "incomplete" ? { label: "! Incompleta", cls: "is-warn" } : r.status === "unverified" ? { label: "• Registrada", cls: "is-intermediate" } : { label: "… Validando", cls: "is-warn" };
 }
-function xC(r = "math-reasoning-workspace") {
-  typeof customElements < "u" && !customElements.get(r) && customElements.define(r, dx);
+function _C(r = "math-reasoning-workspace") {
+  typeof customElements < "u" && !customElements.get(r) && customElements.define(r, px);
 }
-typeof window < "u" && typeof customElements < "u" && xC();
+typeof window < "u" && typeof customElements < "u" && _C();
 export {
   Fi as CortexEngineAdapter,
-  dx as MathReasoningWorkspaceElement,
-  gC as MathWorkspaceCore,
-  pC as ScopeManager,
+  px as MathReasoningWorkspaceElement,
+  bC as MathWorkspaceCore,
+  mC as ScopeManager,
   _i as buildErrorFeedback,
-  fC as checkCoherence,
+  gC as checkCoherence,
   bm as checkMatrixEquivalence,
-  mC as classifyAssertionIntent,
+  fC as classifyAssertionIntent,
   In as containsMatrixSyntax,
-  GM as convertNonMathTextToFormula,
-  ux as countAstNodes,
-  rx as denormalizeLatexString,
+  JM as convertNonMathTextToFormula,
+  cx as countAstNodes,
+  nx as denormalizeLatexString,
   F2 as denormalizeSymbolToLatex,
-  nx as detectNonMathTextSegments,
+  ax as detectNonMathTextSegments,
   tl as evaluateLinearExpression,
   ht as evaluateMathJson,
   I2 as expandActivationFunctions,
-  bC as exportResultToMarkdown,
+  yC as exportResultToMarkdown,
   Mr as extractSymbols,
-  cC as isMatrixSimplified,
-  ZM as normalizeDecoratedSymbols,
-  tx as normalizeKnownOperators,
+  hC as isMatrixSimplified,
+  HM as normalizeDecoratedSymbols,
+  ix as normalizeKnownOperators,
   Lo as normalizeLatex,
-  wC as numericalDerivativeAt,
-  lx as parseAssignableVariableLhs,
-  ox as parseDerivativeTarget,
-  sx as parseFunctionCall,
+  kC as numericalDerivativeAt,
+  ux as parseAssignableVariableLhs,
+  sx as parseDerivativeTarget,
+  lx as parseFunctionCall,
   R2 as parseIntegralExpression,
   K2 as parseLimitExpression,
-  lC as parseMatrixLiteral,
-  ax as preValidateLatex,
-  xC as registerMathReasoningWorkspace,
+  uC as parseMatrixLiteral,
+  ox as preValidateLatex,
+  _C as registerMathReasoningWorkspace,
   Pi as splitTopLevelEquality,
-  rC as validateIntegralEquality,
-  aC as validateLimitEquality
+  nC as validateIntegralEquality,
+  oC as validateLimitEquality
 };
