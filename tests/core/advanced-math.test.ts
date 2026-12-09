@@ -1,0 +1,194 @@
+import { describe, expect, it } from 'vitest';
+import {
+  MathWorkspaceCore,
+  denormalizeSymbolToLatex,
+  normalizeDecoratedSymbols,
+} from '@mrw/core';
+
+describe('Notações de IA, Estatística e Variáveis Auxiliares Encadeadas', () => {
+  it('suporta \\hat{y}, ŷ, \\bar{x}, \\tilde{y}, \\vec{v}, y^* e índices z^{(1)} sem incompatible-type', async () => {
+    const core = new MathWorkspaceCore({ variant: 'scratchpad' });
+
+    const r1 = await core.addAssertion('L(w) = \\frac{1}{2}(w \\cdot x - y)^2');
+    expect(r1.assertion.status).toBe('correct');
+
+    const r2 = await core.addAssertion('\\hat{y} = w \\cdot x');
+    expect(r2.assertion.status).toBe('correct');
+
+    // Caso exato do print do usuário usando \hat{y} após definir \hat{y} = w*x
+    const r3 = await core.addAssertion('\\frac{dL}{dw} = (\\hat{y} - y) \\cdot x');
+    expect(r3.assertion.status).toBe('correct');
+
+    // Unicode ŷ também funciona
+    const r4 = await core.addAssertion('dL/dw = (ŷ - y) \\cdot x');
+    expect(r4.assertion.status).toBe('correct');
+
+    // Outros decoradores e índices de camada
+    const r5 = await core.addAssertion('\\bar{x} = 2');
+    expect(r5.assertion.status).toBe('correct');
+    const r6 = await core.addAssertion('(\\bar{x} + 3) \\cdot 2 = 10');
+    expect(r6.assertion.status).toBe('correct');
+
+    const r7 = await core.addAssertion('z^{(1)} = w \\cdot x + b');
+    expect(r7.assertion.status).toBe('correct');
+
+    const norm = normalizeDecoratedSymbols('\\hat{y}');
+    expect(norm).toBe('\\mathrm{mrwhaty}');
+    expect(denormalizeSymbolToLatex('mrwhaty')).toBe('\\hat{y}');
+  });
+
+  it('valida substituição encadeada de variáveis auxiliares e diferencia intermediário de meta final', async () => {
+    const core = new MathWorkspaceCore();
+    await core.setExercise({
+      id: 'ex-aux-chain',
+      statement: 'Derive $f(x) = (3x + 2)^2$.',
+      definitions: [{ id: 'd1', name: 'f', expression: 'f(x) = (3x + 2)^2' }],
+      expectedResults: [
+        { id: 'g1', latex: "f'(x) = 6(3x + 2)", requireSimplified: true },
+      ],
+    });
+
+    const uDef = await core.addAssertion('u = 3x + 2');
+    expect(uDef.assertion.status).toBe('correct');
+
+    // Usa u: matematicamente válido, mas intermediário pois meta exige termos originais
+    const inter = await core.addAssertion("f'(x) = 2u \\cdot 3");
+    expect(inter.assertion.status).toBe('correct');
+    expect(inter.assertion.stepKind).toBe('intermediate');
+    expect(core.getResult().completed).toBe(false);
+
+    const finalStep = await core.addAssertion("f'(x) = 6(3x + 2)");
+    expect(finalStep.assertion.status).toBe('correct');
+    expect(finalStep.assertion.stepKind).toBe('goal_match');
+    expect(core.getResult().completed).toBe(true);
+  });
+});
+
+describe('Cálculo Multivariável, Ordem Superior e Gradiente', () => {
+  it('avalia f(x, y), calcula derivadas parciais, mistas e vetor gradiente', async () => {
+    const core = new MathWorkspaceCore();
+    await core.setExercise({
+      id: 'ex-multi',
+      statement: 'Dada $f(x, y) = x^2 y + 3y^2$, calcule $f(1, 2)$, $\\frac{\\partial f}{\\partial x}$, $\\frac{\\partial^2 f}{\\partial x \\partial y}$ e $\\nabla f(1, 2)$.',
+      definitions: [{ id: 'df', name: 'f', expression: 'f(x, y) = x^2 y + 3y^2' }],
+      expectedResults: [
+        { id: 'g1', latex: 'f(1, 2) = 14', requireSimplified: true },
+        { id: 'g2', latex: '\\frac{\\partial f}{\\partial x} = 2xy', requireSimplified: true },
+        { id: 'g3', latex: '\\frac{\\partial^2 f}{\\partial x \\partial y} = 2x', requireSimplified: true },
+        { id: 'g4', latex: '\\nabla f(1, 2) = \\begin{bmatrix} 4 \\\\ 13 \\end{bmatrix}', requireSimplified: true },
+      ],
+    });
+
+    const s1 = await core.addAssertion('f(1, 2) = 14');
+    expect(s1.assertion.status).toBe('correct');
+    expect(s1.assertion.stepKind).toBe('goal_match');
+
+    const s2 = await core.addAssertion('\\frac{\\partial f}{\\partial x} = 2xy');
+    expect(s2.assertion.status).toBe('correct');
+    expect(s2.assertion.stepKind).toBe('goal_match');
+
+    const s3 = await core.addAssertion('\\frac{\\partial^2 f}{\\partial x \\partial y} = 2x');
+    expect(s3.assertion.status).toBe('correct');
+    expect(s3.assertion.stepKind).toBe('goal_match');
+
+    const s4 = await core.addAssertion('\\nabla f(1, 2) = \\begin{bmatrix} 4 \\\\ 13 \\end{bmatrix}');
+    expect(s4.assertion.status).toBe('correct');
+    expect(s4.assertion.stepKind).toBe('goal_match');
+    expect(core.getResult().completed).toBe(true);
+  });
+});
+
+describe('Integrais e Limites', () => {
+  it('valida integrais indefinidas (+ C via derivação) e definidas', async () => {
+    const core = new MathWorkspaceCore({ variant: 'scratchpad' });
+
+    const indef1 = await core.addAssertion('\\int (2x + 3) dx = x^2 + 3x + C');
+    expect(indef1.assertion.status).toBe('correct');
+
+    const indef2 = await core.addAssertion('\\int x e^x dx = (x - 1)e^x + C');
+    expect(indef2.assertion.status).toBe('correct');
+
+    const indefWrong = await core.addAssertion('\\int (2x + 3) dx = x^2 + C');
+    expect(indefWrong.assertion.status).toBe('incorrect');
+
+    const def1 = await core.addAssertion('\\int_0^2 (2x + 3) dx = 10');
+    expect(def1.assertion.status).toBe('correct');
+
+    const def2 = await core.addAssertion('\\int_{0}^{\\pi} \\sin(x) dx = 2');
+    expect(def2.assertion.status).toBe('correct');
+  });
+
+  it('valida limites finitos (L\'Hôpital), no infinito e rejeita limite bilateral inexistente', async () => {
+    const core = new MathWorkspaceCore({ variant: 'scratchpad' });
+
+    const l1 = await core.addAssertion('\\lim_{x \\to 0} \\frac{\\sin(x)}{x} = 1');
+    expect(l1.assertion.status).toBe('correct');
+
+    const l2 = await core.addAssertion('\\lim_{x \\to 2} \\frac{x^2 - 4}{x - 2} = 4');
+    expect(l2.assertion.status).toBe('correct');
+
+    const l3 = await core.addAssertion('\\lim_{x \\to \\infty} \\frac{2x + 1}{x} = 2');
+    expect(l3.assertion.status).toBe('correct');
+
+    const lDiverge = await core.addAssertion('\\lim_{x \\to 0} \\frac{1}{x} = 0');
+    expect(lDiverge.assertion.status).toBe('incorrect');
+    expect(lDiverge.assertion.feedback?.message).toContain('divergem');
+  });
+});
+
+describe('Vetores e Matrizes', () => {
+  it('valida soma, produto matricial (intermediário vs simplificado), transposta e determinante', async () => {
+    const core = new MathWorkspaceCore();
+    await core.setExercise({
+      id: 'ex-mat',
+      statement: 'Calcule o produto $A \\cdot v$ e $\\det(A)$.',
+      definitions: [
+        { id: 'dA', name: 'A', expression: 'A = \\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}' },
+        { id: 'dv', name: 'v', expression: 'v = \\begin{bmatrix} 5 \\\\ 6 \\end{bmatrix}' },
+      ],
+      expectedResults: [
+        { id: 'g1', latex: 'A \\cdot v = \\begin{bmatrix} 17 \\\\ 39 \\end{bmatrix}', requireSimplified: true },
+        { id: 'g2', latex: '\\det(A) = -2', requireSimplified: true },
+      ],
+    });
+
+    const inter = await core.addAssertion('A \\cdot v = \\begin{bmatrix} 1\\cdot 5 + 2\\cdot 6 \\\\ 3\\cdot 5 + 4\\cdot 6 \\end{bmatrix}');
+    expect(inter.assertion.status).toBe('correct');
+    expect(inter.assertion.stepKind).toBe('intermediate');
+
+    const prod = await core.addAssertion('A \\cdot v = \\begin{bmatrix} 17 \\\\ 39 \\end{bmatrix}');
+    expect(prod.assertion.status).toBe('correct');
+    expect(prod.assertion.stepKind).toBe('goal_match');
+
+    const det = await core.addAssertion('\\det(A) = -2');
+    expect(det.assertion.status).toBe('correct');
+    expect(det.assertion.stepKind).toBe('goal_match');
+
+    const transp = await core.addAssertion('A^T = \\begin{bmatrix} 1 & 3 \\\\ 2 & 4 \\end{bmatrix}');
+    expect(transp.assertion.status).toBe('correct');
+
+    // Dimensão incompatível
+    const badDim = await core.addAssertion('A + v = \\begin{bmatrix} 1 \\\\ 2 \\end{bmatrix}');
+    expect(badDim.assertion.status).toBe('incorrect');
+    expect(badDim.assertion.feedback?.message).toContain('incompatíveis');
+  });
+});
+
+describe('Funções de Ativação e Proteção de Modo Texto', () => {
+  it('suporta \\text{ReLU}, \\text{sigmoid} e \\max, mantendo \\text{^2 + 3x} bloqueado', async () => {
+    const core = new MathWorkspaceCore({ variant: 'scratchpad' });
+
+    const r1 = await core.addAssertion('\\text{ReLU}(-3) = 0');
+    expect(r1.assertion.status).toBe('correct');
+
+    const r2 = await core.addAssertion('\\text{ReLU}(5) = 5');
+    expect(r2.assertion.status).toBe('correct');
+
+    const s1 = await core.addAssertion('\\text{sigmoid}(0) = 0.5');
+    expect(s1.assertion.status).toBe('correct');
+
+    const bad = await core.addAssertion('f(x) = x\\text{^2 + 3x}');
+    expect(bad.added).toBe(false);
+    expect(bad.assertion.status).toBe('invalid_syntax');
+  });
+});

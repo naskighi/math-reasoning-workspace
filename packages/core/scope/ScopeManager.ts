@@ -3,6 +3,7 @@ import type { MathDefinition, MathJsonExpression } from '../types/index.js';
 export interface RegisteredFunction {
   name: string;
   paramName: string;
+  paramNames: string[];
   rhsLatex: string;
   canonicalRhs?: MathJsonExpression;
   locked: boolean;
@@ -19,9 +20,8 @@ export interface RegisteredVariable {
 
 /**
  * Manages locked exercise definitions and student-declared auxiliary definitions.
- * In `exercise` variant, exercise definitions are immutable: student attempts to
- * write `f(x) = ...` never overwrite `f`.
- * In `scratchpad` variant, students can freely declare and update functions/variables.
+ * Supports single and multivariable functions (`f(x)`, `f(x, y)`), chained auxiliary
+ * variables (`u = 3x + 2`, `\hat{y} = w x`), and matrices stored by variable name.
  */
 export class ScopeManager {
   private functions = new Map<string, RegisteredFunction>();
@@ -47,14 +47,20 @@ export class ScopeManager {
       kind: 'function' | 'variable';
       name: string;
       paramName?: string;
+      paramNames?: string[];
       rhsLatex: string;
       canonicalRhs?: MathJsonExpression;
     }
   ): void {
     if (parsed.kind === 'function') {
+      const params =
+        parsed.paramNames && parsed.paramNames.length > 0
+          ? parsed.paramNames
+          : [parsed.paramName || 'x'];
       this.functions.set(parsed.name, {
         name: parsed.name,
-        paramName: parsed.paramName || 'x',
+        paramName: params[0],
+        paramNames: params,
         rhsLatex: parsed.rhsLatex,
         canonicalRhs: parsed.canonicalRhs,
         locked: true,
@@ -72,15 +78,19 @@ export class ScopeManager {
 
   registerAuxiliaryFunction(
     name: string,
-    paramName: string,
+    paramNameOrList: string | string[],
     rhsLatex: string,
     canonicalRhs?: MathJsonExpression
   ): boolean {
     const existing = this.functions.get(name);
     if (existing?.locked) return false;
+    const params = Array.isArray(paramNameOrList)
+      ? paramNameOrList
+      : [paramNameOrList || 'x'];
     this.functions.set(name, {
       name,
-      paramName,
+      paramName: params[0],
+      paramNames: params,
       rhsLatex,
       canonicalRhs,
       locked: false,
@@ -128,5 +138,15 @@ export class ScopeManager {
 
   listVariables(): RegisteredVariable[] {
     return Array.from(this.variables.values());
+  }
+
+  getVariableSubstitutions(): Record<string, MathJsonExpression> {
+    const out: Record<string, MathJsonExpression> = {};
+    for (const [k, v] of this.variables.entries()) {
+      if (v.canonicalRhs !== undefined) {
+        out[k] = v.canonicalRhs;
+      }
+    }
+    return out;
   }
 }

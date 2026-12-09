@@ -21,8 +21,10 @@ export declare class MathWorkspaceCore {
     getExercise(): MathExercise;
     setExercise(exercise: MathExercise): Promise<void>;
     private registerExerciseDefinitions;
+    private extractVarNameFromLhs;
     private resolveDecimalSeparator;
     private abortPending;
+    private expandWithScope;
     private parseAssertionInput;
     addAssertion(rawLatex: string): Promise<AddAssertionResult>;
     updateAssertion(id: string, newRawLatex: string): Promise<AddAssertionResult>;

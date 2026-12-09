@@ -8,13 +8,18 @@ export declare class CortexEngineAdapter implements MathEngineAdapter {
         limits: boolean;
     };
     private ce;
+    private declaredSymbols;
     constructor();
+    private ensureSymbolsDeclared;
     parse(latex: string, options?: {
         form?: 'raw' | 'canonical';
         decimalSeparator?: '.' | ',';
     }): Promise<ParseResult>;
     differentiate(exprLatex: string, varName: string, signal?: AbortSignal): Promise<MathJsonExpression | null>;
     checkEquivalence(lhs: MathJsonExpression, rhs: MathJsonExpression, varName?: string, signal?: AbortSignal): Promise<EquivalenceResult>;
+    differentiateOrder(exprLatex: string, vars: string[], signal?: AbortSignal): Promise<MathJsonExpression | null>;
+    substituteMany(bodyJson: MathJsonExpression, substitutions: Record<string, MathJsonExpression>): MathJsonExpression | null;
+    evaluateLatex(latex: string): MathJsonExpression | null;
     /**
      * Substitutes a variable with a MathJSON expression in a function body,
      * returning the canonical MathJSON result.

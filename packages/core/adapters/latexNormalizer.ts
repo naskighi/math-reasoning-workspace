@@ -1,3 +1,8 @@
+import {
+  normalizeDecoratedSymbols,
+  normalizeKnownOperators,
+} from './symbolRegistry.js';
+
 export interface PreValidationResult {
   valid: boolean;
   normalized: string;
@@ -5,9 +10,11 @@ export interface PreValidationResult {
 }
 
 export interface ParsedDerivativeTarget {
-  kind: 'lagrange' | 'leibniz';
+  kind: 'lagrange' | 'leibniz' | 'gradient';
   fnName?: string;
   varName: string;
+  vars?: string[];
+  order?: number;
   evalAtLatex?: string;
   innerExprLatex?: string;
 }
@@ -88,12 +95,18 @@ export function normalizeLatex(
   let s = (rawLatex ?? '').trim();
   if (!s) return '';
 
+  // Normalize known ML/math operator names inside \text{...} before checking non-math text
+  s = normalizeKnownOperators(s);
+
+  // Normalize decorated symbols (\hat{y}, ŷ, \bar{x}, z^{(1)}, etc.)
+  s = normalizeDecoratedSymbols(s);
+
   // Remove MathLive formatting wrappers that do not change math meaning
   s = s.replace(/\\left\s*([(\[{|])/g, '$1');
   s = s.replace(/\\right\s*([)\]}|])/g, '$1');
   s = s.replace(/\\left\s*\./g, '');
   s = s.replace(/\\right\s*\./g, '');
-  s = s.replace(/\\(?:,|;|:|!|quad|qquad| )+/g, ' ');
+  s = s.replace(/(?<!\\)\\(?:,|;|:|!|quad|qquad| )+/g, ' ');
 
   // Normalize prime notations: f^{\prime}(x), f^\prime(x), f'(x)
   s = s.replace(/\^\{\\prime\}/g, "'");
@@ -180,7 +193,9 @@ export function preValidateLatex(
     };
   }
 
-  const nonMathSegments = detectNonMathTextSegments(trimmed);
+  // Allow whitelisted operators like \text{ReLU}, \text{sigmoid}, \text{det} before text-mode check
+  const withKnownOps = normalizeKnownOperators(trimmed);
+  const nonMathSegments = detectNonMathTextSegments(withKnownOps);
   if (nonMathSegments.length > 0) {
     const preview = nonMathSegments[0].slice(0, 40);
     return {
@@ -190,7 +205,7 @@ export function preValidateLatex(
     };
   }
 
-  const normalized = normalizeLatex(trimmed, options);
+  const normalized = normalizeLatex(withKnownOps, options);
 
   // Check balanced delimiters (), {}, []
   const stack: string[] = [];
@@ -303,14 +318,70 @@ export function splitTopLevelEquality(latex: string): { lhs: string; rhs: string
 }
 
 /**
+ * Splits a comma-separated argument list at top-level (ignoring nested parens/braces).
+ */
+export function splitTopLevelComma(input: string): string[] {
+  const parts: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < input.length; i++) {
+    const ch = input[i];
+    if (ch === '(' || ch === '{' || ch === '[') depth++;
+    else if (ch === ')' || ch === '}' || ch === ']') depth = Math.max(0, depth - 1);
+    else if (ch === ',' && depth === 0) {
+      parts.push(input.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  const last = input.slice(start).trim();
+  if (last) parts.push(last);
+  return parts;
+}
+
+/**
  * Parses LHS derivative notations:
- * - Lagrange: f'(x), f'(1), h'(x)
- * - Leibniz: \frac{d}{dx}(...), \frac{df}{dx}, \frac{\partial L}{\partial w}
+ * - Gradient: \nabla f, \nabla f(x, y), \nabla f(1, 2)
+ * - Lagrange: f'(x), f''(x), f'(1), h'(x)
+ * - Leibniz 1st & 2nd order: \frac{d}{dx}(...), \frac{df}{dx}, \frac{\partial L}{\partial w},
+ *   \frac{\partial^2 f}{\partial x^2}, \frac{\partial^2 f}{\partial x \partial y}, dL/dw, \partial f/\partial x
  */
 export function parseDerivativeTarget(lhs: string): ParsedDerivativeTarget | null {
   const s = lhs.trim();
 
-  // Lagrange: f'(x) or f'(1) or f'(a+1)
+  // Gradient: \nabla f or \nabla f(x, y) or \nabla f(1, 2)
+  const gradMatch = s.match(/^\\nabla\s*([a-zA-Z]+)(?:\s*\((.+)\))?$/);
+  if (gradMatch) {
+    const fnName = gradMatch[1];
+    const arg = gradMatch[2]?.trim();
+    const args = arg ? splitTopLevelComma(arg) : [];
+    const allSimpleVars = args.length > 0 && args.every((a) => /^[a-zA-Z]$/.test(a));
+    return {
+      kind: 'gradient',
+      fnName,
+      varName: args[0] || 'x',
+      vars: allSimpleVars ? args : undefined,
+      evalAtLatex: arg && !allSimpleVars ? arg : undefined,
+    };
+  }
+
+  // Lagrange 2nd order: f''(x) or f''(1)
+  const lagrange2Match = s.match(/^([a-zA-Z]+)''\s*\((.+)\)$/);
+  if (lagrange2Match) {
+    const fnName = lagrange2Match[1];
+    const arg = lagrange2Match[2].trim();
+    const isSimpleVar = /^[a-zA-Z]$/.test(arg);
+    const v = isSimpleVar ? arg : 'x';
+    return {
+      kind: 'lagrange',
+      fnName,
+      varName: v,
+      vars: [v, v],
+      order: 2,
+      evalAtLatex: isSimpleVar ? undefined : arg,
+    };
+  }
+
+  // Lagrange 1st order: f'(x) or f'(1) or f'(a+1)
   const lagrangeMatch = s.match(/^([a-zA-Z]+)'\s*\((.+)\)$/);
   if (lagrangeMatch) {
     const fnName = lagrangeMatch[1];
@@ -320,7 +391,50 @@ export function parseDerivativeTarget(lhs: string): ParsedDerivativeTarget | nul
       kind: 'lagrange',
       fnName,
       varName: isSimpleVar ? arg : 'x',
+      vars: [isSimpleVar ? arg : 'x'],
+      order: 1,
       evalAtLatex: isSimpleVar ? undefined : arg,
+    };
+  }
+
+  // Leibniz 2nd order mixed partial: \frac{\partial^2 f}{\partial x \partial y} (optional (args))
+  const leibnizMixedMatch = s.match(
+    /^\\frac\{\s*(?:d|\\partial)\s*\^\s*2\s*([a-zA-Z]+)\s*\}\{\s*(?:d|\\partial)\s*([a-zA-Z])\s*(?:d|\\partial)\s*([a-zA-Z])\s*\}(?:\s*\((.+)\))?$/
+  );
+  if (leibnizMixedMatch) {
+    const fnName = leibnizMixedMatch[1];
+    const v1 = leibnizMixedMatch[2];
+    const v2 = leibnizMixedMatch[3];
+    const arg = leibnizMixedMatch[4]?.trim();
+    const args = arg ? splitTopLevelComma(arg) : [];
+    const allSimpleVars = args.length > 0 && args.every((a) => /^[a-zA-Z]$/.test(a));
+    return {
+      kind: 'leibniz',
+      fnName,
+      varName: v1,
+      vars: [v2, v1],
+      order: 2,
+      evalAtLatex: arg && !allSimpleVars ? arg : undefined,
+    };
+  }
+
+  // Leibniz 2nd order same var: \frac{d^2 f}{dx^2} or \frac{\partial^2 f}{\partial x^2} (optional (args))
+  const leibniz2Match = s.match(
+    /^\\frac\{\s*(?:d|\\partial)\s*\^\s*2\s*([a-zA-Z]+)\s*\}\{\s*(?:d|\\partial)\s*([a-zA-Z])\s*\^\s*2\s*\}(?:\s*\((.+)\))?$/
+  );
+  if (leibniz2Match) {
+    const fnName = leibniz2Match[1];
+    const v = leibniz2Match[2];
+    const arg = leibniz2Match[3]?.trim();
+    const args = arg ? splitTopLevelComma(arg) : [];
+    const allSimpleVars = args.length > 0 && args.every((a) => /^[a-zA-Z]$/.test(a));
+    return {
+      kind: 'leibniz',
+      fnName,
+      varName: v,
+      vars: [v, v],
+      order: 2,
+      evalAtLatex: arg && !allSimpleVars ? arg : undefined,
     };
   }
 
@@ -335,32 +449,46 @@ export function parseDerivativeTarget(lhs: string): ParsedDerivativeTarget | nul
     return {
       kind: 'leibniz',
       varName,
+      vars: [varName],
+      order: 1,
       fnName: fnCall ? fnCall[1] : undefined,
       innerExprLatex: fnCall ? undefined : inner,
     };
   }
 
-  // Leibniz named function: \frac{df}{dx} or \frac{\partial L}{\partial w}
+  // Leibniz named function: \frac{df}{dx} or \frac{\partial L}{\partial w} or \frac{\partial f}{\partial x}(1, 2)
   const leibnizFnMatch = s.match(
-    /^\\frac\{\s*(?:d|\\partial)\s*([a-zA-Z]+)\s*\}\{\s*(?:d|\\partial)\s*([a-zA-Z])\s*\}$/
+    /^\\frac\{\s*(?:d|\\partial)\s*([a-zA-Z]+)\s*\}\{\s*(?:d|\\partial)\s*([a-zA-Z])\s*\}(?:\s*\((.+)\))?$/
   );
   if (leibnizFnMatch) {
+    const arg = leibnizFnMatch[3]?.trim();
+    const args = arg ? splitTopLevelComma(arg) : [];
+    const allSimpleVars = args.length > 0 && args.every((a) => /^[a-zA-Z]$/.test(a));
     return {
       kind: 'leibniz',
       fnName: leibnizFnMatch[1],
       varName: leibnizFnMatch[2],
+      vars: [leibnizFnMatch[2]],
+      order: 1,
+      evalAtLatex: arg && !allSimpleVars ? arg : undefined,
     };
   }
 
-  // Leibniz slash notation: dL/dw, df/dx, \partial L / \partial w
+  // Leibniz slash notation: dL/dw, df/dx, \partial L / \partial w (optional (args))
   const leibnizSlashFnMatch = s.match(
-    /^(?:d|\\partial)\s*([a-zA-Z]+)\s*\/\s*(?:d|\\partial)\s*([a-zA-Z])$/
+    /^(?:d|\\partial)\s*([a-zA-Z]+)\s*\/\s*(?:d|\\partial)\s*([a-zA-Z])(?:\s*\((.+)\))?$/
   );
   if (leibnizSlashFnMatch) {
+    const arg = leibnizSlashFnMatch[3]?.trim();
+    const args = arg ? splitTopLevelComma(arg) : [];
+    const allSimpleVars = args.length > 0 && args.every((a) => /^[a-zA-Z]$/.test(a));
     return {
       kind: 'leibniz',
       fnName: leibnizSlashFnMatch[1],
       varName: leibnizSlashFnMatch[2],
+      vars: [leibnizSlashFnMatch[2]],
+      order: 1,
+      evalAtLatex: arg && !allSimpleVars ? arg : undefined,
     };
   }
 
@@ -375,6 +503,8 @@ export function parseDerivativeTarget(lhs: string): ParsedDerivativeTarget | nul
     return {
       kind: 'leibniz',
       varName,
+      vars: [varName],
+      order: 1,
       fnName: fnCall ? fnCall[1] : undefined,
       innerExprLatex: fnCall ? undefined : inner,
     };
@@ -384,14 +514,16 @@ export function parseDerivativeTarget(lhs: string): ParsedDerivativeTarget | nul
 }
 
 /**
- * Parses a function call/definition head like `f(x)` or `f(1)` or `f(2x+1)`.
+ * Parses a function call/definition head like `f(x)` or `f(x, y)` or `f(1, 2)`.
  */
-export function parseFunctionCall(lhs: string): { fnName: string; argLatex: string } | null {
+export function parseFunctionCall(
+  lhs: string
+): { fnName: string; argLatex: string; argsLatex: string[] } | null {
   const s = lhs.trim();
   const m = s.match(/^([a-zA-Z]+)\s*\((.+)\)$/);
   if (!m) return null;
-  // Ignore built-in math functions
-  const builtins = new Set(['sin', 'cos', 'tan', 'ln', 'log', 'exp', 'sqrt', 'abs', 'relu', 'max', 'min']);
+  const builtins = new Set(['sin', 'cos', 'tan', 'ln', 'log', 'exp', 'sqrt', 'abs', 'relu', 'sigmoid', 'max', 'min']);
   if (builtins.has(m[1].toLowerCase())) return null;
-  return { fnName: m[1], argLatex: m[2].trim() };
+  const argsLatex = splitTopLevelComma(m[2]);
+  return { fnName: m[1], argLatex: m[2].trim(), argsLatex };
 }

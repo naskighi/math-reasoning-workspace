@@ -11,6 +11,10 @@ import {
   evaluateMathJson,
   extractSymbols,
 } from './mathJsonEval.js';
+import {
+  expandActivationFunctions,
+  extractMrwSymbols,
+} from './symbolRegistry.js';
 
 const MAX_AST_NODES = 400;
 const TEST_POINTS = [-3, -1.5, -0.5, 0.5, 1, 2, 3.5];
@@ -20,14 +24,28 @@ export class CortexEngineAdapter implements MathEngineAdapter {
   public readonly capabilities = {
     symbolicEquivalence: true,
     derivatives: true,
-    integrals: false,
-    limits: false,
+    integrals: true,
+    limits: true,
   };
 
   private ce: ComputeEngine;
+  private declaredSymbols = new Set<string>();
 
   constructor() {
     this.ce = new ComputeEngine();
+  }
+
+  private ensureSymbolsDeclared(latex: string): void {
+    for (const sym of extractMrwSymbols(latex)) {
+      if (!this.declaredSymbols.has(sym)) {
+        try {
+          this.ce.declare(sym, 'number');
+          this.declaredSymbols.add(sym);
+        } catch {
+          // ignore if already declared
+        }
+      }
+    }
   }
 
   async parse(
@@ -46,8 +64,11 @@ export class CortexEngineAdapter implements MathEngineAdapter {
     }
 
     try {
-      const rawExpr = this.ce.parse(pre.normalized, { canonical: false });
-      const canonExpr = this.ce.parse(pre.normalized, { canonical: true });
+      const expandedLatex = expandActivationFunctions(pre.normalized);
+      this.ensureSymbolsDeclared(expandedLatex);
+
+      const rawExpr = this.ce.parse(expandedLatex, { canonical: false });
+      const canonExpr = this.ce.parse(expandedLatex, { canonical: true });
 
       const rawJson = rawExpr.json;
       const canonicalJson = canonExpr.json;
@@ -215,6 +236,57 @@ export class CortexEngineAdapter implements MathEngineAdapter {
     }
 
     return { equivalent: 'undetermined', method: 'symbolic' };
+  }
+
+  async differentiateOrder(
+    exprLatex: string,
+    vars: string[],
+    signal?: AbortSignal
+  ): Promise<MathJsonExpression | null> {
+    if (signal?.aborted || vars.length === 0) return null;
+    try {
+      const parsed = await this.parse(exprLatex);
+      if (!parsed.valid || !parsed.canonicalJson) return null;
+      let current = this.ce.box(parsed.canonicalJson as Parameters<ComputeEngine['box']>[0]);
+      for (const v of vars) {
+        if (signal?.aborted) return null;
+        current = this.ce.box(['D', current, v]).evaluate();
+        const json = current.json;
+        if (hasErrorNode(json) || (Array.isArray(json) && json[0] === 'D')) {
+          return null;
+        }
+      }
+      return current.json;
+    } catch {
+      return null;
+    }
+  }
+
+  substituteMany(
+    bodyJson: MathJsonExpression,
+    substitutions: Record<string, MathJsonExpression>
+  ): MathJsonExpression | null {
+    try {
+      const box = this.ce.box(bodyJson as Parameters<ComputeEngine['box']>[0]);
+      const boxedSubs: Record<string, ReturnType<ComputeEngine['box']>> = {};
+      for (const [k, v] of Object.entries(substitutions)) {
+        boxedSubs[k] = this.ce.box(v as Parameters<ComputeEngine['box']>[0]);
+      }
+      return box.subs(boxedSubs).canonical.json;
+    } catch {
+      return null;
+    }
+  }
+
+  evaluateLatex(latex: string): MathJsonExpression | null {
+    try {
+      const expanded = expandActivationFunctions(latex);
+      this.ensureSymbolsDeclared(expanded);
+      const expr = this.ce.parse(expanded).evaluate();
+      return hasErrorNode(expr.json) ? null : expr.json;
+    } catch {
+      return null;
+    }
   }
 
   /**

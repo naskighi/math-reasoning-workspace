@@ -2,6 +2,7 @@ import type { MathDefinition, MathJsonExpression } from '../types/index.js';
 export interface RegisteredFunction {
     name: string;
     paramName: string;
+    paramNames: string[];
     rhsLatex: string;
     canonicalRhs?: MathJsonExpression;
     locked: boolean;
@@ -16,9 +17,8 @@ export interface RegisteredVariable {
 }
 /**
  * Manages locked exercise definitions and student-declared auxiliary definitions.
- * In `exercise` variant, exercise definitions are immutable: student attempts to
- * write `f(x) = ...` never overwrite `f`.
- * In `scratchpad` variant, students can freely declare and update functions/variables.
+ * Supports single and multivariable functions (`f(x)`, `f(x, y)`), chained auxiliary
+ * variables (`u = 3x + 2`, `\hat{y} = w x`), and matrices stored by variable name.
  */
 export declare class ScopeManager {
     private functions;
@@ -29,10 +29,11 @@ export declare class ScopeManager {
         kind: 'function' | 'variable';
         name: string;
         paramName?: string;
+        paramNames?: string[];
         rhsLatex: string;
         canonicalRhs?: MathJsonExpression;
     }): void;
-    registerAuxiliaryFunction(name: string, paramName: string, rhsLatex: string, canonicalRhs?: MathJsonExpression): boolean;
+    registerAuxiliaryFunction(name: string, paramNameOrList: string | string[], rhsLatex: string, canonicalRhs?: MathJsonExpression): boolean;
     registerAuxiliaryVariable(name: string, rhsLatex: string, canonicalRhs?: MathJsonExpression, sequence?: number): boolean;
     getFunction(name: string): RegisteredFunction | undefined;
     getVariable(name: string): RegisteredVariable | undefined;
@@ -40,4 +41,5 @@ export declare class ScopeManager {
     isLockedVariable(name: string): boolean;
     listFunctions(): RegisteredFunction[];
     listVariables(): RegisteredVariable[];
+    getVariableSubstitutions(): Record<string, MathJsonExpression>;
 }

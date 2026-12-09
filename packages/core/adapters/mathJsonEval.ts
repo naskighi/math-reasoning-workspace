@@ -141,6 +141,22 @@ function evalNode(
       return args.length === 1 ? Math.tanh(evalNode(args[0], env, budget)) : NaN;
     case 'Abs':
       return args.length === 1 ? Math.abs(evalNode(args[0], env, budget)) : NaN;
+    case 'Max':
+      return args.length >= 1 ? Math.max(...args.map((a) => evalNode(a, env, budget))) : NaN;
+    case 'Min':
+      return args.length >= 1 ? Math.min(...args.map((a) => evalNode(a, env, budget))) : NaN;
+    case 'ReLU':
+      return args.length === 1 ? Math.max(0, evalNode(args[0], env, budget)) : NaN;
+    case 'Sigmoid': {
+      if (args.length !== 1) return NaN;
+      const v = evalNode(args[0], env, budget);
+      return 1 / (1 + Math.exp(-v));
+    }
+    case 'Sign': {
+      if (args.length !== 1) return NaN;
+      const v = evalNode(args[0], env, budget);
+      return v > 0 ? 1 : v < 0 ? -1 : 0;
+    }
     case 'Delimiter':
     case 'Hold':
       return args.length >= 1 ? evalNode(args[0], env, budget) : NaN;

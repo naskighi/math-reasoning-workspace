@@ -15,6 +15,25 @@ export {
   numericalDerivativeAt,
   countAstNodes,
 } from './adapters/mathJsonEval.js';
+export {
+  normalizeKnownOperators,
+  expandActivationFunctions,
+  normalizeDecoratedSymbols,
+  denormalizeSymbolToLatex,
+} from './adapters/symbolRegistry.js';
+export {
+  parseIntegralExpression,
+  parseLimitExpression,
+  validateIntegralEquality,
+  validateLimitEquality,
+} from './calculus/calculusEngine.js';
+export {
+  containsMatrixSyntax,
+  parseMatrixLiteral,
+  evaluateLinearExpression,
+  checkMatrixEquivalence,
+  isMatrixSimplified,
+} from './linear-algebra/matrixEngine.js';
 export { ScopeManager } from './scope/ScopeManager.js';
 export { classifyAssertionIntent } from './validation/IntentClassifier.js';
 export { checkCoherence } from './validation/CoherenceChecker.js';

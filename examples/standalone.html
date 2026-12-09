@@ -126,6 +126,8 @@
     <div class="tabs">
       <button type="button" class="tab-btn active" data-tab="ex1">Exercício 1: Função &amp; Derivada</button>
       <button type="button" class="tab-btn" data-tab="ex2">Exercício 2: Regra da Cadeia</button>
+      <button type="button" class="tab-btn" data-tab="ex3">Cálculo Multivariável &amp; Gradiente</button>
+      <button type="button" class="tab-btn" data-tab="ex4">Limites, Integrais &amp; Matrizes</button>
       <button type="button" class="tab-btn" data-tab="scratch">Rascunho Livre (Scratchpad)</button>
     </div>
 
@@ -188,6 +190,48 @@
       </math-reasoning-workspace>
     </div>
 
+    <div class="panel" id="panel-ex3">
+      <math-reasoning-workspace id="ws3" fonts-directory="../dist/fonts">
+        <script type="application/json">
+          {
+            "id": "ex-multivar",
+            "title": "Derivadas Parciais e Gradiente",
+            "statement": "Dada $f(x, y) = x^2 y + 3y^2$, determine $\\frac{\\partial f}{\\partial x}$, $\\frac{\\partial^2 f}{\\partial x \\partial y}$ e $\\nabla f(1, 2)$.",
+            "definitions": [
+              { "id": "def-fm", "name": "f", "expression": "f(x, y) = x^2 y + 3y^2" }
+            ],
+            "validation": { "mode": "guided" },
+            "expectedResults": [
+              { "id": "g1", "description": "Derivada parcial em x: $\\frac{\\partial f}{\\partial x} = 2xy$", "latex": "\\frac{\\partial f}{\\partial x} = 2xy", "requireSimplified": true },
+              { "id": "g2", "description": "Derivada mista: $\\frac{\\partial^2 f}{\\partial x \\partial y} = 2x$", "latex": "\\frac{\\partial^2 f}{\\partial x \\partial y} = 2x", "requireSimplified": true },
+              { "id": "g3", "description": "Gradiente em $(1,2)$: $\\nabla f(1, 2) = \\begin{bmatrix} 4 \\\\ 13 \\end{bmatrix}$", "latex": "\\nabla f(1, 2) = \\begin{bmatrix} 4 \\\\ 13 \\end{bmatrix}", "requireSimplified": true }
+            ]
+          }
+        </script>
+      </math-reasoning-workspace>
+    </div>
+
+    <div class="panel" id="panel-ex4">
+      <math-reasoning-workspace id="ws4" fonts-directory="../dist/fonts">
+        <script type="application/json">
+          {
+            "id": "ex-calc2-linalg",
+            "title": "Integrais e Matrizes",
+            "statement": "Resolva $\\int_0^2 (2x + 3)\\,dx$ e calcule o produto $A \\cdot v$.",
+            "definitions": [
+              { "id": "def-A", "name": "A", "expression": "A = \\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}" },
+              { "id": "def-v", "name": "v", "expression": "v = \\begin{bmatrix} 5 \\\\ 6 \\end{bmatrix}" }
+            ],
+            "validation": { "mode": "guided" },
+            "expectedResults": [
+              { "id": "g1", "description": "Integral definida: $\\int_0^2 (2x + 3) dx = 10$", "latex": "\\int_0^2 (2x + 3) dx = 10", "requireSimplified": true },
+              { "id": "g2", "description": "Produto matriz-vetor: $A \\cdot v = \\begin{bmatrix} 17 \\\\ 39 \\end{bmatrix}$", "latex": "A \\cdot v = \\begin{bmatrix} 17 \\\\ 39 \\end{bmatrix}", "requireSimplified": true }
+            ]
+          }
+        </script>
+      </math-reasoning-workspace>
+    </div>
+
     <div class="panel" id="panel-scratch">
       <math-reasoning-workspace
         id="wsScratch"
@@ -207,6 +251,8 @@
     const wsList = [
       document.getElementById('ws1'),
       document.getElementById('ws2'),
+      document.getElementById('ws3'),
+      document.getElementById('ws4'),
       document.getElementById('wsScratch'),
     ];
     const logEl = document.getElementById('eventLog');
@@ -251,7 +297,7 @@
         document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
         btn.classList.add('active');
         const target = btn.dataset.tab;
-        const map = { ex1: 'panel-ex1', ex2: 'panel-ex2', scratch: 'panel-scratch' };
+        const map = { ex1: 'panel-ex1', ex2: 'panel-ex2', ex3: 'panel-ex3', ex4: 'panel-ex4', scratch: 'panel-scratch' };
         document.getElementById(map[target]).classList.add('active');
       });
     });

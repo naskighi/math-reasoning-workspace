@@ -4,9 +4,24 @@ import {
   parseDerivativeTarget,
   parseFunctionCall,
   preValidateLatex,
+  splitTopLevelComma,
   splitTopLevelEquality,
 } from './adapters/latexNormalizer.js';
 import { extractSymbols } from './adapters/mathJsonEval.js';
+import {
+  parseIntegralExpression,
+  parseLimitExpression,
+  validateIntegralEquality,
+  validateLimitEquality,
+} from './calculus/calculusEngine.js';
+import {
+  checkMatrixEquivalence,
+  containsMatrixSyntax,
+  evaluateLinearExpression,
+  isMatrixSimplified,
+  matrixToJson,
+  type MatrixValue,
+} from './linear-algebra/matrixEngine.js';
 import { ScopeManager } from './scope/ScopeManager.js';
 import type {
   AddAssertionResult,
@@ -120,33 +135,44 @@ export class MathWorkspaceCore {
       if (!eq) continue;
 
       const fnCall = parseFunctionCall(eq.lhs);
-      const rhsParsed = await this.adapter.parse(eq.rhs, {
-        decimalSeparator: this.resolveDecimalSeparator(),
-      });
+      const isMat = containsMatrixSyntax(eq.rhs);
+      const rhsParsed = isMat
+        ? { valid: true, canonicalJson: undefined }
+        : await this.adapter.parse(eq.rhs, {
+            decimalSeparator: this.resolveDecimalSeparator(),
+          });
 
       if (fnCall) {
         this.scope.registerLockedDefinition(def, {
           kind: 'function',
           name: fnCall.fnName,
-          paramName: fnCall.argLatex,
+          paramNames: fnCall.argsLatex,
           rhsLatex: eq.rhs,
           canonicalRhs: rhsParsed.canonicalJson,
         });
-      } else if (/^[a-zA-Z]$/.test(eq.lhs.trim())) {
-        this.scope.registerLockedDefinition(def, {
-          kind: 'variable',
-          name: eq.lhs.trim(),
-          rhsLatex: eq.rhs,
-          canonicalRhs: rhsParsed.canonicalJson,
-        });
+      } else {
+        const varName = this.extractVarNameFromLhs(eq.lhs);
+        if (varName) {
+          this.scope.registerLockedDefinition(def, {
+            kind: 'variable',
+            name: varName,
+            rhsLatex: eq.rhs,
+            canonicalRhs: rhsParsed.canonicalJson,
+          });
+        }
       }
     }
+  }
+
+  private extractVarNameFromLhs(lhs: string): string | null {
+    const trimmed = lhs.trim();
+    const m = trimmed.match(/^(?:([a-zA-Z])|\\mathrm\{(mrw[a-zA-Z0-9]+)\}|(mrw[a-zA-Z0-9]+))$/);
+    return m ? m[1] || m[2] || m[3] : null;
   }
 
   private resolveDecimalSeparator(): '.' | ',' {
     const cfg = this.exercise.validation?.decimalSeparator;
     if (cfg === ',' || cfg === '.') return cfg;
-    // Conservative default: '.' unless explicitly ','
     return '.';
   }
 
@@ -157,6 +183,31 @@ export class MathWorkspaceCore {
     }
   }
 
+  private expandWithScope(json: MathJsonExpression): MathJsonExpression {
+    if (!(this.adapter instanceof CortexEngineAdapter)) return json;
+    const subs = this.scope.getVariableSubstitutions();
+    const keys = Object.keys(subs);
+    if (keys.length === 0) return json;
+
+    let current = json;
+    for (let depth = 0; depth < 10; depth++) {
+      const symbols = extractSymbols(current);
+      const activeSubs: Record<string, MathJsonExpression> = {};
+      let hasMatch = false;
+      for (const k of keys) {
+        if (symbols.has(k)) {
+          activeSubs[k] = subs[k];
+          hasMatch = true;
+        }
+      }
+      if (!hasMatch) break;
+      const next = this.adapter.substituteMany(current, activeSubs);
+      if (next === null || JSON.stringify(next) === JSON.stringify(current)) break;
+      current = next;
+    }
+    return current;
+  }
+
   private async parseAssertionInput(rawLatex: string) {
     const decimalSeparator = this.resolveDecimalSeparator();
     const pre = preValidateLatex(rawLatex, { decimalSeparator });
@@ -165,13 +216,27 @@ export class MathWorkspaceCore {
     }
 
     const eq = splitTopLevelEquality(pre.normalized);
-    if (eq && parseDerivativeTarget(eq.lhs)) {
-      // For derivative targets like dL/dw = ... or \frac{dL}{dw} = ...,
-      // validate syntax via RHS parse so Compute Engine doesn't choke on Leibniz LHS.
-      const rhsParsed = await this.adapter.parse(eq.rhs, { decimalSeparator });
-      return rhsParsed.valid
-        ? { valid: true as const, canonicalJson: rhsParsed.canonicalJson }
-        : { valid: false as const, error: rhsParsed.error };
+    if (eq) {
+      const isSpecialLhs =
+        Boolean(parseDerivativeTarget(eq.lhs)) ||
+        Boolean(parseIntegralExpression(eq.lhs)) ||
+        Boolean(parseLimitExpression(eq.lhs));
+
+      if (containsMatrixSyntax(pre.normalized)) {
+        return { valid: true as const, canonicalJson: undefined };
+      }
+
+      if (isSpecialLhs) {
+        if (/\\infty/.test(eq.rhs.trim())) {
+          return { valid: true as const, canonicalJson: undefined };
+        }
+        const rhsParsed = await this.adapter.parse(eq.rhs, { decimalSeparator });
+        return rhsParsed.valid
+          ? { valid: true as const, canonicalJson: rhsParsed.canonicalJson }
+          : { valid: false as const, error: rhsParsed.error };
+      }
+    } else if (containsMatrixSyntax(pre.normalized)) {
+      return { valid: true as const, canonicalJson: undefined };
     }
 
     const parsed = await this.adapter.parse(rawLatex, { decimalSeparator });
@@ -255,7 +320,6 @@ export class MathWorkspaceCore {
       updatedAt: new Date().toISOString(),
     };
 
-    // Mark subsequent assertions as stale before cascading revalidation
     for (let i = idx + 1; i < this.assertions.length; i++) {
       this.assertions[i].isStale = true;
     }
@@ -413,16 +477,34 @@ export class MathWorkspaceCore {
     const classified = classifyAssertionIntent(normalized, this.scope);
     assertion.intent = classified.intent;
 
-    // Handle expression without equality
+    // 1. Expression without equality
     if (classified.intent === 'expression') {
       if (this.variant === 'scratchpad') {
-        const parsedExpr = await this.adapter.parse(normalized, { decimalSeparator });
         let detail = '';
-        if (parsedExpr.valid && parsedExpr.canonicalJson && this.adapter instanceof CortexEngineAdapter) {
-          const simp = this.adapter.simplifyJson(parsedExpr.canonicalJson);
-          const simpLatex = this.adapter.toLatex(simp);
-          if (simpLatex && simpLatex !== normalized) {
-            detail = `Forma simplificada: ${simpLatex}`;
+        if (containsMatrixSyntax(normalized)) {
+          const matRes = evaluateLinearExpression(normalized, this.scope);
+          if (!matRes.ok) {
+            assertion.status = 'incorrect';
+            assertion.stepKind = null;
+            assertion.feedback = { message: matRes.error || 'Expressão matricial inválida.', severity: 'error' };
+            return;
+          }
+          if (matRes.value?.kind === 'scalar' && this.adapter instanceof CortexEngineAdapter) {
+            const p = await this.adapter.parse(matRes.value.latex, { decimalSeparator });
+            if (p.valid && p.canonicalJson) {
+              const simp = this.adapter.simplifyJson(this.expandWithScope(p.canonicalJson));
+              detail = `Resultado: ${this.adapter.toLatex(simp)}`;
+            }
+          }
+        } else {
+          const parsedExpr = await this.adapter.parse(normalized, { decimalSeparator });
+          if (parsedExpr.valid && parsedExpr.canonicalJson && this.adapter instanceof CortexEngineAdapter) {
+            const expanded = this.expandWithScope(parsedExpr.canonicalJson);
+            const simp = this.adapter.simplifyJson(expanded);
+            const simpLatex = this.adapter.toLatex(simp);
+            if (simpLatex && simpLatex !== normalized) {
+              detail = `Forma simplificada: ${simpLatex}`;
+            }
           }
         }
         assertion.status = 'unverified';
@@ -464,35 +546,71 @@ export class MathWorkspaceCore {
 
     const lhs = classified.lhs ?? '';
     const rhs = classified.rhs ?? '';
-    const rhsParsed = await this.adapter.parse(rhs, { decimalSeparator });
-    if (!rhsParsed.valid || rhsParsed.canonicalJson === undefined) {
-      assertion.status = 'invalid_syntax';
-      assertion.stepKind = null;
-      assertion.feedback = {
-        message: rhsParsed.error || 'Lado direito da igualdade inválido.',
-        severity: 'error',
-      };
-      return;
+
+    // Check if RHS is matrix/vector
+    const rhsIsMatrix = containsMatrixSyntax(rhs);
+    const rhsIsInfinity = /^\s*[+-]?\\infty\s*$/.test(rhs);
+
+    let rhsCanon: MathJsonExpression = undefined;
+    let rhsRaw: MathJsonExpression = undefined;
+    let rhsExpanded: MathJsonExpression = undefined;
+    let hasVar = false;
+    let rhsMatrixValue: MatrixValue | null = null;
+
+    if (rhsIsMatrix) {
+      const evalRhs = evaluateLinearExpression(rhs, this.scope);
+      if (!evalRhs.ok || !evalRhs.value) {
+        assertion.status = 'incorrect';
+        assertion.stepKind = null;
+        assertion.feedback = { message: evalRhs.error || 'Matriz inválida no lado direito.', severity: 'error' };
+        return;
+      }
+      if (evalRhs.value.kind === 'matrix') {
+        rhsMatrixValue = evalRhs.value;
+        assertion.canonical = matrixToJson(rhsMatrixValue);
+      } else {
+        const p = await this.adapter.parse(evalRhs.value.latex, { decimalSeparator });
+        if (!p.valid) {
+          assertion.status = 'invalid_syntax';
+          assertion.feedback = { message: p.error || 'Expressão inválida.', severity: 'error' };
+          return;
+        }
+        rhsCanon = p.canonicalJson;
+        rhsRaw = p.rawJson ?? rhsCanon;
+        rhsExpanded = this.expandWithScope(rhsCanon);
+        hasVar = extractSymbols(rhsExpanded).size > 0;
+      }
+    } else if (!rhsIsInfinity) {
+      const rhsParsed = await this.adapter.parse(rhs, { decimalSeparator });
+      if (!rhsParsed.valid || rhsParsed.canonicalJson === undefined) {
+        assertion.status = 'invalid_syntax';
+        assertion.stepKind = null;
+        assertion.feedback = {
+          message: rhsParsed.error || 'Lado direito da igualdade inválido.',
+          severity: 'error',
+        };
+        return;
+      }
+      rhsCanon = rhsParsed.canonicalJson;
+      rhsRaw = rhsParsed.rawJson ?? rhsCanon;
+      rhsExpanded = this.expandWithScope(rhsCanon);
+      hasVar = extractSymbols(rhsExpanded).size > 0;
     }
 
-    const rhsCanon = rhsParsed.canonicalJson;
-    const rhsRaw = rhsParsed.rawJson ?? rhsCanon;
-    const hasVar = extractSymbols(rhsCanon).size > 0;
-
-    // Auxiliary definition (a = 1, g(x) = 2x)
+    // 2. Auxiliary definition (a = 1, u = 2x + 1, g(x, y) = ..., A = \begin{bmatrix}...\end{bmatrix})
     if (classified.intent === 'auxiliary_definition') {
-      if (classified.fnName && classified.argLatex) {
+      if (classified.fnName && (classified.argsLatex || classified.argLatex)) {
         this.scope.registerAuxiliaryFunction(
           classified.fnName,
-          classified.argLatex,
+          classified.argsLatex ?? [classified.argLatex!],
           rhs,
-          rhsCanon
+          rhsCanon !== undefined ? this.expandWithScope(rhsCanon) : undefined
         );
       } else if (classified.varName) {
         this.scope.registerAuxiliaryVariable(
           classified.varName,
           rhs,
-          rhsCanon,
+          rhsCanon !== undefined ? this.expandWithScope(rhsCanon) : undefined,
           assertion.sequence
         );
       }
@@ -511,11 +629,11 @@ export class MathWorkspaceCore {
         method: 'scope_definition',
         validatedAt: new Date().toISOString(),
       };
-      await this.tryMatchExpectedGoal(assertion, rhsCanon, rhsRaw, hasVar, signal);
+      await this.tryMatchExpectedGoal(assertion, rhsExpanded ?? rhsCanon, rhsRaw, hasVar, rhsMatrixValue, signal);
       return;
     }
 
-    // Mathematical validation by intent
+    // 3. Mathematical validation by intent
     let isValidMath = false;
     let validationMethod = 'symbolic';
 
@@ -531,42 +649,50 @@ export class MathWorkspaceCore {
         return;
       }
 
-      const argLatex = classified.argLatex ?? '';
-      const isSameParam = argLatex === fnDef.paramName;
+      const argsLatex = classified.argsLatex ?? [classified.argLatex ?? ''];
+      if (argsLatex.length !== fnDef.paramNames.length) {
+        assertion.status = 'incorrect';
+        assertion.stepKind = null;
+        assertion.feedback = {
+          message: `A função ${fnName} espera ${fnDef.paramNames.length} argumento(s), mas recebeu ${argsLatex.length}.`,
+          severity: 'error',
+        };
+        return;
+      }
 
-      // In scratchpad, allow redefining unlocked functions
-      if (isSameParam && !fnDef.locked && this.variant === 'scratchpad') {
-        this.scope.registerAuxiliaryFunction(fnName, fnDef.paramName, rhs, rhsCanon);
+      const isSameParams = argsLatex.every((a, i) => a === fnDef.paramNames[i]);
+
+      if (isSameParams && !fnDef.locked && this.variant === 'scratchpad') {
+        this.scope.registerAuxiliaryFunction(fnName, fnDef.paramNames, rhs, rhsExpanded);
         assertion.status = 'correct';
         assertion.stepKind = 'intermediate';
         assertion.feedback = {
-          message: `Função ${fnName}(${fnDef.paramName}) atualizada no rascunho.`,
+          message: `Função ${fnName}(${fnDef.paramNames.join(', ')}) atualizada no rascunho.`,
           severity: 'success',
         };
         assertion.validation = { engineId: this.adapter.id, method: 'scope_definition', validatedAt: new Date().toISOString() };
         return;
       }
 
-      // Substitute arg into fnDef.canonicalRhs
       let expectedJson: MathJsonExpression | null = null;
-      if (isSameParam) {
+      if (isSameParams) {
         expectedJson = fnDef.canonicalRhs ?? null;
-      } else {
-        const argParsed = await this.adapter.parse(argLatex, { decimalSeparator });
-        if (argParsed.valid && argParsed.canonicalJson !== undefined && fnDef.canonicalRhs !== undefined) {
+      } else if (fnDef.canonicalRhs !== undefined) {
+        const subs: Record<string, MathJsonExpression> = {};
+        let allArgsValid = true;
+        for (let i = 0; i < fnDef.paramNames.length; i++) {
+          const argP = await this.adapter.parse(argsLatex[i], { decimalSeparator });
+          if (!argP.valid || argP.canonicalJson === undefined) {
+            allArgsValid = false;
+            break;
+          }
+          subs[fnDef.paramNames[i]] = this.expandWithScope(argP.canonicalJson);
+        }
+        if (allArgsValid) {
           if (this.adapter instanceof CortexEngineAdapter) {
-            expectedJson = this.adapter.substitute(
-              fnDef.canonicalRhs,
-              fnDef.paramName,
-              argParsed.canonicalJson
-            );
+            expectedJson = this.adapter.substituteMany(fnDef.canonicalRhs, subs);
           } else {
-            const subLatex = fnDef.rhsLatex.replace(
-              new RegExp(`\\b${fnDef.paramName}\\b`, 'g'),
-              `(${argLatex})`
-            );
-            const subParsed = await this.adapter.parse(subLatex, { decimalSeparator });
-            expectedJson = subParsed.canonicalJson ?? null;
+            expectedJson = fnDef.canonicalRhs;
           }
         }
       }
@@ -580,8 +706,8 @@ export class MathWorkspaceCore {
 
       const eqRes = await this.adapter.checkEquivalence(
         expectedJson,
-        rhsCanon,
-        fnDef.paramName,
+        rhsExpanded,
+        fnDef.paramNames[0],
         signal
       );
       validationMethod = eqRes.method;
@@ -593,7 +719,7 @@ export class MathWorkspaceCore {
         assertion.status = 'incorrect';
         assertion.stepKind = null;
         assertion.feedback = buildErrorFeedback(
-          isSameParam && fnDef.locked ? 'scope_override' : 'arithmetic_or_eval',
+          isSameParams && fnDef.locked ? 'scope_override' : 'arithmetic_or_eval',
           {
             fnName,
             matchedGoal,
@@ -608,140 +734,362 @@ export class MathWorkspaceCore {
         return;
       }
     } else if (classified.intent === 'derivative') {
-      let varName = classified.varName ?? 'x';
-      let baseExprLatex = classified.innerExprLatex;
-
-      if (classified.fnName) {
-        const fnDef = this.scope.getFunction(classified.fnName);
+      // 3a. Gradient: \nabla f(x, y) = [...] or \nabla f(1, 2) = [...]
+      if (classified.isGradient) {
+        const fnName = classified.fnName ?? '';
+        const fnDef = this.scope.getFunction(fnName);
         if (!fnDef) {
           assertion.status = 'incorrect';
           assertion.stepKind = null;
-          assertion.feedback = buildErrorFeedback('unknown_function', {
-            fnName: classified.fnName,
+          assertion.feedback = buildErrorFeedback('unknown_function', { fnName });
+          return;
+        }
+        if (!rhsMatrixValue) {
+          assertion.status = 'incorrect';
+          assertion.stepKind = null;
+          assertion.feedback = {
+            message: 'Escreva o gradiente como um vetor/matriz (ex.: \\begin{bmatrix} ... \\\\ ... \\end{bmatrix}).',
+            severity: 'error',
+          };
+          return;
+        }
+
+        const evalSubs: Record<string, MathJsonExpression> = {};
+        if (classified.evalAtLatex) {
+          const evalArgs = splitTopLevelComma(classified.evalAtLatex);
+          if (evalArgs.length !== fnDef.paramNames.length) {
+            assertion.status = 'incorrect';
+            assertion.feedback = {
+              message: `O ponto de avaliação do gradiente de ${fnName} espera ${fnDef.paramNames.length} coordenada(s).`,
+              severity: 'error',
+            };
+            return;
+          }
+          for (let i = 0; i < fnDef.paramNames.length; i++) {
+            const ep = await this.adapter.parse(evalArgs[i], { decimalSeparator });
+            if (ep.valid && ep.canonicalJson !== undefined) {
+              evalSubs[fnDef.paramNames[i]] = this.expandWithScope(ep.canonicalJson);
+            }
+          }
+        }
+
+        const gradCells: string[] = [];
+        for (const p of fnDef.paramNames) {
+          let dJson = await this.adapter.differentiate(fnDef.rhsLatex, p, signal);
+          if (!dJson) {
+            assertion.status = 'incorrect';
+            assertion.feedback = buildErrorFeedback('derivative_error', {
+              matchedGoal: this.findMatchingGoalHint(classified.targetKey),
+            });
+            return;
+          }
+          if (Object.keys(evalSubs).length > 0 && this.adapter instanceof CortexEngineAdapter) {
+            const sub = this.adapter.substituteMany(dJson, evalSubs);
+            if (sub !== null) dJson = sub;
+          }
+          gradCells.push(
+            this.adapter instanceof CortexEngineAdapter ? this.adapter.toLatex(dJson) : String(dJson)
+          );
+        }
+
+        // Accept either column vector (N x 1) or row vector (1 x N)
+        const expectedCol: MatrixValue = {
+          kind: 'matrix',
+          rows: gradCells.map((c) => [c]),
+          numRows: gradCells.length,
+          numCols: 1,
+        };
+        const expectedRow: MatrixValue = {
+          kind: 'matrix',
+          rows: [gradCells],
+          numRows: 1,
+          numCols: gradCells.length,
+        };
+        const targetGrad =
+          rhsMatrixValue.numRows === 1 && rhsMatrixValue.numCols === gradCells.length
+            ? expectedRow
+            : expectedCol;
+
+        const eqMat = await checkMatrixEquivalence(
+          targetGrad,
+          rhsMatrixValue,
+          this.adapter as CortexEngineAdapter,
+          signal
+        );
+        if (eqMat.equivalent) {
+          isValidMath = true;
+          validationMethod = eqMat.method;
+        } else {
+          assertion.status = 'incorrect';
+          assertion.stepKind = null;
+          assertion.feedback = {
+            message: eqMat.message || 'Uma ou mais componentes do vetor gradiente não conferem.',
+            severity: 'error',
+          };
+          return;
+        }
+      } else {
+        // 3b. Standard / Partial / 2nd-order derivative
+        const vars: string[] = classified.vars ? [...classified.vars] : [classified.varName ?? 'x'];
+        let baseExprLatex = classified.innerExprLatex;
+        let fnParamNames: string[] = [vars[0]];
+
+        if (classified.fnName) {
+          const fnDef = this.scope.getFunction(classified.fnName);
+          if (!fnDef) {
+            assertion.status = 'incorrect';
+            assertion.stepKind = null;
+            assertion.feedback = buildErrorFeedback('unknown_function', {
+              fnName: classified.fnName,
+            });
+            assertion.validation = { engineId: this.adapter.id, validatedAt: new Date().toISOString() };
+            return;
+          }
+          baseExprLatex = fnDef.rhsLatex;
+          fnParamNames = fnDef.paramNames;
+          // If point evaluation like L'(1) where vars defaulted to ['x'], use fnDef.paramNames[0]
+          if (classified.evalAtLatex && fnDef.paramNames.length === 1 && !vars.some((v) => v !== 'x')) {
+            for (let i = 0; i < vars.length; i++) vars[i] = fnDef.paramNames[0];
+          }
+        }
+
+        if (!baseExprLatex) {
+          assertion.status = 'invalid_syntax';
+          assertion.stepKind = null;
+          assertion.feedback = {
+            message: 'Não foi possível identificar a expressão a derivar.',
+            severity: 'error',
+          };
+          return;
+        }
+
+        // Pedagogical check for ReLU / max(0, x) at corner x = 0
+        if (/\\max\s*\(\s*0\s*,|ReLU/i.test(baseExprLatex) && classified.evalAtLatex === '0') {
+          assertion.status = 'incorrect';
+          assertion.stepKind = null;
+          assertion.feedback = {
+            message: 'A função ReLU tem uma quina em z = 0 (não é diferenciável no sentido clássico; na prática usa-se subgradiente 0 ou 1).',
+            severity: 'warning',
+          };
+          return;
+        }
+
+        let derivJson: MathJsonExpression | null = null;
+        if (vars.length > 1 && this.adapter instanceof CortexEngineAdapter) {
+          derivJson = await this.adapter.differentiateOrder(baseExprLatex, vars, signal);
+        } else {
+          derivJson = await this.adapter.differentiate(baseExprLatex, vars[0], signal);
+        }
+
+        if (!derivJson) {
+          assertion.status = 'incorrect';
+          assertion.stepKind = null;
+          assertion.feedback = buildErrorFeedback('derivative_error', {
+            matchedGoal: this.findMatchingGoalHint(classified.targetKey),
           });
           assertion.validation = { engineId: this.adapter.id, validatedAt: new Date().toISOString() };
           return;
         }
-        baseExprLatex = fnDef.rhsLatex;
-        if (classified.evalAtLatex) {
-          varName = fnDef.paramName;
+
+        // Evaluate derivative at a point (1D `f'(1)` or multivariable `\frac{\partial f}{\partial x}(1, 2)`)
+        if (classified.evalAtLatex && this.adapter instanceof CortexEngineAdapter) {
+          const evalArgs = splitTopLevelComma(classified.evalAtLatex);
+          const subs: Record<string, MathJsonExpression> = {};
+          const targetVars = evalArgs.length === fnParamNames.length ? fnParamNames : [vars[0]];
+          for (let i = 0; i < Math.min(evalArgs.length, targetVars.length); i++) {
+            const evalParsed = await this.adapter.parse(evalArgs[i], { decimalSeparator });
+            if (evalParsed.valid && evalParsed.canonicalJson !== undefined) {
+              subs[targetVars[i]] = this.expandWithScope(evalParsed.canonicalJson);
+            }
+          }
+          if (Object.keys(subs).length > 0) {
+            const sub = this.adapter.substituteMany(derivJson, subs);
+            if (sub !== null) derivJson = sub;
+          }
         }
-      }
 
-      if (!baseExprLatex) {
-        assertion.status = 'invalid_syntax';
-        assertion.stepKind = null;
-        assertion.feedback = {
-          message: 'Não foi possível identificar a expressão a derivar.',
-          severity: 'error',
-        };
-        return;
-      }
+        const eqRes = await this.adapter.checkEquivalence(derivJson, rhsExpanded, vars[0], signal);
+        validationMethod = eqRes.method;
 
-      let derivJson = await this.adapter.differentiate(baseExprLatex, varName, signal);
-      if (!derivJson) {
-        assertion.status = 'incorrect';
-        assertion.stepKind = null;
-        assertion.feedback = buildErrorFeedback('derivative_error', {
-          matchedGoal: this.findMatchingGoalHint(classified.targetKey),
-        });
-        assertion.validation = { engineId: this.adapter.id, validatedAt: new Date().toISOString() };
-        return;
-      }
-
-      // If evaluated at a point, e.g. f'(1) = 14
-      if (classified.evalAtLatex) {
-        const evalParsed = await this.adapter.parse(classified.evalAtLatex, { decimalSeparator });
-        if (
-          evalParsed.valid &&
-          evalParsed.canonicalJson !== undefined &&
-          this.adapter instanceof CortexEngineAdapter
-        ) {
-          const sub = this.adapter.substitute(derivJson, varName, evalParsed.canonicalJson);
-          if (sub !== null) derivJson = sub;
+        if (eqRes.equivalent === true && !(this.mode === 'strict' && eqRes.method === 'numerical_check')) {
+          isValidMath = true;
+        } else {
+          assertion.status = 'incorrect';
+          assertion.stepKind = null;
+          assertion.feedback = buildErrorFeedback('derivative_error', {
+            matchedGoal: this.findMatchingGoalHint(classified.targetKey),
+            allowRevealReference: this.mode !== 'strict',
+          });
+          assertion.validation = {
+            engineId: this.adapter.id,
+            method: eqRes.method,
+            validatedAt: new Date().toISOString(),
+          };
+          return;
         }
-      }
-
-      const eqRes = await this.adapter.checkEquivalence(derivJson, rhsCanon, varName, signal);
-      validationMethod = eqRes.method;
-
-      if (eqRes.equivalent === true && !(this.mode === 'strict' && eqRes.method === 'numerical_check')) {
-        isValidMath = true;
-      } else {
-        assertion.status = 'incorrect';
-        assertion.stepKind = null;
-        assertion.feedback = buildErrorFeedback('derivative_error', {
-          matchedGoal: this.findMatchingGoalHint(classified.targetKey),
-          allowRevealReference: this.mode !== 'strict',
-        });
-        assertion.validation = {
-          engineId: this.adapter.id,
-          method: eqRes.method,
-          validatedAt: new Date().toISOString(),
-        };
-        return;
       }
     } else if (classified.intent === 'equality') {
-      const lhsParsed = await this.adapter.parse(lhs, { decimalSeparator });
-      if (!lhsParsed.valid || lhsParsed.canonicalJson === undefined) {
-        assertion.status = 'invalid_syntax';
-        assertion.stepKind = null;
-        assertion.feedback = {
-          message: lhsParsed.error || 'Lado esquerdo da igualdade inválido.',
-          severity: 'error',
-        };
-        return;
-      }
+      const integral = parseIntegralExpression(lhs);
+      const limit = !integral ? parseLimitExpression(lhs) : null;
 
-      const eqRes = await this.adapter.checkEquivalence(
-        lhsParsed.canonicalJson,
-        rhsCanon,
-        undefined,
-        signal
-      );
-      validationMethod = eqRes.method;
-
-      if (eqRes.equivalent === true && !(this.mode === 'strict' && eqRes.method === 'numerical_check')) {
+      if (integral && this.adapter instanceof CortexEngineAdapter) {
+        const iRes = await validateIntegralEquality(integral, rhs, this.adapter, signal);
+        validationMethod = iRes.method || 'symbolic';
+        if (!iRes.valid) {
+          assertion.status = 'incorrect';
+          assertion.stepKind = null;
+          assertion.feedback = {
+            message: iRes.message || 'O resultado da integral não confere.',
+            severity: 'error',
+          };
+          return;
+        }
+        if (iRes.intermediate) {
+          assertion.status = 'correct';
+          assertion.stepKind = 'intermediate';
+          assertion.feedback = { message: iRes.message || 'Passo intermediário válido.', severity: 'info' };
+          return;
+        }
         isValidMath = true;
+      } else if (limit && this.adapter instanceof CortexEngineAdapter) {
+        const lRes = await validateLimitEquality(limit, rhs, this.adapter, signal);
+        validationMethod = lRes.method || 'symbolic';
+        if (!lRes.valid) {
+          assertion.status = 'incorrect';
+          assertion.stepKind = null;
+          assertion.feedback = {
+            message: lRes.message || 'O valor do limite não confere.',
+            severity: 'error',
+          };
+          return;
+        }
+        isValidMath = true;
+      } else if (containsMatrixSyntax(lhs) || containsMatrixSyntax(rhs)) {
+        const evalLhs = evaluateLinearExpression(lhs, this.scope);
+        const evalRhs = evaluateLinearExpression(rhs, this.scope);
+        if (!evalLhs.ok || !evalLhs.value || !evalRhs.ok || !evalRhs.value) {
+          assertion.status = 'incorrect';
+          assertion.stepKind = null;
+          assertion.feedback = {
+            message: evalLhs.error || evalRhs.error || 'Expressão matricial inválida.',
+            severity: 'error',
+          };
+          return;
+        }
+        if (evalLhs.value.kind !== evalRhs.value.kind) {
+          assertion.status = 'incorrect';
+          assertion.stepKind = null;
+          assertion.feedback = {
+            message: 'Não é possível igualar uma matriz a um escalar.',
+            severity: 'error',
+          };
+          return;
+        }
+        if (evalLhs.value.kind === 'matrix' && evalRhs.value.kind === 'matrix') {
+          const eqMat = await checkMatrixEquivalence(
+            evalLhs.value,
+            evalRhs.value,
+            this.adapter as CortexEngineAdapter,
+            signal
+          );
+          if (!eqMat.equivalent) {
+            assertion.status = 'incorrect';
+            assertion.stepKind = null;
+            assertion.feedback = {
+              message: eqMat.message || 'As matrizes não são equivalentes.',
+              severity: 'error',
+            };
+            return;
+          }
+          rhsMatrixValue = evalRhs.value;
+          isValidMath = true;
+          validationMethod = eqMat.method;
+        } else if (evalLhs.value.kind === 'scalar' && evalRhs.value.kind === 'scalar') {
+          const lp = await this.adapter.parse(evalLhs.value.latex, { decimalSeparator });
+          const rp = await this.adapter.parse(evalRhs.value.latex, { decimalSeparator });
+          if (!lp.valid || !rp.valid || lp.canonicalJson === undefined || rp.canonicalJson === undefined) {
+            assertion.status = 'invalid_syntax';
+            assertion.feedback = { message: 'Expressão escalar inválida.', severity: 'error' };
+            return;
+          }
+          const eqRes = await this.adapter.checkEquivalence(
+            this.expandWithScope(lp.canonicalJson),
+            this.expandWithScope(rp.canonicalJson),
+            undefined,
+            signal
+          );
+          if (eqRes.equivalent !== true) {
+            assertion.status = 'incorrect';
+            assertion.stepKind = null;
+            assertion.feedback = buildErrorFeedback('equality_false');
+            return;
+          }
+          isValidMath = true;
+          validationMethod = eqRes.method;
+        }
       } else {
-        assertion.status = 'incorrect';
-        assertion.stepKind = null;
-        assertion.feedback = buildErrorFeedback('equality_false');
-        assertion.validation = {
-          engineId: this.adapter.id,
-          method: eqRes.method,
-          validatedAt: new Date().toISOString(),
-        };
-        return;
+        const lhsParsed = await this.adapter.parse(lhs, { decimalSeparator });
+        if (!lhsParsed.valid || lhsParsed.canonicalJson === undefined) {
+          assertion.status = 'invalid_syntax';
+          assertion.stepKind = null;
+          assertion.feedback = {
+            message: lhsParsed.error || 'Lado esquerdo da igualdade inválido.',
+            severity: 'error',
+          };
+          return;
+        }
+
+        const eqRes = await this.adapter.checkEquivalence(
+          this.expandWithScope(lhsParsed.canonicalJson),
+          rhsExpanded,
+          undefined,
+          signal
+        );
+        validationMethod = eqRes.method;
+
+        if (eqRes.equivalent === true && !(this.mode === 'strict' && eqRes.method === 'numerical_check')) {
+          isValidMath = true;
+        } else {
+          assertion.status = 'incorrect';
+          assertion.stepKind = null;
+          assertion.feedback = buildErrorFeedback('equality_false');
+          assertion.validation = {
+            engineId: this.adapter.id,
+            method: eqRes.method,
+            validatedAt: new Date().toISOString(),
+          };
+          return;
+        }
       }
     }
 
     if (!isValidMath) return;
 
     // Coherence check against previous valid assertions on the same target
-    const coherence = await checkCoherence(
-      classified.targetKey,
-      rhsCanon,
-      previousAssertions,
-      this.adapter,
-      signal
-    );
-    if (!coherence.coherent) {
-      assertion.status = 'incorrect';
-      assertion.stepKind = 'contradiction';
-      assertion.feedback = buildErrorFeedback('contradiction', {
-        contradictsSequence: coherence.contradictsSequence,
-        contradictsLatex: coherence.contradictsLatex,
-      });
-      assertion.validation = {
-        engineId: this.adapter.id,
-        method: validationMethod,
-        validatedAt: new Date().toISOString(),
-      };
-      return;
+    if (rhsExpanded !== undefined) {
+      const coherence = await checkCoherence(
+        classified.targetKey,
+        rhsExpanded,
+        previousAssertions,
+        this.adapter,
+        signal
+      );
+      if (!coherence.coherent) {
+        assertion.status = 'incorrect';
+        assertion.stepKind = 'contradiction';
+        assertion.feedback = buildErrorFeedback('contradiction', {
+          contradictsSequence: coherence.contradictsSequence,
+          contradictsLatex: coherence.contradictsLatex,
+        });
+        assertion.validation = {
+          engineId: this.adapter.id,
+          method: validationMethod,
+          validatedAt: new Date().toISOString(),
+        };
+        return;
+      }
     }
 
-    // Validated! Now check if it matches any expected goal
     assertion.status = 'correct';
     assertion.stepKind = 'intermediate';
     assertion.validation = {
@@ -750,7 +1098,14 @@ export class MathWorkspaceCore {
       validatedAt: new Date().toISOString(),
     };
 
-    const matched = await this.tryMatchExpectedGoal(assertion, rhsCanon, rhsRaw, hasVar, signal);
+    const matched = await this.tryMatchExpectedGoal(
+      assertion,
+      rhsExpanded ?? rhsCanon,
+      rhsRaw,
+      hasVar,
+      rhsMatrixValue,
+      signal
+    );
     if (!matched) {
       assertion.feedback = {
         message: 'Passo matematicamente válido.',
@@ -764,6 +1119,7 @@ export class MathWorkspaceCore {
     rhsCanon: MathJsonExpression,
     rhsRaw: MathJsonExpression,
     hasVar: boolean,
+    rhsMatrixValue: MatrixValue | null,
     signal: AbortSignal
   ): Promise<boolean> {
     const goals = this.exercise.expectedResults ?? [];
@@ -782,9 +1138,64 @@ export class MathWorkspaceCore {
         const goalEq = splitTopLevelEquality(goalNorm);
         if (!goalEq) continue;
 
-        // LHS targets must correspond (e.g. f(1) matches f(1), f'(x) matches f'(x))
         if (compactStr(assertionEq.lhs) !== compactStr(goalEq.lhs)) {
           continue;
+        }
+
+        // Matrix goal matching
+        if (rhsMatrixValue || containsMatrixSyntax(goalEq.rhs)) {
+          const evalGoalRhs = evaluateLinearExpression(goalEq.rhs, this.scope);
+          if (!evalGoalRhs.ok || !evalGoalRhs.value || evalGoalRhs.value.kind !== 'matrix' || !rhsMatrixValue) {
+            continue;
+          }
+          const eqMat = await checkMatrixEquivalence(
+            rhsMatrixValue,
+            evalGoalRhs.value,
+            this.adapter as CortexEngineAdapter,
+            signal
+          );
+          if (!eqMat.equivalent) continue;
+
+          if (
+            goal.requireSimplified &&
+            !(await isMatrixSimplified(rhsMatrixValue, this.adapter as CortexEngineAdapter))
+          ) {
+            assertion.stepKind = 'intermediate';
+            assertion.feedback = buildErrorFeedback('unsimplified');
+            return true;
+          }
+
+          assertion.stepKind = 'goal_match';
+          assertion.validation = {
+            engineId: this.adapter.id,
+            ...assertion.validation,
+            matchedExpectedResultId: goal.id,
+          };
+          assertion.feedback = {
+            message: goal.description
+              ? `Meta concluída: ${goal.description}`
+              : 'Meta concluída!',
+            severity: 'success',
+          };
+          return true;
+        }
+
+        // Infinity limit goal matching
+        if (/^\s*[+-]?\\infty\s*$/.test(goalEq.rhs) && /^\s*[+-]?\\infty\s*$/.test(assertionEq.rhs)) {
+          if (compactStr(goalEq.rhs.replace(/^\+/, '')) !== compactStr(assertionEq.rhs.replace(/^\+/, ''))) {
+            continue;
+          }
+          assertion.stepKind = 'goal_match';
+          assertion.validation = {
+            engineId: this.adapter.id,
+            ...assertion.validation,
+            matchedExpectedResultId: goal.id,
+          };
+          assertion.feedback = {
+            message: goal.description ? `Meta concluída: ${goal.description}` : 'Meta concluída!',
+            severity: 'success',
+          };
+          return true;
         }
 
         const goalRhsParsed = await this.adapter.parse(goalEq.rhs, { decimalSeparator });
@@ -792,11 +1203,32 @@ export class MathWorkspaceCore {
 
         const eqRes = await this.adapter.checkEquivalence(
           rhsCanon,
-          goalRhsParsed.canonicalJson,
+          this.expandWithScope(goalRhsParsed.canonicalJson),
           undefined,
           signal
         );
         if (eqRes.equivalent !== true) continue;
+
+        // Check if student still relies on an auxiliary variable not present in the goal
+        if (goal.requireSimplified && rhsRaw !== undefined) {
+          const goalSyms = extractSymbols(goalRhsParsed.canonicalJson);
+          const rawParsed = await this.adapter.parse(assertionEq.rhs, { decimalSeparator });
+          if (rawParsed.valid && rawParsed.canonicalJson !== undefined) {
+            const studentSyms = extractSymbols(rawParsed.canonicalJson);
+            const auxSubs = this.scope.getVariableSubstitutions();
+            const unexpandedAux = Array.from(studentSyms).some(
+              (s) => s in auxSubs && !goalSyms.has(s)
+            );
+            if (unexpandedAux) {
+              assertion.stepKind = 'intermediate';
+              assertion.feedback = {
+                message: 'Passo válido usando variável auxiliar! Substitua de volta nos termos originais para concluir a meta.',
+                severity: 'info',
+              };
+              return true;
+            }
+          }
+        }
 
         if (goal.requireSimplified && !this.adapter.isSimplified(rhsRaw, hasVar)) {
           assertion.stepKind = 'intermediate';
