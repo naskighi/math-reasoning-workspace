@@ -5,6 +5,7 @@ import {
   convertNonMathTextToFormula,
   detectNonMathTextSegments,
   exportResultToMarkdown,
+  splitTopLevelEquality,
   type MathAssertion,
   type MathEngineAdapter,
   type MathExercise,
@@ -513,6 +514,34 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
       const editorBox = document.createElement('div');
       editorBox.className = 'mrw-editor-box';
 
+      const symbols = this.collectUsedSymbols(exercise, assertions);
+      if (symbols.length > 0) {
+        const bar = document.createElement('div');
+        bar.className = 'mrw-symbol-bar';
+        bar.setAttribute('aria-label', 'Símbolos e variáveis usados');
+        for (const sym of symbols) {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'mrw-symbol-chip';
+          chip.title = `Inserir ${sym}`;
+          chip.setAttribute('aria-label', `Inserir ${sym}`);
+          chip.appendChild(this.createStaticMath(sym, 'mrw-static-math'));
+          chip.addEventListener('mousedown', (e) => e.preventDefault());
+          chip.addEventListener('click', () => {
+            if (!this.mathInput) return;
+            if (typeof this.mathInput.insert === 'function') {
+              this.mathInput.insert(sym, { focus: true });
+            } else {
+              this.mathInput.value = `${this.mathInput.value || ''}${sym}`;
+              this.mathInput.focus();
+            }
+            this.updateLiveTextWarning(this.mathInput);
+          });
+          bar.appendChild(chip);
+        }
+        editorBox.appendChild(bar);
+      }
+
       const row = document.createElement('div');
       row.className = 'mrw-editor-row';
 
@@ -744,6 +773,77 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
       mf.focus();
     });
     warnEl.appendChild(fixBtn);
+  }
+
+  private collectUsedSymbols(
+    exercise: MathExercise,
+    assertions: MathAssertion[]
+  ): string[] {
+    const seen = new Map<string, string>(); // compactKey -> displayLatex
+    const add = (latex: string) => {
+      const clean = latex.trim();
+      if (!clean) return;
+      const key = clean.replace(/\s+/g, '');
+      if (!seen.has(key)) seen.set(key, clean);
+    };
+
+    const extractFromExpr = (expr: string) => {
+      // Decorators like \hat{y}, \bar{x}, \tilde{y}, \vec{v}
+      for (const m of expr.matchAll(/\\(?:hat|widehat|bar|overline|tilde|widetilde|vec|overrightarrow)\s*\{\s*[a-zA-Z][a-zA-Z0-9]*\s*\}/g)) {
+        add(m[0]);
+      }
+      // Unicode accented letters
+      for (const m of expr.matchAll(/[ŷx̄ȳỹ]/g)) {
+        add(m[0]);
+      }
+      // Greek letters with optional 1-char subscript
+      for (const m of expr.matchAll(/\\(?:alpha|beta|gamma|delta|epsilon|zeta|eta|theta|lambda|mu|nu|xi|rho|sigma|tau|phi|chi|psi|omega|Delta|Theta|Lambda|Sigma|Omega)(?:\s*_\s*(?:\{[a-zA-Z0-9]\}|[a-zA-Z0-9]))?/g)) {
+        add(m[0]);
+      }
+      // Unicode Greek
+      for (const m of expr.matchAll(/[αβγδεζηθλμνξρστφχψωΔΘΛΣΩ]/g)) {
+        add(m[0]);
+      }
+      // Subscripted Latin variables like w_0, w_{1}
+      for (const m of expr.matchAll(/\b[a-zA-Z]\s*_\s*(?:\{[a-zA-Z0-9]+\}|[a-zA-Z0-9])/g)) {
+        add(m[0]);
+      }
+      // Layer indices like z^{(1)}, a^{[2]}
+      for (const m of expr.matchAll(/\b[a-zA-Z]\s*\^\s*\{\s*(?:\([a-zA-Z0-9]+\)|\[[a-zA-Z0-9]+\])\s*\}/g)) {
+        add(m[0]);
+      }
+    };
+
+    for (const def of exercise.definitions ?? []) {
+      const eq = splitTopLevelEquality(def.expression);
+      if (eq) {
+        add(eq.lhs);
+        extractFromExpr(eq.rhs);
+      }
+    }
+
+    for (const item of assertions) {
+      const eq = splitTopLevelEquality(item.latex);
+      if (eq) {
+        const lhs = eq.lhs.trim();
+        // Add declared/evaluated LHS heads (e.g. w_0, η, ŷ, L(w), L'(w), \frac{dL}{dw})
+        if (lhs.length <= 28) add(lhs);
+        extractFromExpr(eq.rhs);
+      } else {
+        extractFromExpr(item.latex);
+      }
+    }
+
+    // Also include simple single-letter variables declared in assertions (x, y, w, u, a...)
+    for (const item of assertions) {
+      const eq = splitTopLevelEquality(item.latex);
+      if (eq) {
+        const lhs = eq.lhs.trim();
+        if (/^[a-zA-Z]$/.test(lhs) && lhs !== 'e') add(lhs);
+      }
+    }
+
+    return Array.from(seen.values()).slice(0, 18);
   }
 
   private createStaticMath(latex: string, cls: string): HTMLElement {

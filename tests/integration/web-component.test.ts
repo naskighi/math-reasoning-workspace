@@ -56,6 +56,9 @@ describe('<math-reasoning-workspace> Web Component integration', () => {
     expect(md).toContain('1. $$f(x) = 3x^2$$');
     expect(md).toContain("2. $$f'(x) = 6x$$");
 
+    const chips = el.shadowRoot?.querySelectorAll('.mrw-symbol-chip');
+    expect(chips?.length).toBeGreaterThan(0);
+
     el.remove();
   });
 });

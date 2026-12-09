@@ -48,6 +48,7 @@ export declare class MathReasoningWorkspaceElement extends HTMLElement {
     private render;
     private renderAssertionRow;
     private updateLiveTextWarning;
+    private collectUsedSymbols;
     private createStaticMath;
     private appendRichMathText;
 }

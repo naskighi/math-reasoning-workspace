@@ -380,8 +380,38 @@ export const WORKSPACE_STYLES = `
 .mrw-editor-box {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   padding-top: 4px;
+}
+
+.mrw-symbol-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  padding: 2px 0;
+  scrollbar-width: thin;
+}
+
+.mrw-symbol-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 26px;
+  padding: 2px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--mrw-border);
+  background: var(--mrw-surface-alt);
+  color: var(--mrw-text);
+  font-size: 0.85rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.mrw-symbol-chip:hover {
+  border-color: var(--mrw-accent);
+  background: var(--mrw-accent-soft);
 }
 
 .mrw-editor-row {
