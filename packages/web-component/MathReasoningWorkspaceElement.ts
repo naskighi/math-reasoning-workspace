@@ -622,6 +622,14 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     const pillInfo = getStatusLabel(item);
     pill.className = `mrw-status-pill ${pillInfo.cls}`;
     pill.textContent = pillInfo.label;
+    const fbText = item.feedback?.message
+      ? item.feedback.detail
+        ? `${item.feedback.message} (${item.feedback.detail})`
+        : item.feedback.message
+      : '';
+    if (fbText) {
+      pill.title = fbText.replace(/\$/g, '');
+    }
     actions.appendChild(pill);
 
     if (!isReadonly) {
@@ -660,14 +668,12 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     top.appendChild(actions);
     row.appendChild(top);
 
-    if (item.feedback?.message) {
+    const hideFeedbackBelow = item.status === 'correct' && item.feedback?.severity !== 'info';
+    if (fbText && !hideFeedbackBelow) {
       const fb = document.createElement('div');
       fb.className = `mrw-feedback${
         item.status === 'incorrect' ? ' is-error' : item.status === 'correct' ? ' is-success' : ''
       }`;
-      const fbText = item.feedback.detail
-        ? `${item.feedback.message} (${item.feedback.detail})`
-        : item.feedback.message;
       this.appendRichMathText(fb, fbText);
       row.appendChild(fb);
     }
