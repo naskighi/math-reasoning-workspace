@@ -589,8 +589,11 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     if (!isReadonly) {
       const editBtn = document.createElement('button');
       editBtn.type = 'button';
-      editBtn.className = 'mrw-icon-btn';
-      editBtn.textContent = 'Editar';
+      editBtn.className = 'mrw-action-icon-btn';
+      editBtn.title = 'Editar etapa';
+      editBtn.setAttribute('aria-label', 'Editar etapa');
+      editBtn.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>';
       editBtn.addEventListener('click', () => {
         this.editingAssertionId = item.id;
         this.editorError = null;
@@ -605,8 +608,11 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
 
       const delBtn = document.createElement('button');
       delBtn.type = 'button';
-      delBtn.className = 'mrw-icon-btn';
-      delBtn.textContent = 'Remover';
+      delBtn.className = 'mrw-action-icon-btn is-danger';
+      delBtn.title = 'Remover etapa';
+      delBtn.setAttribute('aria-label', 'Remover etapa');
+      delBtn.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>';
       delBtn.addEventListener('click', () => {
         void this.removeAssertion(item.id);
       });

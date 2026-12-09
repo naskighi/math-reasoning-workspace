@@ -315,6 +315,38 @@ export const WORKSPACE_STYLES = `
   cursor: not-allowed;
 }
 
+.mrw-action-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--mrw-border);
+  background: var(--mrw-surface-alt);
+  color: var(--mrw-muted);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.mrw-action-icon-btn:hover {
+  border-color: var(--mrw-accent);
+  color: var(--mrw-accent);
+}
+
+.mrw-action-icon-btn.is-danger:hover {
+  border-color: var(--mrw-danger);
+  color: var(--mrw-danger);
+  background: var(--mrw-danger-bg);
+}
+
+.mrw-action-icon-btn svg {
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
 .mrw-feedback {
   font-size: 0.82rem;
   line-height: 1.45;
