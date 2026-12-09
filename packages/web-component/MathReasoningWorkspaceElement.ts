@@ -545,7 +545,15 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
           chip.className = 'mrw-symbol-chip';
           chip.title = `Inserir ${sym}`;
           chip.setAttribute('aria-label', `Inserir ${sym}`);
-          chip.appendChild(this.createStaticMath(sym, 'mrw-static-math'));
+          const symEl = this.createStaticMath(sym, 'mrw-static-math');
+          symEl.setAttribute('tabindex', '-1');
+          symEl.setAttribute('aria-hidden', 'true');
+          (symEl as HTMLElement & { inert?: boolean }).inert = true;
+          symEl.style.pointerEvents = 'none';
+          const cover = document.createElement('span');
+          cover.className = 'mrw-chip-cover';
+          cover.setAttribute('aria-hidden', 'true');
+          chip.append(symEl, cover);
           chip.addEventListener('pointerdown', (e) => e.preventDefault());
           chip.addEventListener('mousedown', (e) => e.preventDefault());
           chip.addEventListener('click', (e) => {

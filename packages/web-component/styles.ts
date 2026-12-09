@@ -441,6 +441,7 @@ export const WORKSPACE_STYLES = `
 }
 
 .mrw-symbol-chip {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -461,7 +462,15 @@ export const WORKSPACE_STYLES = `
 .mrw-symbol-chip > *,
 .mrw-symbol-chip .mrw-static-math {
   font-size: 0.82rem;
-  pointer-events: none;
+  pointer-events: none !important;
+  cursor: pointer !important;
+}
+
+.mrw-chip-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: pointer;
 }
 
 .mrw-symbol-chip:hover {
