@@ -516,9 +516,29 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
 
       const symbols = this.collectUsedSymbols(exercise, assertions);
       if (symbols.length > 0) {
+        const barWrap = document.createElement('div');
+        barWrap.className = 'mrw-symbol-bar-wrap';
+
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'mrw-symbol-nav';
+        prevBtn.textContent = '‹';
+        prevBtn.title = 'Símbolos anteriores';
+        prevBtn.setAttribute('aria-label', 'Rolar símbolos para a esquerda');
+        prevBtn.hidden = true;
+
         const bar = document.createElement('div');
         bar.className = 'mrw-symbol-bar';
         bar.setAttribute('aria-label', 'Símbolos e variáveis usados');
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'mrw-symbol-nav';
+        nextBtn.textContent = '›';
+        nextBtn.title = 'Próximos símbolos';
+        nextBtn.setAttribute('aria-label', 'Rolar símbolos para a direita');
+        nextBtn.hidden = true;
+
         for (const sym of symbols) {
           const chip = document.createElement('button');
           chip.type = 'button';
@@ -526,20 +546,70 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
           chip.title = `Inserir ${sym}`;
           chip.setAttribute('aria-label', `Inserir ${sym}`);
           chip.appendChild(this.createStaticMath(sym, 'mrw-static-math'));
+          chip.addEventListener('pointerdown', (e) => e.preventDefault());
           chip.addEventListener('mousedown', (e) => e.preventDefault());
-          chip.addEventListener('click', () => {
+          chip.addEventListener('click', (e) => {
+            e.preventDefault();
             if (!this.mathInput) return;
-            if (typeof this.mathInput.insert === 'function') {
-              this.mathInput.insert(sym, { focus: true });
-            } else {
-              this.mathInput.value = `${this.mathInput.value || ''}${sym}`;
+            const before = this.mathInput.value || '';
+            if (typeof this.mathInput.focus === 'function') {
               this.mathInput.focus();
+            }
+            let inserted = false;
+            if (typeof this.mathInput.insert === 'function') {
+              inserted = Boolean(
+                this.mathInput.insert(sym, { focus: true, selectionMode: 'after' })
+              );
+            }
+            const after = this.mathInput.value || '';
+            if (!inserted && after === before) {
+              this.mathInput.value = `${before}${sym}`;
+              if (typeof this.mathInput.focus === 'function') {
+                this.mathInput.focus();
+              }
             }
             this.updateLiveTextWarning(this.mathInput);
           });
           bar.appendChild(chip);
         }
-        editorBox.appendChild(bar);
+
+        const updateNavState = () => {
+          const hasOverflow = bar.scrollWidth > bar.clientWidth + 2;
+          prevBtn.hidden = !hasOverflow;
+          nextBtn.hidden = !hasOverflow;
+          if (hasOverflow) {
+            prevBtn.disabled = bar.scrollLeft <= 1;
+            nextBtn.disabled = bar.scrollLeft + bar.clientWidth >= bar.scrollWidth - 1;
+          }
+        };
+
+        prevBtn.addEventListener('mousedown', (e) => e.preventDefault());
+        nextBtn.addEventListener('mousedown', (e) => e.preventDefault());
+        prevBtn.addEventListener('click', () => {
+          if (typeof bar.scrollBy === 'function') {
+            bar.scrollBy({ left: -140, behavior: 'smooth' });
+          } else {
+            bar.scrollLeft = Math.max(0, bar.scrollLeft - 140);
+          }
+        });
+        nextBtn.addEventListener('click', () => {
+          if (typeof bar.scrollBy === 'function') {
+            bar.scrollBy({ left: 140, behavior: 'smooth' });
+          } else {
+            bar.scrollLeft += 140;
+          }
+        });
+        bar.addEventListener('scroll', updateNavState, { passive: true });
+        if (typeof ResizeObserver === 'function') {
+          const ro = new ResizeObserver(updateNavState);
+          ro.observe(bar);
+        }
+        if (typeof requestAnimationFrame === 'function') {
+          requestAnimationFrame(updateNavState);
+        }
+
+        barWrap.append(prevBtn, bar, nextBtn);
+        editorBox.appendChild(barWrap);
       }
 
       const row = document.createElement('div');
@@ -783,7 +853,10 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     const add = (latex: string) => {
       const clean = latex.trim();
       if (!clean) return;
-      const key = clean.replace(/\s+/g, '');
+      const key = clean
+        .replace(/\\left\s*/g, '')
+        .replace(/\\right\s*/g, '')
+        .replace(/[\s{}]+/g, '');
       if (!seen.has(key)) seen.set(key, clean);
     };
 
