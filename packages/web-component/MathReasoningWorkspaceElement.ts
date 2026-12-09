@@ -493,18 +493,6 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
       this.mathInput = mf;
       row.appendChild(mf);
 
-      const kbBtn = document.createElement('button');
-      kbBtn.type = 'button';
-      kbBtn.className = 'mrw-btn';
-      kbBtn.textContent = '⌨';
-      kbBtn.title = 'Abrir ou fechar teclado matemático';
-      kbBtn.setAttribute('aria-label', 'Teclado matemático');
-      kbBtn.addEventListener('click', () => {
-        mf.focus();
-        mf.executeCommand('toggleVirtualKeyboard');
-      });
-      row.appendChild(kbBtn);
-
       const submitBtn = document.createElement('button');
       submitBtn.type = 'button';
       submitBtn.className = 'mrw-btn mrw-btn-primary';
