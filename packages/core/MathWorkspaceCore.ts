@@ -6,7 +6,9 @@ import {
   parseFunctionCall,
   preValidateLatex,
   splitTopLevelComma,
+  splitTopLevelCommaAssignments,
   splitTopLevelEquality,
+  splitTopLevelEqualityChain,
 } from './adapters/latexNormalizer.js';
 import { denormalizeLatexString } from './adapters/symbolRegistry.js';
 import { extractSymbols } from './adapters/mathJsonEval.js';
@@ -260,12 +262,36 @@ export class MathWorkspaceCore {
     return out;
   }
 
-  private async parseAssertionInput(rawLatex: string) {
+  private async parseAssertionInput(rawLatex: string): Promise<{ valid: true; canonicalJson: MathJsonExpression } | { valid: false; error?: string }> {
+    const commaParts = splitTopLevelCommaAssignments(rawLatex);
+    if (commaParts) {
+      for (const part of commaParts) {
+        const sub = await this.parseAssertionInput(part);
+        if (!sub.valid) return sub;
+      }
+      return { valid: true as const, canonicalJson: undefined };
+    }
+
     const decimalSeparator = this.resolveDecimalSeparator();
     const multiArgFunctions = this.getMultiArgFunctions();
     const pre = preValidateLatex(rawLatex, { decimalSeparator, multiArgFunctions });
     if (!pre.valid) {
       return { valid: false as const, error: pre.error };
+    }
+
+    const chain = splitTopLevelEqualityChain(pre.normalized);
+    if (chain.length > 2) {
+      for (let i = 1; i < chain.length; i++) {
+        const resolved = await this.resolveInlineDerivatives(chain[i]);
+        const segParsed = await this.adapter.parse(resolved, { decimalSeparator, multiArgFunctions });
+        if (!segParsed.valid) {
+          return { valid: false as const, error: segParsed.error };
+        }
+      }
+      const headSub = await this.parseAssertionInput(`${chain[0]} = ${chain[chain.length - 1]}`);
+      return headSub.valid
+        ? { valid: true as const, canonicalJson: headSub.canonicalJson }
+        : headSub;
     }
 
     const eq = splitTopLevelEquality(pre.normalized);
@@ -518,6 +544,116 @@ export class MathWorkspaceCore {
     return true;
   }
 
+  private async validateCommaAssignments(
+    assertion: MathAssertion,
+    parts: string[],
+    previousAssertions: MathAssertion[],
+    signal: AbortSignal
+  ): Promise<void> {
+    const subResults: MathAssertion[] = [];
+    for (const partLatex of parts) {
+      const sub: MathAssertion = {
+        ...assertion,
+        id: `${assertion.id}__part_${subResults.length}`,
+        latex: partLatex,
+        canonical: undefined,
+        intent: undefined,
+        stepKind: null,
+        feedback: undefined,
+        validation: undefined,
+      };
+      await this.validateSingleAssertion(sub, previousAssertions, signal);
+      if (sub.status !== 'correct') {
+        assertion.status = sub.status;
+        assertion.intent = sub.intent ?? 'equality';
+        assertion.stepKind = null;
+        assertion.feedback = {
+          message: `Em "${partLatex}": ${sub.feedback?.message ?? 'expressão inválida.'}`,
+          detail: sub.feedback?.detail,
+          severity: sub.feedback?.severity ?? 'error',
+        };
+        assertion.validation = sub.validation;
+        return;
+      }
+      subResults.push(sub);
+    }
+
+    const matchedSub = subResults.find((s) => s.stepKind === 'goal_match');
+    assertion.status = 'correct';
+    assertion.intent = subResults[subResults.length - 1]?.intent ?? 'auxiliary_definition';
+    assertion.stepKind = matchedSub ? 'goal_match' : 'intermediate';
+    assertion.feedback = matchedSub?.feedback ?? {
+      message: `${subResults.length} afirmações registradas/validadas no rascunho.`,
+      severity: 'success',
+    };
+    assertion.validation = {
+      engineId: this.adapter.id,
+      method: 'multi_assignment',
+      matchedExpectedResultId: matchedSub?.validation?.matchedExpectedResultId,
+      validatedAt: new Date().toISOString(),
+    };
+  }
+
+  private async validateChainedEquality(
+    assertion: MathAssertion,
+    chain: string[],
+    decimalSeparator: ',' | '.',
+    previousAssertions: MathAssertion[],
+    signal: AbortSignal
+  ): Promise<void> {
+    const parsedLinks: Array<{ raw: string; expanded: MathJsonExpression }> = [];
+    for (let i = 1; i < chain.length; i++) {
+      const resolved = await this.resolveInlineDerivatives(chain[i], signal);
+      const parsed = await this.adapter.parse(resolved, { decimalSeparator });
+      if (!parsed.valid || parsed.canonicalJson === undefined) {
+        assertion.status = 'invalid_syntax';
+        assertion.intent = 'equality';
+        assertion.stepKind = null;
+        assertion.feedback = {
+          message: parsed.error || `Trecho inválido na cadeia de igualdades: "${chain[i]}".`,
+          severity: 'error',
+        };
+        return;
+      }
+      parsedLinks.push({
+        raw: chain[i],
+        expanded: this.expandWithScope(parsed.canonicalJson),
+      });
+    }
+
+    for (let i = 0; i < parsedLinks.length - 1; i++) {
+      const eq = await this.adapter.checkEquivalence(
+        parsedLinks[i].expanded,
+        parsedLinks[i + 1].expanded,
+        'x',
+        signal
+      );
+      if (!eq.equivalent) {
+        assertion.status = 'incorrect';
+        assertion.intent = 'equality';
+        assertion.stepKind = null;
+        assertion.feedback = {
+          message: `A igualdade $${denormalizeLatexString(parsedLinks[i].raw)} = ${denormalizeLatexString(parsedLinks[i + 1].raw)}$ não é equivalente.`,
+          severity: 'error',
+        };
+        assertion.validation = { engineId: this.adapter.id, validatedAt: new Date().toISOString() };
+        return;
+      }
+    }
+
+    const headToTail: MathAssertion = {
+      ...assertion,
+      latex: `${chain[0]} = ${chain[chain.length - 1]}`,
+    };
+    await this.validateSingleAssertion(headToTail, previousAssertions, signal);
+    assertion.canonical = headToTail.canonical;
+    assertion.intent = headToTail.intent;
+    assertion.stepKind = headToTail.stepKind;
+    assertion.status = headToTail.status;
+    assertion.feedback = headToTail.feedback;
+    assertion.validation = headToTail.validation;
+  }
+
   private recomputeCompletionTimestamp(): void {
     const matchedGoalIds = this.getMatchedGoalIds();
     const incorrect = this.assertions.filter((a) => a.status === 'incorrect').length;
@@ -535,9 +671,20 @@ export class MathWorkspaceCore {
     previousAssertions: MathAssertion[],
     signal: AbortSignal
   ): Promise<void> {
+    const commaParts = splitTopLevelCommaAssignments(assertion.latex);
+    if (commaParts) {
+      await this.validateCommaAssignments(assertion, commaParts, previousAssertions, signal);
+      return;
+    }
+
     const decimalSeparator = this.resolveDecimalSeparator();
     const multiArgFunctions = this.getMultiArgFunctions();
     const normalized = normalizeLatex(assertion.latex, { decimalSeparator, multiArgFunctions });
+    const chain = splitTopLevelEqualityChain(normalized);
+    if (chain.length > 2) {
+      await this.validateChainedEquality(assertion, chain, decimalSeparator, previousAssertions, signal);
+      return;
+    }
     const classified = classifyAssertionIntent(normalized, this.scope);
     assertion.intent = classified.intent;
 

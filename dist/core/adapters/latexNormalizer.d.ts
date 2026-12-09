@@ -43,6 +43,15 @@ export declare function splitTopLevelEquality(latex: string): {
     rhs: string;
 } | null;
 /**
+ * Splits a chained equality like `y = 3x = 3\cdot 3 = 9` into top-level segments.
+ */
+export declare function splitTopLevelEqualityChain(latex: string): string[];
+/**
+ * Splits top-level comma-separated statements like `x=3, y=9` only when
+ * every segment contains a top-level equality (never splits pt-BR decimals like `0,10`).
+ */
+export declare function splitTopLevelCommaAssignments(latex: string): string[] | null;
+/**
  * Splits a comma-separated argument list at top-level (ignoring nested parens/braces).
  */
 export declare function splitTopLevelComma(input: string): string[];

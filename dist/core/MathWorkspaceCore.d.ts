@@ -39,6 +39,8 @@ export declare class MathWorkspaceCore {
     restoreResult(snapshot: MathExerciseResult): Promise<void>;
     reset(): void;
     private isCompleted;
+    private validateCommaAssignments;
+    private validateChainedEquality;
     private recomputeCompletionTimestamp;
     private validateSingleAssertion;
     private tryMatchExpectedGoal;

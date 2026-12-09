@@ -247,19 +247,10 @@ export function preValidateLatex(
     };
   }
 
-  // Check multiple equalities on top level (e.g. a = b = c)
-  const eqCount = countTopLevelEquals(normalized);
-  if (eqCount > 1) {
-    return {
-      valid: false,
-      normalized,
-      error: 'Escreva apenas uma igualdade por etapa (ex.: separe em duas linhas).',
-    };
-  }
-
-  // Check dangling binary operator at the end of either side of '='
-  const sides = splitTopLevelEquality(normalized);
-  const checkSide = sides ? [sides.lhs, sides.rhs] : [normalized];
+  // Check dangling binary operator or empty segment on any side of '=' (including chained equalities)
+  const checkSide = normalized.includes('=')
+    ? splitTopLevelEqualityChainRaw(normalized)
+    : [normalized];
   for (const side of checkSide) {
     const s = side.trim();
     if (!s) {
@@ -312,6 +303,43 @@ export function splitTopLevelEquality(latex: string): { lhs: string; rhs: string
         rhs: latex.slice(i + 1).trim(),
       };
     }
+  }
+  return null;
+}
+
+function splitTopLevelEqualityChainRaw(latex: string): string[] {
+  const parts: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < latex.length; i++) {
+    const ch = latex[i];
+    if (ch === '(' || ch === '{' || ch === '[') depth++;
+    else if (ch === ')' || ch === '}' || ch === ']') depth = Math.max(0, depth - 1);
+    else if (ch === '=' && depth === 0) {
+      parts.push(latex.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  parts.push(latex.slice(start).trim());
+  return parts;
+}
+
+/**
+ * Splits a chained equality like `y = 3x = 3\cdot 3 = 9` into top-level segments.
+ */
+export function splitTopLevelEqualityChain(latex: string): string[] {
+  return splitTopLevelEqualityChainRaw(latex).filter((p) => p.length > 0);
+}
+
+/**
+ * Splits top-level comma-separated statements like `x=3, y=9` only when
+ * every segment contains a top-level equality (never splits pt-BR decimals like `0,10`).
+ */
+export function splitTopLevelCommaAssignments(latex: string): string[] | null {
+  const parts = splitTopLevelComma(latex);
+  if (parts.length <= 1) return null;
+  if (parts.every((p) => splitTopLevelEquality(p) !== null)) {
+    return parts;
   }
   return null;
 }

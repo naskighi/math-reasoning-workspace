@@ -259,4 +259,23 @@ describe('Variáveis Gregas/Subscritas, Vírgula pt-BR e Feedback Limpo (v0.2.1)
     const w1Wrong = await core.addAssertion('w_1 = 2,5');
     expect(w1Wrong.assertion.status).toBe('incorrect');
   });
+
+  it('suporta múltiplas atribuições por vírgula (x=3, y=9) e igualdades encadeadas (y=3x=3\\cdot3=9)', async () => {
+    const core = new MathWorkspaceCore({ variant: 'scratchpad' });
+
+    const multi = await core.addAssertion('x=3, y=9');
+    expect(multi.assertion.status).toBe('correct');
+
+    const chainOk = await core.addAssertion('y=3x=3\\cdot 3=9');
+    expect(chainOk.assertion.status).toBe('correct');
+
+    const chainNewVar = await core.addAssertion('z=2x=2\\cdot 3=6');
+    expect(chainNewVar.assertion.status).toBe('correct');
+
+    const checkZ = await core.addAssertion('z=6');
+    expect(checkZ.assertion.status).toBe('correct');
+
+    const chainWrong = await core.addAssertion('y=3x=3\\cdot 4=9');
+    expect(chainWrong.assertion.status).toBe('incorrect');
+  });
 });
