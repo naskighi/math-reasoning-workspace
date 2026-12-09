@@ -30,6 +30,7 @@ export declare class MathWorkspaceCore {
     private resolveInlineDerivatives;
     private parseAssertionInput;
     addAssertion(rawLatex: string): Promise<AddAssertionResult>;
+    addNote(rawText: string): Promise<AddAssertionResult>;
     updateAssertion(id: string, newRawLatex: string): Promise<AddAssertionResult>;
     removeAssertion(id: string): Promise<void>;
     revalidateAll(): Promise<void>;

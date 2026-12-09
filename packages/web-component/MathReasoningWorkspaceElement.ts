@@ -1,5 +1,9 @@
 import 'mathlive';
-import { MathfieldElement } from 'mathlive';
+import { MathfieldElement, convertLatexToMarkup } from 'mathlive';
+// @ts-expect-error Vite inline CSS import
+import mathliveStaticCss from 'mathlive/static.css?inline';
+// @ts-expect-error Vite inline CSS import
+import mathliveFontsCss from 'mathlive/fonts.css?inline';
 import {
   MathWorkspaceCore,
   convertNonMathTextToFormula,
@@ -28,6 +32,8 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
   private core: MathWorkspaceCore;
   private shadow: ShadowRoot;
   private mathInput: MathfieldElement | null = null;
+  private noteInput: HTMLInputElement | null = null;
+  private inputKind: 'math' | 'note' = 'math';
   private liveWarningEl: HTMLElement | null = null;
   private editingAssertionId: string | null = null;
   private editorError: string | null = null;
@@ -235,6 +241,25 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     }
   }
 
+  async addNote(rawText: string): Promise<MathAssertion> {
+    this.isSubmitting = true;
+    this.editorError = null;
+    try {
+      const res = await this.core.addNote(rawText);
+      if (!res.added) {
+        this.editorError = res.assertion.feedback?.message || 'Digite um título ou comentário.';
+        this.render();
+        return res.assertion;
+      }
+      if (this.noteInput) this.noteInput.value = '';
+      this.emit('assertion-added', { assertion: res.assertion });
+      this.render();
+      return res.assertion;
+    } finally {
+      this.isSubmitting = false;
+    }
+  }
+
   async updateAssertion(id: string, latex: string): Promise<MathAssertion> {
     this.isSubmitting = true;
     this.editorError = null;
@@ -294,13 +319,97 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
   reset(): void {
     this.core.reset();
     this.editingAssertionId = null;
+    this.inputKind = 'math';
     this.editorError = null;
     if (this.mathInput) this.mathInput.value = '';
+    if (this.noteInput) this.noteInput.value = '';
     this.render();
   }
 
   focusEditor(): void {
-    this.mathInput?.focus();
+    if (this.inputKind === 'note') {
+      this.noteInput?.focus();
+    } else {
+      this.mathInput?.focus();
+    }
+  }
+
+  printSequence(): void {
+    const exercise = this.core.getExercise();
+    const assertions = this.core.getAssertions();
+    if (assertions.length === 0) return;
+
+    const title =
+      exercise.title || (this.variant === 'scratchpad' ? 'Rascunho Matemático' : 'Resolução Passo a Passo');
+    const fontsDir = (this.getAttribute('fonts-directory') || MathfieldElement.fontsDirectory || '/fonts').replace(/\/+$/, '');
+    const fontsCss = String(mathliveFontsCss || '').replace(/url\((["']?)fonts\//g, `url($1${fontsDir}/`);
+
+    const stepsHtml = assertions
+      .map((item) => {
+        if (item.kind === 'note') {
+          return `<h3 class="mrw-print-section">${escapeHtml(item.latex)}</h3>`;
+        }
+        const badge = getStatusLabel(item).label;
+        let formulaHtml = '';
+        try {
+          formulaHtml = convertLatexToMarkup(item.latex);
+        } catch {
+          formulaHtml = `<code>${escapeHtml(item.latex)}</code>`;
+        }
+        return `
+          <div class="mrw-print-step">
+            <span class="mrw-print-num">#${item.sequence}</span>
+            <div class="mrw-print-math">${formulaHtml}</div>
+            <span class="mrw-print-badge">${escapeHtml(badge)}</span>
+          </div>`;
+      })
+      .join('\n');
+
+    const html = `<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>${escapeHtml(title)}</title>
+  <style>
+    ${fontsCss}
+    ${mathliveStaticCss}
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #0f172a; margin: 24px; line-height: 1.5; }
+    h1 { font-size: 18px; margin: 0 0 4px; }
+    .meta { font-size: 12px; color: #64748b; margin-bottom: 18px; }
+    .mrw-print-section { font-size: 14px; font-weight: 700; margin: 16px 0 8px; padding: 6px 10px; border-left: 4px solid #0284c7; background: #f1f5f9; border-radius: 4px; }
+    .mrw-print-step { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 8px; break-inside: avoid; }
+    .mrw-print-num { font-size: 12px; font-weight: 700; color: #64748b; min-width: 24px; }
+    .mrw-print-math { flex: 1; font-size: 16px; overflow-x: auto; }
+    .mrw-print-badge { font-size: 11px; color: #475569; white-space: nowrap; }
+    @media print { body { margin: 12mm; } }
+  </style>
+</head>
+<body>
+  <h1>${escapeHtml(title)}</h1>
+  <div class="meta">Impresso em ${escapeHtml(new Date().toLocaleString('pt-BR'))}</div>
+  ${stepsHtml}
+</body>
+</html>`;
+
+    const iframe = document.createElement('iframe');
+    iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;';
+    document.body.appendChild(iframe);
+    const doc = iframe.contentDocument;
+    if (!doc) {
+      iframe.remove();
+      return;
+    }
+    doc.open();
+    doc.write(html);
+    doc.close();
+    setTimeout(() => {
+      try {
+        iframe.contentWindow?.focus();
+        iframe.contentWindow?.print();
+      } finally {
+        setTimeout(() => iframe.remove(), 1500);
+      }
+    }, 180);
   }
 
   exportMarkdown(): string {
@@ -354,7 +463,19 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
   }
 
   private async handleSubmitFromEditor(): Promise<void> {
-    if (this.readonly || this.isSubmitting || !this.mathInput) return;
+    if (this.readonly || this.isSubmitting) return;
+    if (this.inputKind === 'note') {
+      if (!this.noteInput) return;
+      const text = this.noteInput.value?.trim() ?? '';
+      if (this.editingAssertionId) {
+        await this.updateAssertion(this.editingAssertionId, text);
+      } else {
+        await this.addNote(text);
+      }
+      this.focusEditor();
+      return;
+    }
+    if (!this.mathInput) return;
     const latex = this.mathInput.value?.trim() ?? '';
     if (this.editingAssertionId) {
       await this.updateAssertion(this.editingAssertionId, latex);
@@ -405,6 +526,16 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
         void this.copyMarkdownToClipboard(copyMdBtn);
       });
       badges.appendChild(copyMdBtn);
+
+      const printBtn = document.createElement('button');
+      printBtn.type = 'button';
+      printBtn.className = 'mrw-icon-btn mrw-action-icon-btn';
+      printBtn.title = 'Imprimir sequência formatada';
+      printBtn.setAttribute('aria-label', 'Imprimir sequência formatada');
+      printBtn.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>';
+      printBtn.addEventListener('click', () => this.printSequence());
+      badges.appendChild(printBtn);
     }
     if (!isScratchpad) {
       const modeBadge = document.createElement('span');
@@ -623,38 +754,84 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
       const row = document.createElement('div');
       row.className = 'mrw-editor-row';
 
-      const mf = (typeof MathfieldElement === 'function'
-        ? new MathfieldElement()
-        : document.createElement('math-field')) as MathfieldElement;
-      configureMathfieldSandbox(mf, false);
-      mf.className = 'mrw-math-input';
-      mf.setAttribute('aria-label', 'Editor de expressão matemática');
-      if ('defaultMode' in mf) {
-        mf.defaultMode = 'math';
+      const modeToggle = document.createElement('button');
+      modeToggle.type = 'button';
+      modeToggle.className = `mrw-mode-toggle${this.inputKind === 'note' ? ' is-active' : ''}`;
+      modeToggle.textContent = this.inputKind === 'note' ? '¶' : 'fx';
+      modeToggle.title =
+        this.inputKind === 'note'
+          ? 'Modo Título/Comentário ativo (clique para voltar para Fórmula)'
+          : 'Modo Fórmula ativo (clique para adicionar Título/Comentário de seção)';
+      modeToggle.setAttribute('aria-label', modeToggle.title);
+      modeToggle.addEventListener('click', () => {
+        this.inputKind = this.inputKind === 'math' ? 'note' : 'math';
+        this.editorError = null;
+        this.render();
+        this.focusEditor();
+      });
+      row.appendChild(modeToggle);
+
+      if (this.inputKind === 'note') {
+        const noteIn = document.createElement('input');
+        noteIn.type = 'text';
+        noteIn.className = 'mrw-note-input';
+        noteIn.placeholder = 'Título de seção ou comentário (Enter para adicionar)...';
+        noteIn.value = this.noteInput?.value ?? '';
+        noteIn.addEventListener('keydown', (e: KeyboardEvent) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            void this.handleSubmitFromEditor();
+          }
+        });
+        this.noteInput = noteIn;
+        this.mathInput = null;
+        row.appendChild(noteIn);
+      } else {
+        const mf = (typeof MathfieldElement === 'function'
+          ? new MathfieldElement()
+          : document.createElement('math-field')) as MathfieldElement;
+        configureMathfieldSandbox(mf, false);
+        mf.className = 'mrw-math-input';
+        mf.setAttribute('aria-label', 'Editor de expressão matemática');
+        if ('defaultMode' in mf) {
+          mf.defaultMode = 'math';
+        }
+        mf.value = preservedValue;
+        mf.addEventListener('mode-change', () => {
+          if (mf.mode === 'text') {
+            mf.mode = 'math';
+            this.announce('Modo matemático mantido para evitar texto comum.');
+          }
+        });
+        mf.addEventListener('input', () => {
+          const normalizedSup = normalizeExponentInput(mf.value ?? '');
+          if (normalizedSup !== (mf.value ?? '')) {
+            mf.value = normalizedSup;
+          }
+          this.updateLiveTextWarning(mf);
+        });
+        mf.addEventListener('keydown', (e: KeyboardEvent) => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            void this.handleSubmitFromEditor();
+          }
+        });
+        this.mathInput = mf;
+        this.noteInput = null;
+        row.appendChild(mf);
       }
-      mf.value = preservedValue;
-      mf.addEventListener('mode-change', () => {
-        if (mf.mode === 'text') {
-          mf.mode = 'math';
-          this.announce('Modo matemático mantido para evitar texto comum.');
-        }
-      });
-      mf.addEventListener('input', () => {
-        this.updateLiveTextWarning(mf);
-      });
-      mf.addEventListener('keydown', (e: KeyboardEvent) => {
-        if (e.key === 'Enter' && !e.shiftKey) {
-          e.preventDefault();
-          void this.handleSubmitFromEditor();
-        }
-      });
-      this.mathInput = mf;
-      row.appendChild(mf);
 
       const submitBtn = document.createElement('button');
       submitBtn.type = 'button';
       submitBtn.className = 'mrw-btn mrw-btn-primary';
-      submitBtn.textContent = this.editingAssertionId ? 'Atualizar etapa' : 'Validar etapa';
+      submitBtn.textContent =
+        this.inputKind === 'note'
+          ? this.editingAssertionId
+            ? 'Atualizar nota'
+            : 'Adicionar nota'
+          : this.editingAssertionId
+            ? 'Atualizar etapa'
+            : 'Validar etapa';
       submitBtn.addEventListener('click', () => {
         void this.handleSubmitFromEditor();
       });
@@ -668,6 +845,7 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
         cancelBtn.addEventListener('click', () => {
           this.editingAssertionId = null;
           if (this.mathInput) this.mathInput.value = '';
+          if (this.noteInput) this.noteInput.value = '';
           this.editorError = null;
           this.render();
         });
@@ -682,7 +860,9 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
       liveWarn.hidden = true;
       this.liveWarningEl = liveWarn;
       editorBox.appendChild(liveWarn);
-      this.updateLiveTextWarning(mf);
+      if (this.mathInput) {
+        this.updateLiveTextWarning(this.mathInput);
+      }
 
       if (this.editorError) {
         const errDiv = document.createElement('div');
@@ -706,8 +886,11 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
   }
 
   private renderAssertionRow(item: MathAssertion, isReadonly: boolean): HTMLElement {
+    const isNote = item.kind === 'note';
     const row = document.createElement('div');
-    row.className = `mrw-step-row status-${item.status}${item.isStale ? ' is-stale' : ''}`;
+    row.className = isNote
+      ? 'mrw-step-row is-note'
+      : `mrw-step-row status-${item.status}${item.isStale ? ' is-stale' : ''}`;
 
     const top = document.createElement('div');
     top.className = 'mrw-step-top';
@@ -715,30 +898,40 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     const left = document.createElement('div');
     left.className = 'mrw-step-left';
 
-    const num = document.createElement('span');
-    num.className = 'mrw-step-num';
-    num.textContent = `#${item.sequence}`;
-    left.appendChild(num);
+    if (isNote) {
+      const noteEl = document.createElement('div');
+      noteEl.className = 'mrw-note-title';
+      noteEl.textContent = item.latex;
+      left.appendChild(noteEl);
+    } else {
+      const num = document.createElement('span');
+      num.className = 'mrw-step-num';
+      num.textContent = `#${item.sequence}`;
+      left.appendChild(num);
 
-    left.appendChild(this.createStaticMath(item.latex, 'mrw-static-math'));
+      left.appendChild(this.createStaticMath(item.latex, 'mrw-static-math'));
+    }
     top.appendChild(left);
 
     const actions = document.createElement('div');
     actions.className = 'mrw-step-actions';
 
-    const pill = document.createElement('span');
-    const pillInfo = getStatusLabel(item);
-    pill.className = `mrw-status-pill ${pillInfo.cls}`;
-    pill.textContent = pillInfo.label;
-    const fbText = item.feedback?.message
-      ? item.feedback.detail
-        ? `${item.feedback.message} (${item.feedback.detail})`
-        : item.feedback.message
-      : '';
-    if (fbText) {
-      pill.title = fbText.replace(/\$/g, '');
+    let fbText = '';
+    if (!isNote) {
+      const pill = document.createElement('span');
+      const pillInfo = getStatusLabel(item);
+      pill.className = `mrw-status-pill ${pillInfo.cls}`;
+      pill.textContent = pillInfo.label;
+      fbText = item.feedback?.message
+        ? item.feedback.detail
+          ? `${item.feedback.message} (${item.feedback.detail})`
+          : item.feedback.message
+        : '';
+      if (fbText) {
+        pill.title = fbText.replace(/\$/g, '');
+      }
+      actions.appendChild(pill);
     }
-    actions.appendChild(pill);
 
     if (!isReadonly) {
       const editBtn = document.createElement('button');
@@ -750,9 +943,13 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>';
       editBtn.addEventListener('click', () => {
         this.editingAssertionId = item.id;
+        this.inputKind = isNote ? 'note' : 'math';
         this.editorError = null;
         this.render();
-        if (this.mathInput) {
+        if (isNote && this.noteInput) {
+          this.noteInput.value = item.latex;
+          this.noteInput.focus();
+        } else if (this.mathInput) {
           this.mathInput.value = item.latex;
           this.updateLiveTextWarning(this.mathInput);
           this.mathInput.focus();
@@ -949,6 +1146,25 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
       }
     }
   }
+}
+
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function normalizeExponentInput(latex: string): string {
+  const supMap: Record<string, string> = {
+    '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4',
+    '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9',
+  };
+  return latex
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => `^{${m.split('').map((c) => supMap[c] ?? c).join('')}}`)
+    .replace(/\\text\{\^\}\s*([0-9a-zA-Z])/g, '^{$1}')
+    .replace(/\\textasciicircum\s*([0-9a-zA-Z])/g, '^{$1}');
 }
 
 function configureMathfieldSandbox(mf: MathfieldElement, isStatic: boolean): void {

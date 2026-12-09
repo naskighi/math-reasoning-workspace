@@ -71,6 +71,7 @@ export interface AssertionFeedback {
 export interface MathAssertion {
     id: string;
     sequence: number;
+    kind?: 'math' | 'note';
     latex: string;
     canonical?: MathJsonExpression;
     intent?: AssertionIntent;

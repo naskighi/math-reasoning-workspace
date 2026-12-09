@@ -600,6 +600,68 @@ math-field.mrw-static-math {
   filter: brightness(1.06);
 }
 
+.mrw-step-row.is-note {
+  border-left-width: 4px;
+  border-left-color: var(--mrw-accent);
+  background: color-mix(in srgb, var(--mrw-accent) 7%, var(--mrw-surface));
+  padding: 6px 10px;
+}
+
+.mrw-note-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--mrw-text);
+  line-height: 1.35;
+}
+
+.mrw-mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  min-height: 40px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid var(--mrw-border-strong);
+  background: var(--mrw-surface-alt);
+  color: var(--mrw-text-muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-family: inherit;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.mrw-mode-toggle:hover {
+  border-color: var(--mrw-accent);
+  color: var(--mrw-accent);
+}
+
+.mrw-mode-toggle.is-active {
+  background: var(--mrw-accent-soft);
+  border-color: var(--mrw-accent);
+  color: var(--mrw-accent);
+}
+
+.mrw-note-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--mrw-border-strong);
+  background: var(--mrw-surface);
+  color: var(--mrw-text);
+  font-size: 0.88rem;
+  font-family: inherit;
+}
+
+.mrw-note-input:focus {
+  outline: none;
+  border-color: var(--mrw-accent);
+}
+
 .mrw-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;

@@ -383,10 +383,65 @@ export class MathWorkspaceCore {
     return { assertion: { ...assertion }, added: true };
   }
 
+  async addNote(rawText: string): Promise<AddAssertionResult> {
+    const clean = (rawText ?? '').trim();
+    if (!clean) {
+      return {
+        assertion: {
+          id: nextId('note'),
+          sequence: this.assertions.length + 1,
+          kind: 'note',
+          latex: '',
+          status: 'invalid_syntax',
+          feedback: { message: 'Digite um título ou comentário.', severity: 'error' },
+          createdAt: new Date().toISOString(),
+        },
+        added: false,
+      };
+    }
+
+    if (!this.startedAt) {
+      this.startedAt = new Date().toISOString();
+    }
+
+    const noteAssertion: MathAssertion = {
+      id: nextId('note'),
+      sequence: this.assertions.length + 1,
+      kind: 'note',
+      latex: clean,
+      status: 'unverified',
+      stepKind: null,
+      createdAt: new Date().toISOString(),
+    };
+    this.assertions.push(noteAssertion);
+    return { assertion: { ...noteAssertion }, added: true };
+  }
+
   async updateAssertion(id: string, newRawLatex: string): Promise<AddAssertionResult> {
     const idx = this.assertions.findIndex((a) => a.id === id);
     if (idx === -1) {
       return this.addAssertion(newRawLatex);
+    }
+
+    if (this.assertions[idx].kind === 'note') {
+      const clean = (newRawLatex ?? '').trim();
+      if (!clean) {
+        return {
+          assertion: {
+            ...this.assertions[idx],
+            status: 'invalid_syntax',
+            feedback: { message: 'Digite um título ou comentário.', severity: 'error' },
+          },
+          added: false,
+        };
+      }
+      this.assertions[idx] = {
+        ...this.assertions[idx],
+        latex: clean,
+        status: 'unverified',
+        updatedAt: new Date().toISOString(),
+      };
+      return { assertion: { ...this.assertions[idx] }, added: true };
     }
 
     const parsed = await this.parseAssertionInput(newRawLatex);
@@ -447,6 +502,10 @@ export class MathWorkspaceCore {
       const current = this.assertions[i];
       current.sequence = i + 1;
       current.isStale = false;
+      if (current.kind === 'note') {
+        current.status = 'unverified';
+        continue;
+      }
       await this.validateSingleAssertion(
         current,
         this.assertions.slice(0, i),
@@ -1608,6 +1667,10 @@ export function exportResultToMarkdown(
   if (result.assertions.length > 0) {
     lines.push('', '**Passo a passo:**');
     for (const item of result.assertions) {
+      if (item.kind === 'note') {
+        lines.push('', `### ${item.latex}`);
+        continue;
+      }
       const badge =
         item.status === 'correct'
           ? item.stepKind === 'goal_match'

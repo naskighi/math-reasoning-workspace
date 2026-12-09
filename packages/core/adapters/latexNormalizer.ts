@@ -65,6 +65,13 @@ export function convertNonMathTextToFormula(rawLatex: string): string {
   let s = (rawLatex ?? '').trim();
   if (!s) return '';
 
+  // Convert Unicode superscripts (⁰¹²³⁴⁵⁶⁷⁸⁹) to LaTeX exponents ^{...}
+  const supMap: Record<string, string> = {
+    '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4',
+    '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9',
+  };
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => `^{${m.split('').map((c) => supMap[c] ?? c).join('')}}`);
+
   // Unwrap \text{...}, \textrm{...}, \textsf{...}, \texttt{...}, \mbox{...}
   let changed = true;
   while (changed) {
@@ -94,6 +101,13 @@ export function normalizeLatex(
 ): string {
   let s = (rawLatex ?? '').trim();
   if (!s) return '';
+
+  // Convert Unicode superscripts (⁰¹²³⁴⁵⁶⁷⁸⁹) to LaTeX exponents ^{...}
+  const supMap: Record<string, string> = {
+    '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4',
+    '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9',
+  };
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => `^{${m.split('').map((c) => supMap[c] ?? c).join('')}}`);
 
   // Normalize known ML/math operator names inside \text{...} before checking non-math text
   s = normalizeKnownOperators(s);

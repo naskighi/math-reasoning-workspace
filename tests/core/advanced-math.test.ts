@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   MathWorkspaceCore,
   denormalizeSymbolToLatex,
+  exportResultToMarkdown,
   normalizeDecoratedSymbols,
 } from '@mrw/core';
 
@@ -311,5 +312,18 @@ describe('Variáveis Gregas/Subscritas, Vírgula pt-BR e Feedback Limpo (v0.2.1)
     expect((await core.addAssertion('\\frac{dL}{dw} = (-2 - 4) \\cdot -2')).assertion.status).toBe('correct');
     expect((await core.addAssertion('\\frac{dL}{dw} = (-6) \\cdot -2')).assertion.status).toBe('correct');
     expect((await core.addAssertion('\\frac{dL}{dw} = 12')).assertion.status).toBe('correct');
+  });
+
+  it('suporta notas/títulos de seção e expoentes Unicode (x² -> x^{2})', async () => {
+    const core = new MathWorkspaceCore({ variant: 'scratchpad' });
+    const note = await core.addNote('Encontrar derivada de f(x)');
+    expect(note.added).toBe(true);
+    expect(note.assertion.kind).toBe('note');
+
+    expect((await core.addAssertion('f(x) = x² + 3x')).assertion.status).toBe('correct');
+    expect((await core.addAssertion("f'(x) = 2x + 3")).assertion.status).toBe('correct');
+
+    const md = exportResultToMarkdown(core.getExercise(), core.getResult());
+    expect(md).toContain('### Encontrar derivada de f(x)');
   });
 });

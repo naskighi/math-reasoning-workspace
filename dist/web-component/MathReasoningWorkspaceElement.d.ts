@@ -5,6 +5,8 @@ export declare class MathReasoningWorkspaceElement extends HTMLElement {
     private core;
     private shadow;
     private mathInput;
+    private noteInput;
+    private inputKind;
     private liveWarningEl;
     private editingAssertionId;
     private editorError;
@@ -33,6 +35,7 @@ export declare class MathReasoningWorkspaceElement extends HTMLElement {
     attributeChangedCallback(name: string, _oldVal: string | null, newVal: string | null): void;
     setExercise(exercise: MathExercise): Promise<void>;
     addAssertion(latex: string): Promise<MathAssertion>;
+    addNote(rawText: string): Promise<MathAssertion>;
     updateAssertion(id: string, latex: string): Promise<MathAssertion>;
     removeAssertion(id: string): Promise<void>;
     getAssertions(): MathAssertion[];
@@ -40,6 +43,7 @@ export declare class MathReasoningWorkspaceElement extends HTMLElement {
     restoreResult(snapshot: MathExerciseResult): Promise<void>;
     reset(): void;
     focusEditor(): void;
+    printSequence(): void;
     exportMarkdown(): string;
     private copyMarkdownToClipboard;
     private emit;
