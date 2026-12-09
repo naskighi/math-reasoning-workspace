@@ -247,5 +247,16 @@ describe('Variáveis Gregas/Subscritas, Vírgula pt-BR e Feedback Limpo (v0.2.1)
 
     const deriv = await core.addAssertion('\\frac{dL}{dw} = x^2w - xy');
     expect(deriv.assertion.status).toBe('correct');
+
+    // Passo 13 e 14: usar L'(w_0) no lado direito de w_1 = w_0 - η * (L'(w_0)) e validar w_1 = 2,8
+    const w1Def = await core.addAssertion("w_1 = w_0 - η \\cdot (L'(w_0))");
+    expect(w1Def.assertion.status).toBe('correct');
+    expect(w1Def.assertion.intent).toBe('auxiliary_definition');
+
+    const w1Val = await core.addAssertion('w_1 = 2,8');
+    expect(w1Val.assertion.status).toBe('correct');
+
+    const w1Wrong = await core.addAssertion('w_1 = 2,5');
+    expect(w1Wrong.assertion.status).toBe('incorrect');
   });
 });

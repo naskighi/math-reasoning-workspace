@@ -216,6 +216,50 @@ export class MathWorkspaceCore {
     return current;
   }
 
+  private async resolveInlineDerivatives(latex: string, signal?: AbortSignal): Promise<string> {
+    if (!(this.adapter instanceof CortexEngineAdapter)) return latex;
+    const re = /([a-zA-Z]+)'\s*\(([^()]+)\)/g;
+    if (!re.test(latex)) return latex;
+    re.lastIndex = 0;
+
+    let out = '';
+    let lastIndex = 0;
+    let match: RegExpExecArray | null;
+    const decimalSeparator = this.resolveDecimalSeparator();
+    const multiArgFunctions = this.getMultiArgFunctions();
+
+    while ((match = re.exec(latex)) !== null) {
+      const fnName = match[1];
+      const argLatex = match[2].trim();
+      const fnDef = this.scope.getFunction(fnName);
+      if (!fnDef) continue;
+
+      const derivJson = await this.adapter.differentiate(fnDef.rhsLatex, fnDef.paramNames[0], signal);
+      if (!derivJson) continue;
+
+      let finalJson: MathJsonExpression = derivJson;
+      if (argLatex !== fnDef.paramNames[0]) {
+        const argParsed = await this.adapter.parse(argLatex, { decimalSeparator, multiArgFunctions });
+        if (argParsed.valid && argParsed.canonicalJson !== undefined) {
+          const sub = this.adapter.substituteMany(derivJson, {
+            [fnDef.paramNames[0]]: this.expandWithScope(argParsed.canonicalJson),
+          });
+          if (sub !== null) finalJson = sub;
+        }
+      }
+
+      const replaced = this.adapter.toLatex(this.expandWithScope(finalJson));
+      if (!replaced) continue;
+
+      out += latex.slice(lastIndex, match.index) + `(${replaced})`;
+      lastIndex = re.lastIndex;
+    }
+
+    if (lastIndex === 0) return latex;
+    out += latex.slice(lastIndex);
+    return out;
+  }
+
   private async parseAssertionInput(rawLatex: string) {
     const decimalSeparator = this.resolveDecimalSeparator();
     const multiArgFunctions = this.getMultiArgFunctions();
@@ -239,10 +283,20 @@ export class MathWorkspaceCore {
         if (/\\infty/.test(eq.rhs.trim())) {
           return { valid: true as const, canonicalJson: undefined };
         }
-        const rhsParsed = await this.adapter.parse(eq.rhs, { decimalSeparator, multiArgFunctions });
+        const resolvedRhs = await this.resolveInlineDerivatives(eq.rhs);
+        const rhsParsed = await this.adapter.parse(resolvedRhs, { decimalSeparator, multiArgFunctions });
         return rhsParsed.valid
           ? { valid: true as const, canonicalJson: rhsParsed.canonicalJson }
           : { valid: false as const, error: rhsParsed.error };
+      }
+
+      const resolvedRhs = await this.resolveInlineDerivatives(eq.rhs);
+      if (resolvedRhs !== eq.rhs) {
+        const rebuilt = `${eq.lhs} = ${resolvedRhs}`;
+        const parsed = await this.adapter.parse(rebuilt, { decimalSeparator, multiArgFunctions });
+        return parsed.valid
+          ? { valid: true as const, canonicalJson: parsed.canonicalJson }
+          : { valid: false as const, error: parsed.error };
       }
     } else if (containsMatrixSyntax(pre.normalized)) {
       return { valid: true as const, canonicalJson: undefined };
@@ -555,7 +609,8 @@ export class MathWorkspaceCore {
     }
 
     const lhs = classified.lhs ?? '';
-    const rhs = classified.rhs ?? '';
+    const rhsRawInput = classified.rhs ?? '';
+    const rhs = await this.resolveInlineDerivatives(rhsRawInput, signal);
 
     // Check if RHS is matrix/vector
     const rhsIsMatrix = containsMatrixSyntax(rhs);
