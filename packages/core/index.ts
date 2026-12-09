@@ -3,6 +3,8 @@ export { CortexEngineAdapter } from './adapters/CortexEngineAdapter.js';
 export {
   normalizeLatex,
   preValidateLatex,
+  detectNonMathTextSegments,
+  convertNonMathTextToFormula,
   splitTopLevelEquality,
   parseDerivativeTarget,
   parseFunctionCall,

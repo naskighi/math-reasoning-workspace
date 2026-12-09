@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   MathWorkspaceCore,
   CortexEngineAdapter,
+  convertNonMathTextToFormula,
+  detectNonMathTextSegments,
   evaluateMathJson,
   normalizeLatex,
   type MathExercise,
@@ -177,5 +179,25 @@ describe('Normalização pt-BR conservadora e avaliador AST seguro', () => {
     const parsed = await adapter.parse('2^3 + 4');
     expect(evaluateMathJson(parsed.canonicalJson)).toBe(12);
     expect(evaluateMathJson(parsed.canonicalJson, { maxNodes: 1 })).toBeNull();
+  });
+
+  it('rejeita trechos em modo texto (\\text{...} / \\textasciicircum) como invalid_syntax e permite conversão', async () => {
+    expect(detectNonMathTextSegments('f(x) = x\\text{^2 + 3x}')).toEqual(['^2 + 3x']);
+    expect(detectNonMathTextSegments('f(x) = x\\textasciicircum 2 + 3x')).toEqual(['^ (acento literal)']);
+    expect(convertNonMathTextToFormula('f(x) = x\\text{^2 + 3x}')).toBe('f(x) = x^2 + 3x');
+    expect(convertNonMathTextToFormula('f(x) = x\\textasciicircum 2 + 3x')).toBe('f(x) = x^2 + 3x');
+
+    const core = new MathWorkspaceCore({ variant: 'scratchpad' });
+    const bad = await core.addAssertion('f(x) = x\\text{^2 + 3x}');
+    expect(bad.added).toBe(false);
+    expect(bad.assertion.status).toBe('invalid_syntax');
+    expect(bad.assertion.feedback?.message).toContain('texto comum');
+    expect(core.getAssertions()).toHaveLength(0);
+
+    const fixed = await core.addAssertion(convertNonMathTextToFormula('f(x) = x\\text{^2 + 3x}'));
+    expect(fixed.added).toBe(true);
+    expect(fixed.assertion.status).toBe('correct');
+    const deriv = await core.addAssertion("f'(x) = 2x + 3");
+    expect(deriv.assertion.status).toBe('correct');
   });
 });

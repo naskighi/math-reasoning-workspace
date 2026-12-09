@@ -378,6 +378,55 @@ math-field.mrw-math-input:focus-within {
   border-color: var(--mrw-accent);
 }
 
+math-field.mrw-math-input.has-text-warning {
+  border: 2px solid var(--mrw-warn);
+  background: var(--mrw-warn-bg);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mrw-warn) 22%, transparent);
+}
+
+.mrw-editor-warning {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--mrw-warn) 45%, transparent);
+  border-left: 4px solid var(--mrw-warn);
+  background: var(--mrw-warn-bg);
+  color: var(--mrw-text);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.mrw-editor-warning[hidden] {
+  display: none;
+}
+
+.mrw-editor-warning-text {
+  flex: 1;
+  min-width: 200px;
+}
+
+.mrw-editor-warning-btn {
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--mrw-warn);
+  background: var(--mrw-surface);
+  color: var(--mrw-warn);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  flex-shrink: 0;
+}
+
+.mrw-editor-warning-btn:hover {
+  background: var(--mrw-warn);
+  color: #ffffff;
+}
+
 math-field.mrw-inline-math,
 math-field.mrw-static-math {
   display: inline-block;

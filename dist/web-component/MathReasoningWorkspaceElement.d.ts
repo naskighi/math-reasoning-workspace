@@ -5,6 +5,7 @@ export declare class MathReasoningWorkspaceElement extends HTMLElement {
     private core;
     private shadow;
     private mathInput;
+    private liveWarningEl;
     private editingAssertionId;
     private editorError;
     private isSubmitting;
@@ -44,6 +45,7 @@ export declare class MathReasoningWorkspaceElement extends HTMLElement {
     private handleSubmitFromEditor;
     private render;
     private renderAssertionRow;
+    private updateLiveTextWarning;
     private createStaticMath;
     private appendRichMathText;
 }

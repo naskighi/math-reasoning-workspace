@@ -2,6 +2,8 @@ import 'mathlive';
 import { MathfieldElement } from 'mathlive';
 import {
   MathWorkspaceCore,
+  convertNonMathTextToFormula,
+  detectNonMathTextSegments,
   type MathAssertion,
   type MathEngineAdapter,
   type MathExercise,
@@ -24,6 +26,7 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
   private core: MathWorkspaceCore;
   private shadow: ShadowRoot;
   private mathInput: MathfieldElement | null = null;
+  private liveWarningEl: HTMLElement | null = null;
   private editingAssertionId: string | null = null;
   private editorError: string | null = null;
   private isSubmitting = false;
@@ -468,7 +471,19 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
         : document.createElement('math-field')) as MathfieldElement;
       mf.className = 'mrw-math-input';
       mf.setAttribute('aria-label', 'Editor de expressão matemática');
+      if ('defaultMode' in mf) {
+        mf.defaultMode = 'math';
+      }
       mf.value = preservedValue;
+      mf.addEventListener('mode-change', () => {
+        if (mf.mode === 'text') {
+          mf.mode = 'math';
+          this.announce('Modo matemático mantido para evitar texto comum.');
+        }
+      });
+      mf.addEventListener('input', () => {
+        this.updateLiveTextWarning(mf);
+      });
       mf.addEventListener('keydown', (e: KeyboardEvent) => {
         if (e.key === 'Enter' && !e.shiftKey) {
           e.preventDefault();
@@ -514,6 +529,14 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
       }
 
       editorBox.appendChild(row);
+
+      const liveWarn = document.createElement('div');
+      liveWarn.className = 'mrw-editor-warning';
+      liveWarn.setAttribute('role', 'status');
+      liveWarn.hidden = true;
+      this.liveWarningEl = liveWarn;
+      editorBox.appendChild(liveWarn);
+      this.updateLiveTextWarning(mf);
 
       if (this.editorError) {
         const errDiv = document.createElement('div');
@@ -574,6 +597,7 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
         this.render();
         if (this.mathInput) {
           this.mathInput.value = item.latex;
+          this.updateLiveTextWarning(this.mathInput);
           this.mathInput.focus();
         }
       });
@@ -634,6 +658,41 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     }
 
     return row;
+  }
+
+  private updateLiveTextWarning(mf: MathfieldElement): void {
+    const warnEl = this.liveWarningEl;
+    if (!warnEl) return;
+
+    const segments = detectNonMathTextSegments(mf.value ?? '');
+    if (segments.length === 0) {
+      mf.classList.remove('has-text-warning');
+      warnEl.hidden = true;
+      warnEl.innerHTML = '';
+      return;
+    }
+
+    mf.classList.add('has-text-warning');
+    warnEl.hidden = false;
+    warnEl.innerHTML = '';
+
+    const preview = segments[0].slice(0, 40);
+    const textSpan = document.createElement('span');
+    textSpan.className = 'mrw-editor-warning-text';
+    textSpan.textContent = `⚠ Trecho em texto comum detectado ("${preview}"). Expoentes e operadores precisam ficar em modo fórmula.`;
+    warnEl.appendChild(textSpan);
+
+    const fixBtn = document.createElement('button');
+    fixBtn.type = 'button';
+    fixBtn.className = 'mrw-editor-warning-btn';
+    fixBtn.textContent = 'Converter para fórmula';
+    fixBtn.addEventListener('click', () => {
+      mf.value = convertNonMathTextToFormula(mf.value ?? '');
+      this.editorError = null;
+      this.updateLiveTextWarning(mf);
+      mf.focus();
+    });
+    warnEl.appendChild(fixBtn);
   }
 
   private createStaticMath(latex: string, cls: string): HTMLElement {

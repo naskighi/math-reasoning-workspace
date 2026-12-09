@@ -11,6 +11,15 @@ export interface ParsedDerivativeTarget {
     innerExprLatex?: string;
 }
 /**
+ * Detects non-math text segments (e.g. `\text{^2 + 3x}`, `\textasciicircum`, `\^{}`)
+ * that MathLive can produce when the user types in text mode or via ABNT2 dead-keys.
+ */
+export declare function detectNonMathTextSegments(rawLatex: string): string[];
+/**
+ * Converts accidental `\text{...}` and literal caret tokens back into math-mode LaTeX.
+ */
+export declare function convertNonMathTextToFormula(rawLatex: string): string;
+/**
  * Normalizes LaTeX from MathLive / authors into a consistent form before parsing.
  * Decimal comma replacement is intentionally conservative: only `\d+,\d+` without space
  * and only when `decimalSeparator === ','`.

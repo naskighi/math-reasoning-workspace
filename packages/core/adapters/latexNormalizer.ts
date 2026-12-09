@@ -14,6 +14,68 @@ export interface ParsedDerivativeTarget {
 
 const MAX_LATEX_LENGTH = 2000;
 
+const TEXT_CMD_RE = /\\(?:text|textrm|textsf|texttt|mbox)\s*\{/g;
+
+/**
+ * Detects non-math text segments (e.g. `\text{^2 + 3x}`, `\textasciicircum`, `\^{}`)
+ * that MathLive can produce when the user types in text mode or via ABNT2 dead-keys.
+ */
+export function detectNonMathTextSegments(rawLatex: string): string[] {
+  const s = (rawLatex ?? '').trim();
+  if (!s) return [];
+
+  const found: string[] = [];
+
+  TEXT_CMD_RE.lastIndex = 0;
+  let match: RegExpExecArray | null;
+  while ((match = TEXT_CMD_RE.exec(s)) !== null) {
+    const startContent = match.index + match[0].length;
+    let depth = 1;
+    let i = startContent;
+    while (i < s.length && depth > 0) {
+      if (s[i] === '{' && s[i - 1] !== '\\') depth++;
+      else if (s[i] === '}' && s[i - 1] !== '\\') depth--;
+      i++;
+    }
+    const content = s.slice(startContent, depth === 0 ? i - 1 : i).trim();
+    if (content) found.push(content);
+    TEXT_CMD_RE.lastIndex = i;
+  }
+
+  if (/\\textasciicircum\b/.test(s) || /\\\^\{\}/.test(s) || /\\\^(?:\s|$)/.test(s)) {
+    if (!found.some((item) => item.includes('^') || item.includes('textasciicircum'))) {
+      found.push('^ (acento literal)');
+    }
+  }
+
+  return found;
+}
+
+/**
+ * Converts accidental `\text{...}` and literal caret tokens back into math-mode LaTeX.
+ */
+export function convertNonMathTextToFormula(rawLatex: string): string {
+  let s = (rawLatex ?? '').trim();
+  if (!s) return '';
+
+  // Unwrap \text{...}, \textrm{...}, \textsf{...}, \texttt{...}, \mbox{...}
+  let changed = true;
+  while (changed) {
+    changed = false;
+    s = s.replace(/\\(?:text|textrm|textsf|texttt|mbox)\s*\{([^{}]*)\}/g, (_m, inner: string) => {
+      changed = true;
+      return inner;
+    });
+  }
+
+  // Replace literal caret forms with math power operator ^
+  s = s.replace(/\\textasciicircum\s*/g, '^');
+  s = s.replace(/\\\^\{\}\s*/g, '^');
+  s = s.replace(/\\\^\s+/g, '^');
+
+  return s.replace(/\s+/g, ' ').trim();
+}
+
 /**
  * Normalizes LaTeX from MathLive / authors into a consistent form before parsing.
  * Decimal comma replacement is intentionally conservative: only `\d+,\d+` without space
@@ -113,6 +175,16 @@ export function preValidateLatex(
       valid: false,
       normalized: '',
       error: `A expressão excede o limite de ${MAX_LATEX_LENGTH} caracteres.`,
+    };
+  }
+
+  const nonMathSegments = detectNonMathTextSegments(trimmed);
+  if (nonMathSegments.length > 0) {
+    const preview = nonMathSegments[0].slice(0, 40);
+    return {
+      valid: false,
+      normalized: trimmed,
+      error: `Parte da expressão ("${preview}") está em texto comum em vez de fórmula matemática (ex.: ^ literal em vez de expoente). Redigite em modo matemático ou use o teclado virtual (⌨).`,
     };
   }
 
