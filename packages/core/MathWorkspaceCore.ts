@@ -716,7 +716,7 @@ export class MathWorkspaceCore {
       }
 
       const eqRes = await this.adapter.checkEquivalence(
-        expectedJson,
+        this.expandWithScope(expectedJson),
         rhsExpanded,
         fnDef.paramNames[0],
         signal
@@ -919,7 +919,12 @@ export class MathWorkspaceCore {
           }
         }
 
-        const eqRes = await this.adapter.checkEquivalence(derivJson, rhsExpanded, vars[0], signal);
+        const eqRes = await this.adapter.checkEquivalence(
+          this.expandWithScope(derivJson),
+          rhsExpanded,
+          vars[0],
+          signal
+        );
         validationMethod = eqRes.method;
 
         if (eqRes.equivalent === true && !(this.mode === 'strict' && eqRes.method === 'numerical_check')) {

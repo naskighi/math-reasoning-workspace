@@ -31488,7 +31488,7 @@ class gC {
         return;
       }
       const te = await this.adapter.checkEquivalence(
-        ge,
+        this.expandWithScope(ge),
         N,
         U.paramNames[0],
         l
@@ -31626,7 +31626,12 @@ class gC {
             Te !== null && (P = Te);
           }
         }
-        const ge = await this.adapter.checkEquivalence(P, N, q[0], l);
+        const ge = await this.adapter.checkEquivalence(
+          this.expandWithScope(P),
+          N,
+          q[0],
+          l
+        );
         if (F = ge.method, ge.equivalent === !0 && !(this.mode === "strict" && ge.method === "numerical_check"))
           L = !0;
         else {

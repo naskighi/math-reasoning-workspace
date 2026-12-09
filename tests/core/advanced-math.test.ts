@@ -233,4 +233,19 @@ describe('Variáveis Gregas/Subscritas, Vírgula pt-BR e Feedback Limpo (v0.2.1)
     const fMulti = await core.addAssertion('f(1,2) = 14');
     expect(fMulti.assertion.status).toBe('correct');
   });
+
+  it('valida derivada simbólica de L(w) mesmo após x=3 e y=9 declarados no rascunho (v0.2.5)', async () => {
+    const core = new MathWorkspaceCore({ variant: 'scratchpad' });
+    await core.addAssertion('ŷ = w \\cdot x');
+    await core.addAssertion('x = 3');
+    await core.addAssertion('y = 9');
+    await core.addAssertion('L(w) = \\frac{1}{2}(xw - y)^2');
+    await core.addAssertion('w_0 = 1,0');
+    await core.addAssertion('η = 0,10');
+    const upd = await core.addAssertion('L(w) = \\frac{1}{2}x^2w^2 - xyw + \\frac{1}{2}y^2');
+    expect(upd.assertion.status).toBe('correct');
+
+    const deriv = await core.addAssertion('\\frac{dL}{dw} = x^2w - xy');
+    expect(deriv.assertion.status).toBe('correct');
+  });
 });

@@ -16977,7 +16977,7 @@ class N0 {
         return;
       }
       const V = await this.adapter.checkEquivalence(
-        pe,
+        this.expandWithScope(pe),
         L,
         W.paramNames[0],
         y
@@ -17115,7 +17115,12 @@ class N0 {
             $e !== null && (se = $e);
           }
         }
-        const pe = await this.adapter.checkEquivalence(se, L, H[0], y);
+        const pe = await this.adapter.checkEquivalence(
+          this.expandWithScope(se),
+          L,
+          H[0],
+          y
+        );
         if (G = pe.method, pe.equivalent === !0 && !(this.mode === "strict" && pe.method === "numerical_check"))
           D = !0;
         else {
