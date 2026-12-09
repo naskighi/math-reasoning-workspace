@@ -30504,8 +30504,7 @@ class FM {
         return;
       }
     } else if (d.intent === "derivative") {
-      const L = d.varName ?? "x";
-      let z = d.innerExprLatex;
+      let L = d.varName ?? "x", z = d.innerExprLatex;
       if (d.fnName) {
         const Y = this.scope.getFunction(d.fnName);
         if (!Y) {
@@ -30514,7 +30513,7 @@ class FM {
           }), n.validation = { engineId: this.adapter.id, validatedAt: (/* @__PURE__ */ new Date()).toISOString() };
           return;
         }
-        z = Y.rhsLatex;
+        z = Y.rhsLatex, d.evalAtLatex && (L = Y.paramName);
       }
       if (!z) {
         n.status = "invalid_syntax", n.stepKind = null, n.feedback = {

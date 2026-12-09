@@ -31,7 +31,7 @@ function kd() {
         }, Et = function() {
           throw SyntaxError("Invalid Param");
         };
-        function he(e, t) {
+        function pe(e, t) {
           var i = Math.abs(e), r = Math.abs(t);
           return e === 0 ? Math.log(r) : t === 0 ? Math.log(i) : i < 3e3 && r < 3e3 ? Math.log(e * e + t * t) * 0.5 : (e = e / 2, t = t / 2, 0.5 * Math.log(e * e + t * t) + Math.LN2);
         }
@@ -116,7 +116,7 @@ function kd() {
               }
             }
             if (t === 0 && i === 0 && r.re > 0 && r.im >= 0) return A.ZERO;
-            var n = Math.atan2(i, t), a = he(t, i);
+            var n = Math.atan2(i, t), a = pe(t, i);
             return t = Math.exp(r.re * a - r.im * n), i = r.im * a + r.re * n, new A(t * Math.cos(i), t * Math.sin(i));
           }
           sqrt() {
@@ -137,7 +137,7 @@ function kd() {
           }
           log() {
             var t = this.re, i = this.im;
-            return new A(he(t, i), Math.atan2(i, t));
+            return new A(pe(t, i), Math.atan2(i, t));
           }
           abs() {
             return ti(this.re, this.im);
@@ -247,7 +247,7 @@ function kd() {
           }
           atanh() {
             var t = this.re, i = this.im, r = t > 1 && i === 0, n = 1 - t, a = 1 + t, s = n * n + i * i, o = s !== 0 ? new A((a * n - i * i) / s, (i * n + a * i) / s) : new A(t !== -1 ? t / 0 : 0, i !== 0 ? i / 0 : 0), l = o.re;
-            return o.re = he(o.re, o.im) / 2, o.im = Math.atan2(o.im, l) / 2, r && (o.im = -o.im), o;
+            return o.re = pe(o.re, o.im) / 2, o.im = Math.atan2(o.im, l) / 2, r && (o.im = -o.im), o;
           }
           acoth() {
             var t = this.re, i = this.im;
@@ -15065,7 +15065,7 @@ function Ec(N) {
 function bi(N, h = {}) {
   const m = { remaining: h.maxNodes ?? 500 }, v = h.env ?? {};
   try {
-    const b = pe(N, v, m);
+    const b = he(N, v, m);
     return typeof b == "number" && Number.isFinite(b) ? b : null;
   } catch {
     return null;
@@ -15075,7 +15075,7 @@ function $d(N) {
   if (N.remaining -= 1, N.remaining < 0)
     throw new Error("Evaluation node budget exceeded");
 }
-function pe(N, h, m) {
+function he(N, h, m) {
   if ($d(m), typeof N == "number")
     return N;
   if (typeof N == "string")
@@ -15091,70 +15091,70 @@ function pe(N, h, m) {
   switch (v) {
     case "Add": {
       let k = 0;
-      for (const w of b) k += pe(w, h, m);
+      for (const w of b) k += he(w, h, m);
       return k;
     }
     case "Subtract":
-      return b.length === 1 ? -pe(b[0], h, m) : b.length === 2 ? pe(b[0], h, m) - pe(b[1], h, m) : NaN;
+      return b.length === 1 ? -he(b[0], h, m) : b.length === 2 ? he(b[0], h, m) - he(b[1], h, m) : NaN;
     case "Negate":
-      return b.length === 1 ? -pe(b[0], h, m) : NaN;
+      return b.length === 1 ? -he(b[0], h, m) : NaN;
     case "Multiply": {
       let k = 1;
-      for (const w of b) k *= pe(w, h, m);
+      for (const w of b) k *= he(w, h, m);
       return k;
     }
     case "Divide":
     case "Rational": {
       if (b.length !== 2) return NaN;
-      const k = pe(b[1], h, m);
-      return k === 0 ? NaN : pe(b[0], h, m) / k;
+      const k = he(b[1], h, m);
+      return k === 0 ? NaN : he(b[0], h, m) / k;
     }
     case "Power": {
       if (b.length !== 2) return NaN;
-      const k = pe(b[0], h, m), w = pe(b[1], h, m);
+      const k = he(b[0], h, m), w = he(b[1], h, m);
       return Math.pow(k, w);
     }
     case "Square": {
       if (b.length !== 1) return NaN;
-      const k = pe(b[0], h, m);
+      const k = he(b[0], h, m);
       return k * k;
     }
     case "Sqrt": {
       if (b.length !== 1) return NaN;
-      const k = pe(b[0], h, m);
+      const k = he(b[0], h, m);
       return k < 0 ? NaN : Math.sqrt(k);
     }
     case "Exp":
-      return b.length === 1 ? Math.exp(pe(b[0], h, m)) : NaN;
+      return b.length === 1 ? Math.exp(he(b[0], h, m)) : NaN;
     case "Ln": {
       if (b.length !== 1) return NaN;
-      const k = pe(b[0], h, m);
+      const k = he(b[0], h, m);
       return k <= 0 ? NaN : Math.log(k);
     }
     case "Log": {
       if (b.length === 1) {
-        const k = pe(b[0], h, m);
+        const k = he(b[0], h, m);
         return k <= 0 ? NaN : Math.log10(k);
       }
       if (b.length === 2) {
-        const k = pe(b[0], h, m), w = pe(b[1], h, m);
+        const k = he(b[0], h, m), w = he(b[1], h, m);
         return k <= 0 || w <= 0 || w === 1 ? NaN : Math.log(k) / Math.log(w);
       }
       return NaN;
     }
     case "Sin":
-      return b.length === 1 ? Math.sin(pe(b[0], h, m)) : NaN;
+      return b.length === 1 ? Math.sin(he(b[0], h, m)) : NaN;
     case "Cos":
-      return b.length === 1 ? Math.cos(pe(b[0], h, m)) : NaN;
+      return b.length === 1 ? Math.cos(he(b[0], h, m)) : NaN;
     case "Tan":
-      return b.length === 1 ? Math.tan(pe(b[0], h, m)) : NaN;
+      return b.length === 1 ? Math.tan(he(b[0], h, m)) : NaN;
     case "Tanh":
-      return b.length === 1 ? Math.tanh(pe(b[0], h, m)) : NaN;
+      return b.length === 1 ? Math.tanh(he(b[0], h, m)) : NaN;
     case "Abs":
-      return b.length === 1 ? Math.abs(pe(b[0], h, m)) : NaN;
+      return b.length === 1 ? Math.abs(he(b[0], h, m)) : NaN;
     case "Delimiter":
     case "Hold":
-      return b.length >= 1 ? pe(b[0], h, m) : NaN;
+      return b.length >= 1 ? he(b[0], h, m) : NaN;
     default:
       return NaN;
   }
@@ -15870,10 +15870,10 @@ class Vd {
     const b = this.resolveDecimalSeparator(), k = nr(h.latex, { decimalSeparator: b }), w = Fd(k, this.scope);
     if (h.intent = w.intent, w.intent === "expression") {
       if (this.variant === "scratchpad") {
-        const he = await this.adapter.parse(k, { decimalSeparator: b });
+        const pe = await this.adapter.parse(k, { decimalSeparator: b });
         let oe = "";
-        if (he.valid && he.canonicalJson && this.adapter instanceof Kn) {
-          const Q = this.adapter.simplifyJson(he.canonicalJson), Ee = this.adapter.toLatex(Q);
+        if (pe.valid && pe.canonicalJson && this.adapter instanceof Kn) {
+          const Q = this.adapter.simplifyJson(pe.canonicalJson), Ee = this.adapter.toLatex(Q);
           Ee && Ee !== k && (oe = `Forma simplificada: ${Ee}`);
         }
         h.status = "unverified", h.stepKind = null, h.feedback = {
@@ -15931,15 +15931,15 @@ class Vd {
     }
     let re = !1, je = "symbolic";
     if (w.intent === "evaluation") {
-      const he = w.fnName ?? "", oe = this.scope.getFunction(he);
+      const pe = w.fnName ?? "", oe = this.scope.getFunction(pe);
       if (!oe) {
-        h.status = "incorrect", h.stepKind = null, h.feedback = Xt("unknown_function", { fnName: he }), h.validation = { engineId: this.adapter.id, validatedAt: (/* @__PURE__ */ new Date()).toISOString() };
+        h.status = "incorrect", h.stepKind = null, h.feedback = Xt("unknown_function", { fnName: pe }), h.validation = { engineId: this.adapter.id, validatedAt: (/* @__PURE__ */ new Date()).toISOString() };
         return;
       }
       const Q = w.argLatex ?? "", Ee = Q === oe.paramName;
       if (Ee && !oe.locked && this.variant === "scratchpad") {
-        this.scope.registerAuxiliaryFunction(he, oe.paramName, ee, ce), h.status = "correct", h.stepKind = "intermediate", h.feedback = {
-          message: `Função ${he}(${oe.paramName}) atualizada no rascunho.`,
+        this.scope.registerAuxiliaryFunction(pe, oe.paramName, ee, ce), h.status = "correct", h.stepKind = "intermediate", h.feedback = {
+          message: `Função ${pe}(${oe.paramName}) atualizada no rascunho.`,
           severity: "success"
         }, h.validation = { engineId: this.adapter.id, method: "scope_definition", validatedAt: (/* @__PURE__ */ new Date()).toISOString() };
         return;
@@ -15965,7 +15965,7 @@ class Vd {
           }
       }
       if (ve === null) {
-        h.status = "incorrect", h.stepKind = null, h.feedback = Xt("arithmetic_or_eval", { fnName: he });
+        h.status = "incorrect", h.stepKind = null, h.feedback = Xt("arithmetic_or_eval", { fnName: pe });
         return;
       }
       const mt = await this.adapter.checkEquivalence(
@@ -15981,7 +15981,7 @@ class Vd {
         h.status = "incorrect", h.stepKind = null, h.feedback = Xt(
           Ee && oe.locked ? "scope_override" : "arithmetic_or_eval",
           {
-            fnName: he,
+            fnName: pe,
             matchedGoal: At,
             allowRevealReference: this.mode !== "strict"
           }
@@ -15993,8 +15993,7 @@ class Vd {
         return;
       }
     } else if (w.intent === "derivative") {
-      const he = w.varName ?? "x";
-      let oe = w.innerExprLatex;
+      let pe = w.varName ?? "x", oe = w.innerExprLatex;
       if (w.fnName) {
         const ve = this.scope.getFunction(w.fnName);
         if (!ve) {
@@ -16003,7 +16002,7 @@ class Vd {
           }), h.validation = { engineId: this.adapter.id, validatedAt: (/* @__PURE__ */ new Date()).toISOString() };
           return;
         }
-        oe = ve.rhsLatex;
+        oe = ve.rhsLatex, w.evalAtLatex && (pe = ve.paramName);
       }
       if (!oe) {
         h.status = "invalid_syntax", h.stepKind = null, h.feedback = {
@@ -16012,7 +16011,7 @@ class Vd {
         };
         return;
       }
-      let Q = await this.adapter.differentiate(oe, he, v);
+      let Q = await this.adapter.differentiate(oe, pe, v);
       if (!Q) {
         h.status = "incorrect", h.stepKind = null, h.feedback = Xt("derivative_error", {
           matchedGoal: this.findMatchingGoalHint(w.targetKey)
@@ -16022,11 +16021,11 @@ class Vd {
       if (w.evalAtLatex) {
         const ve = await this.adapter.parse(w.evalAtLatex, { decimalSeparator: b });
         if (ve.valid && ve.canonicalJson !== void 0 && this.adapter instanceof Kn) {
-          const mt = this.adapter.substitute(Q, he, ve.canonicalJson);
+          const mt = this.adapter.substitute(Q, pe, ve.canonicalJson);
           mt !== null && (Q = mt);
         }
       }
-      const Ee = await this.adapter.checkEquivalence(Q, ce, he, v);
+      const Ee = await this.adapter.checkEquivalence(Q, ce, pe, v);
       if (je = Ee.method, Ee.equivalent === !0 && !(this.mode === "strict" && Ee.method === "numerical_check"))
         re = !0;
       else {
@@ -16041,16 +16040,16 @@ class Vd {
         return;
       }
     } else if (w.intent === "equality") {
-      const he = await this.adapter.parse(D, { decimalSeparator: b });
-      if (!he.valid || he.canonicalJson === void 0) {
+      const pe = await this.adapter.parse(D, { decimalSeparator: b });
+      if (!pe.valid || pe.canonicalJson === void 0) {
         h.status = "invalid_syntax", h.stepKind = null, h.feedback = {
-          message: he.error || "Lado esquerdo da igualdade inválido.",
+          message: pe.error || "Lado esquerdo da igualdade inválido.",
           severity: "error"
         };
         return;
       }
       const oe = await this.adapter.checkEquivalence(
-        he.canonicalJson,
+        pe.canonicalJson,
         ce,
         void 0,
         v

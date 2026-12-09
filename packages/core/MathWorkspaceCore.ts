@@ -585,7 +585,7 @@ export class MathWorkspaceCore {
         return;
       }
     } else if (classified.intent === 'derivative') {
-      const varName = classified.varName ?? 'x';
+      let varName = classified.varName ?? 'x';
       let baseExprLatex = classified.innerExprLatex;
 
       if (classified.fnName) {
@@ -600,6 +600,9 @@ export class MathWorkspaceCore {
           return;
         }
         baseExprLatex = fnDef.rhsLatex;
+        if (classified.evalAtLatex) {
+          varName = fnDef.paramName;
+        }
       }
 
       if (!baseExprLatex) {
