@@ -62,6 +62,7 @@ export class MathWorkspaceCore {
   private variant: WorkspaceVariant;
   private locale: string;
   private assertions: MathAssertion[] = [];
+  private activeEquation: { varName: string; solutions: MathJsonExpression[] } | null = null;
   private startedAt?: string;
   private completedAt?: string;
   private activeAbortController: AbortController | null = null;
@@ -113,6 +114,7 @@ export class MathWorkspaceCore {
       this.mode = exercise.validation.mode;
     }
     this.assertions = [];
+    this.activeEquation = null;
     this.startedAt = undefined;
     this.completedAt = undefined;
     this.scope.clear();
@@ -438,6 +440,7 @@ export class MathWorkspaceCore {
     const signal = this.activeAbortController.signal;
 
     this.scope.clearUnlocked();
+    this.activeEquation = null;
 
     for (let i = 0; i < this.assertions.length; i++) {
       if (signal.aborted) break;
@@ -524,6 +527,7 @@ export class MathWorkspaceCore {
   reset(): void {
     this.abortPending();
     this.assertions = [];
+    this.activeEquation = null;
     this.startedAt = undefined;
     this.completedAt = undefined;
     this.scope.clearUnlocked();
@@ -811,6 +815,34 @@ export class MathWorkspaceCore {
 
     // 2. Auxiliary definition (a = 1, u = 2x + 1, g(x, y) = ..., A = \begin{bmatrix}...\end{bmatrix})
     if (classified.intent === 'auxiliary_definition') {
+      if (
+        this.activeEquation &&
+        classified.varName === this.activeEquation.varName &&
+        !classified.fnName &&
+        rhsExpanded !== undefined &&
+        this.adapter instanceof CortexEngineAdapter
+      ) {
+        let matchesAnyRoot = false;
+        for (const sol of this.activeEquation.solutions) {
+          const eq = await this.adapter.checkEquivalence(rhsExpanded, sol, undefined, signal);
+          if (eq.equivalent) {
+            matchesAnyRoot = true;
+            break;
+          }
+        }
+        if (!matchesAnyRoot) {
+          assertion.status = 'incorrect';
+          assertion.stepKind = null;
+          assertion.feedback = {
+            message: `O valor informado para ${classified.varName} não satisfaz a equação anterior.`,
+            severity: 'error',
+          };
+          assertion.validation = { engineId: this.adapter.id, validatedAt: new Date().toISOString() };
+          return;
+        }
+        this.activeEquation = null;
+      }
+
       if (classified.fnName && (classified.argsLatex || classified.argLatex)) {
         this.scope.registerAuxiliaryFunction(
           classified.fnName,
@@ -1257,8 +1289,9 @@ export class MathWorkspaceCore {
           return;
         }
 
+        const lhsExpanded = this.expandWithScope(lhsParsed.canonicalJson);
         const eqRes = await this.adapter.checkEquivalence(
-          this.expandWithScope(lhsParsed.canonicalJson),
+          lhsExpanded,
           rhsExpanded,
           undefined,
           signal
@@ -1268,15 +1301,63 @@ export class MathWorkspaceCore {
         if (eqRes.equivalent === true && !(this.mode === 'strict' && eqRes.method === 'numerical_check')) {
           isValidMath = true;
         } else {
-          assertion.status = 'incorrect';
-          assertion.stepKind = null;
-          assertion.feedback = buildErrorFeedback('equality_false');
-          assertion.validation = {
-            engineId: this.adapter.id,
-            method: eqRes.method,
-            validatedAt: new Date().toISOString(),
-          };
-          return;
+          // Conditional equation solving (e.g. `0 = 10w - 20` -> `20 = 10w` -> `w = 2`)
+          const freeSyms = new Set([
+            ...Array.from(extractSymbols(lhsExpanded)),
+            ...Array.from(extractSymbols(rhsExpanded)),
+          ]);
+          if (freeSyms.size === 1 && this.adapter instanceof CortexEngineAdapter) {
+            const [eqVar] = Array.from(freeSyms);
+            const sols = this.adapter.solveEquation(lhsExpanded, rhsExpanded, eqVar);
+            if (sols && sols.length > 0) {
+              if (this.activeEquation && this.activeEquation.varName === eqVar) {
+                const sameSols = await this.adapter.areSolutionSetsEquivalent(
+                  this.activeEquation.solutions,
+                  sols,
+                  signal
+                );
+                if (sameSols) {
+                  isValidMath = true;
+                  validationMethod = 'conditional_equation_step';
+                } else {
+                  assertion.status = 'incorrect';
+                  assertion.stepKind = null;
+                  assertion.feedback = {
+                    message: `Esta igualdade não é equivalente à equação anterior em $${eqVar}$.`,
+                    severity: 'error',
+                  };
+                  assertion.validation = {
+                    engineId: this.adapter.id,
+                    method: 'conditional_equation_step',
+                    validatedAt: new Date().toISOString(),
+                  };
+                  return;
+                }
+              } else {
+                const prevLatex = previousAssertions[previousAssertions.length - 1]?.latex ?? '';
+                const canStartEquation =
+                  this.variant === 'scratchpad' ||
+                  (prevLatex.length > 0 && (prevLatex.includes(lhs) || prevLatex.includes(rhs)));
+                if (canStartEquation) {
+                  this.activeEquation = { varName: eqVar, solutions: sols };
+                  isValidMath = true;
+                  validationMethod = 'conditional_equation';
+                }
+              }
+            }
+          }
+
+          if (!isValidMath) {
+            assertion.status = 'incorrect';
+            assertion.stepKind = null;
+            assertion.feedback = buildErrorFeedback('equality_false');
+            assertion.validation = {
+              engineId: this.adapter.id,
+              method: eqRes.method,
+              validatedAt: new Date().toISOString(),
+            };
+            return;
+          }
         }
       }
     }

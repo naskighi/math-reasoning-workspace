@@ -7,6 +7,7 @@ export declare class MathWorkspaceCore {
     private variant;
     private locale;
     private assertions;
+    private activeEquation;
     private startedAt?;
     private completedAt?;
     private activeAbortController;

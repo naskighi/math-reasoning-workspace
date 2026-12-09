@@ -278,4 +278,24 @@ describe('Variáveis Gregas/Subscritas, Vírgula pt-BR e Feedback Limpo (v0.2.1)
     const chainWrong = await core.addAssertion('y=3x=3\\cdot 4=9');
     expect(chainWrong.assertion.status).toBe('incorrect');
   });
+
+  it('resolve equação condicional passo a passo (0 = 10w - 20 -> 20 = 10w -> w = 20/10 -> w = 2)', async () => {
+    const core = new MathWorkspaceCore({ variant: 'scratchpad' });
+    expect((await core.addAssertion('L(w) = 5w^2 - 20w + 23')).assertion.status).toBe('correct');
+    expect((await core.addAssertion('\\frac{dL}{dw} = 10w - 20')).assertion.status).toBe('correct');
+    expect((await core.addAssertion('0 = 10w - 20')).assertion.status).toBe('correct');
+    expect((await core.addAssertion('20 = 10w')).assertion.status).toBe('correct');
+
+    // Passo errado na equação condicional deve ser rejeitado
+    expect((await core.addAssertion('20 = 5w')).assertion.status).toBe('incorrect');
+
+    // Conclusão errada também deve ser rejeitada
+    expect((await core.addAssertion('w = 5')).assertion.status).toBe('incorrect');
+
+    // Conclusão correta e avaliação seguinte
+    expect((await core.addAssertion('w = \\frac{20}{10}')).assertion.status).toBe('correct');
+    expect((await core.addAssertion('w = 2')).assertion.status).toBe('correct');
+    expect((await core.addAssertion('L(2) = 5 \\cdot 4 - 20 \\cdot 2 + 23')).assertion.status).toBe('correct');
+    expect((await core.addAssertion('L(2) = 3')).assertion.status).toBe('correct');
+  });
 });

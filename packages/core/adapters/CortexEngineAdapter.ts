@@ -284,6 +284,53 @@ export class CortexEngineAdapter implements MathEngineAdapter {
     }
   }
 
+  /**
+   * Solves `lhsJson = rhsJson` for `varName` using CortexJS `.solve()`.
+   * Returns simplified MathJSON roots, or null if no finite solution set was found.
+   */
+  solveEquation(
+    lhsJson: MathJsonExpression,
+    rhsJson: MathJsonExpression,
+    varName: string
+  ): MathJsonExpression[] | null {
+    try {
+      const lhsBox = this.ce.box(lhsJson as Parameters<ComputeEngine['box']>[0]);
+      const rhsBox = this.ce.box(rhsJson as Parameters<ComputeEngine['box']>[0]);
+      const eqBox = this.ce.box(['Equal', lhsBox, rhsBox] as unknown as Parameters<ComputeEngine['box']>[0]);
+      const sols = eqBox.solve(varName);
+      if (!sols || sols.length === 0) return null;
+      const valid = sols
+        .map((s) => s.simplify().json)
+        .filter((j) => !hasErrorNode(j));
+      return valid.length > 0 ? valid : null;
+    } catch {
+      return null;
+    }
+  }
+
+  async areSolutionSetsEquivalent(
+    a: MathJsonExpression[],
+    b: MathJsonExpression[],
+    signal?: AbortSignal
+  ): Promise<boolean> {
+    if (a.length !== b.length || a.length === 0) return false;
+    const matchedB = new Set<number>();
+    for (const itemA of a) {
+      let found = false;
+      for (let j = 0; j < b.length; j++) {
+        if (matchedB.has(j)) continue;
+        const eq = await this.checkEquivalence(itemA, b[j], undefined, signal);
+        if (eq.equivalent) {
+          matchedB.add(j);
+          found = true;
+          break;
+        }
+      }
+      if (!found) return false;
+    }
+    return true;
+  }
+
   evaluateLatex(latex: string): MathJsonExpression | null {
     try {
       const expanded = expandActivationFunctions(latex);

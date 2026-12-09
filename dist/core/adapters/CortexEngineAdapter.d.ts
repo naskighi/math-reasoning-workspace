@@ -20,6 +20,12 @@ export declare class CortexEngineAdapter implements MathEngineAdapter {
     checkEquivalence(lhs: MathJsonExpression, rhs: MathJsonExpression, varName?: string, signal?: AbortSignal): Promise<EquivalenceResult>;
     differentiateOrder(exprLatex: string, vars: string[], signal?: AbortSignal): Promise<MathJsonExpression | null>;
     substituteMany(bodyJson: MathJsonExpression, substitutions: Record<string, MathJsonExpression>): MathJsonExpression | null;
+    /**
+     * Solves `lhsJson = rhsJson` for `varName` using CortexJS `.solve()`.
+     * Returns simplified MathJSON roots, or null if no finite solution set was found.
+     */
+    solveEquation(lhsJson: MathJsonExpression, rhsJson: MathJsonExpression, varName: string): MathJsonExpression[] | null;
+    areSolutionSetsEquivalent(a: MathJsonExpression[], b: MathJsonExpression[], signal?: AbortSignal): Promise<boolean>;
     evaluateLatex(latex: string): MathJsonExpression | null;
     /**
      * Substitutes a variable with a MathJSON expression in a function body,
