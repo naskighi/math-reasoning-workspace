@@ -922,6 +922,7 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     const left = document.createElement('div');
     left.className = 'mrw-step-left';
 
+    let fbText = '';
     if (isNote) {
       const noteEl = document.createElement('div');
       noteEl.className = 'mrw-note-title';
@@ -933,19 +934,11 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
       num.textContent = `#${item.sequence}`;
       left.appendChild(num);
 
-      left.appendChild(this.createStaticMath(item.latex, 'mrw-static-math'));
-    }
-    top.appendChild(left);
-
-    const actions = document.createElement('div');
-    actions.className = 'mrw-step-actions';
-
-    let fbText = '';
-    if (!isNote) {
       const pill = document.createElement('span');
       const pillInfo = getStatusLabel(item);
-      pill.className = `mrw-status-pill ${pillInfo.cls}`;
-      pill.textContent = pillInfo.label;
+      const isCompactValid = item.status === 'correct' && item.stepKind !== 'goal_match';
+      pill.className = `mrw-status-pill ${pillInfo.cls}${isCompactValid ? ' is-compact' : ''}`;
+      pill.textContent = isCompactValid ? '✓' : pillInfo.label;
       fbText = item.feedback?.message
         ? item.feedback.detail
           ? `${item.feedback.message} (${item.feedback.detail})`
@@ -953,9 +946,15 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
         : '';
       if (fbText) {
         pill.title = fbText.replace(/\$/g, '');
+      } else if (isCompactValid) {
+        pill.title = pillInfo.label.replace(/^✓\s*/, '');
       }
-      actions.appendChild(pill);
+      left.appendChild(pill);
     }
+    top.appendChild(left);
+
+    const actions = document.createElement('div');
+    actions.className = 'mrw-step-actions';
 
     if (!isReadonly) {
       const upBtn = document.createElement('button');
@@ -1050,6 +1049,13 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
 
     top.appendChild(actions);
     row.appendChild(top);
+
+    if (!isNote) {
+      const formulaWrap = document.createElement('div');
+      formulaWrap.className = 'mrw-step-formula';
+      formulaWrap.appendChild(this.createStaticMath(item.latex, 'mrw-static-math'));
+      row.appendChild(formulaWrap);
+    }
 
     const hideFeedbackBelow = item.status === 'correct' && item.feedback?.severity !== 'info';
     if (fbText && !hideFeedbackBelow) {

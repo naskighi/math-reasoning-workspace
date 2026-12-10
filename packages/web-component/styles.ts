@@ -244,7 +244,13 @@ export const WORKSPACE_STYLES = `
   gap: 6px;
   min-width: 0;
   flex: 1;
+}
+
+.mrw-step-formula {
+  width: 100%;
+  min-width: 0;
   overflow-x: auto;
+  padding: 2px 0;
 }
 
 .mrw-step-num {
@@ -264,6 +270,11 @@ export const WORKSPACE_STYLES = `
   font-size: 0.68rem;
   font-weight: 700;
   flex-shrink: 0;
+}
+
+.mrw-status-pill.is-compact {
+  padding: 1px 6px;
+  font-size: 0.68rem;
 }
 
 .mrw-status-pill.is-goal {
@@ -319,31 +330,35 @@ export const WORKSPACE_STYLES = `
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   padding: 0;
-  border: 1px solid var(--mrw-border);
-  background: var(--mrw-surface-alt);
+  border: 1px solid transparent;
+  background: transparent;
   color: var(--mrw-muted);
-  border-radius: 7px;
+  border-radius: 6px;
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  opacity: 0.65;
+  transition: opacity 0.12s ease, border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 }
 
 .mrw-action-icon-btn:hover {
-  border-color: var(--mrw-accent);
+  opacity: 1;
+  background: var(--mrw-surface-alt);
+  border-color: var(--mrw-border);
   color: var(--mrw-accent);
 }
 
 .mrw-action-icon-btn.is-danger:hover {
+  opacity: 1;
   border-color: var(--mrw-danger);
   color: var(--mrw-danger);
   background: var(--mrw-danger-bg);
 }
 
 .mrw-action-icon-btn svg {
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   pointer-events: none;
 }
 
