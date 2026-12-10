@@ -27,6 +27,7 @@ export declare class MathWorkspaceCore {
     private resolveDecimalSeparator;
     private abortPending;
     private expandWithScope;
+    private hasTopLevelComma;
     private resolveInlineDerivatives;
     private parseAssertionInput;
     addAssertion(rawLatex: string): Promise<AddAssertionResult>;

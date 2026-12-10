@@ -364,4 +364,22 @@ describe('Variáveis Gregas/Subscritas, Vírgula pt-BR e Feedback Limpo (v0.2.1)
     expect(afterMove[afterMove.length - 2].id).toBe(lastId);
     expect(afterMove[afterMove.length - 2].status).toBe('correct');
   });
+
+  it("suporta derivada composta inline z'(g(x)) na Regra da Cadeia e rejeita vírgula malformada sem '='", async () => {
+    const core = new MathWorkspaceCore();
+    await core.setExercise({
+      id: 'ex-chain-inline',
+      title: 'Regra da Cadeia',
+      statement: 'Derive f(x) = (3x+2)^2',
+      definitions: [{ id: 'd1', name: 'f', expression: 'f(x) = (3x+2)^2' }],
+      validation: { mode: 'guided' },
+      expectedResults: [{ id: 'g1', description: "Calcular f'(x)", latex: "f'(x)=6(3x+2)" }],
+    });
+
+    expect((await core.addAssertion("g(x)=3x+2, g'(x)=3")).assertion.status).toBe('correct');
+    expect((await core.addAssertion("z(u)=u^2, z'(u)=2u")).assertion.status).toBe('correct');
+    expect((await core.addAssertion("f'(x) = g'(x) \\cdot z'(g(x))")).assertion.status).toBe('correct');
+
+    expect((await core.addAssertion("z(x)=x^2, z'2x")).assertion.status).toBe('invalid_syntax');
+  });
 });

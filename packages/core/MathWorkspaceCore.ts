@@ -252,9 +252,32 @@ export class MathWorkspaceCore {
     return current;
   }
 
+  private hasTopLevelComma(latex: string): boolean {
+    let paren = 0;
+    let brace = 0;
+    let bracket = 0;
+    for (let i = 0; i < latex.length; i++) {
+      const ch = latex[i];
+      if (ch === '\\') {
+        i++;
+        continue;
+      }
+      if (ch === '(') paren++;
+      else if (ch === ')') paren = Math.max(0, paren - 1);
+      else if (ch === '{') brace++;
+      else if (ch === '}') brace = Math.max(0, brace - 1);
+      else if (ch === '[') bracket++;
+      else if (ch === ']') bracket = Math.max(0, bracket - 1);
+      else if (ch === ',' && paren === 0 && brace === 0 && bracket === 0) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   private async resolveInlineDerivatives(latex: string, signal?: AbortSignal): Promise<string> {
     if (!(this.adapter instanceof CortexEngineAdapter)) return latex;
-    const re = /([a-zA-Z]+)'\s*\(([^()]+)\)/g;
+    const re = /([a-zA-Z]+)'\s*\(/g;
     if (!re.test(latex)) return latex;
     re.lastIndex = 0;
 
@@ -266,16 +289,54 @@ export class MathWorkspaceCore {
 
     while ((match = re.exec(latex)) !== null) {
       const fnName = match[1];
-      const argLatex = match[2].trim();
+      const openIdx = re.lastIndex - 1;
+      let depth = 1;
+      let i = openIdx + 1;
+      while (i < latex.length && depth > 0) {
+        if (latex[i] === '(') depth++;
+        else if (latex[i] === ')') depth--;
+        i++;
+      }
+      if (depth !== 0) break;
+
+      const closeIdx = i - 1;
+      const argLatex = latex.slice(openIdx + 1, closeIdx).trim();
       const fnDef = this.scope.getFunction(fnName);
-      if (!fnDef) continue;
+      if (!fnDef) {
+        re.lastIndex = closeIdx + 1;
+        continue;
+      }
 
       const derivJson = await this.adapter.differentiate(fnDef.rhsLatex, fnDef.paramNames[0], signal);
-      if (!derivJson) continue;
+      if (!derivJson) {
+        re.lastIndex = closeIdx + 1;
+        continue;
+      }
 
       let finalJson: MathJsonExpression = derivJson;
       if (argLatex !== fnDef.paramNames[0]) {
-        const argParsed = await this.adapter.parse(argLatex, { decimalSeparator, multiArgFunctions });
+        let resolvedArgLatex = await this.resolveInlineDerivatives(argLatex, signal);
+        const fnCallMatch = resolvedArgLatex.match(/^([a-zA-Z]+)\s*\(([^()]+)\)$/);
+        if (fnCallMatch) {
+          const innerDef = this.scope.getFunction(fnCallMatch[1]);
+          if (innerDef) {
+            const innerArg = fnCallMatch[2].trim();
+            if (innerArg === innerDef.paramNames[0]) {
+              resolvedArgLatex = innerDef.rhsLatex;
+            } else if (innerDef.canonicalRhs !== undefined) {
+              const innerParsed = await this.adapter.parse(innerArg, { decimalSeparator, multiArgFunctions });
+              if (innerParsed.valid && innerParsed.canonicalJson !== undefined) {
+                const subInner = this.adapter.substituteMany(innerDef.canonicalRhs, {
+                  [innerDef.paramNames[0]]: this.expandWithScope(innerParsed.canonicalJson),
+                });
+                if (subInner !== null) {
+                  resolvedArgLatex = this.adapter.toLatex(this.expandWithScope(subInner)) || resolvedArgLatex;
+                }
+              }
+            }
+          }
+        }
+        const argParsed = await this.adapter.parse(resolvedArgLatex, { decimalSeparator, multiArgFunctions });
         if (argParsed.valid && argParsed.canonicalJson !== undefined) {
           const sub = this.adapter.substituteMany(derivJson, {
             [fnDef.paramNames[0]]: this.expandWithScope(argParsed.canonicalJson),
@@ -285,10 +346,14 @@ export class MathWorkspaceCore {
       }
 
       const replaced = this.adapter.toLatex(this.expandWithScope(finalJson));
-      if (!replaced) continue;
+      if (!replaced) {
+        re.lastIndex = closeIdx + 1;
+        continue;
+      }
 
       out += latex.slice(lastIndex, match.index) + `(${replaced})`;
-      lastIndex = re.lastIndex;
+      lastIndex = closeIdx + 1;
+      re.lastIndex = closeIdx + 1;
     }
 
     if (lastIndex === 0) return latex;
@@ -311,6 +376,13 @@ export class MathWorkspaceCore {
     const pre = preValidateLatex(rawLatex, { decimalSeparator, multiArgFunctions });
     if (!pre.valid) {
       return { valid: false as const, error: pre.error };
+    }
+
+    if (this.hasTopLevelComma(pre.normalized)) {
+      return {
+        valid: false as const,
+        error: 'Separação por vírgula inválida. Use "=" em cada afirmação (ex.: z(x)=x^2, z\'(x)=2x).',
+      };
     }
 
     const chain = splitTopLevelEqualityChain(pre.normalized);
