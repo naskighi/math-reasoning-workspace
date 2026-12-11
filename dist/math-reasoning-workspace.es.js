@@ -32796,6 +32796,11 @@ const TC = `
   z-index: 2;
 }
 
+/* a zona antes do primeiro card nao deve somar o gap da lista */
+.mrw-history > .mrw-insert-zone:first-child {
+  margin-bottom: -3px;
+}
+
 /* area de hover um pouco maior que a divisa, sem cobrir os botoes dos cards */
 .mrw-insert-zone::before {
   content: '';
@@ -33994,7 +33999,7 @@ math-field.mrw-static-math {
       }
     else {
       for (let L = 0; L < l.length; L++) {
-        if (L > 0 && !p)
+        if (!p)
           if (this.insertingAtIndex === L) {
             const N = ((S = l[L - 1]) == null ? void 0 : S.depth) ?? 0;
             w.appendChild(

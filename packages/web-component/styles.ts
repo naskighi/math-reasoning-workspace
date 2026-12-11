@@ -310,6 +310,11 @@ export const WORKSPACE_STYLES = `
   z-index: 2;
 }
 
+/* a zona antes do primeiro card nao deve somar o gap da lista */
+.mrw-history > .mrw-insert-zone:first-child {
+  margin-bottom: -3px;
+}
+
 /* area de hover um pouco maior que a divisa, sem cobrir os botoes dos cards */
 .mrw-insert-zone::before {
   content: '';

@@ -964,7 +964,8 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
       }
     } else {
       for (let i = 0; i < assertions.length; i++) {
-        if (i > 0 && !isReadonly) {
+        // Zona de insercao antes de cada card, inclusive antes do primeiro (i = 0)
+        if (!isReadonly) {
           if (this.insertingAtIndex === i) {
             const prevDepth = assertions[i - 1]?.depth ?? 0;
             history.appendChild(

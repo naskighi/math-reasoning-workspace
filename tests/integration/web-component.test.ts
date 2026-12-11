@@ -371,6 +371,35 @@ describe('<math-reasoning-workspace> Web Component integration', () => {
     el.remove();
   });
 
+  it('permite inserir formula ou nota antes do primeiro card', async () => {
+    const el = document.createElement('math-reasoning-workspace') as MathReasoningWorkspaceElement;
+    el.setAttribute('variant', 'scratchpad');
+    document.body.appendChild(el);
+
+    await el.addAssertion('b = 2');
+
+    const zone0 = el.shadowRoot?.querySelector('.mrw-insert-zone[data-insert-index="0"]');
+    expect(zone0).not.toBeNull();
+    const firstChild = el.shadowRoot?.querySelector('.mrw-history')?.firstElementChild;
+    expect(firstChild).toBe(zone0);
+
+    (zone0?.querySelector('[data-insert-math="0"]') as HTMLButtonElement).click();
+    const mf = (el as unknown as { mathInput: { value: string; dispatchEvent: (e: Event) => boolean } }).mathInput;
+    expect(mf).not.toBeNull();
+    mf.value = 'a = 1';
+    mf.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    await new Promise((r) => setTimeout(r, 60));
+    expect(el.getAssertions().map((a) => a.latex)).toEqual(['a = 1', 'b = 2']);
+    expect(el.getAssertions().map((a) => a.sequence)).toEqual([1, 2]);
+
+    await el.insertNoteAt(0, 'Inicio');
+    expect(el.getAssertions()[0].kind).toBe('note');
+    expect(el.getAssertions()[0].latex).toBe('Inicio');
+    expect(el.getAssertions()).toHaveLength(3);
+
+    el.remove();
+  });
+
   it('nao gera atalhos de simbolos a partir de notas/subtitulos nem de formulas com erro de sintaxe', async () => {
     const el = document.createElement('math-reasoning-workspace') as MathReasoningWorkspaceElement;
     el.setAttribute('variant', 'scratchpad');
