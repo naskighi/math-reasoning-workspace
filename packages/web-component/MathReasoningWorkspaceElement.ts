@@ -1137,7 +1137,8 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
         handle.innerHTML =
           '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
         this.attachDragHandle(handle, item.id, index, total);
-        actions.appendChild(handle);
+        // No canto esquerdo do card, antes do numero da formula
+        left.insertBefore(handle, left.firstChild);
       }
 
       if (depth > 0) {

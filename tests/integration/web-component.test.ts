@@ -321,6 +321,10 @@ describe('<math-reasoning-workspace> Web Component integration', () => {
 
     const handles = el.shadowRoot?.querySelectorAll('.mrw-drag-handle');
     expect(handles?.length).toBe(3);
+    // o icone de arrastar fica no canto esquerdo do card, antes do numero da formula
+    const firstLeft = el.shadowRoot?.querySelector('.mrw-step-row .mrw-step-left');
+    expect(firstLeft?.firstElementChild).toBe(handles?.[0]);
+    expect(el.shadowRoot?.querySelector('.mrw-step-actions .mrw-drag-handle')).toBeNull();
     expect(el.shadowRoot?.querySelector('[aria-label="Mover para cima"]')).toBeNull();
     expect(el.shadowRoot?.querySelectorAll('.mrw-step-row[data-step-index]').length).toBe(3);
 
