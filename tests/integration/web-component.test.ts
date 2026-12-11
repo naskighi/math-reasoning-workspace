@@ -337,4 +337,25 @@ describe('<math-reasoning-workspace> Web Component integration', () => {
 
     el.remove();
   });
+
+  it('nao gera atalhos de simbolos a partir de notas/subtitulos nem de formulas com erro de sintaxe', async () => {
+    const el = document.createElement('math-reasoning-workspace') as MathReasoningWorkspaceElement;
+    el.setAttribute('variant', 'scratchpad');
+    document.body.appendChild(el);
+
+    await el.addAssertion('w = 1');
+    await el.addNote('Para y=2');
+    await el.addAssertion('(((');
+
+    const symbols = (
+      el as unknown as {
+        collectUsedSymbols: (ex: unknown, a: unknown) => string[];
+      }
+    ).collectUsedSymbols(el.exercise, el.getAssertions());
+    expect(symbols).toContain('w');
+    expect(symbols.join('|')).not.toContain('Para');
+    expect(symbols.join('|')).not.toContain('(((');
+
+    el.remove();
+  });
 });

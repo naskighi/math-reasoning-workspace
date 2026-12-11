@@ -34357,6 +34357,7 @@ math-field.mrw-static-math {
       g && (h(g.lhs), p(g.rhs));
     }
     for (const f of l) {
+      if (f.kind === "note" || f.status === "invalid_syntax") continue;
       const g = Vi(f.latex);
       if (g) {
         const v = g.lhs.trim();
@@ -34365,6 +34366,7 @@ math-field.mrw-static-math {
         p(f.latex);
     }
     for (const f of l) {
+      if (f.kind === "note" || f.status === "invalid_syntax") continue;
       const g = Vi(f.latex);
       if (g) {
         const v = g.lhs.trim();

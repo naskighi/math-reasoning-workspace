@@ -1780,6 +1780,8 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     }
 
     for (const item of assertions) {
+      // Notas/subtitulos sao texto livre, nao fonte de simbolos
+      if (item.kind === 'note' || item.status === 'invalid_syntax') continue;
       const eq = splitTopLevelEquality(item.latex);
       if (eq) {
         const lhs = eq.lhs.trim();
@@ -1793,6 +1795,7 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
 
     // Also include simple single-letter variables declared in assertions (x, y, w, u, a...)
     for (const item of assertions) {
+      if (item.kind === 'note' || item.status === 'invalid_syntax') continue;
       const eq = splitTopLevelEquality(item.latex);
       if (eq) {
         const lhs = eq.lhs.trim();
