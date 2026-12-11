@@ -309,4 +309,32 @@ describe('<math-reasoning-workspace> Web Component integration', () => {
 
     el.remove();
   });
+
+  it('reordena por arrastar e soltar (moveAssertionTo) com desfazer e usa o icone de arrastar no lugar das setas', async () => {
+    const el = document.createElement('math-reasoning-workspace') as MathReasoningWorkspaceElement;
+    el.setAttribute('variant', 'scratchpad');
+    document.body.appendChild(el);
+
+    await el.addAssertion('a = 1');
+    await el.addAssertion('b = 2');
+    await el.addAssertion('c = 3');
+
+    const handles = el.shadowRoot?.querySelectorAll('.mrw-drag-handle');
+    expect(handles?.length).toBe(3);
+    expect(el.shadowRoot?.querySelector('[aria-label="Mover para cima"]')).toBeNull();
+    expect(el.shadowRoot?.querySelectorAll('.mrw-step-row[data-step-index]').length).toBe(3);
+
+    const ids = el.getAssertions().map((a) => a.id);
+    await el.moveAssertionTo(ids[0], 2);
+    expect(el.getAssertions().map((a) => a.latex)).toEqual(['b = 2', 'c = 3', 'a = 1']);
+    expect(el.getAssertions().map((a) => a.sequence)).toEqual([1, 2, 3]);
+
+    await el.moveAssertionTo(ids[0], 99);
+    expect(el.getAssertions().map((a) => a.latex)).toEqual(['b = 2', 'c = 3', 'a = 1']);
+
+    await el.undo();
+    expect(el.getAssertions().map((a) => a.latex)).toEqual(['a = 1', 'b = 2', 'c = 3']);
+
+    el.remove();
+  });
 });

@@ -1,6 +1,6 @@
 var Hg = Object.defineProperty;
 var Kg = (v, c, f) => c in v ? Hg(v, c, { enumerable: !0, configurable: !0, writable: !0, value: f }) : v[c] = f;
-var b = (v, c, f) => Kg(v, typeof c != "symbol" ? c + "" : c, f);
+var x = (v, c, f) => Kg(v, typeof c != "symbol" ? c + "" : c, f);
 var nn = { exports: {} }, Qg = nn.exports, qc;
 function Yg() {
   return qc || (qc = 1, (function(v, c) {
@@ -9,10 +9,10 @@ function Yg() {
     })(Qg, (function(f) {
       var d = (() => {
         var oe, Ac, Ec, Mc, $c, Ic, $i;
-        var g = Object.defineProperty, y = Object.getOwnPropertyDescriptor, x = Object.getOwnPropertyNames, w = Object.prototype.hasOwnProperty, S = (e, t) => {
+        var g = Object.defineProperty, y = Object.getOwnPropertyDescriptor, b = Object.getOwnPropertyNames, w = Object.prototype.hasOwnProperty, S = (e, t) => {
           for (var i in t) g(e, i, { get: t[i], enumerable: !0 });
         }, M = (e, t, i, r) => {
-          if (t && typeof t == "object" || typeof t == "function") for (let n of x(t)) !w.call(e, n) && n !== i && g(e, n, { get: () => t[n], enumerable: !(r = y(t, n)) || r.enumerable });
+          if (t && typeof t == "object" || typeof t == "function") for (let n of b(t)) !w.call(e, n) && n !== i && g(e, n, { get: () => t[n], enumerable: !(r = y(t, n)) || r.enumerable });
           return e;
         }, k = (e) => M(g({}, "__esModule", { value: !0 }), e), D = {};
         S(D, { BoxedType: () => X, ComputeEngine: () => wc, NumericValue: () => je, version: () => Jg });
@@ -1367,10 +1367,10 @@ function Yg() {
         }
         var bp = class {
           constructor(e, t) {
-            b(this, "buffer");
-            b(this, "pos");
-            b(this, "_valueParser");
-            b(this, "_typeResolver");
+            x(this, "buffer");
+            x(this, "pos");
+            x(this, "_valueParser");
+            x(this, "_typeResolver");
             this.buffer = e, this.pos = 0, this._valueParser = (t == null ? void 0 : t.valueParser) ?? (() => null), this._typeResolver = (t == null ? void 0 : t.typeResolver) ?? { forward: () => {
             }, resolve: () => {
             }, get names() {
@@ -1806,7 +1806,7 @@ Invalid type
         }
         var X = (oe = class {
           constructor(t, i) {
-            b(this, "type");
+            x(this, "type");
             typeof t == "string" ? this.type = fe(t, i) : this.type = t;
           }
           static widen(...t) {
@@ -1836,7 +1836,7 @@ Invalid type
           valueOf() {
             return Te(this.type);
           }
-        }, b(oe, "unknown", new oe("unknown")), b(oe, "number", new oe("number")), b(oe, "non_finite_number", new oe("non_finite_number")), b(oe, "finite_number", new oe("finite_number")), b(oe, "finite_integer", new oe("finite_integer")), b(oe, "finite_real", new oe("finite_real")), b(oe, "string", new oe("string")), b(oe, "dictionary", new oe("dictionary")), b(oe, "setNumber", new oe("set<number>")), b(oe, "setComplex", new oe("set<complex>")), b(oe, "setImaginary", new oe("set<imaginary>")), b(oe, "setReal", new oe("set<real>")), b(oe, "setRational", new oe("set<rational>")), b(oe, "setFiniteInteger", new oe("set<finite_integer>")), b(oe, "setInteger", new oe("set<integer>")), oe);
+        }, x(oe, "unknown", new oe("unknown")), x(oe, "number", new oe("number")), x(oe, "non_finite_number", new oe("non_finite_number")), x(oe, "finite_number", new oe("finite_number")), x(oe, "finite_integer", new oe("finite_integer")), x(oe, "finite_real", new oe("finite_real")), x(oe, "string", new oe("string")), x(oe, "dictionary", new oe("dictionary")), x(oe, "setNumber", new oe("set<number>")), x(oe, "setComplex", new oe("set<complex>")), x(oe, "setImaginary", new oe("set<imaginary>")), x(oe, "setReal", new oe("set<real>")), x(oe, "setRational", new oe("set<rational>")), x(oe, "setFiniteInteger", new oe("set<finite_integer>")), x(oe, "setInteger", new oe("set<integer>")), oe);
         function kp(e) {
           let t = [], i = (r, n = []) => {
             if (r.length === 0) t.push(n);
@@ -1852,9 +1852,9 @@ Invalid type
         }
         var Tp = class {
           constructor() {
-            b(this, "_listeners", new Array(300));
-            b(this, "_pending", !1);
-            b(this, "_version", 0);
+            x(this, "_listeners", new Array(300));
+            x(this, "_pending", !1);
+            x(this, "_version", 0);
           }
           listen(e) {
             for (let i of this._listeners) if (i.deref() === e) return () => this._unsubscribe(e);
@@ -2302,9 +2302,9 @@ Invalid type
         }
         var Up = class {
           constructor(e) {
-            b(this, "s");
-            b(this, "pos");
-            b(this, "obeyspaces", !1);
+            x(this, "s");
+            x(this, "pos");
+            x(this, "obeyspaces", !1);
             e = e.replace(/[\u200E\u200F\u2066-\u2069\u202A-\u202E]/g, ""), e = e.replace(/\u2212/g, "-"), this.s = jp(e), this.pos = 0;
           }
           end() {
@@ -3710,25 +3710,25 @@ Invalid type
         }
         var Rh = { "(": ["\\lparen", "("], ")": ["\\rparen", ")"], "[": ["\\lbrack", "\\[", "["], "]": ["\\rbrack", "\\]", "]"], "<": ["<", "\\langle"], ">": [">", "\\rangle"], "{": ["\\{", "\\lbrace"], "}": ["\\}", "\\rbrace"], ":": [":", "\\colon"], "|": ["|", "\\|", "\\lvert", "\\rvert"], "||": ["||", "\\Vert", "\\lVert", "\\rVert"] }, Va = { "\\left": "\\right", "\\bigl": "\\bigr", "\\Bigl": "\\Bigr", "\\biggl": "\\biggr", "\\Biggl": "\\Biggr", "\\big": "\\big", "\\Big": "\\Big", "\\bigg": "\\bigg", "\\Bigg": "\\Bigg" }, Ba = { "(": ")", "[": "]", "|": "|", "\\{": "\\}", "\\[": "\\]", "\\lbrace": "\\rbrace", "\\lparen": "\\rparen", "\\langle": "\\rangle", "\\lfloor": "\\rfloor", "\\lceil": "\\rceil", "\\vert": "\\vert", "\\lvert": "\\rvert", "\\Vert": "\\Vert", "\\lVert": "\\rVert", "\\lbrack": "\\rbrack", "\\ulcorner": "\\urcorner", "\\llcorner": "\\lrcorner", "\\lgroup": "\\rgroup", "\\lmoustache": "\\rmoustache", "\\llbracket": "\\rrbracket" }, Oh = class {
           constructor(e, t, i) {
-            b(this, "options");
-            b(this, "_index", 0);
-            b(this, "symbolTable", { parent: null, ids: {} });
-            b(this, "_tokens");
-            b(this, "_positiveInfinityTokens");
-            b(this, "_negativeInfinityTokens");
-            b(this, "_notANumberTokens");
-            b(this, "_decimalSeparatorTokens");
-            b(this, "_wholeDigitGroupSeparatorTokens");
-            b(this, "_fractionalDigitGroupSeparatorTokens");
-            b(this, "_exponentProductTokens");
-            b(this, "_beginExponentMarkerTokens");
-            b(this, "_endExponentMarkerTokens");
-            b(this, "_truncationMarkerTokens");
-            b(this, "_imaginaryUnitTokens");
-            b(this, "_dictionary");
-            b(this, "_boundaries", []);
-            b(this, "_lastPeek", "");
-            b(this, "_peekCounter", 0);
+            x(this, "options");
+            x(this, "_index", 0);
+            x(this, "symbolTable", { parent: null, ids: {} });
+            x(this, "_tokens");
+            x(this, "_positiveInfinityTokens");
+            x(this, "_negativeInfinityTokens");
+            x(this, "_notANumberTokens");
+            x(this, "_decimalSeparatorTokens");
+            x(this, "_wholeDigitGroupSeparatorTokens");
+            x(this, "_fractionalDigitGroupSeparatorTokens");
+            x(this, "_exponentProductTokens");
+            x(this, "_beginExponentMarkerTokens");
+            x(this, "_endExponentMarkerTokens");
+            x(this, "_truncationMarkerTokens");
+            x(this, "_imaginaryUnitTokens");
+            x(this, "_dictionary");
+            x(this, "_boundaries", []);
+            x(this, "_lastPeek", "");
+            x(this, "_peekCounter", 0);
             this._tokens = e, this.options = i, this._dictionary = t, this._positiveInfinityTokens = Ke(this.options.positiveInfinity), this._negativeInfinityTokens = Ke(this.options.negativeInfinity), this._notANumberTokens = Ke(this.options.notANumber), this._decimalSeparatorTokens = Ke(this.options.decimalSeparator), this._wholeDigitGroupSeparatorTokens = [], this._fractionalDigitGroupSeparatorTokens = [], this.options.digitGroupSeparator && (typeof this.options.digitGroupSeparator == "string" ? (this._wholeDigitGroupSeparatorTokens = Ke(this.options.digitGroupSeparator), this._fractionalDigitGroupSeparatorTokens = this._wholeDigitGroupSeparatorTokens) : Array.isArray(this.options.digitGroupSeparator) && (this._wholeDigitGroupSeparatorTokens = Ke(this.options.digitGroupSeparator[0]), this._fractionalDigitGroupSeparatorTokens = Ke(this.options.digitGroupSeparator[1]))), this._exponentProductTokens = Ke(this.options.exponentProduct), this._beginExponentMarkerTokens = Ke(this.options.beginExponentMarker), this._endExponentMarkerTokens = Ke(this.options.endExponentMarker), this._truncationMarkerTokens = Ke(this.options.truncationMarker), this._imaginaryUnitTokens = Ke(this.options.imaginaryUnit);
           }
           pushSymbolTable() {
@@ -4744,7 +4744,7 @@ Invalid type
         }
         var je = class {
           constructor() {
-            b(this, "im");
+            x(this, "im");
           }
           get bignumRe() {
           }
@@ -4842,12 +4842,12 @@ Invalid type
         var it = class wt extends je {
           constructor(i, r, n) {
             super();
-            b(this, "__brand");
-            b(this, "rational");
-            b(this, "radical");
-            b(this, "im", 0);
-            b(this, "factory");
-            b(this, "bignum");
+            x(this, "__brand");
+            x(this, "rational");
+            x(this, "radical");
+            x(this, "im", 0);
+            x(this, "factory");
+            x(this, "bignum");
             if (this.factory = r, this.bignum = n, typeof i == "number") {
               this.rational = [i, 1], this.radical = 1;
               return;
@@ -5509,34 +5509,34 @@ Invalid type
         }
         var um = /* @__PURE__ */ new Set(["engine", "name", "description", "examples", "wikidata", "url", "lazy", "scoped", "broadcastable", "associative", "commutative", "commutativeOrder", "idempotent", "involution", "pure", "inferredSignature", "signature", "type", "sgn", "even", "complexity", "canonical", "evaluate", "evaluateAsync", "evalDimension", "compile", "eq", "neq", "cmp", "collection"]), Xa = class {
           constructor(e, t, i) {
-            b(this, "engine");
-            b(this, "name");
-            b(this, "description");
-            b(this, "url");
-            b(this, "wikidata");
-            b(this, "broadcastable", !1);
-            b(this, "associative", !1);
-            b(this, "commutative", !1);
-            b(this, "commutativeOrder");
-            b(this, "idempotent", !1);
-            b(this, "involution", !1);
-            b(this, "pure", !0);
-            b(this, "complexity", nr);
-            b(this, "lazy", !1);
-            b(this, "scoped", !1);
-            b(this, "signature");
-            b(this, "inferredSignature", !0);
-            b(this, "type");
-            b(this, "sgn");
-            b(this, "eq");
-            b(this, "neq");
-            b(this, "even");
-            b(this, "canonical");
-            b(this, "evaluate");
-            b(this, "evaluateAsync");
-            b(this, "evalDimension");
-            b(this, "compile");
-            b(this, "collection");
+            x(this, "engine");
+            x(this, "name");
+            x(this, "description");
+            x(this, "url");
+            x(this, "wikidata");
+            x(this, "broadcastable", !1);
+            x(this, "associative", !1);
+            x(this, "commutative", !1);
+            x(this, "commutativeOrder");
+            x(this, "idempotent", !1);
+            x(this, "involution", !1);
+            x(this, "pure", !0);
+            x(this, "complexity", nr);
+            x(this, "lazy", !1);
+            x(this, "scoped", !1);
+            x(this, "signature");
+            x(this, "inferredSignature", !0);
+            x(this, "type");
+            x(this, "sgn");
+            x(this, "eq");
+            x(this, "neq");
+            x(this, "even");
+            x(this, "canonical");
+            x(this, "evaluate");
+            x(this, "evaluateAsync");
+            x(this, "evalDimension");
+            x(this, "compile");
+            x(this, "collection");
             this.name = t, this.engine = e, i.signature ? (this.inferredSignature = !1, this.signature = i.signature instanceof X ? i.signature : new X(i.signature, e._typeResolver)) : this.signature = new X("(any*) -> unknown"), this.update(i), e.listenToConfigurationChange(this);
           }
           toJSON() {
@@ -5599,8 +5599,8 @@ Invalid type
         var ki = class extends Error {
           constructor({ message: t, value: i, cause: r } = {}) {
             super(t ?? "Operation canceled");
-            b(this, "cause");
-            b(this, "value");
+            x(this, "cause");
+            x(this, "value");
             i && (this.value = i), this.cause = r, this.name = "CancellationError";
           }
         };
@@ -6661,13 +6661,13 @@ Invalid type
         }, Sgn: "Math.sign", Sin: "Math.sin", Sinh: "Math.sinh", Sqrt: "Math.sqrt", Tan: "Math.tan", Tanh: "Math.tanh" }, qm = class extends Function {
           constructor(t, i = "") {
             super("_SYS", "_", i ? `${i};return ${t}` : `return ${t}`);
-            b(this, "SYS", { chop: Go, factorial: Zo, gamma: ar, gcd: Ct, integrate: (t, i, r) => Vn(t, i, r, 1e7).estimate, lcm: Ia, lngamma: Bn, limit: Hi, mean: rs, median: Si, variance: Br, populationVariance: Zr, standardDeviation: tu, populationStandardDeviation: iu, kurtosis: ns, skewness: as, mode: ss, quartiles: os, interquartileRange: ls });
+            x(this, "SYS", { chop: Go, factorial: Zo, gamma: ar, gcd: Ct, integrate: (t, i, r) => Vn(t, i, r, 1e7).estimate, lcm: Ia, lngamma: Bn, limit: Hi, mean: rs, median: Si, variance: Br, populationVariance: Zr, standardDeviation: tu, populationStandardDeviation: iu, kurtosis: ns, skewness: as, mode: ss, quartiles: os, interquartileRange: ls });
             return new Proxy(this, { apply: (r, n, a) => super.apply(n, [this.SYS, ...a]), get: (r, n) => n === "toString" ? () => t : n === "isCompiled" ? !0 : r[n] });
           }
         }, ru = class extends Function {
           constructor(t, i) {
             super("_SYS", ...i, `return ${t}`);
-            b(this, "SYS", { chop: Go, factorial: Zo, gamma: ar, gcd: Ct, integrate: (t, i, r) => Vn(t, i, r, 1e7).estimate, lcm: Ia, lngamma: Bn, limit: Hi, mean: rs, median: Si, variance: Br, populationVariance: Zr, standardDeviation: tu, populationStandardDeviation: iu, kurtosis: ns, skewness: as, mode: ss, quartiles: os, interquartileRange: ls });
+            x(this, "SYS", { chop: Go, factorial: Zo, gamma: ar, gcd: Ct, integrate: (t, i, r) => Vn(t, i, r, 1e7).estimate, lcm: Ia, lngamma: Bn, limit: Hi, mean: rs, median: Si, variance: Br, populationVariance: Zr, standardDeviation: tu, populationStandardDeviation: iu, kurtosis: ns, skewness: as, mode: ss, quartiles: os, interquartileRange: ls });
             return new Proxy(this, { apply: (r, n, a) => super.apply(n, [this.SYS, ...a]), get: (r, n) => n === "toString" ? () => `(${i.join(", ")}) => ${t}` : n === "isCompiled" ? !0 : r[n] });
           }
         };
@@ -6931,9 +6931,9 @@ Invalid type
         }
         var fs = { deg: (e) => `${e}\\degree`, prime: (e) => `${e}^{\\prime}`, dprime: (e) => `${e}^{\\doubleprime}`, ring: (e) => `\\mathring{${e}}`, hat: (e) => `\\hat{${e}}`, tilde: (e) => `\\tilde{${e}}`, vec: (e) => `\\vec{${e}}`, bar: (e) => `\\overline{${e}}`, underbar: (e) => `\\underline{${e}}`, dot: (e) => `\\dot{${e}}`, ddot: (e) => `\\ddot{${e}}`, tdot: (e) => `\\dddot{${e}}`, qdot: (e) => `\\ddddot{${e}}`, acute: (e) => `\\acute{${e}}`, grave: (e) => `\\grave{${e}}`, breve: (e) => `\\breve{${e}}`, check: (e) => `\\check{${e}}` }, ps = { upright: (e) => `\\mathrm{${e}}`, italic: (e) => `\\mathit{${e}}`, bold: (e) => `\\mathbf{${e}}`, script: (e) => `\\mathscr{${e}}`, fraktur: (e) => `\\mathfrak{${e}}`, doublestruck: (e) => `\\mathbb{${e}}`, blackboard: (e) => `\\mathbb{${e}}`, calligraphic: (e) => `\\mathcal{${e}}`, gothic: (e) => `\\mathfrak{${e}}`, sansserif: (e) => `\\mathsf{${e}}`, monospace: (e) => `\\mathtt{${e}}` }, Bm = class {
           constructor(e, t) {
-            b(this, "options");
-            b(this, "dictionary");
-            b(this, "level", -1);
+            x(this, "options");
+            x(this, "dictionary");
+            x(this, "level", -1);
             this.dictionary = e, this.options = t;
           }
           wrap(e, t) {
@@ -7260,9 +7260,9 @@ Invalid type
         var gs = class Uc extends je {
           constructor(i, r) {
             super();
-            b(this, "__brand");
-            b(this, "decimal");
-            b(this, "bignum");
+            x(this, "__brand");
+            x(this, "decimal");
+            x(this, "bignum");
             if (this.bignum = r, typeof i == "number") this.decimal = r(i), this.im = 0;
             else if (i instanceof ye) this.decimal = i, this.im = 0;
             else {
@@ -7519,9 +7519,9 @@ Invalid type
         var vs = class Wc extends je {
           constructor(i, r) {
             super();
-            b(this, "__brand");
-            b(this, "decimal");
-            b(this, "bignum");
+            x(this, "__brand");
+            x(this, "decimal");
+            x(this, "bignum");
             if (this.bignum = r, typeof i == "number") this.decimal = i, this.im = 0;
             else if (i instanceof ye) this.decimal = i.toNumber(), this.im = 0;
             else {
@@ -7772,8 +7772,8 @@ Invalid type
         }
         var gu = class {
           constructor(e, t) {
-            b(this, "engine");
-            b(this, "terms", []);
+            x(this, "engine");
+            x(this, "terms", []);
             this.engine = e;
             let i = 0, r = 0, n = [];
             for (let a of t) {
@@ -8183,10 +8183,10 @@ Invalid type
         }
         var fi = class Jc {
           constructor(t, i, r) {
-            b(this, "engine");
-            b(this, "coefficient");
-            b(this, "terms", []);
-            b(this, "_isCanonical", !0);
+            x(this, "engine");
+            x(this, "coefficient");
+            x(this, "terms", []);
+            x(this, "_isCanonical", !0);
             if (this.options = r, r = r ? { ...r } : {}, "canonical" in r || (r.canonical = !0), this._isCanonical = r.canonical, this.engine = t, this.coefficient = t._numericValue(1), i) for (let n of i) this.mul(n);
           }
           static from(t) {
@@ -8550,8 +8550,8 @@ Invalid type
         }
         var Je = class {
           constructor(e, t) {
-            b(this, "engine");
-            b(this, "verbatimLatex");
+            x(this, "engine");
+            x(this, "verbatimLatex");
             this.engine = e, (t == null ? void 0 : t.latex) !== void 0 && (this.verbatimLatex = t.latex);
           }
           valueOf() {
@@ -8939,21 +8939,21 @@ Invalid type
         }
         var ur = class {
           constructor(e, t, i) {
-            b(this, "name");
-            b(this, "wikidata");
-            b(this, "description");
-            b(this, "url");
-            b(this, "_engine");
-            b(this, "_defValue");
-            b(this, "_value");
-            b(this, "_type");
-            b(this, "inferredType");
-            b(this, "_isConstant", !1);
-            b(this, "holdUntil", "evaluate");
-            b(this, "eq");
-            b(this, "neq");
-            b(this, "cmp");
-            b(this, "collection");
+            x(this, "name");
+            x(this, "wikidata");
+            x(this, "description");
+            x(this, "url");
+            x(this, "_engine");
+            x(this, "_defValue");
+            x(this, "_value");
+            x(this, "_type");
+            x(this, "inferredType");
+            x(this, "_isConstant", !1);
+            x(this, "holdUntil", "evaluate");
+            x(this, "eq");
+            x(this, "neq");
+            x(this, "cmp");
+            x(this, "collection");
             if (this._engine = e, this.name = t, i.wikidata && (this.wikidata = i.wikidata), i.description && (this.description = i.description), i.url && (this.url = i.url), i.holdUntil && (this.holdUntil = i.holdUntil), i.isConstant && (this._isConstant = i.isConstant, this._defValue = i.value), i.type) {
               let r = i.type instanceof X ? i.type : fe(i.type);
               if (!yn(r)) throw new Error([`Symbol "${this.name}"`, `The type "${i.type}" is invalid `].join(`
@@ -10716,9 +10716,9 @@ ${p.message}`), l;
         }
         var Hu = class {
           constructor(e) {
-            b(this, "one", 1);
-            b(this, "zero", 0);
-            b(this, "nan", NaN);
+            x(this, "one", 1);
+            x(this, "zero", 0);
+            x(this, "nan", NaN);
             this.ce = e;
           }
           cast(e, t) {
@@ -10780,10 +10780,10 @@ ${p.message}`), l;
           }
         }, Dd = class {
           constructor(e) {
-            b(this, "one");
-            b(this, "zero");
-            b(this, "nan");
-            b(this, "ce");
+            x(this, "one");
+            x(this, "zero");
+            x(this, "nan");
+            x(this, "ce");
             this.zero = e.Zero, this.nan = e.NaN, this.ce = e;
           }
           cast(e, t) {
@@ -10851,10 +10851,10 @@ ${p.message}`), l;
           }
         }, Pd = class {
           constructor(e) {
-            b(this, "one");
-            b(this, "zero");
-            b(this, "nan");
-            b(this, "ce");
+            x(this, "one");
+            x(this, "zero");
+            x(this, "nan");
+            x(this, "ce");
             this.ce = e, this.one = e.complex(1), this.zero = e.complex(0), this.nan = e.complex(NaN);
           }
           cast(e, t) {
@@ -10950,10 +10950,10 @@ ${p.message}`), l;
         }
         var na = class qi {
           constructor(t, i) {
-            b(this, "field");
-            b(this, "shape");
-            b(this, "rank");
-            b(this, "_strides");
+            x(this, "field");
+            x(this, "shape");
+            x(this, "rank");
+            x(this, "_strides");
             this.ce = t, this.shape = i.shape, this.rank = this.shape.length, this._strides = zd(this.shape), this.field = Ju(t, i.dtype);
           }
           static align(t, i) {
@@ -11224,8 +11224,8 @@ ${p.message}`), l;
         var Fd = class extends na {
           constructor(t, i) {
             super(t, i);
-            b(this, "dtype", "float64");
-            b(this, "data");
+            x(this, "dtype", "float64");
+            x(this, "data");
             this.data = i.data;
           }
           get isZero() {
@@ -11234,22 +11234,22 @@ ${p.message}`), l;
         }, Rd = class extends na {
           constructor(t, i) {
             super(t, i);
-            b(this, "dtype", "complex128");
-            b(this, "data");
+            x(this, "dtype", "complex128");
+            x(this, "data");
             this.data = i.data;
           }
         }, Od = class extends na {
           constructor(t, i) {
             super(t, i);
-            b(this, "dtype", "bool");
-            b(this, "data");
+            x(this, "dtype", "bool");
+            x(this, "data");
             this.data = i.data;
           }
         }, Vd = class extends na {
           constructor(t, i) {
             super(t, i);
-            b(this, "dtype", "expression");
-            b(this, "data");
+            x(this, "dtype", "expression");
+            x(this, "data");
             this.data = i.data;
           }
         };
@@ -11275,8 +11275,8 @@ ${p.message}`), l;
         var Qu = class ya extends Je {
           constructor(i, r, n) {
             super(i, n == null ? void 0 : n.metadata);
-            b(this, "_tensor");
-            b(this, "_expression");
+            x(this, "_tensor");
+            x(this, "_expression");
             this.input = r, this.options = n;
             let a = Zd(i, "List", r.ops, r.shape, r.dtype);
             if (!a) throw new Error("Invalid tensor");
@@ -12590,18 +12590,18 @@ Error in definition of "${r}"`, "", JSON.stringify(n, void 0, 4), "", a.message]
         var $g = [5, 5], Xe = class extends Je {
           constructor(t, i, r, n) {
             super(t, n == null ? void 0 : n.metadata);
-            b(this, "_operator");
-            b(this, "_ops");
-            b(this, "_def");
-            b(this, "_capturedContext");
-            b(this, "_localScope");
-            b(this, "_isPure");
-            b(this, "_isStructural");
-            b(this, "_hash");
-            b(this, "_value", { value: null, generation: -1 });
-            b(this, "_valueN", { value: null, generation: -1 });
-            b(this, "_sgn", { value: null, generation: -1 });
-            b(this, "_type", { value: null, generation: -1 });
+            x(this, "_operator");
+            x(this, "_ops");
+            x(this, "_def");
+            x(this, "_capturedContext");
+            x(this, "_localScope");
+            x(this, "_isPure");
+            x(this, "_isStructural");
+            x(this, "_hash");
+            x(this, "_value", { value: null, generation: -1 });
+            x(this, "_valueN", { value: null, generation: -1 });
+            x(this, "_sgn", { value: null, generation: -1 });
+            x(this, "_type", { value: null, generation: -1 });
             this._operator = i, this._ops = r, this._localScope = n == null ? void 0 : n.scope, this._isStructural = (n == null ? void 0 : n.structural) ?? !1, (n != null && n.canonical || this._isStructural) && this.bind();
           }
           get hash() {
@@ -13181,10 +13181,10 @@ Error in definition of "${r}"`, "", JSON.stringify(n, void 0, 4), "", a.message]
         var pa = class Hc extends (Ec = Je, Ac = Symbol.toStringTag, Ec) {
           constructor(i, r, n) {
             super(i, n);
-            b(this, Ac, "[BoxedString]");
-            b(this, "_string");
-            b(this, "_utf8Buffer");
-            b(this, "_unicodeScalarValues");
+            x(this, Ac, "[BoxedString]");
+            x(this, "_string");
+            x(this, "_utf8Buffer");
+            x(this, "_unicodeScalarValues");
             this._string = r.normalize();
           }
           get json() {
@@ -13241,9 +13241,9 @@ Error in definition of "${r}"`, "", JSON.stringify(n, void 0, 4), "", a.message]
         var yc = class ao extends ($c = Je, Mc = Symbol.toStringTag, $c) {
           constructor(i, r, n) {
             super(i, n == null ? void 0 : n.metadata);
-            b(this, Mc, "[BoxedDictionary]");
-            b(this, "_keyValues", {});
-            b(this, "_type");
+            x(this, Mc, "[BoxedDictionary]");
+            x(this, "_keyValues", {});
+            x(this, "_type");
             r instanceof Je ? this._initFromExpression(r, n) : this._initFromRecord(r, n);
           }
           _initFromRecord(i, r) {
@@ -13550,7 +13550,7 @@ Error in definition of "${r}"`, "", JSON.stringify(n, void 0, 4), "", a.message]
         }
         var bc = class Kc {
           constructor(t) {
-            b(this, "_items");
+            x(this, "_items");
             t ? t instanceof Kc ? this._items = new Map(t._items) : this._items = new Map(t) : this._items = /* @__PURE__ */ new Map();
           }
           has(t) {
@@ -13582,8 +13582,8 @@ Error in definition of "${r}"`, "", JSON.stringify(n, void 0, 4), "", a.message]
         }, It = class extends Je {
           constructor(t, i, r) {
             super(t, r == null ? void 0 : r.metadata);
-            b(this, "_value");
-            b(this, "_hash");
+            x(this, "_value");
+            x(this, "_hash");
             i instanceof je || typeof i == "number" ? this._value = i : this._value = t._numericValue(i);
           }
           get hash() {
@@ -13847,9 +13847,9 @@ Error in definition of "${r}"`, "", JSON.stringify(n, void 0, 4), "", a.message]
         var ha = class extends Je {
           constructor(t, i, r) {
             super(t, r == null ? void 0 : r.metadata);
-            b(this, "_hash");
-            b(this, "_id");
-            b(this, "_def");
+            x(this, "_hash");
+            x(this, "_id");
+            x(this, "_def");
             bt(i), `${i}${Di(i)}`, this._id = i, this._def = r == null ? void 0 : r.def;
           }
           get json() {
@@ -14326,51 +14326,51 @@ Error in definition of "${r}"`, "", JSON.stringify(n, void 0, 4), "", a.message]
         }
         var wc = (Ic = Symbol.toStringTag, $i = class {
           constructor(t) {
-            b(this, "True");
-            b(this, "False");
-            b(this, "Pi");
-            b(this, "E");
-            b(this, "Nothing");
-            b(this, "Zero");
-            b(this, "One");
-            b(this, "Half");
-            b(this, "NegativeOne");
-            b(this, "Two");
-            b(this, "I");
-            b(this, "NaN");
-            b(this, "PositiveInfinity");
-            b(this, "NegativeInfinity");
-            b(this, "ComplexInfinity");
-            b(this, "decimalSeparator", ".");
-            b(this, "_BIGNUM_NAN");
-            b(this, "_BIGNUM_ZERO");
-            b(this, "_BIGNUM_ONE");
-            b(this, "_BIGNUM_TWO");
-            b(this, "_BIGNUM_HALF");
-            b(this, "_BIGNUM_PI");
-            b(this, "_BIGNUM_NEGATIVE_ONE");
-            b(this, "_precision");
-            b(this, "_angularUnit");
-            b(this, "_tolerance");
-            b(this, "_bignumTolerance");
-            b(this, "_negBignumTolerance");
-            b(this, "__cache", {});
-            b(this, "_configurationChangeTracker", new Tp());
-            b(this, "_cost");
-            b(this, "_commonSymbols", { Pi: null, True: null, False: null, All: null, Nothing: null, None: null, Undefined: null, ImaginaryUnit: null, ExponentialE: null });
-            b(this, "_commonNumbers", { "-5": null, "-4": null, "-3": null, "-2": null, 2: null, 3: null, 4: null, 5: null, 6: null, 7: null, 8: null, 9: null, 10: null, 11: null, 12: null, 36: null });
-            b(this, "_evalContextStack", []);
-            b(this, "_generation", 0);
-            b(this, "strict");
-            b(this, "deadline");
-            b(this, "_latexDictionaryInput");
-            b(this, "__indexedLatexDictionary");
-            b(this, "_bignum");
-            b(this, Ic, "ComputeEngine");
-            b(this, "_timeLimit", 2e3);
-            b(this, "_deadline");
-            b(this, "_iterationLimit", 1024);
-            b(this, "_recursionLimit", 1024);
+            x(this, "True");
+            x(this, "False");
+            x(this, "Pi");
+            x(this, "E");
+            x(this, "Nothing");
+            x(this, "Zero");
+            x(this, "One");
+            x(this, "Half");
+            x(this, "NegativeOne");
+            x(this, "Two");
+            x(this, "I");
+            x(this, "NaN");
+            x(this, "PositiveInfinity");
+            x(this, "NegativeInfinity");
+            x(this, "ComplexInfinity");
+            x(this, "decimalSeparator", ".");
+            x(this, "_BIGNUM_NAN");
+            x(this, "_BIGNUM_ZERO");
+            x(this, "_BIGNUM_ONE");
+            x(this, "_BIGNUM_TWO");
+            x(this, "_BIGNUM_HALF");
+            x(this, "_BIGNUM_PI");
+            x(this, "_BIGNUM_NEGATIVE_ONE");
+            x(this, "_precision");
+            x(this, "_angularUnit");
+            x(this, "_tolerance");
+            x(this, "_bignumTolerance");
+            x(this, "_negBignumTolerance");
+            x(this, "__cache", {});
+            x(this, "_configurationChangeTracker", new Tp());
+            x(this, "_cost");
+            x(this, "_commonSymbols", { Pi: null, True: null, False: null, All: null, Nothing: null, None: null, Undefined: null, ImaginaryUnit: null, ExponentialE: null });
+            x(this, "_commonNumbers", { "-5": null, "-4": null, "-3": null, "-2": null, 2: null, 3: null, 4: null, 5: null, 6: null, 7: null, 8: null, 9: null, 10: null, 11: null, 12: null, 36: null });
+            x(this, "_evalContextStack", []);
+            x(this, "_generation", 0);
+            x(this, "strict");
+            x(this, "deadline");
+            x(this, "_latexDictionaryInput");
+            x(this, "__indexedLatexDictionary");
+            x(this, "_bignum");
+            x(this, Ic, "ComputeEngine");
+            x(this, "_timeLimit", 2e3);
+            x(this, "_deadline");
+            x(this, "_iterationLimit", 1024);
+            x(this, "_recursionLimit", 1024);
             if (t !== void 0 && typeof t != "object") throw Error("Unexpected argument");
             this.strict = !0;
             let i = (t == null ? void 0 : t.precision) ?? Vo;
@@ -14908,14 +14908,14 @@ function Dc(v, c, f) {
       break;
     }
     d += v.slice(g, y);
-    let x = y + c.length;
-    for (; x < v.length && /\s/.test(v[x]); ) x++;
-    if (v[x] === "(") {
-      let w = 1, S = x + 1;
+    let b = y + c.length;
+    for (; b < v.length && /\s/.test(v[b]); ) b++;
+    if (v[b] === "(") {
+      let w = 1, S = b + 1;
       for (; S < v.length && w > 0; )
         v[S] === "(" ? w++ : v[S] === ")" && w--, S++;
       if (w === 0) {
-        const M = v.slice(x + 1, S - 1);
+        const M = v.slice(b + 1, S - 1);
         d += f(M), g = S;
         continue;
       }
@@ -15008,11 +15008,11 @@ function a0(v) {
   let d;
   for (; (d = Xs.exec(c)) !== null; ) {
     const g = d.index + d[0].length;
-    let y = 1, x = g;
-    for (; x < c.length && y > 0; )
-      c[x] === "{" && c[x - 1] !== "\\" ? y++ : c[x] === "}" && c[x - 1] !== "\\" && y--, x++;
-    const w = c.slice(g, y === 0 ? x - 1 : x).trim();
-    w && f.push(w), Xs.lastIndex = x;
+    let y = 1, b = g;
+    for (; b < c.length && y > 0; )
+      c[b] === "{" && c[b - 1] !== "\\" ? y++ : c[b] === "}" && c[b - 1] !== "\\" && y--, b++;
+    const w = c.slice(g, y === 0 ? b - 1 : b).trim();
+    w && f.push(w), Xs.lastIndex = b;
   }
   return (/\\textasciicircum\b/.test(c) || /\\\^\{\}/.test(c) || /\\\^(?:\s|$)/.test(c)) && (f.some((g) => g.includes("^") || g.includes("textasciicircum")) || f.push("^ (acento literal)")), f;
 }
@@ -15069,8 +15069,8 @@ function s0(v, c) {
       continue;
     }
     if (y === ",") {
-      const x = d > 0 ? v[d - 1] : "", w = d + 1 < v.length ? v[d + 1] : "";
-      if (!g.some(Boolean) && /\d/.test(x) && /\d/.test(w)) {
+      const b = d > 0 ? v[d - 1] : "", w = d + 1 < v.length ? v[d + 1] : "";
+      if (!g.some(Boolean) && /\d/.test(b) && /\d/.test(w)) {
         f += ".", d += 1;
         continue;
       }
@@ -15098,13 +15098,13 @@ function Xc(v, c) {
       error: `Parte da expressão ("${k}") está em texto comum em vez de fórmula matemática (ex.: ^ literal em vez de expoente). Redigite em modo matemático ou use o teclado virtual (⌨).`
     };
   }
-  const y = xr(d, c), x = [], w = { "(": ")", "{": "}", "[": "]" }, S = /* @__PURE__ */ new Set([")", "}", "]"]);
+  const y = xr(d, c), b = [], w = { "(": ")", "{": "}", "[": "]" }, S = /* @__PURE__ */ new Set([")", "}", "]"]);
   for (let k = 0; k < y.length; k++) {
     const D = y[k];
     if (!(k > 0 && y[k - 1] === "\\" && (D === "{" || D === "}"))) {
       if (w[D])
-        x.push(w[D]);
-      else if (S.has(D) && x.pop() !== D)
+        b.push(w[D]);
+      else if (S.has(D) && b.pop() !== D)
         return {
           valid: !1,
           normalized: y,
@@ -15112,7 +15112,7 @@ function Xc(v, c) {
         };
     }
   }
-  if (x.length > 0)
+  if (b.length > 0)
     return {
       valid: !1,
       normalized: y,
@@ -15182,8 +15182,8 @@ function gi(v) {
   const c = [];
   let f = 0, d = 0;
   for (let y = 0; y < v.length; y++) {
-    const x = v[y];
-    x === "(" || x === "{" || x === "[" ? f++ : x === ")" || x === "}" || x === "]" ? f = Math.max(0, f - 1) : x === "," && f === 0 && (c.push(v.slice(d, y).trim()), d = y + 1);
+    const b = v[y];
+    b === "(" || b === "{" || b === "[" ? f++ : b === ")" || b === "}" || b === "]" ? f = Math.max(0, f - 1) : b === "," && f === 0 && (c.push(v.slice(d, y).trim()), d = y + 1);
   }
   const g = v.slice(d).trim();
   return g && c.push(g), c;
@@ -15239,11 +15239,11 @@ function tf(v) {
       evalAtLatex: U && !de ? U : void 0
     };
   }
-  const x = c.match(
+  const b = c.match(
     /^\\frac\{\s*(?:d|\\partial)\s*\^\s*2\s*([a-zA-Z]+)\s*\}\{\s*(?:d|\\partial)\s*([a-zA-Z])\s*\^\s*2\s*\}(?:\s*\((.+)\))?$/
   );
-  if (x) {
-    const z = x[1], F = x[2], R = (P = x[3]) == null ? void 0 : P.trim(), U = R ? gi(R) : [], me = U.length > 0 && U.every((de) => /^[a-zA-Z]$/.test(de));
+  if (b) {
+    const z = b[1], F = b[2], R = (P = b[3]) == null ? void 0 : P.trim(), U = R ? gi(R) : [], me = U.length > 0 && U.every((de) => /^[a-zA-Z]$/.test(de));
     return {
       kind: "leibniz",
       fnName: z,
@@ -15324,13 +15324,13 @@ function so(v) {
     return f[1] || f[2];
   const d = c.match(/^([a-zA-Z])(?:\s*_\s*(?:\{([a-zA-Z0-9])\}|([a-zA-Z0-9])))?$/);
   if (d) {
-    const y = d[1], x = d[2] || d[3];
-    return x ? `${y}_${x}` : y;
+    const y = d[1], b = d[2] || d[3];
+    return b ? `${y}_${b}` : y;
   }
   const g = c.match(o0);
   if (g) {
-    const y = g[1], x = g[2] || g[3];
-    return x ? `${y}_${x}` : y;
+    const y = g[1], b = g[2] || g[3];
+    return b ? `${y}_${b}` : y;
   }
   return null;
 }
@@ -15363,7 +15363,7 @@ function we(v, c, f) {
   switch (d) {
     case "Add": {
       let y = 0;
-      for (const x of g) y += we(x, c, f);
+      for (const b of g) y += we(b, c, f);
       return y;
     }
     case "Subtract":
@@ -15372,7 +15372,7 @@ function we(v, c, f) {
       return g.length === 1 ? -we(g[0], c, f) : NaN;
     case "Multiply": {
       let y = 1;
-      for (const x of g) y *= we(x, c, f);
+      for (const b of g) y *= we(b, c, f);
       return y;
     }
     case "Divide":
@@ -15383,8 +15383,8 @@ function we(v, c, f) {
     }
     case "Power": {
       if (g.length !== 2) return NaN;
-      const y = we(g[0], c, f), x = we(g[1], c, f);
-      return Math.pow(y, x);
+      const y = we(g[0], c, f), b = we(g[1], c, f);
+      return Math.pow(y, b);
     }
     case "Square": {
       if (g.length !== 1) return NaN;
@@ -15409,8 +15409,8 @@ function we(v, c, f) {
         return y <= 0 ? NaN : Math.log10(y);
       }
       if (g.length === 2) {
-        const y = we(g[0], c, f), x = we(g[1], c, f);
-        return y <= 0 || x <= 0 || x === 1 ? NaN : Math.log(y) / Math.log(x);
+        const y = we(g[0], c, f), b = we(g[1], c, f);
+        return y <= 0 || b <= 0 || b === 1 ? NaN : Math.log(y) / Math.log(b);
       }
       return NaN;
     }
@@ -15467,9 +15467,9 @@ function _r(v, c, f) {
   ] : v;
 }
 function A0(v, c, f, d = {}) {
-  const y = De(v, { env: { ...d, [c]: f + 1e-5 } }), x = De(v, { env: { ...d, [c]: f - 1e-5 } });
-  if (y === null || x === null) return null;
-  const w = (y - x) / (2 * 1e-5);
+  const y = De(v, { env: { ...d, [c]: f + 1e-5 } }), b = De(v, { env: { ...d, [c]: f - 1e-5 } });
+  if (y === null || b === null) return null;
+  const w = (y - b) / (2 * 1e-5);
   return Number.isFinite(w) ? w : null;
 }
 function nf(v) {
@@ -15481,15 +15481,15 @@ function nf(v) {
 }
 const u0 = 400, c0 = [-3, -1.5, -0.5, 0.5, 1, 2, 3.5], Ui = class Ui {
   constructor() {
-    b(this, "id", "cortex-compute-engine");
-    b(this, "capabilities", {
+    x(this, "id", "cortex-compute-engine");
+    x(this, "capabilities", {
       symbolicEquivalence: !0,
       derivatives: !0,
       integrals: !0,
       limits: !0
     });
-    b(this, "ce");
-    b(this, "declaredSymbols", /* @__PURE__ */ new Set());
+    x(this, "ce");
+    x(this, "declaredSymbols", /* @__PURE__ */ new Set());
     this.ce = new Xg.ComputeEngine();
   }
   ensureSymbolsDeclared(c) {
@@ -15514,7 +15514,7 @@ const u0 = 400, c0 = [-3, -1.5, -0.5, 0.5, 1, 2, 3.5], Ui = class Ui {
     try {
       const g = Cc(d.normalized);
       this.ensureSymbolsDeclared(g);
-      const y = this.ce.parse(g, { canonical: !1 }), x = this.ce.parse(g, { canonical: !0 }), w = y.json, S = x.json;
+      const y = this.ce.parse(g, { canonical: !1 }), b = this.ce.parse(g, { canonical: !0 }), w = y.json, S = b.json;
       return Nr(w) || Nr(S) ? {
         valid: !1,
         normalized: d.normalized,
@@ -15541,9 +15541,9 @@ const u0 = 400, c0 = [-3, -1.5, -0.5, 0.5, 1, 2, 3.5], Ui = class Ui {
     const g = f.includes("e");
     let y = c;
     g && (y = _r(y, "ExponentialE", Ui.E_VAR_PLACEHOLDER), y = _r(y, "e", Ui.E_VAR_PLACEHOLDER));
-    const x = g ? f.map((M) => M === "e" ? Ui.E_VAR_PLACEHOLDER : M) : f;
+    const b = g ? f.map((M) => M === "e" ? Ui.E_VAR_PLACEHOLDER : M) : f;
     let w = this.ce.box(y);
-    for (const M of x) {
+    for (const M of b) {
       if (d != null && d.aborted) return null;
       w = this.ce.box(["D", w, M]).evaluate();
       const k = w.json;
@@ -15589,12 +15589,12 @@ const u0 = 400, c0 = [-3, -1.5, -0.5, 0.5, 1, 2, 3.5], Ui = class Ui {
       return { equivalent: "undetermined", method: "symbolic" };
     const y = Array.from(
       /* @__PURE__ */ new Set([...yt(c), ...yt(f)])
-    ), x = d && y.includes(d) ? d : y[0];
+    ), b = d && y.includes(d) ? d : y[0];
     if (y.length <= 1) {
       let w = 0;
       for (const S of c0) {
         if (g != null && g.aborted) break;
-        const M = x ? { [x]: S } : {}, k = De(c, { env: M }), D = De(f, { env: M });
+        const M = b ? { [b]: S } : {}, k = De(c, { env: M }), D = De(f, { env: M });
         if (k === null || D === null) continue;
         w++;
         const E = 1e-6 * Math.max(1, Math.abs(k), Math.abs(D));
@@ -15636,8 +15636,8 @@ const u0 = 400, c0 = [-3, -1.5, -0.5, 0.5, 1, 2, 3.5], Ui = class Ui {
   substituteMany(c, f) {
     try {
       const d = this.ce.box(c), g = {};
-      for (const [y, x] of Object.entries(f))
-        g[y] = this.ce.box(x);
+      for (const [y, b] of Object.entries(f))
+        g[y] = this.ce.box(b);
       return d.subs(g).canonical.json;
     } catch {
       return null;
@@ -15661,15 +15661,15 @@ const u0 = 400, c0 = [-3, -1.5, -0.5, 0.5, 1, 2, 3.5], Ui = class Ui {
     if (c.length !== f.length || c.length === 0) return !1;
     const g = /* @__PURE__ */ new Set();
     for (const y of c) {
-      let x = !1;
+      let b = !1;
       for (let w = 0; w < f.length; w++) {
         if (g.has(w)) continue;
         if ((await this.checkEquivalence(y, f[w], void 0, d)).equivalent) {
-          g.add(w), x = !0;
+          g.add(w), b = !0;
           break;
         }
       }
-      if (!x) return !1;
+      if (!b) return !1;
     }
     return !0;
   }
@@ -15728,7 +15728,7 @@ const u0 = 400, c0 = [-3, -1.5, -0.5, 0.5, 1, 2, 3.5], Ui = class Ui {
   dispose() {
   }
 };
-b(Ui, "E_VAR_PLACEHOLDER", "__mrw_var_e__");
+x(Ui, "E_VAR_PLACEHOLDER", "__mrw_var_e__");
 let et = Ui;
 function Nr(v) {
   if (!Array.isArray(v)) return !1;
@@ -15827,10 +15827,10 @@ function Vc(v) {
   }
   const y = f.match(/^(.*?)(?:\\,|\\;|\\:|\s)*(?:\\mathrm\{d\}|\\text\{d\}|d)\s*([a-zA-Z])\s*$/);
   if (!y) return null;
-  const x = y[1].trim(), w = y[2];
-  return x ? {
+  const b = y[1].trim(), w = y[2];
+  return b ? {
     kind: d !== void 0 && g !== void 0 ? "definite" : "indefinite",
-    integrandLatex: x,
+    integrandLatex: b,
     varName: w,
     lowerLatex: d,
     upperLatex: g,
@@ -15887,9 +15887,9 @@ async function p0(v, c, f, d) {
       message: "A derivada da sua resposta não corresponde ao integrando."
     };
   }
-  const y = await f.parse(v.lowerLatex), x = await f.parse(v.upperLatex), w = await f.parse(v.integrandLatex);
-  if (y.valid && x.valid && w.valid && y.canonicalJson !== void 0 && x.canonicalJson !== void 0 && w.canonicalJson !== void 0) {
-    const M = De(y.canonicalJson), k = De(x.canonicalJson), D = De(g.canonicalJson);
+  const y = await f.parse(v.lowerLatex), b = await f.parse(v.upperLatex), w = await f.parse(v.integrandLatex);
+  if (y.valid && b.valid && w.valid && y.canonicalJson !== void 0 && b.canonicalJson !== void 0 && w.canonicalJson !== void 0) {
+    const M = De(y.canonicalJson), k = De(b.canonicalJson), D = De(g.canonicalJson);
     if (M !== null && k !== null && D !== null) {
       const E = h0(w.canonicalJson, v.varName, M, k, 256);
       if (E !== null) {
@@ -15934,9 +15934,9 @@ async function p0(v, c, f, d) {
 }
 function h0(v, c, f, d, g) {
   if (f === d) return 0;
-  const y = (d - f) / g, x = De(v, { env: { [c]: f } }), w = De(v, { env: { [c]: d } });
-  if (x === null || w === null) return null;
-  let S = x + w;
+  const y = (d - f) / g, b = De(v, { env: { [c]: f } }), w = De(v, { env: { [c]: d } });
+  if (b === null || w === null) return null;
+  let S = b + w;
   for (let M = 1; M < g; M++) {
     const k = f + M * y, D = De(v, { env: { [c]: k } });
     if (D === null) return null;
@@ -15954,21 +15954,21 @@ function Bc(v) {
   const g = d.value.match(/^([a-zA-Z]+)\s*(?:\\to|\\rightarrow)\s*(.+)$/);
   if (!g) return null;
   const y = g[1];
-  let x = g[2].trim(), w = "both", S = null;
-  /^\+?\\infty$/.test(x) ? S = "pos" : /^-\\infty$/.test(x) ? S = "neg" : /\^\s*(?:\+|\{\+\})$/.test(x) ? (w = "plus", x = x.replace(/\^\s*(?:\+|\{\+\})$/, "").trim()) : /\^\s*(?:-|\{-\})$/.test(x) && (w = "minus", x = x.replace(/\^\s*(?:-|\{-\})$/, "").trim());
+  let b = g[2].trim(), w = "both", S = null;
+  /^\+?\\infty$/.test(b) ? S = "pos" : /^-\\infty$/.test(b) ? S = "neg" : /\^\s*(?:\+|\{\+\})$/.test(b) ? (w = "plus", b = b.replace(/\^\s*(?:\+|\{\+\})$/, "").trim()) : /\^\s*(?:-|\{-\})$/.test(b) && (w = "minus", b = b.replace(/\^\s*(?:-|\{-\})$/, "").trim());
   const M = d.rest.trim();
   return M ? {
     varName: y,
-    targetLatex: x,
+    targetLatex: b,
     direction: w,
     isInfinity: S,
     bodyLatex: M
   } : null;
 }
 async function m0(v, c, f, d) {
-  const g = c.trim(), y = /^\+?\\infty$/.test(g), x = /^-\\infty$/.test(g);
+  const g = c.trim(), y = /^\+?\\infty$/.test(g), b = /^-\\infty$/.test(g);
   let w = null;
-  if (!y && !x) {
+  if (!y && !b) {
     const M = await f.parse(c);
     if (!M.valid || M.canonicalJson === void 0)
       return { handled: !0, valid: !1, message: M.error || "Valor do limite inválido." };
@@ -16007,7 +16007,7 @@ async function m0(v, c, f, d) {
     );
     if (k.every((D) => D !== null)) {
       const D = k[1], E = k[2];
-      return y && E > D && E > 1e3 ? { handled: !0, valid: !0, method: "numerical_check", message: "Limite correto (+∞)." } : x && E < D && E < -1e3 ? { handled: !0, valid: !0, method: "numerical_check", message: "Limite correto (-∞)." } : w !== null && Math.abs(E - w) <= 1e-3 * Math.max(1, Math.abs(w)) ? { handled: !0, valid: !0, method: "numerical_check", message: "Limite correto." } : {
+      return y && E > D && E > 1e3 ? { handled: !0, valid: !0, method: "numerical_check", message: "Limite correto (+∞)." } : b && E < D && E < -1e3 ? { handled: !0, valid: !0, method: "numerical_check", message: "Limite correto (-∞)." } : w !== null && Math.abs(E - w) <= 1e-3 * Math.max(1, Math.abs(w)) ? { handled: !0, valid: !0, method: "numerical_check", message: "Limite correto." } : {
         handled: !0,
         valid: !1,
         method: "numerical_refutation",
@@ -16042,7 +16042,7 @@ async function m0(v, c, f, d) {
         if (ae !== null && z !== null) {
           if (y && z > ae && z > 1e3)
             return { handled: !0, valid: !0, method: "numerical_check", message: "Limite lateral correto (+∞)." };
-          if (x && z < ae && z < -1e3)
+          if (b && z < ae && z < -1e3)
             return { handled: !0, valid: !0, method: "numerical_check", message: "Limite lateral correto (-∞)." };
           if (w !== null && Math.abs(z - w) <= 1e-3 * Math.max(1, Math.abs(w)))
             return { handled: !0, valid: !0, method: "numerical_check", message: "Limite lateral correto." };
@@ -16060,14 +16060,14 @@ async function m0(v, c, f, d) {
 async function d0(v, c, f, d, g) {
   if (!Array.isArray(v) || v[0] !== "Divide" || v.length !== 3)
     return null;
-  let y = d.toLatex(v[1]), x = d.toLatex(v[2]);
+  let y = d.toLatex(v[1]), b = d.toLatex(v[2]);
   for (let w = 0; w < 3; w++) {
-    const S = await d.differentiate(y, c, g), M = await d.differentiate(x, c, g);
+    const S = await d.differentiate(y, c, g), M = await d.differentiate(b, c, g);
     if (!S || !M) return null;
     const k = De(S, { env: { [c]: f } }), D = De(M, { env: { [c]: f } });
     if (k !== null && D !== null && Math.abs(D) > 1e-12)
       return k / D;
-    y = d.toLatex(S), x = d.toLatex(M);
+    y = d.toLatex(S), b = d.toLatex(M);
   }
   return null;
 }
@@ -16101,7 +16101,7 @@ function tn(v, c) {
   function y() {
     return f[d++];
   }
-  function x() {
+  function b() {
     var P;
     let E = w();
     if (!E.ok || !E.value) return E;
@@ -16214,7 +16214,7 @@ function tn(v, c) {
       return !Z.ok || !Z.value ? Z : Z.value.kind !== "matrix" ? { ok: !1, error: "det() exige uma matriz quadrada." } : Zc(Z.value);
     }
     if (E.type === "lparen") {
-      const Z = x();
+      const Z = b();
       return Z.ok ? ((P = g()) == null ? void 0 : P.type) !== "rparen" ? { ok: !1, error: "Parêntese não fechado na expressão matricial." } : (y(), Z) : Z;
     }
     if (E.type === "atom") {
@@ -16227,7 +16227,7 @@ function tn(v, c) {
     }
     return { ok: !1, error: `Token inesperado: "${E.value}".` };
   }
-  const D = x();
+  const D = b();
   return D.ok && d < f.length ? { ok: !1, error: `Trecho inesperado após expressão: "${f[d].value}".` } : D;
 }
 function to(v, c) {
@@ -16272,7 +16272,7 @@ function sf(v) {
     return `((${v[0][0]}) \\cdot (${v[1][1]}) - (${v[0][1]}) \\cdot (${v[1][0]}))`;
   const f = [];
   for (let d = 0; d < c; d++) {
-    const g = v.slice(1).map((x) => x.filter((w, S) => S !== d)), y = d % 2 === 0 ? "+" : "-";
+    const g = v.slice(1).map((b) => b.filter((w, S) => S !== d)), y = d % 2 === 0 ? "+" : "-";
     f.push(`${y} (${v[0][d]}) \\cdot (${sf(g)})`);
   }
   return `(${f.join(" ").replace(/^\+\s*/, "")})`;
@@ -16286,14 +16286,14 @@ async function io(v, c, f, d) {
     };
   for (let g = 0; g < v.numRows; g++)
     for (let y = 0; y < v.numCols; y++) {
-      const x = await f.parse(v.rows[g][y]), w = await f.parse(c.rows[g][y]);
-      if (!x.valid || !w.valid || x.canonicalJson === void 0 || w.canonicalJson === void 0)
+      const b = await f.parse(v.rows[g][y]), w = await f.parse(c.rows[g][y]);
+      if (!b.valid || !w.valid || b.canonicalJson === void 0 || w.canonicalJson === void 0)
         return {
           equivalent: !1,
           method: "symbolic",
           message: `Entrada inválida na posição (${g + 1}, ${y + 1}).`
         };
-      const S = await f.checkEquivalence(x.canonicalJson, w.canonicalJson, void 0, d);
+      const S = await f.checkEquivalence(b.canonicalJson, w.canonicalJson, void 0, d);
       if (S.equivalent !== !0)
         return {
           equivalent: !1,
@@ -16371,11 +16371,11 @@ function N0(v) {
 }
 class ro {
   constructor(c = null, f = 0) {
-    b(this, "parent");
-    b(this, "depth");
-    b(this, "functions", /* @__PURE__ */ new Map());
-    b(this, "variables", /* @__PURE__ */ new Map());
-    b(this, "assertionIds", /* @__PURE__ */ new Set());
+    x(this, "parent");
+    x(this, "depth");
+    x(this, "functions", /* @__PURE__ */ new Map());
+    x(this, "variables", /* @__PURE__ */ new Map());
+    x(this, "assertionIds", /* @__PURE__ */ new Set());
     this.parent = c, this.depth = f;
   }
   resolveFunction(c) {
@@ -16400,8 +16400,8 @@ class ro {
     for (; d; )
       f.unshift(d), d = d.parent;
     for (const g of f)
-      for (const [y, x] of g.functions.entries())
-        c.set(y, x);
+      for (const [y, b] of g.functions.entries())
+        c.set(y, b);
     return Array.from(c.values());
   }
   listVariables() {
@@ -16410,15 +16410,15 @@ class ro {
     for (; d; )
       f.unshift(d), d = d.parent;
     for (const g of f)
-      for (const [y, x] of g.variables.entries())
-        c.set(y, x);
+      for (const [y, b] of g.variables.entries())
+        c.set(y, b);
     return Array.from(c.values());
   }
 }
 class _0 {
   constructor() {
-    b(this, "root", new ro(null, 0));
-    b(this, "stack", [this.root]);
+    x(this, "root", new ro(null, 0));
+    x(this, "stack", [this.root]);
   }
   get active() {
     return this.stack[this.stack.length - 1];
@@ -16480,19 +16480,19 @@ class _0 {
   registerAuxiliaryFunction(c, f, d, g) {
     const y = this.active.resolveFunction(c);
     if (y != null && y.locked) return !1;
-    const x = Array.isArray(f) ? f : [f || "x"];
+    const b = Array.isArray(f) ? f : [f || "x"];
     return this.active.functions.set(c, {
       name: c,
-      paramName: x[0],
-      paramNames: x,
+      paramName: b[0],
+      paramNames: b,
       rhsLatex: d,
       canonicalRhs: g,
       locked: !1
     }), !0;
   }
   registerAuxiliaryVariable(c, f, d, g, y = "equation") {
-    const x = this.active.resolveVariable(c);
-    return x != null && x.locked ? !1 : (this.active.variables.set(c, {
+    const b = this.active.resolveVariable(c);
+    return b != null && b.locked ? !1 : (this.active.variables.set(c, {
       name: c,
       rhsLatex: f,
       canonicalRhs: d,
@@ -16553,11 +16553,11 @@ function w0(v, c) {
       innerExprLatex: y.innerExprLatex
     };
   }
-  const x = d.trim().match(/^([a-zA-Z]+)_([a-zA-Z])(?:\s*\((.+)\))?$/);
-  if (x) {
-    const k = x[1], D = x[2], E = c.getFunction(k);
+  const b = d.trim().match(/^([a-zA-Z]+)_([a-zA-Z])(?:\s*\((.+)\))?$/);
+  if (b) {
+    const k = b[1], D = b[2], E = c.getFunction(k);
     if (E && E.paramNames.includes(D)) {
-      const P = (M = x[3]) == null ? void 0 : M.trim(), Z = P ? P.split(",").every((ae) => /^[a-zA-Z]$/.test(ae.trim())) : !0;
+      const P = (M = b[3]) == null ? void 0 : M.trim(), Z = P ? P.split(",").every((ae) => /^[a-zA-Z]$/.test(ae.trim())) : !0;
       return {
         intent: "derivative",
         lhs: d,
@@ -16613,9 +16613,9 @@ function w0(v, c) {
 async function k0(v, c, f, d, g, y) {
   if (!v)
     return { coherent: !0 };
-  for (const x of f) {
-    if (x.status !== "correct") continue;
-    const w = di(x.latex);
+  for (const b of f) {
+    if (b.status !== "correct") continue;
+    const w = di(b.latex);
     if (!w || Gc(w.lhs) !== Gc(v)) continue;
     const M = await d.parse(w.rhs);
     if (!M.valid || M.canonicalJson === void 0) continue;
@@ -16628,8 +16628,8 @@ async function k0(v, c, f, d, g, y) {
     )).equivalent === !1)
       return {
         coherent: !1,
-        contradictsSequence: x.sequence,
-        contradictsLatex: x.latex
+        contradictsSequence: b.sequence,
+        contradictsLatex: b.latex
       };
   }
   return { coherent: !0 };
@@ -16638,7 +16638,7 @@ function Gc(v) {
   return v.replace(/\^\{\\prime\}/g, "'").replace(/\^\\prime/g, "'").replace(/\\prime/g, "'").replace(/\\left|\\right/g, "").replace(/\s+/g, "");
 }
 function _t(v, c) {
-  var d, g, y, x;
+  var d, g, y, b;
   const f = ((g = (d = c == null ? void 0 : c.matchedGoal) == null ? void 0 : d.hints) == null ? void 0 : g.filter(Boolean)) ?? [];
   if (v === "scope_override") {
     const w = (c == null ? void 0 : c.fnName) ?? "f";
@@ -16688,7 +16688,7 @@ function _t(v, c) {
       "O valor calculado não corresponde à substituição correta na expressão.",
       "Substitua a variável passo a passo e faça cada operação aritmética separadamente."
     ];
-    return c != null && c.allowRevealReference && ((x = c == null ? void 0 : c.matchedGoal) != null && x.latex) && w.push(`Forma de referência esperada: ${c.matchedGoal.latex}`), {
+    return c != null && c.allowRevealReference && ((b = c == null ? void 0 : c.matchedGoal) != null && b.latex) && w.push(`Forma de referência esperada: ${c.matchedGoal.latex}`), {
       message: "O resultado da avaliação não está correto.",
       severity: "error",
       hints: f.length > 0 ? f : w
@@ -16725,23 +16725,23 @@ function of(v, c) {
 }
 class E0 {
   constructor(c = {}) {
-    b(this, "adapter");
-    b(this, "scope", new _0());
-    b(this, "exercise", {
+    x(this, "adapter");
+    x(this, "scope", new _0());
+    x(this, "exercise", {
       id: "scratchpad",
       statement: "",
       definitions: [],
       expectedResults: []
     });
-    b(this, "mode");
-    b(this, "variant");
-    b(this, "locale");
-    b(this, "assertions", []);
-    b(this, "activeEquation", null);
-    b(this, "startedAt");
-    b(this, "completedAt");
-    b(this, "userTitle");
-    b(this, "activeAbortController", null);
+    x(this, "mode");
+    x(this, "variant");
+    x(this, "locale");
+    x(this, "assertions", []);
+    x(this, "activeEquation", null);
+    x(this, "startedAt");
+    x(this, "completedAt");
+    x(this, "userTitle");
+    x(this, "activeAbortController", null);
     this.adapter = c.adapter ?? new et(), this.mode = c.mode ?? "guided", this.variant = c.variant ?? "exercise", this.locale = c.locale ?? "pt-BR";
   }
   setAdapter(c) {
@@ -16834,7 +16834,7 @@ class E0 {
     const d = this.scope.getVariableSubstitutions(), g = Object.keys(d);
     if (g.length === 0) return c;
     let y = c;
-    for (let x = 0; x < 10; x++) {
+    for (let b = 0; b < 10; b++) {
       const w = yt(y), S = {};
       let M = !1;
       for (const D of g)
@@ -16853,18 +16853,18 @@ class E0 {
   hasTopLevelComma(c) {
     let f = 0, d = 0, g = 0;
     for (let y = 0; y < c.length; y++) {
-      const x = c[y];
-      if (x === "\\") {
+      const b = c[y];
+      if (b === "\\") {
         y++;
         continue;
       }
-      if (x === "(") f++;
-      else if (x === ")") f = Math.max(0, f - 1);
-      else if (x === "{") d++;
-      else if (x === "}") d = Math.max(0, d - 1);
-      else if (x === "[") g++;
-      else if (x === "]") g = Math.max(0, g - 1);
-      else if (x === "," && f === 0 && d === 0 && g === 0)
+      if (b === "(") f++;
+      else if (b === ")") f = Math.max(0, f - 1);
+      else if (b === "{") d++;
+      else if (b === "}") d = Math.max(0, d - 1);
+      else if (b === "[") g++;
+      else if (b === "]") g = Math.max(0, g - 1);
+      else if (b === "," && f === 0 && d === 0 && g === 0)
         return !0;
     }
     return !1;
@@ -16874,10 +16874,10 @@ class E0 {
     const d = /([a-zA-Z]+)'\s*\(/g;
     if (!d.test(c)) return c;
     d.lastIndex = 0;
-    let g = "", y = 0, x;
+    let g = "", y = 0, b;
     const w = this.resolveDecimalSeparator(), S = this.getMultiArgFunctions();
-    for (; (x = d.exec(c)) !== null; ) {
-      const M = x[1], k = d.lastIndex - 1;
+    for (; (b = d.exec(c)) !== null; ) {
+      const M = b[1], k = d.lastIndex - 1;
       let D = 1, E = k + 1;
       for (; E < c.length && D > 0; )
         c[E] === "(" ? D++ : c[E] === ")" && D--, E++;
@@ -16926,7 +16926,7 @@ class E0 {
         d.lastIndex = P + 1;
         continue;
       }
-      g += c.slice(y, x.index) + `(${R})`, y = P + 1, d.lastIndex = P + 1;
+      g += c.slice(y, b.index) + `(${R})`, y = P + 1, d.lastIndex = P + 1;
     }
     return y === 0 ? c : (g += c.slice(y), g);
   }
@@ -16947,14 +16947,14 @@ class E0 {
         valid: !1,
         error: `Separação por vírgula inválida. Use "=" em cada afirmação (ex.: z(x)=x^2, z'(x)=2x).`
       };
-    const x = zc(y.normalized);
-    if (x.length > 2) {
-      for (let k = 1; k < x.length; k++) {
-        const D = await this.resolveInlineDerivatives(x[k]), E = await this.adapter.parse(D, { decimalSeparator: d, multiArgFunctions: g });
+    const b = zc(y.normalized);
+    if (b.length > 2) {
+      for (let k = 1; k < b.length; k++) {
+        const D = await this.resolveInlineDerivatives(b[k]), E = await this.adapter.parse(D, { decimalSeparator: d, multiArgFunctions: g });
         if (!E.valid)
           return { valid: !1, error: E.error };
       }
-      const M = await this.parseAssertionInput(`${x[0]} = ${x[x.length - 1]}`);
+      const M = await this.parseAssertionInput(`${b[0]} = ${b[b.length - 1]}`);
       return M.valid ? { valid: !0, canonicalJson: M.canonicalJson } : M;
     }
     const w = di(y.normalized);
@@ -16993,11 +16993,11 @@ class E0 {
         createdAt: (/* @__PURE__ */ new Date()).toISOString()
       }, added: !1 };
     this.startedAt || (this.startedAt = (/* @__PURE__ */ new Date()).toISOString());
-    const g = f !== void 0 && f >= 0 && f < this.assertions.length, y = (/* @__PURE__ */ new Date()).toISOString(), x = g ? f > 0 ? this.assertions[f - 1].depth ?? 0 : 0 : this.scope.getActiveDepth(), w = {
+    const g = f !== void 0 && f >= 0 && f < this.assertions.length, y = (/* @__PURE__ */ new Date()).toISOString(), b = g ? f > 0 ? this.assertions[f - 1].depth ?? 0 : 0 : this.scope.getActiveDepth(), w = {
       id: rn("assert"),
       sequence: g ? f + 1 : this.assertions.length + 1,
       kind: "math",
-      depth: x,
+      depth: b,
       latex: d,
       canonical: void 0,
       status: "validating",
@@ -17033,9 +17033,9 @@ class E0 {
         added: !1
       };
     this.startedAt || (this.startedAt = (/* @__PURE__ */ new Date()).toISOString());
-    const y = d !== void 0 && d >= 0 && d < this.assertions.length, x = no(g);
+    const y = d !== void 0 && d >= 0 && d < this.assertions.length, b = no(g);
     if (y) {
-      const M = d > 0 ? this.assertions[d - 1].depth ?? 0 : 0, k = f !== void 0 ? Math.max(0, Math.min(4, f)) : x ?? M, D = {
+      const M = d > 0 ? this.assertions[d - 1].depth ?? 0 : 0, k = f !== void 0 ? Math.max(0, Math.min(4, f)) : b ?? M, D = {
         id: rn("note"),
         sequence: d + 1,
         kind: "note",
@@ -17050,7 +17050,7 @@ class E0 {
         this.assertions[E].sequence = E + 1, E >= d && (this.assertions[E].isStale = !0);
       return await this.revalidateAll(), { assertion: { ...this.assertions[d] }, added: !0 };
     }
-    const w = f !== void 0 ? Math.max(0, Math.min(4, f)) : x ?? this.scope.getActiveDepth();
+    const w = f !== void 0 ? Math.max(0, Math.min(4, f)) : b ?? this.scope.getActiveDepth();
     this.scope.enterScopeAtDepth(w), this.activeEquation = null;
     const S = {
       id: rn("note"),
@@ -17065,14 +17065,25 @@ class E0 {
     return this.assertions.push(S), { assertion: { ...S }, added: !0 };
   }
   async moveAssertion(c, f) {
-    const d = this.assertions.findIndex((x) => x.id === c);
+    const d = this.assertions.findIndex((b) => b.id === c);
     if (d === -1) return !1;
     const g = f === "up" ? d - 1 : d + 1;
     if (g < 0 || g >= this.assertions.length) return !1;
     const [y] = this.assertions.splice(d, 1);
     this.assertions.splice(g, 0, y);
-    for (let x = 0; x < this.assertions.length; x++)
-      this.assertions[x].sequence = x + 1, this.assertions[x].isStale = !0;
+    for (let b = 0; b < this.assertions.length; b++)
+      this.assertions[b].sequence = b + 1, this.assertions[b].isStale = !0;
+    return await this.revalidateAll(), !0;
+  }
+  async moveAssertionToIndex(c, f) {
+    const d = this.assertions.findIndex((b) => b.id === c);
+    if (d === -1) return !1;
+    const g = Math.max(0, Math.min(this.assertions.length - 1, Math.trunc(f)));
+    if (g === d) return !1;
+    const [y] = this.assertions.splice(d, 1);
+    this.assertions.splice(g, 0, y);
+    for (let b = 0; b < this.assertions.length; b++)
+      this.assertions[b].sequence = b + 1, this.assertions[b].isStale = !0;
     return await this.revalidateAll(), !0;
   }
   async setAssertionDepth(c, f) {
@@ -17096,11 +17107,11 @@ class E0 {
           },
           added: !1
         };
-      const x = no(y);
+      const b = no(y);
       return this.assertions[d] = {
         ...this.assertions[d],
         latex: y,
-        depth: x ?? this.assertions[d].depth,
+        depth: b ?? this.assertions[d].depth,
         status: "unverified",
         updatedAt: (/* @__PURE__ */ new Date()).toISOString()
       }, await this.revalidateAll(), { assertion: { ...this.assertions[d] }, added: !0 };
@@ -17156,10 +17167,10 @@ class E0 {
     this.recomputeCompletionTimestamp();
   }
   revealNextHint(c) {
-    var y, x;
+    var y, b;
     const f = this.assertions.find((w) => w.id === c);
     if (!f) return null;
-    const d = ((x = (y = f.feedback) == null ? void 0 : y.hints) == null ? void 0 : x.length) ?? 0, g = f.hintLevel ?? 0;
+    const d = ((b = (y = f.feedback) == null ? void 0 : y.hints) == null ? void 0 : b.length) ?? 0, g = f.hintLevel ?? 0;
     return g < d && (f.hintLevel = g + 1), { ...f };
   }
   getAssertions() {
@@ -17173,10 +17184,10 @@ class E0 {
     return Array.from(c);
   }
   getResult() {
-    const c = this.getMatchedGoalIds(), f = this.assertions.length, d = this.assertions.filter((x) => x.status === "correct").length, g = this.assertions.filter(
-      (x) => x.status === "pending" || x.status === "validating"
+    const c = this.getMatchedGoalIds(), f = this.assertions.length, d = this.assertions.filter((b) => b.status === "correct").length, g = this.assertions.filter(
+      (b) => b.status === "pending" || b.status === "validating"
     ).length, y = this.assertions.filter(
-      (x) => x.status === "incorrect" || x.status === "invalid_syntax"
+      (b) => b.status === "incorrect" || b.status === "invalid_syntax"
     ).length;
     return {
       exerciseId: this.exercise.id,
@@ -17207,8 +17218,8 @@ class E0 {
   }
   isCompleted(c, f) {
     if (this.variant === "scratchpad") return !1;
-    const g = (this.exercise.expectedResults ?? []).filter((x) => x.required !== !1);
-    return g.length === 0 || !g.every((x) => c.includes(x.id)) ? !1 : this.mode === "strict" ? f === 0 : !0;
+    const g = (this.exercise.expectedResults ?? []).filter((b) => b.required !== !1);
+    return g.length === 0 || !g.every((b) => c.includes(b.id)) ? !1 : this.mode === "strict" ? f === 0 : !0;
   }
   async validateCommaAssignments(c, f, d, g) {
     var w, S, M, k, D;
@@ -17234,19 +17245,19 @@ class E0 {
       }
       y.push(P);
     }
-    const x = y.find((E) => E.stepKind === "goal_match");
-    c.status = "correct", c.intent = ((k = y[y.length - 1]) == null ? void 0 : k.intent) ?? "auxiliary_definition", c.stepKind = x ? "goal_match" : "intermediate", c.feedback = (x == null ? void 0 : x.feedback) ?? {
+    const b = y.find((E) => E.stepKind === "goal_match");
+    c.status = "correct", c.intent = ((k = y[y.length - 1]) == null ? void 0 : k.intent) ?? "auxiliary_definition", c.stepKind = b ? "goal_match" : "intermediate", c.feedback = (b == null ? void 0 : b.feedback) ?? {
       message: `${y.length} afirmações registradas/validadas no rascunho.`,
       severity: "success"
     }, c.validation = {
       engineId: this.adapter.id,
       method: "multi_assignment",
-      matchedExpectedResultId: (D = x == null ? void 0 : x.validation) == null ? void 0 : D.matchedExpectedResultId,
+      matchedExpectedResultId: (D = b == null ? void 0 : b.validation) == null ? void 0 : D.matchedExpectedResultId,
       validatedAt: (/* @__PURE__ */ new Date()).toISOString()
     };
   }
   async validateChainedEquality(c, f, d, g, y) {
-    const x = [];
+    const b = [];
     for (let S = 1; S < f.length; S++) {
       const M = await this.resolveInlineDerivatives(f[S], y), k = await this.adapter.parse(M, { decimalSeparator: d });
       if (!k.valid || k.canonicalJson === void 0) {
@@ -17256,20 +17267,20 @@ class E0 {
         };
         return;
       }
-      x.push({
+      b.push({
         raw: f[S],
         expanded: this.expandWithScope(k.canonicalJson)
       });
     }
-    for (let S = 0; S < x.length - 1; S++)
+    for (let S = 0; S < b.length - 1; S++)
       if (!(await this.adapter.checkEquivalence(
-        x[S].expanded,
-        x[S + 1].expanded,
+        b[S].expanded,
+        b[S + 1].expanded,
         "x",
         y
       )).equivalent) {
         c.status = "incorrect", c.intent = "equality", c.stepKind = null, c.feedback = {
-          message: `A igualdade $${br(x[S].raw)} = ${br(x[S + 1].raw)}$ não é equivalente.`,
+          message: `A igualdade $${br(b[S].raw)} = ${br(b[S + 1].raw)}$ não é equivalente.`,
           severity: "error"
         }, c.validation = { engineId: this.adapter.id, validatedAt: (/* @__PURE__ */ new Date()).toISOString() };
         return;
@@ -17305,9 +17316,9 @@ class E0 {
       await this.validateCommaAssignments(c, y, f, d);
       return;
     }
-    const x = this.resolveDecimalSeparator(), w = this.getMultiArgFunctions(), S = xr(c.latex, { decimalSeparator: x, multiArgFunctions: w }), M = zc(S);
+    const b = this.resolveDecimalSeparator(), w = this.getMultiArgFunctions(), S = xr(c.latex, { decimalSeparator: b, multiArgFunctions: w }), M = zc(S);
     if (M.length > 2) {
-      await this.validateChainedEquality(c, M, x, f, d);
+      await this.validateChainedEquality(c, M, b, f, d);
       return;
     }
     const k = w0(S, this.scope);
@@ -17321,14 +17332,14 @@ class E0 {
             return;
           }
           if (((st = W.value) == null ? void 0 : st.kind) === "scalar" && this.adapter instanceof et) {
-            const J = await this.adapter.parse(W.value.latex, { decimalSeparator: x });
+            const J = await this.adapter.parse(W.value.latex, { decimalSeparator: b });
             if (J.valid && J.canonicalJson) {
               const le = this.adapter.simplifyJson(this.expandWithScope(J.canonicalJson));
               C = `Resultado: ${this.adapter.toLatex(le)}`;
             }
           }
         } else {
-          const W = await this.adapter.parse(S, { decimalSeparator: x });
+          const W = await this.adapter.parse(S, { decimalSeparator: b });
           if (W.valid && W.canonicalJson && this.adapter instanceof et) {
             const J = this.expandWithScope(W.canonicalJson), le = this.adapter.simplifyJson(J), Ne = this.adapter.toLatex(le);
             Ne && Ne !== S && (C = `Forma simplificada: $${Ne}$`);
@@ -17368,7 +17379,7 @@ class E0 {
       if (C.value.kind === "matrix")
         me = C.value, c.canonical = x0(me);
       else {
-        const W = await this.adapter.parse(C.value.latex, { decimalSeparator: x });
+        const W = await this.adapter.parse(C.value.latex, { decimalSeparator: b });
         if (!W.valid) {
           c.status = "invalid_syntax", c.feedback = { message: W.error || "Expressão inválida.", severity: "error" };
           return;
@@ -17376,7 +17387,7 @@ class E0 {
         z = W.canonicalJson, F = W.rawJson ?? z, R = this.expandWithScope(z), U = yt(R).size > 0;
       }
     } else if (!ae) {
-      const C = await this.adapter.parse(P, { decimalSeparator: x });
+      const C = await this.adapter.parse(P, { decimalSeparator: b });
       if (!C.valid || C.canonicalJson === void 0) {
         c.status = "invalid_syntax", c.stepKind = null, c.feedback = {
           message: C.error || "Lado direito da igualdade inválido.",
@@ -17461,7 +17472,7 @@ class E0 {
         const ne = {};
         let re = !0;
         for (let Ee = 0; Ee < W.paramNames.length; Ee++) {
-          const ge = await this.adapter.parse(J[Ee], { decimalSeparator: x });
+          const ge = await this.adapter.parse(J[Ee], { decimalSeparator: b });
           if (!ge.valid || ge.canonicalJson === void 0) {
             re = !1;
             break;
@@ -17523,7 +17534,7 @@ class E0 {
             return;
           }
           for (let ge = 0; ge < W.paramNames.length; ge++) {
-            const Be = await this.adapter.parse(Ee[ge], { decimalSeparator: x });
+            const Be = await this.adapter.parse(Ee[ge], { decimalSeparator: b });
             Be.valid && Be.canonicalJson !== void 0 && (J[W.paramNames[ge]] = this.expandWithScope(Be.canonicalJson));
           }
         }
@@ -17588,7 +17599,7 @@ class E0 {
               return;
             }
             if (W = re.rhsLatex, J = [C[0]], this.adapter instanceof et) {
-              const Ee = await this.adapter.parse(re.rhsLatex, { decimalSeparator: x }), ge = Ee.valid && Ee.canonicalJson !== void 0 ? Ee.canonicalJson : re.canonicalRhs;
+              const Ee = await this.adapter.parse(re.rhsLatex, { decimalSeparator: b }), ge = Ee.valid && Ee.canonicalJson !== void 0 ? Ee.canonicalJson : re.canonicalRhs;
               if (ge !== void 0) {
                 const Be = this.expandWithScope(ge, new Set(C));
                 W = this.adapter.toLatex(Be);
@@ -17620,7 +17631,7 @@ class E0 {
         if (k.evalAtLatex && this.adapter instanceof et) {
           const ne = gi(k.evalAtLatex), re = {}, Ee = ne.length === J.length ? J : [C[0]];
           for (let ge = 0; ge < Math.min(ne.length, Ee.length); ge++) {
-            const Be = await this.adapter.parse(ne[ge], { decimalSeparator: x });
+            const Be = await this.adapter.parse(ne[ge], { decimalSeparator: b });
             Be.valid && Be.canonicalJson !== void 0 && (re[Ee[ge]] = this.expandWithScope(Be.canonicalJson));
           }
           if (Object.keys(re).length > 0) {
@@ -17706,7 +17717,7 @@ class E0 {
           }
           me = le.value, de = !0, he = Ne.method;
         } else if (J.value.kind === "scalar" && le.value.kind === "scalar") {
-          const Ne = await this.adapter.parse(J.value.latex, { decimalSeparator: x }), ke = await this.adapter.parse(le.value.latex, { decimalSeparator: x });
+          const Ne = await this.adapter.parse(J.value.latex, { decimalSeparator: b }), ke = await this.adapter.parse(le.value.latex, { decimalSeparator: b });
           if (!Ne.valid || !ke.valid || Ne.canonicalJson === void 0 || ke.canonicalJson === void 0) {
             c.status = "invalid_syntax", c.feedback = { message: "Expressão escalar inválida.", severity: "error" };
             return;
@@ -17724,7 +17735,7 @@ class E0 {
           de = !0, he = ne.method;
         }
       } else {
-        const J = await this.adapter.parse(D, { decimalSeparator: x });
+        const J = await this.adapter.parse(D, { decimalSeparator: b });
         if (!J.valid || J.canonicalJson === void 0) {
           c.status = "invalid_syntax", c.stepKind = null, c.feedback = {
             message: J.error || "Lado esquerdo da igualdade inválido.",
@@ -17852,7 +17863,7 @@ class E0 {
       severity: "success"
     });
   }
-  async tryMatchExpectedGoal(c, f, d, g, y, x) {
+  async tryMatchExpectedGoal(c, f, d, g, y, b) {
     const w = this.exercise.expectedResults ?? [];
     if (w.length === 0) return !1;
     const S = this.resolveDecimalSeparator(), M = di(
@@ -17871,7 +17882,7 @@ class E0 {
             y,
             F.value,
             this.adapter,
-            x
+            b
           )).equivalent) continue;
           return k.requireSimplified && !await b0(y, this.adapter) ? (c.stepKind = "intermediate", c.feedback = _t("unsimplified"), !0) : (c.stepKind = "goal_match", c.validation = {
             engineId: this.adapter.id,
@@ -17899,7 +17910,7 @@ class E0 {
           f,
           this.expandWithScope(ae.canonicalJson),
           void 0,
-          x
+          b
         )).equivalent !== !0)) {
           if (k.requireSimplified && d !== void 0) {
             const F = yt(ae.canonicalJson), R = await this.adapter.parse(M.rhs, { decimalSeparator: S });
@@ -17944,18 +17955,18 @@ function M0(v, c) {
   const f = [], d = ((g = c.title) == null ? void 0 : g.trim()) || v.title || (c.exerciseId === "scratchpad" ? "Sem título" : "Resolução Passo a Passo");
   if (f.push(`## ${d}`), v.statement && f.push("", v.statement), v.definitions && v.definitions.length > 0) {
     f.push("", "**Definições:**");
-    for (const x of v.definitions)
-      f.push(`- $${x.expression}$`);
+    for (const b of v.definitions)
+      f.push(`- $${b.expression}$`);
   }
   if (c.assertions.length > 0) {
     f.push("", "**Passo a passo:**");
-    for (const x of c.assertions) {
-      if (x.kind === "note") {
-        f.push("", `### ${x.latex}`);
+    for (const b of c.assertions) {
+      if (b.kind === "note") {
+        f.push("", `### ${b.latex}`);
         continue;
       }
-      const w = x.status === "correct" ? x.stepKind === "goal_match" ? "✓ Meta concluída" : "✓ Passo válido" : x.status === "incorrect" ? x.stepKind === "contradiction" ? "✕ Contradição" : "✕ Incorreta" : x.status === "invalid_syntax" ? "✕ Erro de sintaxe" : x.status === "incomplete" ? "! Incompleta" : "• Registrada";
-      f.push(`${x.sequence}. $$${x.latex}$$ *(${w})*`), (y = x.feedback) != null && y.message && f.push(`   > ${x.feedback.detail ? `${x.feedback.message} (${x.feedback.detail})` : x.feedback.message}`);
+      const w = b.status === "correct" ? b.stepKind === "goal_match" ? "✓ Meta concluída" : "✓ Passo válido" : b.status === "incorrect" ? b.stepKind === "contradiction" ? "✕ Contradição" : "✕ Incorreta" : b.status === "invalid_syntax" ? "✕ Erro de sintaxe" : b.status === "incomplete" ? "! Incompleta" : "• Registrada";
+      f.push(`${b.sequence}. $$${b.latex}$$ *(${w})*`), (y = b.feedback) != null && y.message && f.push(`   > ${b.feedback.detail ? `${b.feedback.message} (${b.feedback.detail})` : b.feedback.message}`);
     }
   }
   return f.join(`

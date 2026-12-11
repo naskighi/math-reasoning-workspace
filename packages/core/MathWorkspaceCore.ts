@@ -604,6 +604,22 @@ export class MathWorkspaceCore {
     return true;
   }
 
+  async moveAssertionToIndex(id: string, toIndex: number): Promise<boolean> {
+    const idx = this.assertions.findIndex((a) => a.id === id);
+    if (idx === -1) return false;
+    const target = Math.max(0, Math.min(this.assertions.length - 1, Math.trunc(toIndex)));
+    if (target === idx) return false;
+
+    const [item] = this.assertions.splice(idx, 1);
+    this.assertions.splice(target, 0, item);
+    for (let i = 0; i < this.assertions.length; i++) {
+      this.assertions[i].sequence = i + 1;
+      this.assertions[i].isStale = true;
+    }
+    await this.revalidateAll();
+    return true;
+  }
+
   async setAssertionDepth(id: string, depth: number): Promise<boolean> {
     const item = this.assertions.find((a) => a.id === id);
     if (!item) return false;

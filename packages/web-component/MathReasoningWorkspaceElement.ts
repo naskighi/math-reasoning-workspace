@@ -353,6 +353,15 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     this.render();
   }
 
+  async moveAssertionTo(id: string, toIndex: number): Promise<void> {
+    return this.tracked(async () => {
+      const moved = await this.core.moveAssertionToIndex(id, toIndex);
+      if (!moved) return;
+      this.emit('assertion-changed', { id, toIndex });
+      this.render();
+    });
+  }
+
   async setAssertionDepth(id: string, depth: number): Promise<void> {
     return this.tracked(() => this.setAssertionDepthImpl(id, depth));
   }
@@ -1058,6 +1067,7 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     if (depth > 0) {
       row.style.setProperty('--mrw-depth', String(depth));
     }
+    row.dataset.stepIndex = String(index);
 
     if (!isReadonly) {
       row.title = isNote ? 'Clique para editar subtítulo' : 'Clique para editar fórmula';
@@ -1111,31 +1121,17 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     actions.className = 'mrw-step-actions';
 
     if (!isReadonly) {
-      const upBtn = document.createElement('button');
-      upBtn.type = 'button';
-      upBtn.className = 'mrw-action-icon-btn';
-      upBtn.disabled = index === 0;
-      upBtn.title = 'Mover para cima';
-      upBtn.setAttribute('aria-label', 'Mover para cima');
-      upBtn.innerHTML =
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>';
-      upBtn.addEventListener('click', () => {
-        void this.moveAssertion(item.id, 'up');
-      });
-      actions.appendChild(upBtn);
-
-      const downBtn = document.createElement('button');
-      downBtn.type = 'button';
-      downBtn.className = 'mrw-action-icon-btn';
-      downBtn.disabled = index >= total - 1;
-      downBtn.title = 'Mover para baixo';
-      downBtn.setAttribute('aria-label', 'Mover para baixo');
-      downBtn.innerHTML =
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-      downBtn.addEventListener('click', () => {
-        void this.moveAssertion(item.id, 'down');
-      });
-      actions.appendChild(downBtn);
+      if (total > 1) {
+        const handle = document.createElement('button');
+        handle.type = 'button';
+        handle.className = 'mrw-action-icon-btn mrw-drag-handle';
+        handle.title = 'Arraste para reordenar';
+        handle.setAttribute('aria-label', 'Arrastar para reordenar (ou use as setas para cima e para baixo)');
+        handle.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
+        this.attachDragHandle(handle, item.id, index, total);
+        actions.appendChild(handle);
+      }
 
       if (depth > 0) {
         const outdentBtn = document.createElement('button');
@@ -1245,6 +1241,137 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     }
 
     return row;
+  }
+
+  private attachDragHandle(handle: HTMLButtonElement, id: string, index: number, total: number): void {
+    handle.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowUp' && index > 0) {
+        ev.preventDefault();
+        void this.moveAssertion(id, 'up');
+      } else if (ev.key === 'ArrowDown' && index < total - 1) {
+        ev.preventDefault();
+        void this.moveAssertion(id, 'down');
+      }
+    });
+    handle.addEventListener('pointerdown', (ev) => {
+      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      this.beginDrag(ev, handle, id, index, total);
+    });
+  }
+
+  private findScrollParent(start: HTMLElement): HTMLElement | null {
+    let node: Node | null = start;
+    while (node) {
+      let next: Node | null = (node as HTMLElement).parentElement;
+      if (!next) {
+        const root = node.getRootNode();
+        next = root instanceof ShadowRoot ? root.host : null;
+      }
+      if (!next || !(next instanceof HTMLElement)) return null;
+      const oy = getComputedStyle(next).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && next.scrollHeight > next.clientHeight) return next;
+      node = next;
+    }
+    return null;
+  }
+
+  /** Arrastar e soltar (mouse e toque) para reordenar etapas pelo icone de arrastar. */
+  private beginDrag(ev: PointerEvent, handle: HTMLElement, id: string, from: number, total: number): void {
+    const history = handle.closest('.mrw-history') as HTMLElement | null;
+    if (!history) return;
+    const rows = Array.from(history.querySelectorAll<HTMLElement>(':scope > .mrw-step-row[data-step-index]')).sort(
+      (a, b) => Number(a.dataset.stepIndex) - Number(b.dataset.stepIndex)
+    );
+    // Com um editor inline aberto a lista nao esta completa: nao arrasta
+    if (rows.length !== total || total < 2) return;
+
+    ev.preventDefault();
+    const dragged = rows[from];
+    const rects = rows.map((r) => r.getBoundingClientRect());
+    const seam = Math.max(0, rects[1].top - rects[0].bottom);
+    const shift = rects[from].height + seam;
+    const scroller = this.findScrollParent(history);
+    const startScroll = scroller ? scroller.scrollTop : 0;
+    const startY = ev.clientY;
+    const pointerId = ev.pointerId;
+    let lastY = startY;
+    let active = false;
+    let to = from;
+    let raf = 0;
+
+    const update = () => {
+      const scrolled = scroller ? scroller.scrollTop - startScroll : 0;
+      const dy = lastY - startY + scrolled;
+      if (!active) {
+        if (Math.abs(dy) < 4) return;
+        active = true;
+        dragged.classList.add('is-dragging');
+        history.classList.add('is-sorting');
+      }
+      dragged.style.transform = `translateY(${dy}px)`;
+      const center = rects[from].top + rects[from].height / 2 + dy;
+      let count = 0;
+      rects.forEach((r, i) => {
+        if (i !== from && r.top + r.height / 2 < center) count++;
+      });
+      to = count;
+      rows.forEach((r, i) => {
+        if (i === from) return;
+        let ty = 0;
+        if (from < to && i > from && i <= to) ty = -shift;
+        else if (from > to && i >= to && i < from) ty = shift;
+        r.style.transform = ty ? `translateY(${ty}px)` : '';
+      });
+    };
+
+    const loop = () => {
+      if (active && scroller) {
+        const box = scroller.getBoundingClientRect();
+        if (lastY < box.top + 44) scroller.scrollTop -= 10;
+        else if (lastY > box.bottom - 44) scroller.scrollTop += 10;
+      }
+      update();
+      raf = requestAnimationFrame(loop);
+    };
+
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerId !== pointerId) return;
+      lastY = e.clientY;
+      if (active) e.preventDefault();
+    };
+
+    const finish = (e: PointerEvent, cancelled: boolean) => {
+      if (e.pointerId !== pointerId) return;
+      cancelAnimationFrame(raf);
+      handle.removeEventListener('pointermove', onMove);
+      handle.removeEventListener('pointerup', onUp);
+      handle.removeEventListener('pointercancel', onCancel);
+      try {
+        handle.releasePointerCapture(pointerId);
+      } catch {
+        // pointer already released
+      }
+      rows.forEach((r) => {
+        r.style.transform = '';
+      });
+      dragged.classList.remove('is-dragging');
+      history.classList.remove('is-sorting');
+      if (active && !cancelled && to !== from) {
+        void this.moveAssertionTo(id, to);
+      }
+    };
+    const onUp = (e: PointerEvent) => finish(e, false);
+    const onCancel = (e: PointerEvent) => finish(e, true);
+
+    try {
+      handle.setPointerCapture(pointerId);
+    } catch {
+      // ignore
+    }
+    handle.addEventListener('pointermove', onMove);
+    handle.addEventListener('pointerup', onUp);
+    handle.addEventListener('pointercancel', onCancel);
+    raf = requestAnimationFrame(loop);
   }
 
   private renderInsertZone(index: number): HTMLElement {

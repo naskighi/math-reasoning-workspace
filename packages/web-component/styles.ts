@@ -379,6 +379,41 @@ export const WORKSPACE_STYLES = `
 }
 
 /* Botoes finais: centralizados sobre uma linha tracejada, no mesmo estilo da divisa entre cards, com mais destaque e sempre visiveis */
+/* Arrastar e soltar para reordenar */
+.mrw-drag-handle {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mrw-history.is-sorting {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mrw-history.is-sorting .mrw-step-row:not(.is-dragging) {
+  transition: transform 0.15s ease;
+}
+
+.mrw-history.is-sorting .mrw-insert-zone {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mrw-step-row.is-dragging {
+  position: relative;
+  z-index: 5;
+  transition: none;
+  cursor: grabbing;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.2);
+  opacity: 0.97;
+}
+
+.mrw-step-row.is-dragging .mrw-drag-handle {
+  cursor: grabbing;
+}
+
 .mrw-inline-add-bar {
   position: relative;
   display: flex;
