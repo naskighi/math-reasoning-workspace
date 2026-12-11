@@ -1894,6 +1894,9 @@ function getStatusLabel(item: MathAssertion): { label: string; cls: string } {
   if (item.status === 'incomplete') {
     return { label: '! Incompleta', cls: 'is-warn' };
   }
+  if (item.status === 'unverified' && item.feedback?.severity === 'warning') {
+    return { label: '? Não verificada', cls: 'is-warn' };
+  }
   if (item.status === 'unverified') {
     return { label: '• Registrada', cls: 'is-intermediate' };
   }

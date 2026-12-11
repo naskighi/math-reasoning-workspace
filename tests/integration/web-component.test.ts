@@ -400,6 +400,22 @@ describe('<math-reasoning-workspace> Web Component integration', () => {
     el.remove();
   });
 
+  it('mostra "Não verificada" (e nao erro de sintaxe) para notacao bem escrita que o motor nao entende', async () => {
+    const el = document.createElement('math-reasoning-workspace') as MathReasoningWorkspaceElement;
+    el.setAttribute('variant', 'scratchpad');
+    document.body.appendChild(el);
+
+    const res = await el.addAssertion('\\frac{da}{dw}=\\operatorname{foo}(z)\\cdot x');
+    expect(res.status).toBe('unverified');
+    const row = el.shadowRoot?.querySelector('.mrw-step-row.status-unverified');
+    expect(row).not.toBeNull();
+    expect(row?.querySelector('.mrw-status-pill')?.textContent).toContain('Não verificada');
+    expect(row?.querySelector('.mrw-status-pill.is-warn')).not.toBeNull();
+    expect(el.exportMarkdown()).toContain('Não verificada');
+
+    el.remove();
+  });
+
   it('nao gera atalhos de simbolos a partir de notas/subtitulos nem de formulas com erro de sintaxe', async () => {
     const el = document.createElement('math-reasoning-workspace') as MathReasoningWorkspaceElement;
     el.setAttribute('variant', 'scratchpad');

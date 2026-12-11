@@ -13,6 +13,12 @@ import {
 import { denormalizeLatexString } from './adapters/symbolRegistry.js';
 import { extractSymbols, replaceMathJsonSymbol } from './adapters/mathJsonEval.js';
 import {
+  collectDefinedHeads,
+  collectPrimedNames,
+  rewriteAbstractFunctions,
+} from './adapters/abstractFunctions.js';
+import { isUnrecognizedExpressionError, looksStructurallyValid } from './adapters/syntaxHeuristics.js';
+import {
   parseIntegralExpression,
   parseLimitExpression,
   validateIntegralEquality,
@@ -274,7 +280,61 @@ export class MathWorkspaceCore {
     return false;
   }
 
+  /**
+   * Resolve derivadas Leibniz de variaveis definidas no escopo dentro de uma expressao,
+   * como \frac{da}{dz} (com a = \varphi(z)) e \frac{dz}{dw} (com z = w x + b), trocando-as pela derivada.
+   * A variavel do denominador nao e expandida: e ela que e a variavel independente da derivada.
+   */
+  private async resolveLeibnizDerivatives(latex: string, signal?: AbortSignal): Promise<string> {
+    if (!(this.adapter instanceof CortexEngineAdapter)) return latex;
+    const re = /\\frac\s*\{\s*d\s*([a-zA-Z])\s*\}\s*\{\s*d\s*([a-zA-Z])\s*\}/g;
+    if (!re.test(latex)) return latex;
+    re.lastIndex = 0;
+
+    const subs = this.scope.getVariableSubstitutions();
+    let out = '';
+    let last = 0;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(latex)) !== null) {
+      const num = m[1];
+      const den = m[2];
+      if (num === den || subs[num] === undefined) continue;
+      // A definicao guardada no escopo ja vem expandida (a = f(w x + b)); a derivada em relacao a z
+      // precisa da definicao original (a = f(z)), entao reler o texto da definicao.
+      let base: MathJsonExpression = subs[num];
+      const def = this.scope.getVariable(num);
+      if (def?.rhsLatex) {
+        const reparsed = await this.adapter.parse(def.rhsLatex, {
+          decimalSeparator: this.resolveDecimalSeparator(),
+        });
+        if (reparsed.valid && reparsed.canonicalJson !== undefined) base = reparsed.canonicalJson;
+      }
+      const expanded = this.expandWithScope(base, new Set([den]));
+      if (!extractSymbols(expanded).has(den)) {
+        // A variavel nao depende do denominador: a derivada e 0
+        out += latex.slice(last, m.index) + '(0)';
+        last = m.index + m[0].length;
+        continue;
+      }
+      const exprLatex = this.adapter.toLatex(expanded);
+      if (!exprLatex) continue;
+      const deriv = await this.adapter.differentiate(exprLatex, den, signal);
+      if (!deriv) continue;
+      const derivLatex = this.adapter.toLatex(deriv);
+      if (!derivLatex) continue;
+      out += latex.slice(last, m.index) + `(${derivLatex})`;
+      last = m.index + m[0].length;
+    }
+    if (last === 0) return latex;
+    return out + latex.slice(last);
+  }
+
   private async resolveInlineDerivatives(latex: string, signal?: AbortSignal): Promise<string> {
+    const resolved = await this.resolvePrimeDerivatives(latex, signal);
+    return this.resolveLeibnizDerivatives(resolved, signal);
+  }
+
+  private async resolvePrimeDerivatives(latex: string, signal?: AbortSignal): Promise<string> {
     if (!(this.adapter instanceof CortexEngineAdapter)) return latex;
     const re = /([a-zA-Z]+)'\s*\(/g;
     if (!re.test(latex)) return latex;
@@ -962,7 +1022,35 @@ export class MathWorkspaceCore {
     }
   }
 
+  /**
+   * Valida uma afirmacao. Funcoes abstratas (\varphi(z), \sigma(z), f'(z) sem definicao) sao trocadas,
+   * apenas durante a validacao, por uma funcao concreta generica e sua derivada exata.
+   */
   private async validateSingleAssertion(
+    assertion: MathAssertion,
+    previousAssertions: MathAssertion[],
+    signal: AbortSignal
+  ): Promise<void> {
+    const original = assertion.latex;
+    const allLatex = [...this.assertions.map((a) => a.latex), original];
+    const rewritten = rewriteAbstractFunctions(original, {
+      isDefinedFunction: (name) => Boolean(this.scope.getFunction(name)),
+      primedNames: collectPrimedNames(allLatex),
+      definedHeads: collectDefinedHeads(allLatex),
+    });
+    if (rewritten === original) {
+      await this.validateSingleAssertionImpl(assertion, previousAssertions, signal);
+      return;
+    }
+    assertion.latex = rewritten;
+    try {
+      await this.validateSingleAssertionImpl(assertion, previousAssertions, signal);
+    } finally {
+      assertion.latex = original;
+    }
+  }
+
+  private async validateSingleAssertionImpl(
     assertion: MathAssertion,
     previousAssertions: MathAssertion[],
     signal: AbortSignal
@@ -972,11 +1060,21 @@ export class MathWorkspaceCore {
       assertion.canonical = undefined;
       assertion.intent = undefined;
       assertion.stepKind = null;
-      assertion.status = 'invalid_syntax';
-      assertion.feedback = {
-        message: parsed.error || 'Sintaxe matemática inválida.',
-        severity: 'error',
-      };
+      if (isUnrecognizedExpressionError(parsed.error) && looksStructurallyValid(assertion.latex)) {
+        // A escrita parece correta, mas o motor simbolico nao entende a notacao: nao e erro do usuario
+        assertion.status = 'unverified';
+        assertion.feedback = {
+          message: 'Não foi possível verificar esta expressão.',
+          detail: 'A sintaxe parece correta, mas o motor simbólico não reconhece esta notação.',
+          severity: 'warning',
+        };
+      } else {
+        assertion.status = 'invalid_syntax';
+        assertion.feedback = {
+          message: parsed.error || 'Sintaxe matemática inválida.',
+          severity: 'error',
+        };
+      }
       assertion.validation = {
         engineId: this.adapter.id,
         validatedAt: new Date().toISOString(),
@@ -1995,7 +2093,9 @@ export function exportResultToMarkdown(
               : '✕ Incorreta'
             : item.status === 'invalid_syntax'
               ? '✕ Erro de sintaxe'
-              : item.status === 'incomplete'
+              : item.status === 'unverified' && item.feedback?.severity === 'warning'
+                ? '? Não verificada'
+                : item.status === 'incomplete'
                 ? '! Incompleta'
                 : '• Registrada';
       lines.push(`${item.sequence}. $$${item.latex}$$ *(${badge})*`);

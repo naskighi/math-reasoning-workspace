@@ -31,11 +31,19 @@ export declare class MathWorkspaceCore {
     private abortPending;
     private expandWithScope;
     private hasTopLevelComma;
+    /**
+     * Resolve derivadas Leibniz de variaveis definidas no escopo dentro de uma expressao,
+     * como \frac{da}{dz} (com a = \varphi(z)) e \frac{dz}{dw} (com z = w x + b), trocando-as pela derivada.
+     * A variavel do denominador nao e expandida: e ela que e a variavel independente da derivada.
+     */
+    private resolveLeibnizDerivatives;
     private resolveInlineDerivatives;
+    private resolvePrimeDerivatives;
     private parseAssertionInput;
     addAssertion(rawLatex: string, insertIndex?: number): Promise<AddAssertionResult>;
     addNote(rawText: string, explicitDepth?: number, insertIndex?: number): Promise<AddAssertionResult>;
     moveAssertion(id: string, direction: 'up' | 'down'): Promise<boolean>;
+    moveAssertionToIndex(id: string, toIndex: number): Promise<boolean>;
     setAssertionDepth(id: string, depth: number): Promise<boolean>;
     updateAssertion(id: string, newRawLatex: string): Promise<AddAssertionResult>;
     removeAssertion(id: string): Promise<void>;
@@ -50,7 +58,12 @@ export declare class MathWorkspaceCore {
     private validateCommaAssignments;
     private validateChainedEquality;
     private recomputeCompletionTimestamp;
+    /**
+     * Valida uma afirmacao. Funcoes abstratas (\varphi(z), \sigma(z), f'(z) sem definicao) sao trocadas,
+     * apenas durante a validacao, por uma funcao concreta generica e sua derivada exata.
+     */
     private validateSingleAssertion;
+    private validateSingleAssertionImpl;
     private tryMatchExpectedGoal;
     private findMatchingGoalHint;
 }

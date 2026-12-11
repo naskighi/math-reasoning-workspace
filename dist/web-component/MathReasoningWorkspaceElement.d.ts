@@ -53,6 +53,7 @@ export declare class MathReasoningWorkspaceElement extends HTMLElement {
     private removeAssertionImpl;
     moveAssertion(id: string, direction: 'up' | 'down'): Promise<void>;
     private moveAssertionImpl;
+    moveAssertionTo(id: string, toIndex: number): Promise<void>;
     setAssertionDepth(id: string, depth: number): Promise<void>;
     private setAssertionDepthImpl;
     get canUndo(): boolean;
@@ -85,6 +86,10 @@ export declare class MathReasoningWorkspaceElement extends HTMLElement {
     private handleSubmitFromEditor;
     private render;
     private renderAssertionRow;
+    private attachDragHandle;
+    private findScrollParent;
+    /** Arrastar e soltar (mouse e toque) para reordenar etapas pelo icone de arrastar. */
+    private beginDrag;
     private renderInsertZone;
     private renderSymbolBar;
     private renderInlineEditor;

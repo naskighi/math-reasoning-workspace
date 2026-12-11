@@ -136,6 +136,10 @@ export function normalizeLatex(
   // Normalize common exponential notation \mathrm{e}^{...} -> e^{...}
   s = s.replace(/\\mathrm\{e\}/g, 'e');
 
+  // O "d" de diferencial do MathLive (\differentialD) e o \mathrm{d} viram o "d" comum (dx, dy/dx)
+  s = s.replace(/\\differentialD\s*/g, 'd');
+  s = s.replace(/\\mathrm\{d\}\s*/g, 'd');
+
   // Conservative pt-BR decimal comma conversion: only when explicitly requested
   if (options?.decimalSeparator === ',') {
     // Convert digits like 1,5 or 0,25 (no whitespace after comma)
