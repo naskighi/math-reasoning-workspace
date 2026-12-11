@@ -518,6 +518,9 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     this.inputKind = item.kind === 'note' ? 'note' : 'math';
     this.draftValue = item.latex;
     this.editorError = null;
+    // Descarta o editor anterior: render() copia o valor do input atual para o rascunho
+    this.mathInput = null;
+    this.noteInput = null;
     this.render();
     this.focusActiveInlineInput();
   }
@@ -529,6 +532,9 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     this.inputKind = kind;
     this.draftValue = '';
     this.editorError = null;
+    // Descarta o editor anterior: render() copia o valor do input atual para o rascunho
+    this.mathInput = null;
+    this.noteInput = null;
     this.render();
     this.focusActiveInlineInput();
   }

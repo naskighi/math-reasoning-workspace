@@ -338,6 +338,39 @@ describe('<math-reasoning-workspace> Web Component integration', () => {
     el.remove();
   });
 
+  it('ao trocar de um editor aberto para editar outra formula, carrega o valor dela (e vice-versa)', async () => {
+    const el = document.createElement('math-reasoning-workspace') as MathReasoningWorkspaceElement;
+    el.setAttribute('variant', 'scratchpad');
+    document.body.appendChild(el);
+
+    await el.addAssertion('x = 2');
+    await el.addAssertion('y = x + 1');
+
+    type Internals = {
+      startInsertingAt: (i: number, k: 'math' | 'note') => void;
+      startEditingAssertion: (a: unknown) => void;
+      mathInput: { value: string } | null;
+    };
+    const inner = el as unknown as Internals;
+
+    // abre "nova formula" (vazio) e depois edita uma existente
+    inner.startInsertingAt(2, 'math');
+    expect(inner.mathInput?.value).toBe('');
+    inner.startEditingAssertion(el.getAssertions()[0]);
+    expect(inner.mathInput?.value).toBe('x = 2');
+
+    // edita uma existente e depois abre "nova formula": deve vir vazia
+    inner.startInsertingAt(1, 'math');
+    expect(inner.mathInput?.value).toBe('');
+
+    // editar uma e depois outra
+    inner.startEditingAssertion(el.getAssertions()[0]);
+    inner.startEditingAssertion(el.getAssertions()[1]);
+    expect(inner.mathInput?.value).toBe('y = x + 1');
+
+    el.remove();
+  });
+
   it('nao gera atalhos de simbolos a partir de notas/subtitulos nem de formulas com erro de sintaxe', async () => {
     const el = document.createElement('math-reasoning-workspace') as MathReasoningWorkspaceElement;
     el.setAttribute('variant', 'scratchpad');

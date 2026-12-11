@@ -33760,11 +33760,11 @@ math-field.mrw-static-math {
       (u = this.mathInput) == null || u.focus();
   }
   startEditingAssertion(o) {
-    this.editingAssertionId = o.id, this.insertingAtIndex = null, this.inputKind = o.kind === "note" ? "note" : "math", this.draftValue = o.latex, this.editorError = null, this.render(), this.focusActiveInlineInput();
+    this.editingAssertionId = o.id, this.insertingAtIndex = null, this.inputKind = o.kind === "note" ? "note" : "math", this.draftValue = o.latex, this.editorError = null, this.mathInput = null, this.noteInput = null, this.render(), this.focusActiveInlineInput();
   }
   startInsertingAt(o, l) {
     const u = this.core.getAssertions().length;
-    this.editingAssertionId = null, this.insertingAtIndex = Math.max(0, Math.min(o, u)), this.inputKind = l, this.draftValue = "", this.editorError = null, this.render(), this.focusActiveInlineInput();
+    this.editingAssertionId = null, this.insertingAtIndex = Math.max(0, Math.min(o, u)), this.inputKind = l, this.draftValue = "", this.editorError = null, this.mathInput = null, this.noteInput = null, this.render(), this.focusActiveInlineInput();
   }
   cancelInlineEditor() {
     this.editingAssertionId = null, this.insertingAtIndex = null, this.draftValue = "", this.editorError = null, this.mathInput && (this.mathInput.value = ""), this.noteInput && (this.noteInput.value = ""), this.render();
