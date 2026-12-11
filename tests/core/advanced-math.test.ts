@@ -382,4 +382,22 @@ describe('Variáveis Gregas/Subscritas, Vírgula pt-BR e Feedback Limpo (v0.2.1)
 
     expect((await core.addAssertion("z(x)=x^2, z'2x")).assertion.status).toBe('invalid_syntax');
   });
+
+  it('trata "e" como variável ao derivar em relação a e (e não como número de Euler)', async () => {
+    const core = new MathWorkspaceCore({ variant: 'scratchpad' });
+    expect((await core.addAssertion('h=xw_1,y_0=h\\cdot w_2,e=y_0-y')).assertion.status).toBe('correct');
+    expect((await core.addAssertion('L=\\frac12e^2')).assertion.status).toBe('correct');
+    expect((await core.addAssertion('y=10,w_1=2,w_2=1.5')).assertion.status).toBe('correct');
+
+    expect((await core.addAssertion('\\frac{dL}{de}=e')).assertion.status).toBe('correct');
+    expect((await core.addAssertion('\\frac{\\partial L}{\\partial e}=e')).assertion.status).toBe('correct');
+    expect((await core.addAssertion('\\frac{dL}{de}=2e')).assertion.status).toBe('incorrect');
+
+    // Quando e NÃO está definido como variável, e^x continua usando o número de Euler
+    expect((await core.addAssertion('f(x)=e^x')).assertion.status).toBe('correct');
+    // (Neste rascunho 'e' já foi definido no escopo; em um rascunho limpo e^x usa Euler)
+    const fresh = new MathWorkspaceCore({ variant: 'scratchpad' });
+    expect((await fresh.addAssertion('f(x)=e^x')).assertion.status).toBe('correct');
+    expect((await fresh.addAssertion('\\frac{df}{dx}=e^x')).assertion.status).toBe('correct');
+  });
 });

@@ -189,6 +189,24 @@ export function extractSymbols(node: MathJsonExpression): Set<string> {
 }
 
 /**
+ * Replaces every occurrence of a symbol string in a MathJSON AST.
+ */
+export function replaceMathJsonSymbol(
+  node: MathJsonExpression,
+  target: string,
+  replacement: MathJsonExpression
+): MathJsonExpression {
+  if (typeof node === 'string') return node === target ? replacement : node;
+  if (Array.isArray(node)) {
+    return [
+      node[0],
+      ...node.slice(1).map((child) => replaceMathJsonSymbol(child, target, replacement)),
+    ] as MathJsonExpression;
+  }
+  return node;
+}
+
+/**
  * Numerical central difference derivative at a point for Layer-2 verification.
  */
 export function numericalDerivativeAt(

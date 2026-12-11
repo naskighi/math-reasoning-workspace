@@ -195,6 +195,7 @@ export function denormalizeSymbolToLatex(sym: string): string {
  */
 export function denormalizeLatexString(latex: string): string {
   return latex
+    .replace(/\\exponentialE\b/g, 'e')
     .replace(/\\mathrm\{(mrw(?:what|bar|tilde|vec|star|layer|sub)[a-zA-Z0-9]+)\}/g, (_m, sym: string) =>
       denormalizeSymbolToLatex(sym)
     )

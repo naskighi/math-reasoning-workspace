@@ -16,6 +16,8 @@ export declare class CortexEngineAdapter implements MathEngineAdapter {
         decimalSeparator?: '.' | ',';
         multiArgFunctions?: Set<string>;
     }): Promise<ParseResult>;
+    private static readonly E_VAR_PLACEHOLDER;
+    private differentiateParsed;
     differentiate(exprLatex: string, varName: string, signal?: AbortSignal): Promise<MathJsonExpression | null>;
     checkEquivalence(lhs: MathJsonExpression, rhs: MathJsonExpression, varName?: string, signal?: AbortSignal): Promise<EquivalenceResult>;
     differentiateOrder(exprLatex: string, vars: string[], signal?: AbortSignal): Promise<MathJsonExpression | null>;

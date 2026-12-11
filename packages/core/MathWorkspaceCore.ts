@@ -11,7 +11,7 @@ import {
   splitTopLevelEqualityChain,
 } from './adapters/latexNormalizer.js';
 import { denormalizeLatexString } from './adapters/symbolRegistry.js';
-import { extractSymbols } from './adapters/mathJsonEval.js';
+import { extractSymbols, replaceMathJsonSymbol } from './adapters/mathJsonEval.js';
 import {
   parseIntegralExpression,
   parseLimitExpression,
@@ -63,18 +63,6 @@ function hasMathJsonSymbol(node: MathJsonExpression, target: string): boolean {
     }
   }
   return false;
-}
-
-function replaceMathJsonSymbol(
-  node: MathJsonExpression,
-  target: string,
-  replacement: MathJsonExpression
-): MathJsonExpression {
-  if (typeof node === 'string') return node === target ? replacement : node;
-  if (Array.isArray(node)) {
-    return [node[0], ...node.slice(1).map((child) => replaceMathJsonSymbol(child, target, replacement))] as MathJsonExpression;
-  }
-  return node;
 }
 
 export class MathWorkspaceCore {
@@ -1335,9 +1323,16 @@ export class MathWorkspaceCore {
             }
             baseExprLatex = varDef.rhsLatex;
             fnParamNames = [vars[0]];
-            if (varDef.canonicalRhs !== undefined && this.adapter instanceof CortexEngineAdapter) {
-              const expandedBase = this.expandWithScope(varDef.canonicalRhs, new Set(vars));
-              baseExprLatex = this.adapter.toLatex(expandedBase);
+            if (this.adapter instanceof CortexEngineAdapter) {
+              const rawParsed = await this.adapter.parse(varDef.rhsLatex, { decimalSeparator });
+              const baseJson =
+                rawParsed.valid && rawParsed.canonicalJson !== undefined
+                  ? rawParsed.canonicalJson
+                  : varDef.canonicalRhs;
+              if (baseJson !== undefined) {
+                const expandedBase = this.expandWithScope(baseJson, new Set(vars));
+                baseExprLatex = this.adapter.toLatex(expandedBase);
+              }
             }
           }
         }
@@ -1397,9 +1392,14 @@ export class MathWorkspaceCore {
           }
         }
 
+        const expectedExpanded =
+          vars.includes('e') && this.scope.getVariable('e') === undefined
+            ? replaceMathJsonSymbol(rhsExpanded, 'ExponentialE', 'e')
+            : rhsExpanded;
+
         const eqRes = await this.adapter.checkEquivalence(
           this.expandWithScope(derivJson),
-          rhsExpanded,
+          expectedExpanded,
           vars[0],
           signal
         );

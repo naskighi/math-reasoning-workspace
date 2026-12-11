@@ -10,6 +10,7 @@ import {
   countAstNodes,
   evaluateMathJson,
   extractSymbols,
+  replaceMathJsonSymbol,
 } from './mathJsonEval.js';
 import {
   denormalizeLatexString,
@@ -110,6 +111,41 @@ export class CortexEngineAdapter implements MathEngineAdapter {
     }
   }
 
+  private static readonly E_VAR_PLACEHOLDER = '__mrw_var_e__';
+
+  private differentiateParsed(
+    canonicalJson: MathJsonExpression,
+    vars: string[],
+    signal?: AbortSignal
+  ): MathJsonExpression | null {
+    const treatEAsVar = vars.includes('e');
+    let exprJson = canonicalJson;
+    if (treatEAsVar) {
+      exprJson = replaceMathJsonSymbol(exprJson, 'ExponentialE', CortexEngineAdapter.E_VAR_PLACEHOLDER);
+      exprJson = replaceMathJsonSymbol(exprJson, 'e', CortexEngineAdapter.E_VAR_PLACEHOLDER);
+    }
+
+    const diffVars = treatEAsVar
+      ? vars.map((v) => (v === 'e' ? CortexEngineAdapter.E_VAR_PLACEHOLDER : v))
+      : vars;
+
+    let current = this.ce.box(exprJson as Parameters<ComputeEngine['box']>[0]);
+    for (const v of diffVars) {
+      if (signal?.aborted) return null;
+      current = this.ce.box(['D', current, v]).evaluate();
+      const json = current.json;
+      if (hasErrorNode(json) || (Array.isArray(json) && json[0] === 'D')) {
+        return null;
+      }
+    }
+
+    let result: MathJsonExpression = current.json;
+    if (treatEAsVar) {
+      result = replaceMathJsonSymbol(result, CortexEngineAdapter.E_VAR_PLACEHOLDER, 'e');
+    }
+    return result;
+  }
+
   async differentiate(
     exprLatex: string,
     varName: string,
@@ -122,19 +158,7 @@ export class CortexEngineAdapter implements MathEngineAdapter {
       if (!parsed.valid || !parsed.canonicalJson) return null;
       if (signal?.aborted) return null;
 
-      const exprBox = this.ce.box(parsed.canonicalJson as Parameters<ComputeEngine['box']>[0]);
-      const derivExpr = this.ce.box(['D', exprBox, varName]).evaluate();
-      if (signal?.aborted) return null;
-
-      const json = derivExpr.json;
-      if (hasErrorNode(json)) return null;
-
-      // If ComputeEngine couldn't evaluate D(...) symbolically, it leaves ['D', ...]
-      if (Array.isArray(json) && json[0] === 'D') {
-        return null;
-      }
-
-      return json;
+      return this.differentiateParsed(parsed.canonicalJson, [varName], signal);
     } catch {
       return null;
     }
@@ -253,16 +277,7 @@ export class CortexEngineAdapter implements MathEngineAdapter {
     try {
       const parsed = await this.parse(exprLatex);
       if (!parsed.valid || !parsed.canonicalJson) return null;
-      let current = this.ce.box(parsed.canonicalJson as Parameters<ComputeEngine['box']>[0]);
-      for (const v of vars) {
-        if (signal?.aborted) return null;
-        current = this.ce.box(['D', current, v]).evaluate();
-        const json = current.json;
-        if (hasErrorNode(json) || (Array.isArray(json) && json[0] === 'D')) {
-          return null;
-        }
-      }
-      return current.json;
+      return this.differentiateParsed(parsed.canonicalJson, vars, signal);
     } catch {
       return null;
     }

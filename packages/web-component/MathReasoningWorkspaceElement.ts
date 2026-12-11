@@ -40,6 +40,11 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
   private isSubmitting = false;
   private initializedFromChildJson = false;
   private liveMessage = '';
+  private undoStack: MathExerciseResult[] = [];
+  private redoStack: MathExerciseResult[] = [];
+  private applyingHistory = false;
+  private titleFocusSnapshot: MathExerciseResult | null = null;
+  private static readonly HISTORY_LIMIT = 50;
 
   constructor() {
     super();
@@ -198,10 +203,15 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     this.editingAssertionId = null;
     this.editorError = null;
     await this.core.setExercise(exercise);
+    this.clearHistory();
     this.render();
   }
 
   async addAssertion(latex: string): Promise<MathAssertion> {
+    return this.tracked(() => this.addAssertionImpl(latex));
+  }
+
+  private async addAssertionImpl(latex: string): Promise<MathAssertion> {
     this.isSubmitting = true;
     this.editorError = null;
     this.emit('assertion-validation-started', { latex });
@@ -242,6 +252,10 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
   }
 
   async addNote(rawText: string): Promise<MathAssertion> {
+    return this.tracked(() => this.addNoteImpl(rawText));
+  }
+
+  private async addNoteImpl(rawText: string): Promise<MathAssertion> {
     this.isSubmitting = true;
     this.editorError = null;
     try {
@@ -261,6 +275,10 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
   }
 
   async updateAssertion(id: string, latex: string): Promise<MathAssertion> {
+    return this.tracked(() => this.updateAssertionImpl(id, latex));
+  }
+
+  private async updateAssertionImpl(id: string, latex: string): Promise<MathAssertion> {
     this.isSubmitting = true;
     this.editorError = null;
     this.emit('assertion-validation-started', { id, latex });
@@ -295,6 +313,10 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
   }
 
   async removeAssertion(id: string): Promise<void> {
+    return this.tracked(() => this.removeAssertionImpl(id));
+  }
+
+  private async removeAssertionImpl(id: string): Promise<void> {
     await this.core.removeAssertion(id);
     if (this.editingAssertionId === id) {
       this.editingAssertionId = null;
@@ -304,6 +326,10 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
   }
 
   async moveAssertion(id: string, direction: 'up' | 'down'): Promise<void> {
+    return this.tracked(() => this.moveAssertionImpl(id, direction));
+  }
+
+  private async moveAssertionImpl(id: string, direction: 'up' | 'down'): Promise<void> {
     const moved = await this.core.moveAssertion(id, direction);
     if (!moved) return;
     this.emit('assertion-changed', { id, direction });
@@ -311,10 +337,91 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
   }
 
   async setAssertionDepth(id: string, depth: number): Promise<void> {
+    return this.tracked(() => this.setAssertionDepthImpl(id, depth));
+  }
+
+  private async setAssertionDepthImpl(id: string, depth: number): Promise<void> {
     const changed = await this.core.setAssertionDepth(id, depth);
     if (!changed) return;
     this.emit('assertion-changed', { id, depth });
     this.render();
+  }
+
+  get canUndo(): boolean {
+    return this.undoStack.length > 0;
+  }
+
+  get canRedo(): boolean {
+    return this.redoStack.length > 0;
+  }
+
+  async undo(): Promise<boolean> {
+    const prev = this.undoStack.pop();
+    if (!prev) return false;
+    this.redoStack.push(this.snapshot());
+    await this.applyHistorySnapshot(prev);
+    return true;
+  }
+
+  async redo(): Promise<boolean> {
+    const next = this.redoStack.pop();
+    if (!next) return false;
+    this.undoStack.push(this.snapshot());
+    await this.applyHistorySnapshot(next);
+    return true;
+  }
+
+  clearHistory(): void {
+    if (this.undoStack.length === 0 && this.redoStack.length === 0) return;
+    this.undoStack = [];
+    this.redoStack = [];
+    this.emitHistoryChanged();
+  }
+
+  private snapshot(): MathExerciseResult {
+    return JSON.parse(JSON.stringify(this.core.getResult())) as MathExerciseResult;
+  }
+
+  private stateKey(snap: MathExerciseResult): string {
+    return JSON.stringify({
+      t: snap.title ?? '',
+      a: snap.assertions.map((a) => [a.id, a.kind ?? 'math', a.latex, a.depth ?? 0]),
+    });
+  }
+
+  private pushHistoryIfChanged(before: MathExerciseResult): void {
+    if (this.applyingHistory) return;
+    if (this.stateKey(before) === this.stateKey(this.snapshot())) return;
+    this.undoStack.push(before);
+    if (this.undoStack.length > MathReasoningWorkspaceElement.HISTORY_LIMIT) this.undoStack.shift();
+    this.redoStack = [];
+    this.emitHistoryChanged();
+  }
+
+  private async tracked<T>(fn: () => Promise<T>): Promise<T> {
+    const before = this.snapshot();
+    try {
+      return await fn();
+    } finally {
+      this.pushHistoryIfChanged(before);
+    }
+  }
+
+  private async applyHistorySnapshot(snap: MathExerciseResult): Promise<void> {
+    this.applyingHistory = true;
+    try {
+      this.editingAssertionId = null;
+      this.editorError = null;
+      await this.core.restoreResult(snap);
+    } finally {
+      this.applyingHistory = false;
+    }
+    this.render();
+    this.emitHistoryChanged();
+  }
+
+  private emitHistoryChanged(): void {
+    this.emit('history-changed', { canUndo: this.canUndo, canRedo: this.canRedo });
   }
 
   getTitle(): string {
@@ -322,7 +429,9 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
   }
 
   setTitle(title: string): void {
+    const before = this.snapshot();
     this.core.setTitle(title);
+    this.pushHistoryIfChanged(before);
     this.render();
     this.emit('title-changed', { title: this.core.getTitle() });
   }
@@ -337,11 +446,14 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
 
   async restoreResult(snapshot: MathExerciseResult): Promise<void> {
     await this.core.restoreResult(snapshot);
+    this.clearHistory();
     this.render();
   }
 
   reset(): void {
+    const before = this.snapshot();
     this.core.reset();
+    this.pushHistoryIfChanged(before);
     this.editingAssertionId = null;
     this.inputKind = 'math';
     this.editorError = null;
@@ -541,11 +653,16 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
       titleInput.maxLength = 120;
       titleInput.value = this.core.getTitle();
       titleInput.setAttribute('aria-label', 'Título da sequência');
+      titleInput.addEventListener('focus', () => {
+        this.titleFocusSnapshot = this.snapshot();
+      });
       titleInput.addEventListener('input', () => {
         this.core.setTitle(titleInput.value);
       });
       titleInput.addEventListener('change', () => {
         this.core.setTitle(titleInput.value);
+        if (this.titleFocusSnapshot) this.pushHistoryIfChanged(this.titleFocusSnapshot);
+        this.titleFocusSnapshot = null;
         this.emit('title-changed', { title: this.core.getTitle() });
       });
       titleInput.addEventListener('keydown', (ev) => {
@@ -564,6 +681,25 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
 
     const badges = document.createElement('div');
     badges.className = 'mrw-badges';
+    if (!isReadonly) {
+      const mkHistoryBtn = (label: string, path: string, enabled: boolean, run: () => void) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'mrw-action-icon-btn';
+        b.title = label;
+        b.setAttribute('aria-label', label);
+        b.disabled = !enabled;
+        b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+        b.addEventListener('click', run);
+        return b;
+      };
+      badges.appendChild(
+        mkHistoryBtn('Desfazer', '<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>', this.canUndo, () => void this.undo())
+      );
+      badges.appendChild(
+        mkHistoryBtn('Refazer', '<path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/>', this.canRedo, () => void this.redo())
+      );
+    }
     if (assertions.length > 0) {
       const copyMdBtn = document.createElement('button');
       copyMdBtn.type = 'button';

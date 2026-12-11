@@ -89,4 +89,60 @@ describe('<math-reasoning-workspace> Web Component integration', () => {
 
     el.remove();
   });
+
+  it('desfaz e refaz adicao, remocao, titulo e limpeza', async () => {
+    const el = document.createElement('math-reasoning-workspace') as MathReasoningWorkspaceElement;
+    el.setAttribute('variant', 'scratchpad');
+    document.body.appendChild(el);
+
+    const events: boolean[] = [];
+    el.addEventListener('history-changed', (ev) => events.push((ev as CustomEvent).detail.canUndo));
+    expect(el.canUndo).toBe(false);
+
+    const a1 = await el.addAssertion('f(x) = 3x^2');
+    await el.addAssertion("f'(x) = 6x");
+    expect(el.getAssertions()).toHaveLength(2);
+    expect(el.canUndo).toBe(true);
+
+    await el.undo();
+    expect(el.getAssertions()).toHaveLength(1);
+    expect(el.canRedo).toBe(true);
+    await el.redo();
+    expect(el.getAssertions()).toHaveLength(2);
+    expect(el.canRedo).toBe(false);
+
+    await el.removeAssertion(a1.id);
+    expect(el.getAssertions()).toHaveLength(1);
+    await el.undo();
+    expect(el.getAssertions()).toHaveLength(2);
+
+    el.setTitle('Minha serie');
+    expect(el.getTitle()).toBe('Minha serie');
+    await el.undo();
+    expect(el.getTitle()).toBe('');
+    await el.redo();
+    expect(el.getTitle()).toBe('Minha serie');
+
+    el.reset();
+    expect(el.getAssertions()).toHaveLength(0);
+    await el.undo();
+    expect(el.getAssertions()).toHaveLength(2);
+    expect(el.getTitle()).toBe('Minha serie');
+
+    // uma nova acao apos desfazer descarta o redo
+    await el.undo();
+    await el.addAssertion('g(x) = x');
+    expect(el.canRedo).toBe(false);
+
+    // entradas invalidas nao entram no historico
+    const depth = events.length;
+    await el.addAssertion('(((');
+    expect(events.length).toBe(depth);
+
+    // restoreResult e a base nova: historico limpo
+    await el.restoreResult(el.getResult());
+    expect(el.canUndo).toBe(false);
+
+    el.remove();
+  });
 });
