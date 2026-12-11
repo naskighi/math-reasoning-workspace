@@ -93,6 +93,7 @@ export class MathWorkspaceCore {
   private activeEquation: { varName: string; solutions: MathJsonExpression[] } | null = null;
   private startedAt?: string;
   private completedAt?: string;
+  private userTitle?: string;
   private activeAbortController: AbortController | null = null;
 
   constructor(options: WorkspaceCoreOptions = {}) {
@@ -131,6 +132,15 @@ export class MathWorkspaceCore {
     this.locale = locale;
   }
 
+  getTitle(): string {
+    return this.userTitle ?? '';
+  }
+
+  setTitle(title: string): void {
+    const clean = title.replace(/\s+/g, ' ').trim();
+    this.userTitle = clean ? clean : undefined;
+  }
+
   getExercise(): MathExercise {
     return this.exercise;
   }
@@ -138,6 +148,7 @@ export class MathWorkspaceCore {
   async setExercise(exercise: MathExercise): Promise<void> {
     this.abortPending();
     this.exercise = exercise;
+    this.userTitle = undefined;
     if (exercise.validation?.mode) {
       this.mode = exercise.validation.mode;
     }
@@ -708,6 +719,7 @@ export class MathWorkspaceCore {
 
     return {
       exerciseId: this.exercise.id,
+      title: this.userTitle,
       mode: this.mode,
       assertions: this.getAssertions(),
       matchedGoalIds,
@@ -726,6 +738,7 @@ export class MathWorkspaceCore {
   async restoreResult(snapshot: MathExerciseResult): Promise<void> {
     this.abortPending();
     this.mode = snapshot.mode ?? this.mode;
+    this.userTitle = snapshot.title?.trim() || undefined;
     this.startedAt = snapshot.startedAt;
     this.completedAt = snapshot.completedAt;
     this.assertions = (snapshot.assertions ?? []).map((a, idx) => ({
@@ -737,6 +750,7 @@ export class MathWorkspaceCore {
 
   reset(): void {
     this.abortPending();
+    this.userTitle = undefined;
     this.assertions = [];
     this.activeEquation = null;
     this.startedAt = undefined;
@@ -1852,7 +1866,7 @@ export function exportResultToMarkdown(
   result: MathExerciseResult
 ): string {
   const lines: string[] = [];
-  const title = exercise.title || (result.exerciseId === 'scratchpad' ? 'Rascunho Matemático' : 'Resolução Passo a Passo');
+  const title = result.title?.trim() || exercise.title || (result.exerciseId === 'scratchpad' ? 'Sem título' : 'Resolução Passo a Passo');
   lines.push(`## ${title}`);
 
   if (exercise.statement) {

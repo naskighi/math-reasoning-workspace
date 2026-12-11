@@ -135,6 +135,8 @@ export interface MathAssertion {
 
 export interface MathExerciseResult {
   exerciseId: string;
+  /** Titulo definido pelo usuario (usado no modo scratchpad). */
+  title?: string;
   mode: WorkspaceMode;
   assertions: MathAssertion[];
   matchedGoalIds: string[];

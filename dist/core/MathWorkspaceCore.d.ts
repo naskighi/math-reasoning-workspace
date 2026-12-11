@@ -10,6 +10,7 @@ export declare class MathWorkspaceCore {
     private activeEquation;
     private startedAt?;
     private completedAt?;
+    private userTitle?;
     private activeAbortController;
     constructor(options?: WorkspaceCoreOptions);
     setAdapter(adapter: MathEngineAdapter): void;
@@ -19,6 +20,8 @@ export declare class MathWorkspaceCore {
     setVariant(variant: WorkspaceVariant): void;
     getVariant(): WorkspaceVariant;
     setLocale(locale: string): void;
+    getTitle(): string;
+    setTitle(title: string): void;
     getExercise(): MathExercise;
     setExercise(exercise: MathExercise): Promise<void>;
     private registerExerciseDefinitions;

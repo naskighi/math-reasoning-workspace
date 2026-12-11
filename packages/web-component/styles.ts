@@ -82,6 +82,27 @@ export const WORKSPACE_STYLES = `
   color: var(--mrw-text);
 }
 
+.mrw-title-input {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  font-family: inherit;
+}
+
+.mrw-title-input::placeholder {
+  color: var(--mrw-text-muted, #94a3b8);
+  font-weight: 600;
+}
+
+.mrw-title-input:hover,
+.mrw-title-input:focus {
+  border-color: var(--mrw-border, #cbd5e1);
+  outline: none;
+}
+
 .mrw-badges {
   display: flex;
   align-items: center;

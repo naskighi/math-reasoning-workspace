@@ -317,6 +317,16 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     this.render();
   }
 
+  getTitle(): string {
+    return this.core.getTitle();
+  }
+
+  setTitle(title: string): void {
+    this.core.setTitle(title);
+    this.render();
+    this.emit('title-changed', { title: this.core.getTitle() });
+  }
+
   getAssertions(): MathAssertion[] {
     return this.core.getAssertions();
   }
@@ -354,7 +364,9 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     if (assertions.length === 0) return;
 
     const title =
-      exercise.title || (this.variant === 'scratchpad' ? 'Rascunho Matemático' : 'Resolução Passo a Passo');
+      this.core.getTitle() ||
+      exercise.title ||
+      (this.variant === 'scratchpad' ? 'Sem título' : 'Resolução Passo a Passo');
     const fontsDir = (this.getAttribute('fonts-directory') || MathfieldElement.fontsDirectory || '/fonts').replace(/\/+$/, '');
     const fontsCss = String(mathliveFontsCss || '').replace(/url\((["']?)fonts\//g, `url($1${fontsDir}/`);
 
@@ -521,11 +533,34 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     const header = document.createElement('div');
     header.className = 'mrw-header';
 
-    const title = document.createElement('h3');
-    title.className = 'mrw-title';
-    title.textContent =
-      exercise.title || (isScratchpad ? 'Rascunho Matemático' : 'Resolução Passo a Passo');
-    header.appendChild(title);
+    if (isScratchpad && !isReadonly) {
+      const titleInput = document.createElement('input');
+      titleInput.type = 'text';
+      titleInput.className = 'mrw-title mrw-title-input';
+      titleInput.placeholder = 'Sem título';
+      titleInput.maxLength = 120;
+      titleInput.value = this.core.getTitle();
+      titleInput.setAttribute('aria-label', 'Título da sequência');
+      titleInput.addEventListener('input', () => {
+        this.core.setTitle(titleInput.value);
+      });
+      titleInput.addEventListener('change', () => {
+        this.core.setTitle(titleInput.value);
+        this.emit('title-changed', { title: this.core.getTitle() });
+      });
+      titleInput.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter') titleInput.blur();
+      });
+      header.appendChild(titleInput);
+    } else {
+      const title = document.createElement('h3');
+      title.className = 'mrw-title';
+      title.textContent =
+        this.core.getTitle() ||
+        exercise.title ||
+        (isScratchpad ? 'Sem título' : 'Resolução Passo a Passo');
+      header.appendChild(title);
+    }
 
     const badges = document.createElement('div');
     badges.className = 'mrw-badges';
