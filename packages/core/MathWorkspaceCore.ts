@@ -439,7 +439,7 @@ export class MathWorkspaceCore {
       : { valid: false as const, error: parsed.error };
   }
 
-  async addAssertion(rawLatex: string): Promise<AddAssertionResult> {
+  async addAssertion(rawLatex: string, insertIndex?: number): Promise<AddAssertionResult> {
     const parsed = await this.parseAssertionInput(rawLatex);
 
     if (!parsed.valid) {
@@ -461,18 +461,41 @@ export class MathWorkspaceCore {
       this.startedAt = new Date().toISOString();
     }
 
+    const isMidList =
+      insertIndex !== undefined &&
+      insertIndex >= 0 &&
+      insertIndex < this.assertions.length;
     const now = new Date().toISOString();
+    const inheritedDepth = isMidList
+      ? insertIndex > 0
+        ? (this.assertions[insertIndex - 1].depth ?? 0)
+        : 0
+      : this.scope.getActiveDepth();
+
     const assertion: MathAssertion = {
       id: nextId('assert'),
-      sequence: this.assertions.length + 1,
+      sequence: isMidList ? insertIndex + 1 : this.assertions.length + 1,
       kind: 'math',
-      depth: this.scope.getActiveDepth(),
+      depth: inheritedDepth,
       latex: rawLatex.trim(),
       canonical: parsed.canonicalJson,
       status: 'validating',
       hintLevel: 0,
       createdAt: now,
     };
+
+    if (isMidList) {
+      this.assertions.splice(insertIndex, 0, assertion);
+      for (let i = 0; i < this.assertions.length; i++) {
+        this.assertions[i].sequence = i + 1;
+        if (i >= insertIndex) {
+          this.assertions[i].isStale = true;
+        }
+      }
+      await this.revalidateAll();
+      this.recomputeCompletionTimestamp();
+      return { assertion: { ...this.assertions[insertIndex] }, added: true };
+    }
 
     this.assertions.push(assertion);
     this.abortPending();
@@ -488,7 +511,11 @@ export class MathWorkspaceCore {
     return { assertion: { ...assertion }, added: true };
   }
 
-  async addNote(rawText: string, explicitDepth?: number): Promise<AddAssertionResult> {
+  async addNote(
+    rawText: string,
+    explicitDepth?: number,
+    insertIndex?: number
+  ): Promise<AddAssertionResult> {
     const clean = (rawText ?? '').trim();
     if (!clean) {
       return {
@@ -510,7 +537,39 @@ export class MathWorkspaceCore {
       this.startedAt = new Date().toISOString();
     }
 
+    const isMidList =
+      insertIndex !== undefined &&
+      insertIndex >= 0 &&
+      insertIndex < this.assertions.length;
     const headingDepth = parseHeadingDepth(clean);
+
+    if (isMidList) {
+      const fallbackDepth = insertIndex > 0 ? (this.assertions[insertIndex - 1].depth ?? 0) : 0;
+      const depth =
+        explicitDepth !== undefined
+          ? Math.max(0, Math.min(4, explicitDepth))
+          : (headingDepth ?? fallbackDepth);
+      const noteAssertion: MathAssertion = {
+        id: nextId('note'),
+        sequence: insertIndex + 1,
+        kind: 'note',
+        depth,
+        latex: clean,
+        status: 'unverified',
+        stepKind: null,
+        createdAt: new Date().toISOString(),
+      };
+      this.assertions.splice(insertIndex, 0, noteAssertion);
+      for (let i = 0; i < this.assertions.length; i++) {
+        this.assertions[i].sequence = i + 1;
+        if (i >= insertIndex) {
+          this.assertions[i].isStale = true;
+        }
+      }
+      await this.revalidateAll();
+      return { assertion: { ...this.assertions[insertIndex] }, added: true };
+    }
+
     const depth = explicitDepth !== undefined ? Math.max(0, Math.min(4, explicitDepth)) : (headingDepth ?? this.scope.getActiveDepth());
     this.scope.enterScopeAtDepth(depth);
     this.activeEquation = null;

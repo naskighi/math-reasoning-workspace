@@ -36,6 +36,8 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
   private inputKind: 'math' | 'note' = 'math';
   private liveWarningEl: HTMLElement | null = null;
   private editingAssertionId: string | null = null;
+  private insertingAtIndex: number | null = null;
+  private draftValue = '';
   private editorError: string | null = null;
   private isSubmitting = false;
   private initializedFromChildJson = false;
@@ -201,6 +203,8 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
 
   async setExercise(exercise: MathExercise): Promise<void> {
     this.editingAssertionId = null;
+    this.insertingAtIndex = null;
+    this.draftValue = '';
     this.editorError = null;
     await this.core.setExercise(exercise);
     this.clearHistory();
@@ -211,13 +215,17 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     return this.tracked(() => this.addAssertionImpl(latex));
   }
 
-  private async addAssertionImpl(latex: string): Promise<MathAssertion> {
+  async insertAssertionAt(index: number, latex: string): Promise<MathAssertion> {
+    return this.tracked(() => this.addAssertionImpl(latex, index));
+  }
+
+  private async addAssertionImpl(latex: string, insertIndex?: number): Promise<MathAssertion> {
     this.isSubmitting = true;
     this.editorError = null;
     this.emit('assertion-validation-started', { latex });
 
     try {
-      const res = await this.core.addAssertion(latex);
+      const res = await this.core.addAssertion(latex, insertIndex);
       if (!res.added) {
         this.editorError = res.assertion.feedback?.message || 'Sintaxe inválida.';
         this.announce(this.editorError);
@@ -228,6 +236,7 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
       if (this.mathInput) {
         this.mathInput.value = '';
       }
+      this.draftValue = '';
 
       this.emit('assertion-added', { assertion: res.assertion });
       this.emit('assertion-validated', { assertion: res.assertion });
@@ -255,17 +264,22 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     return this.tracked(() => this.addNoteImpl(rawText));
   }
 
-  private async addNoteImpl(rawText: string): Promise<MathAssertion> {
+  async insertNoteAt(index: number, rawText: string): Promise<MathAssertion> {
+    return this.tracked(() => this.addNoteImpl(rawText, index));
+  }
+
+  private async addNoteImpl(rawText: string, insertIndex?: number): Promise<MathAssertion> {
     this.isSubmitting = true;
     this.editorError = null;
     try {
-      const res = await this.core.addNote(rawText);
+      const res = await this.core.addNote(rawText, undefined, insertIndex);
       if (!res.added) {
         this.editorError = res.assertion.feedback?.message || 'Digite um título ou comentário.';
         this.render();
         return res.assertion;
       }
       if (this.noteInput) this.noteInput.value = '';
+      this.draftValue = '';
       this.emit('assertion-added', { assertion: res.assertion });
       this.render();
       return res.assertion;
@@ -293,6 +307,7 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
       }
 
       this.editingAssertionId = null;
+      this.draftValue = '';
       if (this.mathInput) {
         this.mathInput.value = '';
       }
@@ -320,7 +335,9 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     await this.core.removeAssertion(id);
     if (this.editingAssertionId === id) {
       this.editingAssertionId = null;
+      this.draftValue = '';
     }
+    this.insertingAtIndex = null;
     this.emit('assertion-removed', { id });
     this.render();
   }
@@ -411,6 +428,8 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     this.applyingHistory = true;
     try {
       this.editingAssertionId = null;
+      this.insertingAtIndex = null;
+      this.draftValue = '';
       this.editorError = null;
       await this.core.restoreResult(snap);
     } finally {
@@ -455,6 +474,8 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     this.core.reset();
     this.pushHistoryIfChanged(before);
     this.editingAssertionId = null;
+    this.insertingAtIndex = null;
+    this.draftValue = '';
     this.inputKind = 'math';
     this.editorError = null;
     if (this.mathInput) this.mathInput.value = '';
@@ -463,11 +484,54 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
   }
 
   focusEditor(): void {
+    if (!this.readonly && this.editingAssertionId === null && this.insertingAtIndex === null) {
+      this.startInsertingAt(this.core.getAssertions().length, this.inputKind);
+      return;
+    }
+    this.focusActiveInlineInput();
+  }
+
+  private focusActiveInlineInput(): void {
     if (this.inputKind === 'note') {
-      this.noteInput?.focus();
+      if (this.noteInput) {
+        this.noteInput.focus();
+        const len = this.noteInput.value.length;
+        this.noteInput.setSelectionRange?.(len, len);
+      }
     } else {
       this.mathInput?.focus();
     }
+  }
+
+  private startEditingAssertion(item: MathAssertion): void {
+    this.editingAssertionId = item.id;
+    this.insertingAtIndex = null;
+    this.inputKind = item.kind === 'note' ? 'note' : 'math';
+    this.draftValue = item.latex;
+    this.editorError = null;
+    this.render();
+    this.focusActiveInlineInput();
+  }
+
+  private startInsertingAt(index: number, kind: 'math' | 'note'): void {
+    const len = this.core.getAssertions().length;
+    this.editingAssertionId = null;
+    this.insertingAtIndex = Math.max(0, Math.min(index, len));
+    this.inputKind = kind;
+    this.draftValue = '';
+    this.editorError = null;
+    this.render();
+    this.focusActiveInlineInput();
+  }
+
+  private cancelInlineEditor(): void {
+    this.editingAssertionId = null;
+    this.insertingAtIndex = null;
+    this.draftValue = '';
+    this.editorError = null;
+    if (this.mathInput) this.mathInput.value = '';
+    if (this.noteInput) this.noteInput.value = '';
+    this.render();
   }
 
   printSequence(): void {
@@ -603,29 +667,83 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
 
   private async handleSubmitFromEditor(): Promise<void> {
     if (this.readonly || this.isSubmitting) return;
-    if (this.inputKind === 'note') {
-      if (!this.noteInput) return;
-      const text = this.noteInput.value?.trim() ?? '';
-      if (this.editingAssertionId) {
-        await this.updateAssertion(this.editingAssertionId, text);
-      } else {
-        await this.addNote(text);
+    const rawValue =
+      this.inputKind === 'note'
+        ? (this.noteInput?.value ?? this.draftValue)
+        : (this.mathInput?.value ?? this.draftValue);
+    const trimmed = rawValue.trim();
+
+    if (this.editingAssertionId) {
+      const targetId = this.editingAssertionId;
+      this.draftValue = rawValue;
+      await this.updateAssertion(targetId, trimmed);
+      if (this.editorError) {
+        this.focusActiveInlineInput();
       }
-      this.focusEditor();
       return;
     }
-    if (!this.mathInput) return;
-    const latex = this.mathInput.value?.trim() ?? '';
-    if (this.editingAssertionId) {
-      await this.updateAssertion(this.editingAssertionId, latex);
-    } else {
-      await this.addAssertion(latex);
+
+    if (this.insertingAtIndex !== null) {
+      if (!trimmed) {
+        this.cancelInlineEditor();
+        return;
+      }
+      const prevLen = this.core.getAssertions().length;
+      const targetIdx = this.insertingAtIndex;
+      const wasAppendingAtEnd = targetIdx >= prevLen;
+      this.draftValue = rawValue;
+
+      if (this.inputKind === 'note') {
+        if (wasAppendingAtEnd) {
+          await this.addNote(trimmed);
+        } else {
+          await this.insertNoteAt(targetIdx, trimmed);
+        }
+      } else {
+        if (wasAppendingAtEnd) {
+          await this.addAssertion(trimmed);
+        } else {
+          await this.insertAssertionAt(targetIdx, trimmed);
+        }
+      }
+
+      if (!this.editorError) {
+        if (wasAppendingAtEnd) {
+          this.insertingAtIndex = this.core.getAssertions().length;
+          this.inputKind = 'math';
+          this.draftValue = '';
+          this.render();
+          this.focusActiveInlineInput();
+        } else {
+          this.insertingAtIndex = null;
+          this.draftValue = '';
+          this.render();
+        }
+      } else {
+        this.focusActiveInlineInput();
+      }
+      return;
     }
-    this.focusEditor();
+
+    if (this.inputKind === 'note') {
+      await this.addNote(trimmed);
+    } else {
+      await this.addAssertion(trimmed);
+    }
   }
 
   private render(): void {
-    const preservedValue = this.mathInput?.value ?? '';
+    if (this.editingAssertionId !== null || this.insertingAtIndex !== null) {
+      if (this.inputKind === 'note' && this.noteInput) {
+        this.draftValue = this.noteInput.value ?? this.draftValue;
+      } else if (this.inputKind === 'math' && this.mathInput) {
+        this.draftValue = this.mathInput.value ?? this.draftValue;
+      }
+    }
+    this.mathInput = null;
+    this.noteInput = null;
+    this.liveWarningEl = null;
+
     const exercise = this.core.getExercise();
     const assertions = this.core.getAssertions();
     const result = this.core.getResult();
@@ -801,19 +919,83 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
       shell.appendChild(goalsBox);
     }
 
-    // Assertions history
+    // Assertions history (with inline editing & contextual mid-list insertion)
     const history = document.createElement('div');
     history.className = 'mrw-history';
     if (assertions.length === 0) {
-      const empty = document.createElement('div');
-      empty.className = 'mrw-empty';
-      empty.textContent = isScratchpad
-        ? 'Digite expressões, funções (ex.: f(x) = x^2 + 3x) ou derivadas para testar livremente.'
-        : 'Nenhuma etapa adicionada ainda. Escreva sua primeira afirmação abaixo.';
-      history.appendChild(empty);
+      if (!isReadonly && this.insertingAtIndex === 0) {
+        history.appendChild(
+          this.renderInlineEditor({
+            mode: 'insert',
+            kind: this.inputKind,
+            insertIndex: 0,
+            depth: 0,
+            exercise,
+            assertions,
+          })
+        );
+      } else {
+        const empty = document.createElement('div');
+        empty.className = `mrw-empty${!isReadonly ? ' is-clickable' : ''}`;
+        empty.textContent = isScratchpad
+          ? 'Clique aqui ou em "+ Nova fórmula" para testar expressões, funções ou derivadas.'
+          : 'Nenhuma etapa adicionada ainda. Clique aqui ou em "+ Nova fórmula" para começar.';
+        if (!isReadonly) {
+          empty.addEventListener('click', () => {
+            this.startInsertingAt(0, 'math');
+          });
+        }
+        history.appendChild(empty);
+      }
     } else {
       for (let i = 0; i < assertions.length; i++) {
-        history.appendChild(this.renderAssertionRow(assertions[i], isReadonly, i, assertions.length));
+        if (i > 0 && !isReadonly) {
+          if (this.insertingAtIndex === i) {
+            const prevDepth = assertions[i - 1]?.depth ?? 0;
+            history.appendChild(
+              this.renderInlineEditor({
+                mode: 'insert',
+                kind: this.inputKind,
+                insertIndex: i,
+                depth: prevDepth,
+                exercise,
+                assertions,
+              })
+            );
+          } else {
+            history.appendChild(this.renderInsertZone(i));
+          }
+        }
+
+        const item = assertions[i];
+        if (!isReadonly && this.editingAssertionId === item.id) {
+          history.appendChild(
+            this.renderInlineEditor({
+              mode: 'edit',
+              kind: item.kind === 'note' ? 'note' : 'math',
+              item,
+              depth: item.depth ?? 0,
+              exercise,
+              assertions,
+            })
+          );
+        } else {
+          history.appendChild(this.renderAssertionRow(item, isReadonly, i, assertions.length));
+        }
+      }
+
+      if (!isReadonly && this.insertingAtIndex === assertions.length) {
+        const lastDepth = assertions[assertions.length - 1]?.depth ?? 0;
+        history.appendChild(
+          this.renderInlineEditor({
+            mode: 'insert',
+            kind: this.inputKind,
+            insertIndex: assertions.length,
+            depth: lastDepth,
+            exercise,
+            assertions,
+          })
+        );
       }
     }
     shell.appendChild(history);
@@ -826,239 +1008,29 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
       shell.appendChild(banner);
     }
 
-    // Editor
-    if (!isReadonly) {
-      const editorBox = document.createElement('div');
-      editorBox.className = 'mrw-editor-box';
+    // Compact inline add bar (replaces fixed bottom editor box)
+    if (!isReadonly && this.insertingAtIndex !== assertions.length) {
+      const addBar = document.createElement('div');
+      addBar.className = 'mrw-inline-add-bar';
 
-      const symbols = this.collectUsedSymbols(exercise, assertions);
-      if (symbols.length > 0) {
-        const barWrap = document.createElement('div');
-        barWrap.className = 'mrw-symbol-bar-wrap';
-
-        const prevBtn = document.createElement('button');
-        prevBtn.type = 'button';
-        prevBtn.className = 'mrw-symbol-nav';
-        prevBtn.textContent = '‹';
-        prevBtn.title = 'Símbolos anteriores';
-        prevBtn.setAttribute('aria-label', 'Rolar símbolos para a esquerda');
-        prevBtn.hidden = true;
-
-        const bar = document.createElement('div');
-        bar.className = 'mrw-symbol-bar';
-        bar.setAttribute('aria-label', 'Símbolos e variáveis usados');
-
-        const nextBtn = document.createElement('button');
-        nextBtn.type = 'button';
-        nextBtn.className = 'mrw-symbol-nav';
-        nextBtn.textContent = '›';
-        nextBtn.title = 'Próximos símbolos';
-        nextBtn.setAttribute('aria-label', 'Rolar símbolos para a direita');
-        nextBtn.hidden = true;
-
-        for (const sym of symbols) {
-          const chip = document.createElement('button');
-          chip.type = 'button';
-          chip.className = 'mrw-symbol-chip';
-          chip.title = `Inserir ${sym}`;
-          chip.setAttribute('aria-label', `Inserir ${sym}`);
-          const symEl = this.createStaticMath(sym, 'mrw-static-math');
-          symEl.setAttribute('tabindex', '-1');
-          symEl.setAttribute('aria-hidden', 'true');
-          (symEl as HTMLElement & { inert?: boolean }).inert = true;
-          symEl.style.pointerEvents = 'none';
-          const cover = document.createElement('span');
-          cover.className = 'mrw-chip-cover';
-          cover.setAttribute('aria-hidden', 'true');
-          chip.append(symEl, cover);
-          chip.addEventListener('pointerdown', (e) => e.preventDefault());
-          chip.addEventListener('mousedown', (e) => e.preventDefault());
-          chip.addEventListener('click', (e) => {
-            e.preventDefault();
-            if (!this.mathInput) return;
-            const before = this.mathInput.value || '';
-            if (typeof this.mathInput.focus === 'function') {
-              this.mathInput.focus();
-            }
-            let inserted = false;
-            if (typeof this.mathInput.insert === 'function') {
-              inserted = Boolean(
-                this.mathInput.insert(sym, { focus: true, selectionMode: 'after' })
-              );
-            }
-            const after = this.mathInput.value || '';
-            if (!inserted && after === before) {
-              this.mathInput.value = `${before}${sym}`;
-              if (typeof this.mathInput.focus === 'function') {
-                this.mathInput.focus();
-              }
-            }
-            this.updateLiveTextWarning(this.mathInput);
-          });
-          bar.appendChild(chip);
-        }
-
-        const updateNavState = () => {
-          const hasOverflow = bar.scrollWidth > bar.clientWidth + 2;
-          prevBtn.hidden = !hasOverflow;
-          nextBtn.hidden = !hasOverflow;
-          if (hasOverflow) {
-            prevBtn.disabled = bar.scrollLeft <= 1;
-            nextBtn.disabled = bar.scrollLeft + bar.clientWidth >= bar.scrollWidth - 1;
-          }
-        };
-
-        prevBtn.addEventListener('mousedown', (e) => e.preventDefault());
-        nextBtn.addEventListener('mousedown', (e) => e.preventDefault());
-        prevBtn.addEventListener('click', () => {
-          if (typeof bar.scrollBy === 'function') {
-            bar.scrollBy({ left: -140, behavior: 'smooth' });
-          } else {
-            bar.scrollLeft = Math.max(0, bar.scrollLeft - 140);
-          }
-        });
-        nextBtn.addEventListener('click', () => {
-          if (typeof bar.scrollBy === 'function') {
-            bar.scrollBy({ left: 140, behavior: 'smooth' });
-          } else {
-            bar.scrollLeft += 140;
-          }
-        });
-        bar.addEventListener('scroll', updateNavState, { passive: true });
-        if (typeof ResizeObserver === 'function') {
-          const ro = new ResizeObserver(updateNavState);
-          ro.observe(bar);
-        }
-        if (typeof requestAnimationFrame === 'function') {
-          requestAnimationFrame(updateNavState);
-        }
-
-        barWrap.append(prevBtn, bar, nextBtn);
-        editorBox.appendChild(barWrap);
-      }
-
-      const row = document.createElement('div');
-      row.className = 'mrw-editor-row';
-
-      const modeToggle = document.createElement('button');
-      modeToggle.type = 'button';
-      modeToggle.className = `mrw-mode-toggle${this.inputKind === 'note' ? ' is-active' : ''}`;
-      modeToggle.textContent = this.inputKind === 'note' ? '¶' : 'fx';
-      modeToggle.title =
-        this.inputKind === 'note'
-          ? 'Modo Título/Comentário ativo (clique para voltar para Fórmula)'
-          : 'Modo Fórmula ativo (clique para adicionar Título/Comentário de seção)';
-      modeToggle.setAttribute('aria-label', modeToggle.title);
-      modeToggle.addEventListener('click', () => {
-        this.inputKind = this.inputKind === 'math' ? 'note' : 'math';
-        this.editorError = null;
-        this.render();
-        this.focusEditor();
+      const addMathBtn = document.createElement('button');
+      addMathBtn.type = 'button';
+      addMathBtn.className = 'mrw-btn mrw-btn-primary mrw-btn-sm mrw-add-math-btn';
+      addMathBtn.textContent = '+ Nova fórmula';
+      addMathBtn.addEventListener('click', () => {
+        this.startInsertingAt(assertions.length, 'math');
       });
-      row.appendChild(modeToggle);
 
-      if (this.inputKind === 'note') {
-        const noteIn = document.createElement('input');
-        noteIn.type = 'text';
-        noteIn.className = 'mrw-note-input';
-        noteIn.placeholder = 'Título de seção ou comentário (Enter para adicionar)...';
-        noteIn.value = this.noteInput?.value ?? '';
-        noteIn.addEventListener('keydown', (e: KeyboardEvent) => {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            void this.handleSubmitFromEditor();
-          }
-        });
-        this.noteInput = noteIn;
-        this.mathInput = null;
-        row.appendChild(noteIn);
-      } else {
-        const mf = (typeof MathfieldElement === 'function'
-          ? new MathfieldElement()
-          : document.createElement('math-field')) as MathfieldElement;
-        configureMathfieldSandbox(mf, false);
-        mf.className = 'mrw-math-input';
-        mf.setAttribute('aria-label', 'Editor de expressão matemática');
-        if ('defaultMode' in mf) {
-          mf.defaultMode = 'math';
-        }
-        mf.value = preservedValue;
-        mf.addEventListener('mode-change', () => {
-          if (mf.mode === 'text') {
-            mf.mode = 'math';
-            this.announce('Modo matemático mantido para evitar texto comum.');
-          }
-        });
-        mf.addEventListener('input', () => {
-          const normalizedSup = normalizeExponentInput(mf.value ?? '');
-          if (normalizedSup !== (mf.value ?? '')) {
-            mf.value = normalizedSup;
-          }
-          this.updateLiveTextWarning(mf);
-        });
-        mf.addEventListener('keydown', (e: KeyboardEvent) => {
-          if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault();
-            void this.handleSubmitFromEditor();
-          }
-        });
-        this.mathInput = mf;
-        this.noteInput = null;
-        row.appendChild(mf);
-      }
-
-      const submitBtn = document.createElement('button');
-      submitBtn.type = 'button';
-      submitBtn.className = 'mrw-btn mrw-btn-primary';
-      submitBtn.textContent =
-        this.inputKind === 'note'
-          ? this.editingAssertionId
-            ? 'Atualizar nota'
-            : 'Adicionar nota'
-          : this.editingAssertionId
-            ? 'Atualizar etapa'
-            : 'Validar etapa';
-      submitBtn.addEventListener('click', () => {
-        void this.handleSubmitFromEditor();
+      const addNoteBtn = document.createElement('button');
+      addNoteBtn.type = 'button';
+      addNoteBtn.className = 'mrw-btn mrw-btn-sm mrw-add-note-btn';
+      addNoteBtn.textContent = '+ Novo subtítulo / nota';
+      addNoteBtn.addEventListener('click', () => {
+        this.startInsertingAt(assertions.length, 'note');
       });
-      row.appendChild(submitBtn);
 
-      if (this.editingAssertionId) {
-        const cancelBtn = document.createElement('button');
-        cancelBtn.type = 'button';
-        cancelBtn.className = 'mrw-btn';
-        cancelBtn.textContent = 'Cancelar';
-        cancelBtn.addEventListener('click', () => {
-          this.editingAssertionId = null;
-          if (this.mathInput) this.mathInput.value = '';
-          if (this.noteInput) this.noteInput.value = '';
-          this.editorError = null;
-          this.render();
-        });
-        row.appendChild(cancelBtn);
-      }
-
-      editorBox.appendChild(row);
-
-      const liveWarn = document.createElement('div');
-      liveWarn.className = 'mrw-editor-warning';
-      liveWarn.setAttribute('role', 'status');
-      liveWarn.hidden = true;
-      this.liveWarningEl = liveWarn;
-      editorBox.appendChild(liveWarn);
-      if (this.mathInput) {
-        this.updateLiveTextWarning(this.mathInput);
-      }
-
-      if (this.editorError) {
-        const errDiv = document.createElement('div');
-        errDiv.className = 'mrw-editor-error';
-        errDiv.setAttribute('role', 'alert');
-        errDiv.textContent = this.editorError;
-        editorBox.appendChild(errDiv);
-      }
-
-      shell.appendChild(editorBox);
+      addBar.append(addMathBtn, addNoteBtn);
+      shell.appendChild(addBar);
     }
 
     // Accessible live region
@@ -1081,10 +1053,21 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     const depth = item.depth ?? 0;
     const row = document.createElement('div');
     row.className = isNote
-      ? `mrw-step-row is-note${depth > 0 ? ' is-nested' : ''}`
-      : `mrw-step-row status-${item.status}${item.isStale ? ' is-stale' : ''}${depth > 0 ? ' is-nested' : ''}`;
+      ? `mrw-step-row is-note${depth > 0 ? ' is-nested' : ''}${!isReadonly ? ' is-editable' : ''}`
+      : `mrw-step-row status-${item.status}${item.isStale ? ' is-stale' : ''}${depth > 0 ? ' is-nested' : ''}${!isReadonly ? ' is-editable' : ''}`;
     if (depth > 0) {
       row.style.setProperty('--mrw-depth', String(depth));
+    }
+
+    if (!isReadonly) {
+      row.title = isNote ? 'Clique para editar subtítulo' : 'Clique para editar fórmula';
+      row.addEventListener('click', (ev) => {
+        const target = ev.target as HTMLElement | null;
+        if (target?.closest('button, a, input, .mrw-step-actions, .mrw-hints')) return;
+        const selection = typeof window !== 'undefined' ? window.getSelection?.() : null;
+        if (selection && selection.toString().length > 0) return;
+        this.startEditingAssertion(item);
+      });
     }
 
     const top = document.createElement('div');
@@ -1190,18 +1173,7 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
       editBtn.innerHTML =
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>';
       editBtn.addEventListener('click', () => {
-        this.editingAssertionId = item.id;
-        this.inputKind = isNote ? 'note' : 'math';
-        this.editorError = null;
-        this.render();
-        if (isNote && this.noteInput) {
-          this.noteInput.value = item.latex;
-          this.noteInput.focus();
-        } else if (this.mathInput) {
-          this.mathInput.value = item.latex;
-          this.updateLiveTextWarning(this.mathInput);
-          this.mathInput.focus();
-        }
+        this.startEditingAssertion(item);
       });
       actions.appendChild(editBtn);
 
@@ -1271,6 +1243,325 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     return row;
   }
 
+  private renderInsertZone(index: number): HTMLElement {
+    const zone = document.createElement('div');
+    zone.className = 'mrw-insert-zone';
+    zone.dataset.insertIndex = String(index);
+
+    const line = document.createElement('div');
+    line.className = 'mrw-insert-line';
+    line.setAttribute('aria-hidden', 'true');
+
+    const actions = document.createElement('div');
+    actions.className = 'mrw-insert-actions';
+
+    const addMathBtn = document.createElement('button');
+    addMathBtn.type = 'button';
+    addMathBtn.className = 'mrw-insert-btn';
+    addMathBtn.dataset.insertMath = String(index);
+    addMathBtn.textContent = '+ fórmula';
+    addMathBtn.title = 'Inserir fórmula aqui';
+    addMathBtn.addEventListener('click', () => {
+      this.startInsertingAt(index, 'math');
+    });
+
+    const addNoteBtn = document.createElement('button');
+    addNoteBtn.type = 'button';
+    addNoteBtn.className = 'mrw-insert-btn';
+    addNoteBtn.dataset.insertNote = String(index);
+    addNoteBtn.textContent = '+ nota';
+    addNoteBtn.title = 'Inserir subtítulo ou nota aqui';
+    addNoteBtn.addEventListener('click', () => {
+      this.startInsertingAt(index, 'note');
+    });
+
+    actions.append(addMathBtn, addNoteBtn);
+    zone.append(line, actions);
+    return zone;
+  }
+
+  private renderSymbolBar(exercise: MathExercise, assertions: MathAssertion[]): HTMLElement | null {
+    const symbols = this.collectUsedSymbols(exercise, assertions);
+    if (symbols.length === 0) return null;
+
+    const barWrap = document.createElement('div');
+    barWrap.className = 'mrw-symbol-bar-wrap';
+
+    const prevBtn = document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.className = 'mrw-symbol-nav';
+    prevBtn.textContent = '‹';
+    prevBtn.title = 'Símbolos anteriores';
+    prevBtn.setAttribute('aria-label', 'Rolar símbolos para a esquerda');
+    prevBtn.hidden = true;
+
+    const bar = document.createElement('div');
+    bar.className = 'mrw-symbol-bar';
+    bar.setAttribute('aria-label', 'Símbolos e variáveis usados');
+
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'mrw-symbol-nav';
+    nextBtn.textContent = '›';
+    nextBtn.title = 'Próximos símbolos';
+    nextBtn.setAttribute('aria-label', 'Rolar símbolos para a direita');
+    nextBtn.hidden = true;
+
+    for (const sym of symbols) {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'mrw-symbol-chip';
+      chip.title = `Inserir ${sym}`;
+      chip.setAttribute('aria-label', `Inserir ${sym}`);
+      const symEl = this.createStaticMath(sym, 'mrw-static-math');
+      symEl.setAttribute('tabindex', '-1');
+      symEl.setAttribute('aria-hidden', 'true');
+      (symEl as HTMLElement & { inert?: boolean }).inert = true;
+      symEl.style.pointerEvents = 'none';
+      const cover = document.createElement('span');
+      cover.className = 'mrw-chip-cover';
+      cover.setAttribute('aria-hidden', 'true');
+      chip.append(symEl, cover);
+      chip.addEventListener('pointerdown', (e) => e.preventDefault());
+      chip.addEventListener('mousedown', (e) => e.preventDefault());
+      chip.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (!this.mathInput) return;
+        const before = this.mathInput.value || '';
+        if (typeof this.mathInput.focus === 'function') {
+          this.mathInput.focus();
+        }
+        let inserted = false;
+        if (typeof this.mathInput.insert === 'function') {
+          inserted = Boolean(
+            this.mathInput.insert(sym, { focus: true, selectionMode: 'after' })
+          );
+        }
+        const after = this.mathInput.value || '';
+        if (!inserted && after === before) {
+          this.mathInput.value = `${before}${sym}`;
+          if (typeof this.mathInput.focus === 'function') {
+            this.mathInput.focus();
+          }
+        }
+        this.draftValue = this.mathInput.value ?? '';
+        this.updateLiveTextWarning(this.mathInput);
+      });
+      bar.appendChild(chip);
+    }
+
+    const updateNavState = () => {
+      const hasOverflow = bar.scrollWidth > bar.clientWidth + 2;
+      prevBtn.hidden = !hasOverflow;
+      nextBtn.hidden = !hasOverflow;
+      if (hasOverflow) {
+        prevBtn.disabled = bar.scrollLeft <= 1;
+        nextBtn.disabled = bar.scrollLeft + bar.clientWidth >= bar.scrollWidth - 1;
+      }
+    };
+
+    prevBtn.addEventListener('mousedown', (e) => e.preventDefault());
+    nextBtn.addEventListener('mousedown', (e) => e.preventDefault());
+    prevBtn.addEventListener('click', () => {
+      if (typeof bar.scrollBy === 'function') {
+        bar.scrollBy({ left: -140, behavior: 'smooth' });
+      } else {
+        bar.scrollLeft = Math.max(0, bar.scrollLeft - 140);
+      }
+    });
+    nextBtn.addEventListener('click', () => {
+      if (typeof bar.scrollBy === 'function') {
+        bar.scrollBy({ left: 140, behavior: 'smooth' });
+      } else {
+        bar.scrollLeft += 140;
+      }
+    });
+    bar.addEventListener('scroll', updateNavState, { passive: true });
+    if (typeof ResizeObserver === 'function') {
+      const ro = new ResizeObserver(updateNavState);
+      ro.observe(bar);
+    }
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(updateNavState);
+    }
+
+    barWrap.append(prevBtn, bar, nextBtn);
+    return barWrap;
+  }
+
+  private renderInlineEditor(opts: {
+    mode: 'edit' | 'insert';
+    kind: 'math' | 'note';
+    item?: MathAssertion;
+    insertIndex?: number;
+    depth: number;
+    exercise: MathExercise;
+    assertions: MathAssertion[];
+  }): HTMLElement {
+    const { mode, kind, item, depth, exercise, assertions } = opts;
+    const box = document.createElement('div');
+    box.className = `mrw-step-row is-editing${depth > 0 ? ' is-nested' : ''}`;
+    if (depth > 0) {
+      box.style.setProperty('--mrw-depth', String(depth));
+    }
+
+    const headerRow = document.createElement('div');
+    headerRow.className = 'mrw-inline-editor-header';
+
+    const label = document.createElement('span');
+    label.className = 'mrw-inline-editor-label';
+    label.textContent =
+      mode === 'edit'
+        ? kind === 'note'
+          ? 'Editando subtítulo'
+          : `Editando etapa #${item?.sequence ?? ''}`
+        : kind === 'note'
+          ? 'Novo subtítulo / nota'
+          : 'Nova fórmula';
+    headerRow.appendChild(label);
+
+    const hint = document.createElement('span');
+    hint.className = 'mrw-inline-editor-hint';
+    hint.textContent = 'Enter salva · Esc cancela';
+    headerRow.appendChild(hint);
+
+    box.appendChild(headerRow);
+
+    if (kind === 'math') {
+      const symbolBar = this.renderSymbolBar(exercise, assertions);
+      if (symbolBar) {
+        box.appendChild(symbolBar);
+      }
+    }
+
+    const row = document.createElement('div');
+    row.className = 'mrw-editor-row';
+
+    if (mode === 'insert') {
+      const modeToggle = document.createElement('button');
+      modeToggle.type = 'button';
+      modeToggle.className = `mrw-mode-toggle${kind === 'note' ? ' is-active' : ''}`;
+      modeToggle.textContent = kind === 'note' ? '¶' : 'fx';
+      modeToggle.title =
+        kind === 'note'
+          ? 'Modo Título/Comentário ativo (clique para voltar para Fórmula)'
+          : 'Modo Fórmula ativo (clique para adicionar Título/Comentário de seção)';
+      modeToggle.setAttribute('aria-label', modeToggle.title);
+      modeToggle.addEventListener('click', () => {
+        this.inputKind = kind === 'math' ? 'note' : 'math';
+        this.editorError = null;
+        this.render();
+        this.focusActiveInlineInput();
+      });
+      row.appendChild(modeToggle);
+    }
+
+    if (kind === 'note') {
+      const noteIn = document.createElement('input');
+      noteIn.type = 'text';
+      noteIn.className = 'mrw-note-input';
+      noteIn.placeholder = 'Título de seção ou comentário (Enter para salvar)...';
+      noteIn.value = this.draftValue;
+      noteIn.addEventListener('input', () => {
+        this.draftValue = noteIn.value;
+      });
+      noteIn.addEventListener('keydown', (e: KeyboardEvent) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          void this.handleSubmitFromEditor();
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          this.cancelInlineEditor();
+        }
+      });
+      this.noteInput = noteIn;
+      this.mathInput = null;
+      row.appendChild(noteIn);
+    } else {
+      const mf = (typeof MathfieldElement === 'function'
+        ? new MathfieldElement()
+        : document.createElement('math-field')) as MathfieldElement;
+      configureMathfieldSandbox(mf, false);
+      mf.className = 'mrw-math-input';
+      mf.setAttribute('aria-label', 'Editor de expressão matemática');
+      if ('defaultMode' in mf) {
+        mf.defaultMode = 'math';
+      }
+      mf.value = this.draftValue;
+      mf.addEventListener('mode-change', () => {
+        if (mf.mode === 'text') {
+          mf.mode = 'math';
+          this.announce('Modo matemático mantido para evitar texto comum.');
+        }
+      });
+      mf.addEventListener('input', () => {
+        const normalizedSup = normalizeExponentInput(mf.value ?? '');
+        if (normalizedSup !== (mf.value ?? '')) {
+          mf.value = normalizedSup;
+        }
+        this.draftValue = mf.value ?? '';
+        this.updateLiveTextWarning(mf);
+      });
+      mf.addEventListener('keydown', (e: KeyboardEvent) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          void this.handleSubmitFromEditor();
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          this.cancelInlineEditor();
+        }
+      });
+      this.mathInput = mf;
+      this.noteInput = null;
+      row.appendChild(mf);
+    }
+
+    const submitBtn = document.createElement('button');
+    submitBtn.type = 'button';
+    submitBtn.className = 'mrw-btn mrw-btn-primary mrw-btn-sm';
+    submitBtn.textContent =
+      mode === 'edit'
+        ? 'Salvar'
+        : kind === 'note'
+          ? 'Adicionar nota'
+          : 'Validar etapa';
+    submitBtn.addEventListener('click', () => {
+      void this.handleSubmitFromEditor();
+    });
+    row.appendChild(submitBtn);
+
+    const cancelBtn = document.createElement('button');
+    cancelBtn.type = 'button';
+    cancelBtn.className = 'mrw-btn mrw-btn-sm mrw-cancel-inline-btn';
+    cancelBtn.textContent = 'Cancelar';
+    cancelBtn.addEventListener('click', () => {
+      this.cancelInlineEditor();
+    });
+    row.appendChild(cancelBtn);
+
+    box.appendChild(row);
+
+    const liveWarn = document.createElement('div');
+    liveWarn.className = 'mrw-editor-warning';
+    liveWarn.setAttribute('role', 'status');
+    liveWarn.hidden = true;
+    this.liveWarningEl = liveWarn;
+    box.appendChild(liveWarn);
+    if (this.mathInput) {
+      this.updateLiveTextWarning(this.mathInput);
+    }
+
+    if (this.editorError) {
+      const errDiv = document.createElement('div');
+      errDiv.className = 'mrw-editor-error';
+      errDiv.setAttribute('role', 'alert');
+      errDiv.textContent = this.editorError;
+      box.appendChild(errDiv);
+    }
+
+    return box;
+  }
+
   private updateLiveTextWarning(mf: MathfieldElement): void {
     const warnEl = this.liveWarningEl;
     if (!warnEl) return;
@@ -1299,6 +1590,7 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     fixBtn.textContent = 'Converter para fórmula';
     fixBtn.addEventListener('click', () => {
       mf.value = convertNonMathTextToFormula(mf.value ?? '');
+      this.draftValue = mf.value ?? '';
       this.editorError = null;
       this.updateLiveTextWarning(mf);
       mf.focus();

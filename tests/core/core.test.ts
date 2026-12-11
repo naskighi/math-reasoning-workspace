@@ -212,4 +212,26 @@ describe('Normalização pt-BR conservadora e avaliador AST seguro', () => {
     const deriv = await core.addAssertion("f'(x) = 2x + 3");
     expect(deriv.assertion.status).toBe('correct');
   });
+
+  it('suporta inserção de fórmula e nota no meio da lista com renumeração e revalidação em cascata', async () => {
+    const core = new MathWorkspaceCore({ variant: 'scratchpad' });
+    await core.addAssertion('x = 2');
+    await core.addAssertion('y = x + 3');
+    // Antes de definir z = 5, y = 5 é válido; se inserirmos x = 10 no meio, y = x + 3 continua válido e z = y = 13 muda
+    await core.addAssertion('y = 5');
+
+    // Inserir nota antes de y = x + 3 (índice 1)
+    const noteRes = await core.addNote('Cálculo intermediário', undefined, 1);
+    expect(noteRes.added).toBe(true);
+    expect(core.getAssertions().map((a) => a.sequence)).toEqual([1, 2, 3, 4]);
+    expect(core.getAssertions()[1].kind).toBe('note');
+
+    // Inserir nova definição w = 2x no índice 2
+    const insRes = await core.addAssertion('w = 2x', 2);
+    expect(insRes.added).toBe(true);
+    expect(insRes.assertion.status).toBe('correct');
+    expect(core.getAssertions().map((a) => a.sequence)).toEqual([1, 2, 3, 4, 5]);
+    expect(core.getAssertions()[2].latex).toBe('w = 2x');
+    expect(core.getAssertions()[4].status).toBe('correct');
+  });
 });

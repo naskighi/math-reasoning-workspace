@@ -1,6 +1,6 @@
 {
   "name": "math-reasoning-workspace",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Independent framework-agnostic Web Component for step-by-step mathematical reasoning and symbolic validation.",
   "type": "module",
   "main": "./dist/math-reasoning-workspace.es.js",

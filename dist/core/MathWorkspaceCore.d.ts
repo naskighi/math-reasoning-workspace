@@ -33,8 +33,8 @@ export declare class MathWorkspaceCore {
     private hasTopLevelComma;
     private resolveInlineDerivatives;
     private parseAssertionInput;
-    addAssertion(rawLatex: string): Promise<AddAssertionResult>;
-    addNote(rawText: string, explicitDepth?: number): Promise<AddAssertionResult>;
+    addAssertion(rawLatex: string, insertIndex?: number): Promise<AddAssertionResult>;
+    addNote(rawText: string, explicitDepth?: number, insertIndex?: number): Promise<AddAssertionResult>;
     moveAssertion(id: string, direction: 'up' | 'down'): Promise<boolean>;
     setAssertionDepth(id: string, depth: number): Promise<boolean>;
     updateAssertion(id: string, newRawLatex: string): Promise<AddAssertionResult>;

@@ -9,6 +9,8 @@ export declare class MathReasoningWorkspaceElement extends HTMLElement {
     private inputKind;
     private liveWarningEl;
     private editingAssertionId;
+    private insertingAtIndex;
+    private draftValue;
     private editorError;
     private isSubmitting;
     private initializedFromChildJson;
@@ -40,8 +42,10 @@ export declare class MathReasoningWorkspaceElement extends HTMLElement {
     attributeChangedCallback(name: string, _oldVal: string | null, newVal: string | null): void;
     setExercise(exercise: MathExercise): Promise<void>;
     addAssertion(latex: string): Promise<MathAssertion>;
+    insertAssertionAt(index: number, latex: string): Promise<MathAssertion>;
     private addAssertionImpl;
     addNote(rawText: string): Promise<MathAssertion>;
+    insertNoteAt(index: number, rawText: string): Promise<MathAssertion>;
     private addNoteImpl;
     updateAssertion(id: string, latex: string): Promise<MathAssertion>;
     private updateAssertionImpl;
@@ -69,6 +73,10 @@ export declare class MathReasoningWorkspaceElement extends HTMLElement {
     restoreResult(snapshot: MathExerciseResult): Promise<void>;
     reset(): void;
     focusEditor(): void;
+    private focusActiveInlineInput;
+    private startEditingAssertion;
+    private startInsertingAt;
+    private cancelInlineEditor;
     printSequence(): void;
     exportMarkdown(): string;
     private copyMarkdownToClipboard;
@@ -77,6 +85,9 @@ export declare class MathReasoningWorkspaceElement extends HTMLElement {
     private handleSubmitFromEditor;
     private render;
     private renderAssertionRow;
+    private renderInsertZone;
+    private renderSymbolBar;
+    private renderInlineEditor;
     private updateLiveTextWarning;
     private collectUsedSymbols;
     private createStaticMath;

@@ -220,6 +220,19 @@ export const WORKSPACE_STYLES = `
   padding: 6px 2px;
 }
 
+.mrw-empty.is-clickable {
+  cursor: pointer;
+  padding: 10px 12px;
+  border: 1px dashed var(--mrw-border-strong);
+  border-radius: 8px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.mrw-empty.is-clickable:hover {
+  border-color: var(--mrw-accent);
+  background: var(--mrw-accent-soft);
+}
+
 .mrw-step-row {
   display: flex;
   flex-direction: column;
@@ -249,6 +262,116 @@ export const WORKSPACE_STYLES = `
 
 .mrw-step-row.is-stale {
   opacity: 0.65;
+}
+
+.mrw-step-row.is-editable {
+  cursor: pointer;
+}
+
+.mrw-step-row.is-editable:hover {
+  border-color: var(--mrw-accent);
+  background: color-mix(in srgb, var(--mrw-accent) 4%, var(--mrw-surface));
+}
+
+.mrw-step-row.is-editing {
+  border: 2px solid var(--mrw-accent);
+  background: var(--mrw-surface-alt);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mrw-accent) 16%, transparent);
+  padding: 10px 12px;
+  gap: 8px;
+}
+
+.mrw-inline-editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mrw-inline-editor-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--mrw-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mrw-inline-editor-hint {
+  font-size: 0.72rem;
+  color: var(--mrw-muted);
+}
+
+.mrw-insert-zone {
+  position: relative;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mrw-insert-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px dashed var(--mrw-border-strong);
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  pointer-events: none;
+}
+
+.mrw-insert-actions {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px;
+  background: var(--mrw-surface);
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.mrw-insert-zone:hover .mrw-insert-line,
+.mrw-insert-zone:hover .mrw-insert-actions,
+.mrw-insert-zone:focus-within .mrw-insert-line,
+.mrw-insert-zone:focus-within .mrw-insert-actions {
+  opacity: 1;
+}
+
+.mrw-insert-btn {
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--mrw-border-strong);
+  background: var(--mrw-surface-alt);
+  color: var(--mrw-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.mrw-insert-btn:hover {
+  border-color: var(--mrw-accent);
+  color: var(--mrw-accent);
+  background: var(--mrw-accent-soft);
+}
+
+.mrw-inline-add-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+@media (hover: none) {
+  .mrw-insert-line,
+  .mrw-insert-actions {
+    opacity: 1;
+  }
 }
 
 .mrw-step-top {
@@ -616,6 +739,13 @@ math-field.mrw-static-math {
   font-weight: 600;
   cursor: pointer;
   font-family: inherit;
+}
+
+.mrw-btn-sm {
+  min-height: 32px;
+  padding: 0 11px;
+  border-radius: 8px;
+  font-size: 0.78rem;
 }
 
 .mrw-btn:hover:not(:disabled) {
