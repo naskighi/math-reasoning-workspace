@@ -1204,7 +1204,11 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     if (fbText && !hideFeedbackBelow) {
       const fb = document.createElement('div');
       fb.className = `mrw-feedback${
-        item.status === 'incorrect' ? ' is-error' : item.status === 'correct' ? ' is-success' : ''
+        item.status === 'incorrect' || item.status === 'invalid_syntax'
+          ? ' is-error'
+          : item.status === 'correct'
+            ? ' is-success'
+            : ''
       }`;
       this.appendRichMathText(fb, fbText);
       row.appendChild(fb);
@@ -1679,7 +1683,11 @@ export class MathReasoningWorkspaceElement extends HTMLElement {
     configureMathfieldSandbox(mf, true);
     mf.className = cls;
     mf.setAttribute('read-only', '');
-    mf.value = latex;
+    try {
+      mf.value = latex;
+    } catch {
+      mf.textContent = latex;
+    }
     return mf;
   }
 
@@ -1742,6 +1750,9 @@ function getStatusLabel(item: MathAssertion): { label: string; cls: string } {
     return item.stepKind === 'contradiction'
       ? { label: '✕ Contradição', cls: 'is-error' }
       : { label: '✕ Incorreta', cls: 'is-error' };
+  }
+  if (item.status === 'invalid_syntax') {
+    return { label: '✕ Erro de sintaxe', cls: 'is-error' };
   }
   if (item.status === 'incomplete') {
     return { label: '! Incompleta', cls: 'is-warn' };

@@ -440,21 +440,21 @@ export class MathWorkspaceCore {
   }
 
   async addAssertion(rawLatex: string, insertIndex?: number): Promise<AddAssertionResult> {
-    const parsed = await this.parseAssertionInput(rawLatex);
+    const trimmed = (rawLatex ?? '').trim();
 
-    if (!parsed.valid) {
-      const invalidAssertion: MathAssertion = {
+    if (!trimmed) {
+      const emptyAssertion: MathAssertion = {
         id: nextId('assert'),
         sequence: this.assertions.length + 1,
-        latex: rawLatex.trim(),
+        latex: '',
         status: 'invalid_syntax',
         feedback: {
-          message: parsed.error || 'Sintaxe matemática inválida.',
+          message: 'Digite uma expressão matemática antes de adicionar.',
           severity: 'error',
         },
         createdAt: new Date().toISOString(),
       };
-      return { assertion: invalidAssertion, added: false };
+      return { assertion: emptyAssertion, added: false };
     }
 
     if (!this.startedAt) {
@@ -477,8 +477,8 @@ export class MathWorkspaceCore {
       sequence: isMidList ? insertIndex + 1 : this.assertions.length + 1,
       kind: 'math',
       depth: inheritedDepth,
-      latex: rawLatex.trim(),
-      canonical: parsed.canonicalJson,
+      latex: trimmed,
+      canonical: undefined,
       status: 'validating',
       hintLevel: 0,
       createdAt: now,
@@ -645,24 +645,24 @@ export class MathWorkspaceCore {
       return { assertion: { ...this.assertions[idx] }, added: true };
     }
 
-    const parsed = await this.parseAssertionInput(newRawLatex);
-    if (!parsed.valid) {
-      const invalidAssertion: MathAssertion = {
+    const trimmed = (newRawLatex ?? '').trim();
+    if (!trimmed) {
+      const emptyAssertion: MathAssertion = {
         ...this.assertions[idx],
-        latex: newRawLatex.trim(),
+        latex: '',
         status: 'invalid_syntax',
         feedback: {
-          message: parsed.error || 'Sintaxe matemática inválida.',
+          message: 'Digite uma expressão matemática antes de adicionar.',
           severity: 'error',
         },
       };
-      return { assertion: invalidAssertion, added: false };
+      return { assertion: emptyAssertion, added: false };
     }
 
     this.assertions[idx] = {
       ...this.assertions[idx],
-      latex: newRawLatex.trim(),
-      canonical: parsed.canonicalJson,
+      latex: trimmed,
+      canonical: undefined,
       hintLevel: 0,
       updatedAt: new Date().toISOString(),
     };
@@ -762,7 +762,9 @@ export class MathWorkspaceCore {
     const pendingAssertions = this.assertions.filter(
       (a) => a.status === 'pending' || a.status === 'validating'
     ).length;
-    const incorrectAssertions = this.assertions.filter((a) => a.status === 'incorrect').length;
+    const incorrectAssertions = this.assertions.filter(
+      (a) => a.status === 'incorrect' || a.status === 'invalid_syntax'
+    ).length;
 
     return {
       exerciseId: this.exercise.id,
@@ -932,7 +934,9 @@ export class MathWorkspaceCore {
 
   private recomputeCompletionTimestamp(): void {
     const matchedGoalIds = this.getMatchedGoalIds();
-    const incorrect = this.assertions.filter((a) => a.status === 'incorrect').length;
+    const incorrect = this.assertions.filter(
+      (a) => a.status === 'incorrect' || a.status === 'invalid_syntax'
+    ).length;
     if (this.isCompleted(matchedGoalIds, incorrect)) {
       if (!this.completedAt) {
         this.completedAt = new Date().toISOString();
@@ -947,6 +951,24 @@ export class MathWorkspaceCore {
     previousAssertions: MathAssertion[],
     signal: AbortSignal
   ): Promise<void> {
+    const parsed = await this.parseAssertionInput(assertion.latex);
+    if (!parsed.valid) {
+      assertion.canonical = undefined;
+      assertion.intent = undefined;
+      assertion.stepKind = null;
+      assertion.status = 'invalid_syntax';
+      assertion.feedback = {
+        message: parsed.error || 'Sintaxe matemática inválida.',
+        severity: 'error',
+      };
+      assertion.validation = {
+        engineId: this.adapter.id,
+        validatedAt: new Date().toISOString(),
+      };
+      return;
+    }
+    assertion.canonical = parsed.canonicalJson;
+
     this.scope.recordAssertion(assertion.id);
     const commaParts = splitTopLevelCommaAssignments(assertion.latex);
     if (commaParts) {
@@ -1955,9 +1977,11 @@ export function exportResultToMarkdown(
             ? item.stepKind === 'contradiction'
               ? '✕ Contradição'
               : '✕ Incorreta'
-            : item.status === 'incomplete'
-              ? '! Incompleta'
-              : '• Registrada';
+            : item.status === 'invalid_syntax'
+              ? '✕ Erro de sintaxe'
+              : item.status === 'incomplete'
+                ? '! Incompleta'
+                : '• Registrada';
       lines.push(`${item.sequence}. $$${item.latex}$$ *(${badge})*`);
       if (item.feedback?.message) {
         lines.push(`   > ${item.feedback.detail ? `${item.feedback.message} (${item.feedback.detail})` : item.feedback.message}`);

@@ -135,9 +135,9 @@ describe('<math-reasoning-workspace> Web Component integration', () => {
     await el.addAssertion('g(x) = x');
     expect(el.canRedo).toBe(false);
 
-    // entradas invalidas nao entram no historico
+    // entradas vazias nao entram no historico
     const depth = events.length;
-    await el.addAssertion('(((');
+    await el.addAssertion('');
     expect(events.length).toBe(depth);
 
     // restoreResult e a base nova: historico limpo
@@ -179,7 +179,7 @@ describe('<math-reasoning-workspace> Web Component integration', () => {
     // Abrir novamente, alterar para x = 4 e pressionar Enter -> revalida y = 5 como incorreto
     const rowsAgain = el.shadowRoot?.querySelectorAll('.mrw-step-row.is-editable') ?? [];
     (rowsAgain[0] as HTMLElement).click();
-    const mf2 = el.shadowRoot?.querySelector('.mrw-step-row.is-editing math-field.mrw-math-input') as { value: string; dispatchEvent: (e: Event) => boolean };
+    const mf2 = el.shadowRoot?.querySelector('.mrw-step-row.is-editing math-field.mrw-math-input') as unknown as { value: string; dispatchEvent: (e: Event) => boolean };
     mf2.value = 'x = 4';
     mf2.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
 
@@ -221,7 +221,7 @@ describe('<math-reasoning-workspace> Web Component integration', () => {
     expect(insertMathBtn).not.toBeNull();
     insertMathBtn?.click();
 
-    const mf = el.shadowRoot?.querySelector('.mrw-step-row.is-editing math-field.mrw-math-input') as { value: string; dispatchEvent: (e: Event) => boolean } | null;
+    const mf = el.shadowRoot?.querySelector('.mrw-step-row.is-editing math-field.mrw-math-input') as unknown as { value: string; dispatchEvent: (e: Event) => boolean } | null;
     expect(mf).not.toBeNull();
     if (mf) {
       mf.value = 'z = 10';
@@ -267,6 +267,45 @@ describe('<math-reasoning-workspace> Web Component integration', () => {
     expect(noteIn).not.toBeNull();
     noteIn?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     expect(el.shadowRoot?.querySelector('.mrw-step-row.is-editing')).toBeNull();
+
+    el.remove();
+  });
+
+  it('aceita expressões com erro de sintaxe na lista e exibe como erro com suporte a undo/redo e edição inline', async () => {
+    const el = document.createElement('math-reasoning-workspace') as MathReasoningWorkspaceElement;
+    el.setAttribute('variant', 'scratchpad');
+    document.body.appendChild(el);
+
+    const res = await el.addAssertion('(((');
+    expect(res.status).toBe('invalid_syntax');
+    expect(el.getAssertions()).toHaveLength(1);
+    expect(el.shadowRoot?.querySelector('.mrw-editor-error')).toBeNull();
+
+    const row = el.shadowRoot?.querySelector('.mrw-step-row.status-invalid_syntax') as HTMLElement | null;
+    expect(row).not.toBeNull();
+    const pill = row?.querySelector('.mrw-status-pill.is-error');
+    expect(pill?.textContent).toBe('✕ Erro de sintaxe');
+    const fb = row?.querySelector('.mrw-feedback.is-error');
+    expect(fb).not.toBeNull();
+
+    await el.undo();
+    expect(el.getAssertions()).toHaveLength(0);
+    await el.redo();
+    expect(el.getAssertions()).toHaveLength(1);
+    expect(el.getAssertions()[0].status).toBe('invalid_syntax');
+
+    // Clicar na linha com erro abre edição inline e permite corrigir para fórmula válida
+    const rowToEdit = el.shadowRoot?.querySelector('.mrw-step-row.status-invalid_syntax.is-editable') as HTMLElement | null;
+    rowToEdit?.click();
+    const mf = el.shadowRoot?.querySelector('.mrw-step-row.is-editing math-field.mrw-math-input') as unknown as { value: string; dispatchEvent: (e: Event) => boolean } | null;
+    expect(mf).not.toBeNull();
+    if (mf) {
+      mf.value = 'x = 2';
+      mf.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    }
+    await new Promise((r) => setTimeout(r, 40));
+    expect(el.getAssertions()[0].status).toBe('correct');
+    expect(el.getAssertions()[0].latex).toBe('x = 2');
 
     el.remove();
   });

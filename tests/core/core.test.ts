@@ -80,14 +80,20 @@ describe('MathWorkspaceCore — Cenários A-J da Especificação', () => {
     expect(d2.assertion.stepKind).toBe('goal_match');
   });
 
-  it('Cenário F: rejeita sintaxe inválida sem adicionar ao histórico', async () => {
+  it('Cenário F: aceita sintaxe inválida no histórico com status invalid_syntax e rejeita apenas vazio', async () => {
     const core = new MathWorkspaceCore();
     await core.setExercise(BASE_EXERCISE);
 
-    const bad = await core.addAssertion("f'(x) = 2x +");
-    expect(bad.added).toBe(false);
-    expect(bad.assertion.status).toBe('invalid_syntax');
+    const empty = await core.addAssertion('   ');
+    expect(empty.added).toBe(false);
+    expect(empty.assertion.status).toBe('invalid_syntax');
     expect(core.getAssertions()).toHaveLength(0);
+
+    const bad = await core.addAssertion("f'(x) = 2x +");
+    expect(bad.added).toBe(true);
+    expect(bad.assertion.status).toBe('invalid_syntax');
+    expect(core.getAssertions()).toHaveLength(1);
+    expect(core.getResult().progress.incorrectAssertions).toBe(1);
   });
 
   it('Cenário H: salva e restaura resolução via getResult() / restoreResult()', async () => {
@@ -193,7 +199,7 @@ describe('Normalização pt-BR conservadora e avaliador AST seguro', () => {
     expect(evaluateMathJson(parsed.canonicalJson, { maxNodes: 1 })).toBeNull();
   });
 
-  it('rejeita trechos em modo texto (\\text{...} / \\textasciicircum) como invalid_syntax e permite conversão', async () => {
+  it('aceita trechos em modo texto (\\text{...} / \\textasciicircum) como invalid_syntax no histórico e permite conversão', async () => {
     expect(detectNonMathTextSegments('f(x) = x\\text{^2 + 3x}')).toEqual(['^2 + 3x']);
     expect(detectNonMathTextSegments('f(x) = x\\textasciicircum 2 + 3x')).toEqual(['^ (acento literal)']);
     expect(convertNonMathTextToFormula('f(x) = x\\text{^2 + 3x}')).toBe('f(x) = x^2 + 3x');
@@ -201,10 +207,10 @@ describe('Normalização pt-BR conservadora e avaliador AST seguro', () => {
 
     const core = new MathWorkspaceCore({ variant: 'scratchpad' });
     const bad = await core.addAssertion('f(x) = x\\text{^2 + 3x}');
-    expect(bad.added).toBe(false);
+    expect(bad.added).toBe(true);
     expect(bad.assertion.status).toBe('invalid_syntax');
     expect(bad.assertion.feedback?.message).toContain('texto comum');
-    expect(core.getAssertions()).toHaveLength(0);
+    expect(core.getAssertions()).toHaveLength(1);
 
     const fixed = await core.addAssertion(convertNonMathTextToFormula('f(x) = x\\text{^2 + 3x}'));
     expect(fixed.added).toBe(true);
@@ -233,5 +239,24 @@ describe('Normalização pt-BR conservadora e avaliador AST seguro', () => {
     expect(core.getAssertions().map((a) => a.sequence)).toEqual([1, 2, 3, 4, 5]);
     expect(core.getAssertions()[2].latex).toBe('w = 2x');
     expect(core.getAssertions()[4].status).toBe('correct');
+  });
+
+  it('aceita updateAssertion com sintaxe inválida, revalida dependentes e preserva status em restoreResult()', async () => {
+    const core = new MathWorkspaceCore({ variant: 'scratchpad' });
+    const a1 = await core.addAssertion('x = 2');
+    await core.addAssertion('y = x + 3');
+    await core.addAssertion('y = 5');
+
+    const updated = await core.updateAssertion(a1.assertion.id, 'x = 2 +');
+    expect(updated.added).toBe(true);
+    expect(updated.assertion.status).toBe('invalid_syntax');
+    expect(core.getAssertions()[0].status).toBe('invalid_syntax');
+    expect(core.getAssertions()[2].status).toBe('incorrect');
+
+    const snapshot = core.getResult();
+    const core2 = new MathWorkspaceCore({ variant: 'scratchpad' });
+    await core2.restoreResult(snapshot);
+    expect(core2.getAssertions()[0].status).toBe('invalid_syntax');
+    expect(core2.getAssertions()[0].latex).toBe('x = 2 +');
   });
 });

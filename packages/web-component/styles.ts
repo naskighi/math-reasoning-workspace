@@ -248,7 +248,8 @@ export const WORKSPACE_STYLES = `
   border-left: 4px solid var(--mrw-success);
 }
 
-.mrw-step-row.status-incorrect {
+.mrw-step-row.status-incorrect,
+.mrw-step-row.status-invalid_syntax {
   border-left: 4px solid var(--mrw-danger);
 }
 

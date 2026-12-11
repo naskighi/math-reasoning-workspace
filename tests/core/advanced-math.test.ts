@@ -189,7 +189,7 @@ describe('Funções de Ativação e Proteção de Modo Texto', () => {
     expect(s1.assertion.status).toBe('correct');
 
     const bad = await core.addAssertion('f(x) = x\\text{^2 + 3x}');
-    expect(bad.added).toBe(false);
+    expect(bad.added).toBe(true);
     expect(bad.assertion.status).toBe('invalid_syntax');
   });
 });
