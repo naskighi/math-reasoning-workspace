@@ -21404,7 +21404,7 @@ Invalid type
           let s = (i == null ? void 0 : i[1]) ?? e, c = "";
           i = e.match(/^(.*)\.(.*)$/), i != null && i[1] && i[2] && (s = i[1], c = i[2]), a !== 0 && c && (s += c, a -= c.length, c = "");
           let d = t.avoidExponentsInRange;
-          a !== 0 && d && a >= d[0] && a <= d[1] && ([s, c] = i8(s, c, a), a = 0);
+          a !== 0 && d && a >= d[0] && a <= d[1] && ([s, c] = iw(s, c, a), a = 0);
           let m = Fg(a.toString(), t);
           if (c && (c = t.decimalSeparator + Bg(c, s.length, t)), s = Rg(s, t), !m) return s + c;
           if (!c) {
@@ -21417,11 +21417,11 @@ Invalid type
           let a = new RegExp(`(\\d{${t}})(?=\\d)`, "g");
           return e.replace(a, `$1${i}`);
         }
-        function e8(e, t, i) {
+        function ew(e, t, i) {
           let a = new RegExp(`(\\d{${t}})(?=\\d)`, "g"), s = i.split("").reverse().join("");
           return e.split("").reverse().join("").replace(a, `$1${s}`).split("").reverse().join("");
         }
-        function t8(e, t) {
+        function tw(e, t) {
           let i = e.split("").reverse().join(""), a = t.split("").reverse().join(""), s = i.replace(/(\d{3})(?=\d)/, `$1${a}`);
           return s = s.replace(/(\d{2})(?=(\d{2})+,)/g, `$1${a}`), s.split("").reverse().join("");
         }
@@ -21429,7 +21429,7 @@ Invalid type
           let a = t.digitGroup;
           typeof a != "string" && Array.isArray(a) && (a = a[i]);
           let s = typeof t.digitGroupSeparator == "string" ? t.digitGroupSeparator : t.digitGroupSeparator[i];
-          return s ? a === "lakh" ? i === 0 ? t8(e, s) : qg(e, 3, s) : a === !1 || a <= 0 ? e : i === 1 ? qg(e, a, s) : e8(e, a, s) : e;
+          return s ? a === "lakh" ? i === 0 ? tw(e, s) : qg(e, 3, s) : a === !1 || a <= 0 ? e : i === 1 ? qg(e, a, s) : ew(e, a, s) : e;
         }
         function Td(e, t) {
           return zg(e, t, 1);
@@ -21437,11 +21437,11 @@ Invalid type
         function Rg(e, t) {
           return zg(e, t, 0);
         }
-        function i8(e, t, i) {
+        function iw(e, t, i) {
           let a = e + t, s = e.length + i, c, d;
           return s > 0 ? s >= a.length ? (a = a + "0".repeat(s - a.length), c = a, d = "") : (c = a.slice(0, s), d = a.slice(s)) : (c = "0", d = "0".repeat(-s) + a), [c, d];
         }
-        var Id = { deg: (e) => `${e}\\degree`, prime: (e) => `${e}^{\\prime}`, dprime: (e) => `${e}^{\\doubleprime}`, ring: (e) => `\\mathring{${e}}`, hat: (e) => `\\hat{${e}}`, tilde: (e) => `\\tilde{${e}}`, vec: (e) => `\\vec{${e}}`, bar: (e) => `\\overline{${e}}`, underbar: (e) => `\\underline{${e}}`, dot: (e) => `\\dot{${e}}`, ddot: (e) => `\\ddot{${e}}`, tdot: (e) => `\\dddot{${e}}`, qdot: (e) => `\\ddddot{${e}}`, acute: (e) => `\\acute{${e}}`, grave: (e) => `\\grave{${e}}`, breve: (e) => `\\breve{${e}}`, check: (e) => `\\check{${e}}` }, Bd = { upright: (e) => `\\mathrm{${e}}`, italic: (e) => `\\mathit{${e}}`, bold: (e) => `\\mathbf{${e}}`, script: (e) => `\\mathscr{${e}}`, fraktur: (e) => `\\mathfrak{${e}}`, doublestruck: (e) => `\\mathbb{${e}}`, blackboard: (e) => `\\mathbb{${e}}`, calligraphic: (e) => `\\mathcal{${e}}`, gothic: (e) => `\\mathfrak{${e}}`, sansserif: (e) => `\\mathsf{${e}}`, monospace: (e) => `\\mathtt{${e}}` }, r8 = class {
+        var Id = { deg: (e) => `${e}\\degree`, prime: (e) => `${e}^{\\prime}`, dprime: (e) => `${e}^{\\doubleprime}`, ring: (e) => `\\mathring{${e}}`, hat: (e) => `\\hat{${e}}`, tilde: (e) => `\\tilde{${e}}`, vec: (e) => `\\vec{${e}}`, bar: (e) => `\\overline{${e}}`, underbar: (e) => `\\underline{${e}}`, dot: (e) => `\\dot{${e}}`, ddot: (e) => `\\ddot{${e}}`, tdot: (e) => `\\dddot{${e}}`, qdot: (e) => `\\ddddot{${e}}`, acute: (e) => `\\acute{${e}}`, grave: (e) => `\\grave{${e}}`, breve: (e) => `\\breve{${e}}`, check: (e) => `\\check{${e}}` }, Bd = { upright: (e) => `\\mathrm{${e}}`, italic: (e) => `\\mathit{${e}}`, bold: (e) => `\\mathbf{${e}}`, script: (e) => `\\mathscr{${e}}`, fraktur: (e) => `\\mathfrak{${e}}`, doublestruck: (e) => `\\mathbb{${e}}`, blackboard: (e) => `\\mathbb{${e}}`, calligraphic: (e) => `\\mathcal{${e}}`, gothic: (e) => `\\mathfrak{${e}}`, sansserif: (e) => `\\mathsf{${e}}`, monospace: (e) => `\\mathtt{${e}}` }, rw = class {
           constructor(e, t) {
             I(this, "options");
             I(this, "dictionary");
@@ -21532,7 +21532,7 @@ Invalid type
             return this.options.numericSetStyle(e, t);
           }
         };
-        function n8(e) {
+        function nw(e) {
           var d;
           let t = ((d = e.match(/^([^_]+)/)) == null ? void 0 : d[1]) ?? "", i = Kr.findIndex((m) => t === m[0]);
           if (i >= 0) return [Kr[i][1], e.substring(Kr[i][0].length)];
@@ -21550,8 +21550,8 @@ Invalid type
           }
           return [t, e.substring(t.length)];
         }
-        function a8(e) {
-          let [t, i] = n8(e), a = [];
+        function aw(e) {
+          let [t, i] = nw(e), a = [];
           for (; i.length > 0; ) {
             let c = i.match(/^_([a-zA-Z]+)(.*)/);
             if (!c || !Id[c[1]]) break;
@@ -21566,7 +21566,7 @@ Invalid type
           return [t, a, s, i];
         }
         function fu(e, t = !0, i = "auto") {
-          let [a, s, c, d] = a8(e);
+          let [a, s, c, d] = aw(e);
           for (let m of s) Id[m] && (a = Id[m](a));
           if (t) {
             let m = [], b = [], x = a.match(/^([^\d].*?)(\d+)$/);
@@ -21607,8 +21607,8 @@ Invalid type
           let [a, s] = fu(e, !0, t);
           return s.length > 0 ? `\\operatorname{${e}}` : a;
         }
-        function o8(e, t, i) {
-          return new r8(t, i).serialize(e);
+        function ow(e, t, i) {
+          return new rw(t, i).serialize(e);
         }
         var Kg = { PositiveInfinity: "+oo", NegativeInfinity: "-oo", ComplexInfinity: "~oo", NaN: "NaN", Pi: "pi", ExponentialE: "e", ImaginaryUnit: "i", ContinuationPlaceholder: "...", alpha: "alpha", beta: "beta", gamma: "gamma", delta: "delta", epsilon: "epsilon", epsilonSymbol: "varepsilon", zeta: "zeta", eta: "eta", theta: "theta", thetaSymbol: "vartheta", iota: "iota", kappa: "kappa", lambda: "lambda", mu: "mu", nu: "nu", xi: "xi", omicron: "omicron", pi: "pi", rho: "rho", sigma: "sigma", tau: "tau", upsilon: "upsilon", phi: "phi", phiSymbol: "varphi", chi: "chi", psi: "psi", omega: "omega", Gamma: "Gamma", Delta: "Delta", Theta: "Theta", Lambda: "Lambda", Xi: "Xi", Sigma: "Sigma", Upsilon: "Upsilon", Phi: "Phi", Psi: "Psi", Omega: "Omega" }, Og = { Add: [(e, t) => {
           var i;
@@ -21671,7 +21671,7 @@ Invalid type
           return "lim";
         }, Delimiter: (e, t) => {
           var i;
-          return s8(e.ops[0], (i = e.ops[1]) == null ? void 0 : i.string, t);
+          return sw(e.ops[0], (i = e.ops[1]) == null ? void 0 : i.string, t);
         }, Sequence: (e, t) => e.nops === 0 ? "" : e.ops.map((i) => t(i)).join(" "), List: (e, t) => {
           var i;
           return `[${((i = e.ops) == null ? void 0 : i.map((a) => t(a))) ?? ""}]`;
@@ -21707,7 +21707,7 @@ Invalid type
           }
           return t === "int" ? b += si(d + m.map((x) => ` d${i(x)}`).join(" ")) : b += si(d), b;
         }
-        function s8(e, t, i) {
+        function sw(e, t, i) {
           t || (t = "(,)");
           let a = "", s = "", c = "";
           if (t.length === 1 && (a = t), t.length === 2 && (s = t[0], c = t[1]), t.length === 3 && (s = t[0], a = t[1], c = t[2]), !e) return `${s}${c}`;
@@ -21756,10 +21756,10 @@ Invalid type
           for (e.isInteger() && t.isInteger(); !t.isZero(); ) [e, t] = [t, e.modulo(t)];
           return e.abs();
         }
-        function l8(e, t) {
+        function lw(e, t) {
           return e.mul(t).div(Vg(e, t));
         }
-        function u8(e, t) {
+        function uw(e, t) {
           if (!t.isInteger() || t.isNegative()) return e._BIGNUM_NAN;
           if (t.lessThan(1)) return e._BIGNUM_ONE;
           let i = t;
@@ -22352,7 +22352,7 @@ Invalid type
               if (m.isZero) continue;
               m.eq(1) ? i.push(d.N()) : m.eq(-1) ? i.push(d.N().neg()) : i.push(d.N().mul(e.box(m)));
             }
-            let s = c8(e, a);
+            let s = cw(e, a);
             if (!s.isZero) {
               if (i.length === 0) return e.box(s);
               i.push(e.box(s));
@@ -22375,7 +22375,7 @@ Invalid type
           let i = (c) => e.bignum(c), a = (c) => new Wt(c, s, i), s = e.precision > Xn ? (c) => new Rd(c, i) : (c) => new Kd(c, a);
           return Wt.sum(t, s, i);
         }
-        function c8(e, t) {
+        function cw(e, t) {
           let i = (d) => e.bignum(d), a = (d) => new Wt(d, s, i), s = e.precision > Xn ? (d) => new Rd(d, i) : (d) => new Kd(d, a), c = Wt.sum(t, s, i);
           return c.length === 0 ? a(0) : c.length === 1 ? c[0].N() : c.reduce((d, m) => d.add(m).N());
         }
@@ -22407,13 +22407,13 @@ Invalid type
           }
           return i.length === 1 ? i[0] : e._fn("Add", [...i].sort(bd));
         }
-        function h8(e) {
+        function hw(e) {
           return e.length === 0 ? "finite_integer" : e.length === 1 ? e[0].type : ai(...e.map((t) => t.type.type));
         }
         function It(...e) {
           return e.length > 0, e.every((t) => t.isValid) ? new Gg(e[0].engine, e).asExpression() : e[0].engine._fn("Add", e);
         }
-        function d8(...e) {
+        function dw(...e) {
           return e.length > 0, e.every((t) => t.isValid) ? (e = e.map((t) => t.isNumberLiteral ? t.evaluate() : t.N()), new Gg(e[0].engine, e).N()) : e[0].engine._fn("Add", e);
         }
         function pr(e, t) {
@@ -22443,7 +22443,7 @@ Invalid type
           }
           return Es[e][t];
         }
-        function p8(e) {
+        function pw(e) {
           let t = e.reduce((a, s) => a + s, 0), i = 1;
           for (let a = 0; a < e.length; a += 1) i *= jg(t, e[a]), t -= e[a];
           return i;
@@ -22470,13 +22470,13 @@ Invalid type
           if (e.operator, e.operator !== "Add") return null;
           let a = e.ops, s = Yg(a.length, t), c = [];
           for (let d of s) {
-            let m = [i.number(p8(d))];
+            let m = [i.number(pw(d))];
             for (let b = 0; b < d.length; b += 1) d[b] !== 0 && (d[b] === 1 ? m.push(a[b]) : m.push(a[b].pow(d[b])));
             c.push(Ai(...m));
           }
           return It(...c);
         }
-        function m8(e, t, i) {
+        function mw(e, t, i) {
           var s;
           let a = null;
           if (t === "Divide") {
@@ -22493,14 +22493,14 @@ Invalid type
           return a;
         }
         function mr(e) {
-          return e = e == null ? void 0 : e.canonical, !e || typeof e.operator != "string" ? null : $n(e.operator) ? e.engine._fn(e.operator, e.ops.map((t) => mr(t) ?? t)) : m8(e.engine, e.operator, e.ops ?? []);
+          return e = e == null ? void 0 : e.canonical, !e || typeof e.operator != "string" ? null : $n(e.operator) ? e.engine._fn(e.operator, e.ops.map((t) => mr(t) ?? t)) : mw(e.engine, e.operator, e.ops ?? []);
         }
         function Pd(e) {
           if (!e.operator || !e.ops) return null;
           let t = e.ops.map((a) => Pd(a) ?? a), i = e.engine.function(e.operator, t);
           return mr(i) ?? i;
         }
-        function f8(e) {
+        function fw(e) {
           let t = -1;
           for (; e.operator === "Negate"; ) e = e.op1, t = -t;
           return t === 1 ? e : e.isNumberLiteral ? e.neg() : e.engine._fn("Negate", [e]);
@@ -22615,7 +22615,7 @@ Invalid type
         function li(e, t) {
           let i = 1, a = [];
           for (let c of t) {
-            let [d, m] = g8(c);
+            let [d, m] = gw(c);
             i *= m, a.push(d);
           }
           a = a.filter((c) => !c.is(1));
@@ -22668,7 +22668,7 @@ Invalid type
           }
           return i < 0 ? s.length === 0 ? e.number(-1) : s.length === 1 ? s[0].neg() : Jg(e, s) : s.length === 0 ? e.number(1) : s.length === 1 ? s[0] : e._fn("Multiply", [...s].sort(jt));
         }
-        function g8(e) {
+        function gw(e) {
           let t = 1;
           for (; e.operator === "Negate"; ) t = -t, e = e.op1;
           return e.isNumberLiteral && e.isNegative && (t = -t, e = e.neg()), [e, t];
@@ -22682,7 +22682,7 @@ Invalid type
           }
           return new Vr(t, e).asRationalExpression();
         }
-        function b8(...e) {
+        function bw(...e) {
           e.length > 0;
           let t = e[0].engine;
           e = e.map((a) => a.N());
@@ -22851,7 +22851,7 @@ Invalid type
             return gn(t, i);
           }
         };
-        function y8(e, t) {
+        function yw(e, t) {
           let i = e.engine, a = e.coefficient.gcd(t.coefficient);
           if (a.isOne) return [i._numericValue(1), i.One];
           let s = [];
@@ -22882,7 +22882,7 @@ Invalid type
           }
           return t.operator === "Negate" && i.operator !== "Negate" ? De(e, "Subtract", [i, t.op1], a, s) : null;
         }
-        function v8(e, t, i, a, s) {
+        function vw(e, t, i, a, s) {
           var d, m, b, x, k;
           let c = a.exclude;
           if (t === "Add" && i.length === 2 && !c.includes("Subtract")) {
@@ -22970,7 +22970,7 @@ Invalid type
           let d = [t, ...i.map((k) => k ? Qg(e, k, a) : "Undefined")], m = { ...s ?? {} };
           return a.metadata.includes("latex") ? m.latex = m.latex ?? e.box({ fn: d }).latex : m.latex = "", a.metadata.includes("wikidata") || (m.wikidata = ""), !m.latex && !m.wikidata && a.shorthands.includes("function") ? d : m.latex && m.wikidata ? { fn: d, latex: m.latex, wikidata: m.wikidata } : m.latex ? { fn: d, latex: m.latex } : m.wikidata ? { fn: d, wikidata: m.wikidata } : { fn: d };
         }
-        function x8(e, t) {
+        function xw(e, t) {
           return e = e, t.shorthands.includes("string") ? cn(e) || Tr(e) ? `'${e}'` : e : { str: e };
         }
         function bn(e, t, i, a) {
@@ -23058,7 +23058,7 @@ Invalid type
         }
         function Qg(e, t, i) {
           let a = t.wikidata;
-          return t.numericValue !== null ? Zi(e, t.numericValue, i, { latex: t.verbatimLatex }) : t.rank > 0 ? t.json : t.string !== null ? x8(t.string, i) : t.symbol !== null ? bn(e, t.symbol, i, { latex: t.verbatimLatex, wikidata: a }) : t.ops ? t.isValid && (t.isCanonical || t.isStructural) && i.prettify ? v8(e, t.operator, t.structural.ops, i, { latex: t.verbatimLatex, wikidata: a }) : De(e, t.operator, t.structural.ops, i, { latex: t.verbatimLatex, wikidata: a }) : t.json;
+          return t.numericValue !== null ? Zi(e, t.numericValue, i, { latex: t.verbatimLatex }) : t.rank > 0 ? t.json : t.string !== null ? xw(t.string, i) : t.symbol !== null ? bn(e, t.symbol, i, { latex: t.verbatimLatex, wikidata: a }) : t.ops ? t.isValid && (t.isCanonical || t.isStructural) && i.prettify ? vw(e, t.operator, t.structural.ops, i, { latex: t.verbatimLatex, wikidata: a }) : De(e, t.operator, t.structural.ops, i, { latex: t.verbatimLatex, wikidata: a }) : t.json;
         }
         var Bt = class {
           constructor(e, t) {
@@ -23106,7 +23106,7 @@ Invalid type
               if (!a.isLazyCollection) return a.toLatex(e);
             }
             let t = this.toMathJson({ prettify: (e == null ? void 0 : e.prettify) ?? !0 }), i = { imaginaryUnit: "\\imaginaryI", positiveInfinity: "\\infty", negativeInfinity: "-\\infty", notANumber: "\\operatorname{NaN}", decimalSeparator: this.engine.decimalSeparator, digitGroupSeparator: "\\,", exponentProduct: "\\cdot", beginExponentMarker: "10^{", endExponentMarker: "}", digitGroup: 3, truncationMarker: "\\ldots", repeatingDecimal: "vinculum", fractionalDigits: "max", notation: "auto", avoidExponentsInRange: [-7, 20], prettify: !0, materialization: !1, invisibleMultiply: "", invisiblePlus: "", multiply: "\\times", missingSymbol: "\\blacksquare", applyFunctionStyle: p6, groupStyle: m6, rootStyle: f6, fractionStyle: g6, logicStyle: b6, powerStyle: y6, numericSetStyle: v6 };
-            return (e == null ? void 0 : e.fractionalDigits) === "auto" ? i.fractionalDigits = -this.engine.precision : i.fractionalDigits = (e == null ? void 0 : e.fractionalDigits) ?? "max", typeof i.fractionalDigits == "number" && i.fractionalDigits > this.engine.precision && (i.fractionalDigits = this.engine.precision), i = { ...i, ...e ?? {}, fractionalDigits: i.fractionalDigits }, !i.prettify && this.verbatimLatex ? this.verbatimLatex : o8(t, this.engine._indexedLatexDictionary, i);
+            return (e == null ? void 0 : e.fractionalDigits) === "auto" ? i.fractionalDigits = -this.engine.precision : i.fractionalDigits = (e == null ? void 0 : e.fractionalDigits) ?? "max", typeof i.fractionalDigits == "number" && i.fractionalDigits > this.engine.precision && (i.fractionalDigits = this.engine.precision), i = { ...i, ...e ?? {}, fractionalDigits: i.fractionalDigits }, !i.prettify && this.verbatimLatex ? this.verbatimLatex : ow(t, this.engine._indexedLatexDictionary, i);
           }
           get latex() {
             return this.toLatex();
@@ -23473,7 +23473,7 @@ Invalid type
               this._type = new xe(a, e._typeResolver), this.inferredType = i.inferred ?? !1, e.listenToConfigurationChange(this);
             }
             if (this._value = e1(this._engine, i.value), this._value) {
-              if (!this._type || this._type.isUnknown) this.isConstant ? (this._type = this._value.type, this.inferredType = !1) : (this._type = w8(e, this._value), this.inferredType = !0);
+              if (!this._type || this._type.isUnknown) this.isConstant ? (this._type = this._value.type, this.inferredType = !1) : (this._type = ww(e, this._value), this.inferredType = !0);
               else if (!this._value.type.matches(this._type)) throw new Error([`Symbol "${this.name}"`, `The value "${this._value.toString()}" of type "${this._value.type}" is not compatible with the type "${this._type}"`].join(`
 |   `));
             }
@@ -23505,10 +23505,10 @@ Invalid type
         function e1(e, t) {
           if (t !== void 0) return rd(t) ? e.parse(t) ?? e.symbol("Undefined") : typeof t == "function" ? e.box(t(e) ?? "Undefined") : t instanceof Bt ? t : e.box(t);
         }
-        function w8(e, t) {
+        function ww(e, t) {
           return t ? t.type.matches("integer") ? e.type("integer") : t.type.matches("rational") || t.type.matches("real") ? e.type("real") : t.type.matches("complex") ? e.type("number") : t.type : e.type("unknown");
         }
-        function A8(e) {
+        function Aw(e) {
           return e != null && e instanceof Bt && e.type.matches("dictionary");
         }
         function io(e) {
@@ -23528,14 +23528,14 @@ Invalid type
         function Gd(e) {
           return e.symbol === "Numbers" ? "number" : e.symbol === "ComplexNumbers" ? "complex" : e.symbol === "ImaginaryNumbers" ? "imaginary" : e.symbol === "RealNumbers" ? "real" : e.symbol === "RationalNumbers" ? "rational" : e.symbol === "Integers" ? "integer" : "unknown";
         }
-        function k8(e) {
+        function kw(e) {
           if (!e) return e;
           let t = e.engine, i = t.angularUnit;
           return i === "rad" || (i === "deg" && (e = e.mul(t.Pi).div(180)), i === "grad" && (e = e.mul(t.Pi).div(200)), i === "turn" && (e = e.mul(t.Pi).mul(2))), e;
         }
         function t1(e) {
           if (!e) return e;
-          let t = k8(e);
+          let t = kw(e);
           if (!t) return;
           if (t.N().im !== 0) return t;
           let i = t.engine, [a, s] = na(t);
@@ -23794,7 +23794,7 @@ Invalid type
           return null;
         }
         function i1(e) {
-          let t = {}, i = M8(e.engine), a = S8(e.engine);
+          let t = {}, i = Mw(e.engine), a = Sw(e.engine);
           if (e.symbol && !t[e.symbol] && !e.symbol.startsWith("_")) {
             if (!i.includes(e.symbol)) {
               let s = Hh(e.symbol, i);
@@ -23810,7 +23810,7 @@ Invalid type
           }
           return t;
         }
-        function S8(e) {
+        function Sw(e) {
           let t = [], i = e.context.lexicalScope;
           for (; i; ) {
             for (let a of i.bindings.keys()) {
@@ -23821,7 +23821,7 @@ Invalid type
           }
           return t;
         }
-        function M8(e) {
+        function Mw(e) {
           let t = [], i = e.context.lexicalScope;
           for (; i; ) {
             for (let a of i.bindings.keys()) {
@@ -23859,12 +23859,12 @@ ${i.join(`
           if (e.is(1)) return "zero";
           if (e.isNegative || e.isReal === !1) return "unsigned";
         }
-        var C8 = [{ Abs: { wikidata: "Q3317982", broadcastable: !0, idempotent: !0, complexity: 1200, signature: "(number) -> number", type: ([e]) => e.type, sgn: ([e]) => e.is(0) ? "zero" : e.isNumberLiteral ? "positive" : "non-negative", evaluate: ([e]) => E8(e) }, Add: { wikidata: "Q32043", associative: !0, commutative: !0, commutativeOrder: bd, broadcastable: !0, idempotent: !0, complexity: 1300, lazy: !0, signature: "(number+) -> number", type: h8, sgn: (e) => {
+        var Cw = [{ Abs: { wikidata: "Q3317982", broadcastable: !0, idempotent: !0, complexity: 1200, signature: "(number) -> number", type: ([e]) => e.type, sgn: ([e]) => e.is(0) ? "zero" : e.isNumberLiteral ? "positive" : "non-negative", evaluate: ([e]) => Ew(e) }, Add: { wikidata: "Q32043", associative: !0, commutative: !0, commutativeOrder: bd, broadcastable: !0, idempotent: !0, complexity: 1300, lazy: !0, signature: "(number+) -> number", type: hw, sgn: (e) => {
           if (e.some((t) => t.isNaN)) return "unsigned";
           if (e.every((t) => t.is(0))) return "zero";
           if (e.every((t) => t.isNonNegative)) return e.some((t) => t.isPositive) ? "positive" : "non-negative";
           if (e.every((t) => t.isNonPositive)) return e.some((t) => t.isNegative) ? "negative" : "non-positive";
-        }, evaluate: (e, { numericApproximation: t }) => t ? d8(...e) : It(...e.map((i) => i.evaluate())) }, Ceil: { description: "Rounds a number up to the next largest integer", complexity: 1250, broadcastable: !0, signature: "(real) -> integer", sgn: ([e]) => {
+        }, evaluate: (e, { numericApproximation: t }) => t ? dw(...e) : It(...e.map((i) => i.evaluate())) }, Ceil: { description: "Rounds a number up to the next largest integer", complexity: 1250, broadcastable: !0, signature: "(real) -> integer", sgn: ([e]) => {
           if (e.isLessEqual(-1)) return "negative";
           if (e.isPositive) return "positive";
           if (e.isNonNegative) return "non-negative";
@@ -23920,7 +23920,7 @@ ${i.join(`
           let t = e[0], i = Fe(t);
           if (i === null) return;
           let a = t.engine;
-          return Kt(a) ? a.number(u8(a, a.bignum(i))) : a.number(Q5(i));
+          return Kt(a) ? a.number(uw(a, a.bignum(i))) : a.number(Q5(i));
         } }, Floor: { wikidata: "Q56860783", complexity: 1250, broadcastable: !0, signature: "(number) -> integer", sgn: ([e]) => {
           if (e.isNegative) return "negative";
           if (e.isGreaterEqual(1)) return "positive";
@@ -23965,7 +23965,7 @@ ${i.join(`
               if (e.every((t) => t.sgn === "not-zero" || t.sgn === "positive" || t.sgn === "negative")) return "not-zero";
             }
           }
-        }, evaluate: (e, { numericApproximation: t }) => t ? b8(...e) : Ai(...e.map((i) => i.evaluate())) }, Negate: { description: "Additive Inverse", wikidata: "Q715358", complexity: 2e3, broadcastable: !0, signature: "(number) -> number", type: ([e]) => e.type, sgn: ([e]) => Hd(e.sgn), canonical: (e, { engine: t }) => (e = Ii(t, e), e.length === 0 ? t.error("missing") : e[0].neg()), evaluate: ([e]) => e.neg() }, PlusMinus: { description: "Plus or Minus", wikidata: "Q120812", complexity: 1200, signature: "(value, value) -> tuple", canonical: (e, { engine: t }) => (e = Ii(t, e, 2), e.length === 0 ? t.error("missing") : t._fn("PlusMinus", [e[0], e[1].abs()])), type: ([e, t]) => ze(`tuple<${e.type}, ${t.type}>`), evaluate: ([e, t], { engine: i }) => i.tuple(e.add(t.neg()), e.add(t)) }, Power: { wikidata: "Q33456", broadcastable: !0, complexity: 3500, signature: "(number, number) -> number", type: ([e, t]) => e.isNaN || t.isNaN ? "number" : t.isFinite ? e.isInteger && t.isInteger ? "finite_integer" : e.isRational && t.isInteger ? "finite_rational" : e.isReal && t.isReal ? "finite_real" : "finite_number" : "non_finite_number", canonical: (e, { engine: t }) => {
+        }, evaluate: (e, { numericApproximation: t }) => t ? bw(...e) : Ai(...e.map((i) => i.evaluate())) }, Negate: { description: "Additive Inverse", wikidata: "Q715358", complexity: 2e3, broadcastable: !0, signature: "(number) -> number", type: ([e]) => e.type, sgn: ([e]) => Hd(e.sgn), canonical: (e, { engine: t }) => (e = Ii(t, e), e.length === 0 ? t.error("missing") : e[0].neg()), evaluate: ([e]) => e.neg() }, PlusMinus: { description: "Plus or Minus", wikidata: "Q120812", complexity: 1200, signature: "(value, value) -> tuple", canonical: (e, { engine: t }) => (e = Ii(t, e, 2), e.length === 0 ? t.error("missing") : t._fn("PlusMinus", [e[0], e[1].abs()])), type: ([e, t]) => ze(`tuple<${e.type}, ${t.type}>`), evaluate: ([e, t], { engine: i }) => i.tuple(e.add(t.neg()), e.add(t)) }, Power: { wikidata: "Q33456", broadcastable: !0, complexity: 3500, signature: "(number, number) -> number", type: ([e, t]) => e.isNaN || t.isNaN ? "number" : t.isFinite ? e.isInteger && t.isInteger ? "finite_integer" : e.isRational && t.isInteger ? "finite_rational" : e.isReal && t.isReal ? "finite_real" : "finite_number" : "non_finite_number", canonical: (e, { engine: t }) => {
           if (e = Ii(t, e, 2), e.length !== 2) return t._fn("Power", e);
           let [i, a] = e;
           return Ha(i, a);
@@ -24143,7 +24143,7 @@ ${i.join(`
           let i = (s, c) => (c = c.evaluate(t), c.isNumberLiteral ? s.mul(c.numericValue) : null), a = await uu(hu(e[0], e.slice(1), i, t.engine._numericValue(1)), t.engine._timeRemaining, t.signal);
           return t.engine.number(a ?? NaN);
         } }, Sum: { description: "`Sum(f, [a, b])` computes the sum of `f` from `a` to `b`", wikidata: "Q218005", complexity: 1e3, broadcastable: !1, scoped: !0, lazy: !0, signature: "((number) -> number, bounds:tuple+) -> number", canonical: ([e, ...t], { scope: i }) => wg("Sum", e, t, i), evaluate: ([e, ...t], { engine: i }) => i.number(cu(hu(e, t, (a, s) => (s = s.evaluate(), s.isNumberLiteral ? a.add(s.numericValue) : null), i._numericValue(0)), i._timeRemaining)), evaluateAsync: async (e, { engine: t, signal: i }) => t.number(await uu(hu(e[0], e.slice(1), (a, s) => (s = s.evaluate(), s.isNumberLiteral ? a.add(s.numericValue) : null), t._numericValue(0)), t._timeRemaining, i)) } }];
-        function E8(e) {
+        function Ew(e) {
           let t = e.engine, i = e.numericValue;
           if (i !== null) return typeof i == "number" ? t.number(Math.abs(i)) : t.number(i.abs());
           if (e.isNonNegative) return e;
@@ -24181,7 +24181,7 @@ ${i.join(`
           return c.length > 0 ? e.box(s ? [i, s, ...c] : [i, ...c]) : s ?? (a ? e.NegativeInfinity : e.PositiveInfinity);
         }
         function n1(e, t) {
-          let i = e[0].engine, a = t === "LCM" ? l8 : Vg, s = [];
+          let i = e[0].engine, a = t === "LCM" ? lw : Vg, s = [];
           if (Kt(i)) {
             let c = null;
             for (let d of e) if (c === null) c = sg(d), (c === null || !c.isInteger()) && s.push(d);
@@ -24201,8 +24201,8 @@ ${i.join(`
           let i = Za(e);
           if (i !== null) return W5(i);
         }
-        var N8 = { Sin: ["Cos", "_"], Cos: ["Negate", ["Sin", "_"]], Tan: ["Power", ["Sec", "_"], 2], Sec: ["Multiply", ["Tan", "_"], ["Sec", "_"]], Csc: ["Multiply", ["Negate", ["Cot", "_"]], ["Csc", "_"]], Cot: ["Negate", ["Power", ["Csc", "_"], 2]], Arcsin: ["Power", ["Subtract", 1, ["Power", "_", 2]], ["Negate", "Half"]], Arccos: ["Negate", ["Power", ["Subtract", 1, ["Power", "_", 2]], ["Negate", "Half"]]], Arctan: ["Power", ["Add", 1, ["Power", "_", 2]], -1], Arcsec: ["Multiply", ["Power", ["Subtract", 1, ["Power", "_", 2]], ["Negate", "Half"]], ["Negate", ["Power", "_", 2]]], Arccsc: ["Multiply", ["Power", ["Subtract", 1, ["Power", "_", 2]], ["Negate", "Half"]], ["Negate", ["Power", "_", 2]]], Arccot: ["Negate", ["Power", ["Add", 1, ["Power", "_", 2]], -1]], Sinh: ["Cosh", "_"], Cosh: ["Sinh", "_"], Tanh: ["Power", ["Sech", "_"], 2], Sech: ["Multiply", ["Tanh", "_"], "Sech"], Csch: ["Multiply", ["Coth", "_"], "Csch"], Coth: ["Negate", ["Power", ["Csch", "_"], 2]], Arcsinh: ["Power", ["Add", ["Power", "_", 2], 1], ["Negate", "Half"]], Arccosh: ["Power", ["Subtract", ["Power", "_", 2], 1], ["Negate", "Half"]], Arctanh: ["Power", ["Subtract", 1, ["Power", "_", 2]], -1], Arcsech: ["Negate", ["Power", ["Multiply", "2", "Subtract", ["Power", "_", 2]], ["Negate", "Half"]]], Arccsch: ["Negate", ["Power", ["Multiply", "2", "Add", ["Power", "_", 2]], ["Negate", "Half"]]], Arccoth: ["Negate", ["Power", ["Subtract", 1, ["Power", "_", 2]], -1]], Ln: ["Divide", 1, "_"], Log: ["Power", ["Multiply", "_", ["Ln", "10"]], -1], Sqrt: ["Multiply", ["Power", "_", ["Negate", "Half"]], "Half"], Abs: ["Which", ["Equal", "_", 0], NaN, ["Less", "_", 0], -1, ["Greater", "_", 0], 1, "True", ["D", ["Abs", "_"], "_"]], Erf: ["Multiply", ["Divide", "2", ["Sqrt", "Pi"]], ["Exp", ["Negate", ["Square", "_"]]]], Gamma: ["Multiply", ["Gamma", "_"], ["Digamma", "_"]], Digamma: ["Add", ["Multiply", ["Digamma", "_"], ["Gamma", "_"]], ["Multiply", ["Power", "_", -1], ["Gamma", "_"]]], Zeta: ["Multiply", ["Multiply", -1, ["Zeta", "_"]], ["Digamma", "_"]], PolyGamma: ["Add", ["Multiply", ["PolyGamma", "_"], ["Gamma", "_"]], ["Multiply", ["Power", "_", -1], ["Gamma", "_"]]], Beta: ["Multiply", ["Add", ["Multiply", ["Beta", "_"], ["Digamma", "_"]], ["Multiply", ["Power", "_", -1], ["Beta", "_"]]], ["Beta", "_"]], Erfc: ["Multiply", ["Negate", ["Erfc", "_"]], ["Exp", ["Negate", ["Power", "_", 2]]], ["Power", "_", -1]], LambertW: ["Multiply", ["Power", "_", -1], ["Multiply", ["Add", "_", ["LambertW", "_"]], ["Add", ["LambertW", "_"], 1]]], AiryAi: ["Multiply", ["AiryAi", "_"], ["AiryBi", "_"]], AiryBi: ["Multiply", ["AiryAi", "_"], ["AiryBi", "_"]], BesselJ: ["Multiply", ["BesselJ", "_"], ["BesselY", "_"]], BesselY: ["Multiply", ["BesselJ", "_"], ["BesselY", "_"]], BesselI: ["Multiply", ["BesselI", "_"], ["BesselK", "_"]], BesselK: ["Multiply", ["BesselI", "_"], ["BesselK", "_"]], FresnelS: ["Multiply", ["FresnelS", "_"], ["FresnelC", "_"]], FresnelC: ["Multiply", ["FresnelS", "_"], ["FresnelC", "_"]], Erfi: ["Multiply", ["Erfi", "_"], ["Erf", "_"]] };
-        function L8(e, t) {
+        var Nw = { Sin: ["Cos", "_"], Cos: ["Negate", ["Sin", "_"]], Tan: ["Power", ["Sec", "_"], 2], Sec: ["Multiply", ["Tan", "_"], ["Sec", "_"]], Csc: ["Multiply", ["Negate", ["Cot", "_"]], ["Csc", "_"]], Cot: ["Negate", ["Power", ["Csc", "_"], 2]], Arcsin: ["Power", ["Subtract", 1, ["Power", "_", 2]], ["Negate", "Half"]], Arccos: ["Negate", ["Power", ["Subtract", 1, ["Power", "_", 2]], ["Negate", "Half"]]], Arctan: ["Power", ["Add", 1, ["Power", "_", 2]], -1], Arcsec: ["Multiply", ["Power", ["Subtract", 1, ["Power", "_", 2]], ["Negate", "Half"]], ["Negate", ["Power", "_", 2]]], Arccsc: ["Multiply", ["Power", ["Subtract", 1, ["Power", "_", 2]], ["Negate", "Half"]], ["Negate", ["Power", "_", 2]]], Arccot: ["Negate", ["Power", ["Add", 1, ["Power", "_", 2]], -1]], Sinh: ["Cosh", "_"], Cosh: ["Sinh", "_"], Tanh: ["Power", ["Sech", "_"], 2], Sech: ["Multiply", ["Tanh", "_"], "Sech"], Csch: ["Multiply", ["Coth", "_"], "Csch"], Coth: ["Negate", ["Power", ["Csch", "_"], 2]], Arcsinh: ["Power", ["Add", ["Power", "_", 2], 1], ["Negate", "Half"]], Arccosh: ["Power", ["Subtract", ["Power", "_", 2], 1], ["Negate", "Half"]], Arctanh: ["Power", ["Subtract", 1, ["Power", "_", 2]], -1], Arcsech: ["Negate", ["Power", ["Multiply", "2", "Subtract", ["Power", "_", 2]], ["Negate", "Half"]]], Arccsch: ["Negate", ["Power", ["Multiply", "2", "Add", ["Power", "_", 2]], ["Negate", "Half"]]], Arccoth: ["Negate", ["Power", ["Subtract", 1, ["Power", "_", 2]], -1]], Ln: ["Divide", 1, "_"], Log: ["Power", ["Multiply", "_", ["Ln", "10"]], -1], Sqrt: ["Multiply", ["Power", "_", ["Negate", "Half"]], "Half"], Abs: ["Which", ["Equal", "_", 0], NaN, ["Less", "_", 0], -1, ["Greater", "_", 0], 1, "True", ["D", ["Abs", "_"], "_"]], Erf: ["Multiply", ["Divide", "2", ["Sqrt", "Pi"]], ["Exp", ["Negate", ["Square", "_"]]]], Gamma: ["Multiply", ["Gamma", "_"], ["Digamma", "_"]], Digamma: ["Add", ["Multiply", ["Digamma", "_"], ["Gamma", "_"]], ["Multiply", ["Power", "_", -1], ["Gamma", "_"]]], Zeta: ["Multiply", ["Multiply", -1, ["Zeta", "_"]], ["Digamma", "_"]], PolyGamma: ["Add", ["Multiply", ["PolyGamma", "_"], ["Gamma", "_"]], ["Multiply", ["Power", "_", -1], ["Gamma", "_"]]], Beta: ["Multiply", ["Add", ["Multiply", ["Beta", "_"], ["Digamma", "_"]], ["Multiply", ["Power", "_", -1], ["Beta", "_"]]], ["Beta", "_"]], Erfc: ["Multiply", ["Negate", ["Erfc", "_"]], ["Exp", ["Negate", ["Power", "_", 2]]], ["Power", "_", -1]], LambertW: ["Multiply", ["Power", "_", -1], ["Multiply", ["Add", "_", ["LambertW", "_"]], ["Add", ["LambertW", "_"], 1]]], AiryAi: ["Multiply", ["AiryAi", "_"], ["AiryBi", "_"]], AiryBi: ["Multiply", ["AiryAi", "_"], ["AiryBi", "_"]], BesselJ: ["Multiply", ["BesselJ", "_"], ["BesselY", "_"]], BesselY: ["Multiply", ["BesselJ", "_"], ["BesselY", "_"]], BesselI: ["Multiply", ["BesselI", "_"], ["BesselK", "_"]], BesselK: ["Multiply", ["BesselI", "_"], ["BesselK", "_"]], FresnelS: ["Multiply", ["FresnelS", "_"], ["FresnelC", "_"]], FresnelC: ["Multiply", ["FresnelS", "_"], ["FresnelC", "_"]], Erfi: ["Multiply", ["Erfi", "_"], ["Erf", "_"]] };
+        function Lw(e, t) {
           var c;
           if (t === 0) return e;
           let i = e.engine, a = "_";
@@ -24245,7 +24245,7 @@ ${i.join(`
             let [d, m] = e.ops, b = Hi(d, t) ?? i._fn("D", [d, i.symbol(t)]), x = Hi(m, t) ?? i._fn("D", [m, i.symbol(t)]);
             return b.mul(m).sub(x.mul(d)).div(m.pow(2)).evaluate();
           }
-          let a = N8[e.operator];
+          let a = Nw[e.operator];
           if (!a) {
             if (e.nops > 1) return;
             let d = i._fn("Derivative", [i.symbol(e.operator), i.One]);
@@ -24267,21 +24267,21 @@ ${i.join(`
           var t;
           return !(((t = e.valueDefinition) == null ? void 0 : t.isConstant) ?? !0);
         }, function: (e) => e.operatorDefinition !== void 0, relation: (e) => $n(e.operator), equation: (e) => e.operator === "Equal", inequality: (e) => Ga(e.operator), collection: (e) => e.isCollection, list: (e) => e.operator === "List", set: (e) => e.operator === "Set", tuple: (e) => e.operator === "Tuple" || e.operator === "Single" || e.operator === "Pair" || e.operator === "Triple", single: (e) => e.operator === "Single", pair: (e) => e.operator === "Pair", triple: (e) => e.operator === "Triple", scalar: (e) => e.rank === 0, tensor: (e) => e.rank > 0, vector: (e) => e.rank === 1, matrix: (e) => e.rank === 2, unit: (e) => e.operator === "Unit", dimension: (e) => e.operator === "Dimension", angle: (e) => e.operator === "Angle", polynomial: (e) => e.unknowns.length === 1 };
-        function D8(e, t) {
+        function Dw(e, t) {
           for (let i of t) if (a1[i](e) !== !0) return !1;
           return !0;
         }
-        function T8(e) {
+        function Tw(e) {
           let t = /\\[a-zA-Z]+|[{}]|[\d]+|[+\-*/^_=()><,.;]|[a-zA-Z]/g, i = e.match(t);
           return i ? i.filter((a) => !/^[ \f\n\r\t\v\xA0\u2028\u2029]+$/.test(a)) : [];
         }
-        function I8(e) {
+        function Iw(e) {
           let t = e.peek, i = null;
           if (t === "\\mathrm") e.nextToken(), i = e.parseStringGroup();
           else if (/^[a-z]$/.test(t)) for (i = e.nextToken(); /^[a-z]$/.test(e.peek); ) i += e.nextToken();
           else {
             let a = { ">0": "positive", "\\gt0": "positive", "<0": "negative", "\\lt0": "negative", ">=0": "nonnegative", "\\geq0": "nonnegative", "<=0": "nonpositive", "\\leq0": "nonpositive", "!=0": "notzero", "\\neq0": "notzero", "\\neq1": "notone", "!=1": "notone", "\\in\\R": "real", "\\in\\mathbb{R}": "real", "\\in\\C": "complex", "\\in\\mathbb{C}": "complex", "\\in\\Q": "rational", "\\in\\mathbb{Q}": "rational", "\\in\\Z^+": "integer,positive", "\\in\\Z^-": "intger,negative", "\\in\\Z^*": "nonzero", "\\in\\R^+": "positive", "\\in\\R^-": "negative", "\\in\\R^*": "real,nonzero", "\\in\\Z": "integer", "\\in\\mathbb{Z}": "integer", "\\in\\N": "integer,nonnegative", "\\in\\mathbb{N}": "integer,nonnegative", "\\in\\N^*": "integer,positive", "\\in\\N_0": "integer,nonnegative", "\\in\\R\\backslash\\Q": "irrational" };
-            for (let s in a) if (e.matchAll(T8(s))) {
+            for (let s in a) if (e.matchAll(Tw(s))) {
               i = a[s];
               break;
             }
@@ -24293,7 +24293,7 @@ ${i.join(`
         function o1(e) {
           let t = [];
           do {
-            let i = I8(e);
+            let i = Iw(e);
             if (!i) break;
             t.push(i);
           } while (e.match(","));
@@ -24314,7 +24314,7 @@ ${i.join(`
             return e.box(t, { canonical: (i == null ? void 0 : i.canonical) ?? !1 });
           }
         }
-        function B8(e, t, i) {
+        function Bw(e, t, i) {
           let a = (q) => ({ kind: "symbol", latexTrigger: q, parse: (P, U) => {
             c[q] || (c[q] = `_${q}`);
             let _ = Xd(P);
@@ -24380,8 +24380,8 @@ ${i.join(`
         }
         function l1(e, t, i) {
           if (t == null) throw new Error("Expected a rule, not " + t);
-          if (q8(t)) return t;
-          if (typeof t == "string") return B8(e, t, i);
+          if (qw(t)) return t;
+          if (typeof t == "string") return Bw(e, t, i);
           if (typeof t == "function") return { _tag: "boxed-rule", match: void 0, replace: t, condition: void 0, id: t.toString().replace(/\n/g, " ") };
           let { match: a, replace: s, condition: c, id: d, onMatch: m, onBeforeMatch: b } = t;
           if (s === void 0) throw new Error(`Invalid rule "${d ?? JSON.stringify(t, void 0, 4)}"
@@ -24465,7 +24465,7 @@ ${c.message}
             }
           }
           let U = typeof m == "function" ? m(t, P) : m.subs(P, { canonical: s });
-          return U ? (k == null || k(e, t, U), F8(U) ? s ? { ...U, value: U.value.canonical } : U : { value: s ? U.canonical : U, because: C }) : null;
+          return U ? (k == null || k(e, t, U), Fw(U) ? s ? { ...U, value: U.value.canonical } : U : { value: s ? U.canonical : U, because: C }) : null;
         }
         function Ls(e, t, i) {
           if (!t) throw new Error("replace(): Expected one or more rules");
@@ -24516,17 +24516,17 @@ ${k.message}`), b;
           let i = Ts(e), a = Ts(t);
           return i.every((s) => a.includes(s));
         }
-        function F8(e) {
+        function Fw(e) {
           return e && typeof e == "object" && "because" in e && "value" in e;
         }
-        function q8(e) {
+        function qw(e) {
           return e && typeof e == "object" && e._tag === "boxed-rule";
         }
         function Pe(e) {
           for (let [t, i] of Object.entries(e)) if (t !== "x" && t !== "_x" && i.has("_x")) return !1;
           return !0;
         }
-        var z8 = [{ match: ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], "_n"], replace: ["Divide", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Add", "_n", 1]], ["Multiply", "_a", ["Add", "_n", 1]]], condition: (e) => Pe(e) && !e._n.is(-1) }, { match: ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 1 / 2], replace: ["Divide", ["Multiply", 2, ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 3]], ["Multiply", 3, "_a"]], condition: (e) => Pe(e) && e._a.isNumberLiteral }, { match: ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 1 / 3], replace: ["Divide", ["Multiply", 3, ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 4]], ["Multiply", 4, "_a"]], condition: (e) => Pe(e) && e._a.isNumberLiteral }, { match: ["Power", "__a", "_x"], replace: ["Divide", ["Power", "__a", "_x"], ["Ln", ["Abs", "__a"]]], condition: (e) => Pe(e) && e._x.isNumberLiteral }, { match: ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], -1], replace: ["Divide", ["Ln", ["Abs", ["Add", ["Multiply", "_a", "_x"], "__b"]]], "_a"], condition: Pe }, { match: ["Divide", 1, ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Add", ["Multiply", "_a", "_x"], "__b"]]], "_a"], condition: Pe }, { match: ["Ln", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Subtract", ["Multiply", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Ln", "_x"]], ["Subtract", ["Multiply", "_a", "_x"], "__b"]], condition: Pe }, { match: ["Exp", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Exp", ["Add", ["Multiply", "_a", "_x"], "__b"]], "_a"], condition: Pe }, { match: ["Power", ["Sech", ["Add", ["Multiply", "_a", "_x"], "__b"]], 2], replace: ["Divide", ["Tanh", ["Add", ["Multiply", "_a", "_x"], "__b"]], "_a"], condition: Pe }, { match: ["Power", ["Sin", ["Add", ["Multiply", "_a", "_x"], "__b"]], 2], replace: ["Divide", ["Add", "_x", ["Divide", ["Sin", ["Multiply", 2, "_a", "_x"]], 2]], 2], condition: Pe }, { match: ["Power", ["Cos", ["Add", ["Multiply", "_a", "_x"], "__b"]], 2], replace: ["Divide", ["Add", "_x", ["Divide", ["Sin", ["Multiply", 2, "_a", "_x"]], 2]], 2], condition: Pe }, { match: ["Sin", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Cos", ["Add", ["Multiply", "_a", "_x"], "__b"]]], "_a"], condition: Pe }, { match: ["Cos", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Sin", ["Add", ["Multiply", "_a", "_x"], "__b"]], "_a"], condition: Pe }, { match: ["Tan", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Sec", ["Add", ["Multiply", "_a", "_x"], "__b"]]]], "_a"], condition: Pe }, { match: ["Sec", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Add", ["Sec", ["Add", ["Multiply", "_a", "_x"], "__b"]], ["Tan", ["Add", ["Multiply", "_a", "_x"], "__b"]]]]], "_a"], condition: Pe }, { match: ["Csc", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Abs", ["Add", ["Csc", ["Add", ["Multiply", "_a", "_x"], "__b"]], ["Cot", ["Add", ["Multiply", "_a", "_x"], "__b"]]]]]], "_a"], condition: Pe }, { match: ["Cot", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Abs", ["Sin", ["Add", ["Multiply", "_a", "_x"], "__b"]]]]], "_a"], condition: Pe }, { match: ["Sinh", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Cosh", ["Add", ["Multiply", "_a", "_x"], "__b"]]]], "_a"], condition: Pe }, { match: ["Cosh", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Sinh", ["Add", ["Multiply", "_a", "_x"], "__b"]]]], "_a"], condition: Pe }, { match: ["Tanh", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Sech", ["Add", ["Multiply", "_a", "_x"], "__b"]]]], "_a"], condition: Pe }, { match: ["Sech", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Tanh", ["Add", ["Multiply", "_a", "_x"], "__b"]]]], "_a"], condition: Pe }, { match: ["Csch", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Abs", ["Coth", ["Add", ["Multiply", "_a", "_x"], "__b"]]]]], "_a"], condition: Pe }, { match: ["Coth", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Abs", ["Csch", ["Add", ["Multiply", "_a", "_x"], "__b"]]]]], "_a"], condition: Pe }, { match: ["Arcsinh", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Add", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]], "_a"], condition: Pe }, { match: ["Arccosh", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Subtract", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]], "_a"], condition: Pe }, { match: ["Arctanh", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Divide", ["Add", 1, ["Add", ["Multiply", "_a", "_x"], "__b"]], ["Subtract", 1, ["Add", ["Multiply", "_a", "_x"], "__b"]]]], ["Multiply", 2, "_a"]], condition: Pe }, { match: ["Arcsech", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Subtract", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]]], "_a"], condition: Pe }, { match: ["Arccsch", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Add", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]]], "_a"], condition: Pe }, { match: ["Arccoth", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Divide", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], 1], ["Subtract", ["Add", ["Multiply", "_a", "_x"], "__b"], 1]]], ["Multiply", 2, "_a"]], condition: Pe }, { match: ["Arccsch", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Add", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]]], "_a"], condition: Pe }, { match: ["Arccoth", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Subtract", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]]], "_a"], condition: Pe }, { match: ["Arctan", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Add", ["Sec", ["Add", ["Multiply", "_a", "_x"], "__b"]], ["Tan", ["Add", ["Multiply", "_a", "_x"], "__b"]]]], "_a"], condition: Pe }, { match: ["Arccos", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Subtract", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]], "_a"], condition: Pe }, { match: ["Arcsin", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Subtract", 1, ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2]]]]], "_a"], condition: Pe }];
+        var zw = [{ match: ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], "_n"], replace: ["Divide", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Add", "_n", 1]], ["Multiply", "_a", ["Add", "_n", 1]]], condition: (e) => Pe(e) && !e._n.is(-1) }, { match: ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 1 / 2], replace: ["Divide", ["Multiply", 2, ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 3]], ["Multiply", 3, "_a"]], condition: (e) => Pe(e) && e._a.isNumberLiteral }, { match: ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 1 / 3], replace: ["Divide", ["Multiply", 3, ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 4]], ["Multiply", 4, "_a"]], condition: (e) => Pe(e) && e._a.isNumberLiteral }, { match: ["Power", "__a", "_x"], replace: ["Divide", ["Power", "__a", "_x"], ["Ln", ["Abs", "__a"]]], condition: (e) => Pe(e) && e._x.isNumberLiteral }, { match: ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], -1], replace: ["Divide", ["Ln", ["Abs", ["Add", ["Multiply", "_a", "_x"], "__b"]]], "_a"], condition: Pe }, { match: ["Divide", 1, ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Add", ["Multiply", "_a", "_x"], "__b"]]], "_a"], condition: Pe }, { match: ["Ln", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Subtract", ["Multiply", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Ln", "_x"]], ["Subtract", ["Multiply", "_a", "_x"], "__b"]], condition: Pe }, { match: ["Exp", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Exp", ["Add", ["Multiply", "_a", "_x"], "__b"]], "_a"], condition: Pe }, { match: ["Power", ["Sech", ["Add", ["Multiply", "_a", "_x"], "__b"]], 2], replace: ["Divide", ["Tanh", ["Add", ["Multiply", "_a", "_x"], "__b"]], "_a"], condition: Pe }, { match: ["Power", ["Sin", ["Add", ["Multiply", "_a", "_x"], "__b"]], 2], replace: ["Divide", ["Add", "_x", ["Divide", ["Sin", ["Multiply", 2, "_a", "_x"]], 2]], 2], condition: Pe }, { match: ["Power", ["Cos", ["Add", ["Multiply", "_a", "_x"], "__b"]], 2], replace: ["Divide", ["Add", "_x", ["Divide", ["Sin", ["Multiply", 2, "_a", "_x"]], 2]], 2], condition: Pe }, { match: ["Sin", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Cos", ["Add", ["Multiply", "_a", "_x"], "__b"]]], "_a"], condition: Pe }, { match: ["Cos", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Sin", ["Add", ["Multiply", "_a", "_x"], "__b"]], "_a"], condition: Pe }, { match: ["Tan", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Sec", ["Add", ["Multiply", "_a", "_x"], "__b"]]]], "_a"], condition: Pe }, { match: ["Sec", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Add", ["Sec", ["Add", ["Multiply", "_a", "_x"], "__b"]], ["Tan", ["Add", ["Multiply", "_a", "_x"], "__b"]]]]], "_a"], condition: Pe }, { match: ["Csc", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Abs", ["Add", ["Csc", ["Add", ["Multiply", "_a", "_x"], "__b"]], ["Cot", ["Add", ["Multiply", "_a", "_x"], "__b"]]]]]], "_a"], condition: Pe }, { match: ["Cot", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Abs", ["Sin", ["Add", ["Multiply", "_a", "_x"], "__b"]]]]], "_a"], condition: Pe }, { match: ["Sinh", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Cosh", ["Add", ["Multiply", "_a", "_x"], "__b"]]]], "_a"], condition: Pe }, { match: ["Cosh", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Sinh", ["Add", ["Multiply", "_a", "_x"], "__b"]]]], "_a"], condition: Pe }, { match: ["Tanh", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Sech", ["Add", ["Multiply", "_a", "_x"], "__b"]]]], "_a"], condition: Pe }, { match: ["Sech", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Abs", ["Tanh", ["Add", ["Multiply", "_a", "_x"], "__b"]]]], "_a"], condition: Pe }, { match: ["Csch", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Abs", ["Coth", ["Add", ["Multiply", "_a", "_x"], "__b"]]]]], "_a"], condition: Pe }, { match: ["Coth", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Abs", ["Csch", ["Add", ["Multiply", "_a", "_x"], "__b"]]]]], "_a"], condition: Pe }, { match: ["Arcsinh", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Add", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]], "_a"], condition: Pe }, { match: ["Arccosh", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Subtract", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]], "_a"], condition: Pe }, { match: ["Arctanh", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Divide", ["Add", 1, ["Add", ["Multiply", "_a", "_x"], "__b"]], ["Subtract", 1, ["Add", ["Multiply", "_a", "_x"], "__b"]]]], ["Multiply", 2, "_a"]], condition: Pe }, { match: ["Arcsech", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Subtract", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]]], "_a"], condition: Pe }, { match: ["Arccsch", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Add", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]]], "_a"], condition: Pe }, { match: ["Arccoth", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Divide", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], 1], ["Subtract", ["Add", ["Multiply", "_a", "_x"], "__b"], 1]]], ["Multiply", 2, "_a"]], condition: Pe }, { match: ["Arccsch", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Add", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]]], "_a"], condition: Pe }, { match: ["Arccoth", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Negate", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Subtract", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]]], "_a"], condition: Pe }, { match: ["Arctan", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Add", ["Sec", ["Add", ["Multiply", "_a", "_x"], "__b"]], ["Tan", ["Add", ["Multiply", "_a", "_x"], "__b"]]]], "_a"], condition: Pe }, { match: ["Arccos", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Subtract", ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2], 1]]]], "_a"], condition: Pe }, { match: ["Arcsin", ["Add", ["Multiply", "_a", "_x"], "__b"]], replace: ["Divide", ["Ln", ["Add", ["Add", ["Multiply", "_a", "_x"], "__b"], ["Sqrt", ["Subtract", 1, ["Power", ["Add", ["Multiply", "_a", "_x"], "__b"], 2]]]]], "_a"], condition: Pe }];
         function ao(e, t) {
           if (e.operator === "Function" || e.operator === "Block" || e.operator === "Delimiter") return ao(e.op1, t);
           let i = e.engine;
@@ -24553,14 +24553,14 @@ ${k.message}`), b;
             }
             return c1(e, t);
           }
-          let a = i.rules(z8), s = (Pd(e) ?? e).subs({ [t]: "_x" }, { canonical: !0 }), c = Ds(s, a, { _x: i.symbol("_x") }, { useVariations: !0, canonical: !0 });
+          let a = i.rules(zw), s = (Pd(e) ?? e).subs({ [t]: "_x" }, { canonical: !0 }), c = Ds(s, a, { _x: i.symbol("_x") }, { useVariations: !0, canonical: !0 });
           return c && c[0] ? c[0].subs({ _x: t }) : c1(e, t);
         }
         function c1(e, t) {
           let i = e.engine;
           return i.function("Integrate", [e, i.symbol(t, { canonical: !1 })]);
         }
-        var R8 = [{ Derivative: { broadcastable: !1, lazy: !0, signature: "(function, order:number?) -> function", canonical: (e, { engine: t }) => {
+        var Rw = [{ Derivative: { broadcastable: !1, lazy: !0, signature: "(function, order:number?) -> function", canonical: (e, { engine: t }) => {
           var s;
           let i = $t(e[0].canonical);
           if (!i) return null;
@@ -24570,7 +24570,7 @@ ${k.message}`), b;
         }, evaluate: (e) => {
           var a;
           let t = e[0].evaluate(), i = Math.floor((a = e[1]) == null ? void 0 : a.N().re);
-          return L8(t, isNaN(i) ? 1 : i);
+          return Lw(t, isNaN(i) ? 1 : i);
         } }, D: { broadcastable: !1, scoped: !0, lazy: !0, signature: "(expression, variable:symbol, variables:symbol+) -> expression", canonical: (e, { engine: t, scope: i }) => {
           let a = ou(t, e);
           return a ? t._fn("D", [a, ...e.slice(1)], { scope: i }) : null;
@@ -24657,16 +24657,16 @@ ${k.message}`), b;
           if (Number.isNaN(s)) return;
           let c = e.compile();
           return a.number(Va(c, s, i ? i.re : 1));
-        } } }], K8 = [{ Block: { lazy: !0, scoped: !0, signature: "(unknown*) -> unknown", type: (e) => e.length === 0 ? "nothing" : e[e.length - 1].type, canonical: V8, evaluate: P8 }, Condition: { lazy: !0, signature: "(value, symbol) -> boolean", evaluate: ([e, t], { engine: i }) => {
+        } } }], Kw = [{ Block: { lazy: !0, scoped: !0, signature: "(unknown*) -> unknown", type: (e) => e.length === 0 ? "nothing" : e[e.length - 1].type, canonical: Vw, evaluate: Pw }, Condition: { lazy: !0, signature: "(value, symbol) -> boolean", evaluate: ([e, t], { engine: i }) => {
           let a = [];
-          return t.symbol ? a = [t.symbol] : t.operator === "And" && (a = t.ops.map((s) => s.symbol ?? "")), D8(e, a) ? i.True : i.False;
+          return t.symbol ? a = [t.symbol] : t.operator === "And" && (a = t.ops.map((s) => s.symbol ?? "")), Dw(e, a) ? i.True : i.False;
         } }, If: { lazy: !0, signature: "(expression, expression, expression) -> any", type: ([e, t, i]) => ai(t.type.type, i.type.type), canonical: ([e, t, i], { engine: a }) => a._fn("If", [e.canonical, t.canonical, i.canonical]), evaluate: ([e, t, i], { engine: a }) => {
           let s = e.evaluate().symbol;
           if (s === "True") return (t == null ? void 0 : t.evaluate()) ?? a.Nothing;
           if (s === "False") return (i == null ? void 0 : i.evaluate()) ?? a.Nothing;
           throw new Error(`Condition must evaluate to "True" or "False". ${fr(e)}`);
-        } }, Loop: { lazy: !0, signature: "(body:expression, collection:expression) -> any", type: ([e]) => e.type, evaluate: ([e, t], { engine: i }) => cu(h1(e, t, i), i._timeRemaining), evaluateAsync: async ([e, t], { engine: i, signal: a }) => uu(h1(e, t, i), i._timeRemaining, a) }, Which: { lazy: !0, signature: "(expression+) -> unknown", type: (e) => e.length % 2 !== 0 ? "nothing" : ai(...e.filter((t, i) => i % 2 === 1).map((t) => t.type.type)), canonical: (e, t) => e.length % 2 !== 0 ? t.engine.Nothing : t.engine._fn("Which", e.map((i) => i.canonical)), evaluate: (e, t) => O8(e, t) }, FixedPoint: { lazy: !0, signature: "(any) -> unknown" } }];
-        function O8(e, t) {
+        } }, Loop: { lazy: !0, signature: "(body:expression, collection:expression) -> any", type: ([e]) => e.type, evaluate: ([e, t], { engine: i }) => cu(h1(e, t, i), i._timeRemaining), evaluateAsync: async ([e, t], { engine: i, signal: a }) => uu(h1(e, t, i), i._timeRemaining, a) }, Which: { lazy: !0, signature: "(expression+) -> unknown", type: (e) => e.length % 2 !== 0 ? "nothing" : ai(...e.filter((t, i) => i % 2 === 1).map((t) => t.type.type)), canonical: (e, t) => e.length % 2 !== 0 ? t.engine.Nothing : t.engine._fn("Which", e.map((i) => i.canonical)), evaluate: (e, t) => Ow(e, t) }, FixedPoint: { lazy: !0, signature: "(any) -> unknown" } }];
+        function Ow(e, t) {
           let i = 0;
           for (; i < e.length - 1; ) {
             let a = e[i].evaluate().symbol;
@@ -24676,7 +24676,7 @@ ${k.message}`), b;
           }
           return t.engine.symbol("Undefined");
         }
-        function P8(e, { engine: t }) {
+        function Pw(e, { engine: t }) {
           if (e.length === 0) return t.Nothing;
           let i;
           for (let a of e) {
@@ -24693,7 +24693,7 @@ ${k.message}`), b;
           }
           return i ?? t.Nothing;
         }
-        function V8(e, t) {
+        function Vw(e, t) {
           let { engine: i, scope: a } = t;
           return e.length === 0 ? null : i._fn("Block", i._inScope(a, () => e.map((s) => s.canonical)), { scope: a });
         }
@@ -24716,7 +24716,7 @@ ${k.message}`), b;
             if (a += 1, a % 1e3 === 0 && (yield s), a > i.iterationLimit) throw new mn({ cause: "iteration-limit-exceeded" });
           }
         }
-        var U8 = [{ Choose: { complexity: 1200, signature: "(n:number, m:number) -> number", evaluate: (e, { engine: t }) => {
+        var Uw = [{ Choose: { complexity: 1200, signature: "(n:number, m:number) -> number", evaluate: (e, { engine: t }) => {
           let i = e[0].re, a = e[1].re;
           if (!(!Number.isFinite(i) || !Number.isFinite(a))) return i < 0 || a < 0 || a > i ? t.NaN : t.number(jg(i, a));
         } } }, { Fibonacci: { description: "Compute the nth Fibonacci number.", wikidata: "Q47577", signature: "(integer) -> integer", evaluate: ([e], { engine: t }) => {
@@ -24745,13 +24745,13 @@ ${k.message}`), b;
         }, count: (e) => {
           let t = e.ops.map((i) => i.xsize);
           return t.includes(1 / 0) ? 1 / 0 : t.reduce((i, a) => i * a, 1);
-        }, iterator: G8 } }, PowerSet: { description: "Return the power set of a set (set of all subsets).", wikidata: "Q205170", signature: "(set) -> set", collection: { contains: (e, t) => {
+        }, iterator: Gw } }, PowerSet: { description: "Return the power set of a set (set of all subsets).", wikidata: "Q205170", signature: "(set) -> set", collection: { contains: (e, t) => {
           let i = e.ops[0];
           return t.isCollection ? t.ops.every((a) => i.xcontains(a) ?? !1) : !1;
         }, count: (e) => {
           let t = e.ops[0];
           return t.isEmptyCollection ? 1 : t.isFiniteCollection === !1 ? 1 / 0 : 2 ** t.xsize;
-        }, iterator: W8 } }, Permutations: { description: "Return all permutations of length k (default full length) of a collection.", signature: "(collection, integer?) -> list<list>", evaluate: ([e, t], { engine: i }) => {
+        }, iterator: Ww } }, Permutations: { description: "Return all permutations of length k (default full length) of a collection.", signature: "(collection, integer?) -> list<list>", evaluate: ([e, t], { engine: i }) => {
           if (!e.isFiniteCollection) return;
           let a = Array.from(e.each()), s = t ? Fe(t) : a.length;
           if (s === null || s < 0 || s > a.length) return;
@@ -24797,12 +24797,12 @@ ${k.message}`), b;
           let a = [1];
           for (let s = 1; s <= i; s++) {
             let c = 0;
-            for (let d = 0; d < s; d++) c += j8(s - 1, d) * a[d];
+            for (let d = 0; d < s; d++) c += jw(s - 1, d) * a[d];
             a[s] = c;
           }
           return t.number(a[i]);
         } } }];
-        function* G8(e) {
+        function* Gw(e) {
           let t = e.ops, i = t.map((c) => [...c.each()]), a = i.map((c) => c.length);
           if (a.some((c) => c === 0)) return;
           let s = Array(t.length).fill(0);
@@ -24814,7 +24814,7 @@ ${k.message}`), b;
             if (d < 0) break;
           }
         }
-        function* W8(e) {
+        function* Ww(e) {
           let t = [...e.ops[0].each()], i = t.length, a = e.engine, s = 1 << i;
           for (let c = 0; c < s; c++) {
             let d = [];
@@ -24822,14 +24822,14 @@ ${k.message}`), b;
             yield d.length === 0 ? a.symbol("EmptySet") : a._fn("Set", d);
           }
         }
-        function j8(e, t) {
+        function jw(e, t) {
           if (t < 0 || t > e) return 0;
           if (t === 0 || t === e) return 1;
           let i = 1;
           for (let a = 1; a <= t; a++) i *= e - (t - a), i /= a;
           return i;
         }
-        var Y8 = [{ Real: { broadcastable: !0, complexity: 1200, signature: "(number) -> real", sgn: ([e]) => {
+        var Yw = [{ Real: { broadcastable: !0, complexity: 1200, signature: "(number) -> real", sgn: ([e]) => {
           let t = e.re;
           if (!isNaN(t)) return t === 0 ? "zero" : t > 0 ? "positive" : "negative";
         }, evaluate: (e, { engine: t }) => {
@@ -25018,9 +25018,9 @@ ${k.message}`), b;
             for (; a > 0; ) i.push(Gr(t + 1)), a -= 1;
             return [e, ...i];
           }
-          return e === "Divide" || e === "Power" ? [e, Gr(t + 1), Gr(t + 1)] : e === "Root" ? [e, Gr(t + 1), Gr(10)] : e === "trig" ? J8() : [e, Gr(t + 1)];
+          return e === "Divide" || e === "Power" ? [e, Gr(t + 1), Gr(t + 1)] : e === "Root" ? [e, Gr(t + 1), Gr(10)] : e === "trig" ? Jw() : [e, Gr(t + 1)];
         }
-        function J8() {
+        function Jw() {
           return [Bs(["Cos", "Sin", "Tan", "Sinh", "Arccos", "Arcsinh"]), Bs(["Pi", "-1", "0", "1", ["Divide", "Pi", -5], ["Multiply", -2, ["Divide", "Pi", 11]], ["Multiply", "Half", "Pi"], ["Multiply", 5, "Pi"], ["Multiply", 12, "Pi"], ["Divide", "Pi", 5], ["Divide", "Pi", 9], ["Multiply", 5, ["Divide", "Pi", 9]], ["Multiply", 2, ["Divide", "Pi", 11]], ["Multiply", 2, ["Divide", "Pi", 3]]])];
         }
         function Gr(e) {
@@ -25037,7 +25037,7 @@ ${k.message}`), b;
           }
           return Bs([-12345e-9, -2, -2, -2, -3, -5, -6, -12, -1654e-60, 0, 0, 12345e-8, 1654e-60, 1, 2, 2, 2, 2, 3, 3, 5, 5, 6, 6, 1234.5678, 5678.1234, 10, 15, 18, 30, 60, 1234e54, "123456789.12345678912345e200", "987654321.12345678912345", ["Rational", -6, 10], ["Rational", -12, 15], ["Rational", -15, 12], ["Rational", 3, 5], ["Rational", 12, 15], ["Rational", 15, 12], "ExponentialE", ["Sqrt", 3], ["Sqrt", 5], ["Sqrt", 15], ["Sqrt", 25], ["Complex", -1.1, 1.1], ["Complex", 4, 5], "x", "x", "x", "x", ["Add", "x", 1], ["Divide", "x", 3], ["Square", "x"], ["Power", "x", 3], ["Power", "x", 4], ["Subtract", "x", 1], ["Add", "x", 1], "Pi"]);
         }
-        var Z8 = [{ Nothing: { type: "nothing" } }, { InvisibleOperator: { complexity: 9e3, lazy: !0, signature: "function", canonical: (e, { engine: t }) => {
+        var Zw = [{ Nothing: { type: "nothing" } }, { InvisibleOperator: { complexity: 9e3, lazy: !0, signature: "function", canonical: (e, { engine: t }) => {
           let i = d1(e, { engine: t });
           return i ? i.operator === "Multiply" ? li(t, i.ops) : i : t.Nothing;
         } }, Sequence: { lazy: !0, signature: "function", type: (e) => e.length === 0 ? "nothing" : e.length === 1 ? e[0].type : "any", canonical: (e, { engine: t }) => {
@@ -25060,7 +25060,7 @@ ${k.message}`), b;
         } }, Error: { lazy: !0, complexity: 500, signature: "((string|expression<ErrorCode>), expression?) -> nothing", canonical: (e, { engine: t }) => t._fn("Error", e) }, ErrorCode: { complexity: 500, lazy: !0, signature: "(string, any*) -> error", canonical: (e, { engine: t }) => {
           let i = Yt(t, e[0], "string").string;
           return i === "incompatible-type" ? t._fn("ErrorCode", [t.string(i), e[1], e[2]]) : t._fn("ErrorCode", e);
-        } }, Unevaluated: { description: "Prevent an expression from being evaluated", lazy: !0, signature: "(any) -> unknown", type: ([e]) => e.type, canonical: (e, { engine: t, scope: i }) => t._fn("Unevaluated", Or(t, e, i)), evaluate: ([e], t) => e.evaluate(t) }, Hold: { description: "Hold an expression, preventing it from being canonicalized or evaluated until `ReleaseHold` is applied to it", lazy: !0, signature: "(any) -> unknown", type: ([e]) => e.symbol ? "symbol" : e.string ? "string" : e.isNumberLiteral ? e.type : e.ops ? un(e.type.type) ?? "unknown" : "unknown", eq: (e, t) => (t.operator === "Hold" && (t = t.ops[0]), e.ops[0].isSame(t)), evaluate: ([e], { engine: t }) => t.hold(e) }, ReleaseHold: { description: "Release an expression held by `Hold`", lazy: !0, signature: "(any) -> unknown", type: ([e]) => e.operator === "Hold" ? e.op1.type : e.type, evaluate: ([e], t) => (e.operator === "Hold" && (e = e.op1), e.canonical.evaluate(t)) }, HorizontalSpacing: { signature: "(number) -> nothing", canonical: (e, { engine: t }) => e.length === 2 ? e[0].canonical : t.Nothing }, Annotated: { signature: "(expression, dictionary) -> expression", type: ([e]) => e.type, complexity: 9e3, lazy: !0, canonical: ([e, t], { engine: i }) => (e = e.canonical, t = t.canonical, !A8(t) || t.keys.length === 0 ? e : i._fn("Annotated", [e, t])), evaluate: ([e, t], i) => e.evaluate(i) }, Text: { description: "A sequence of strings, annotated expressions and other Text expressions", signature: "(any*) -> expression" } }, { About: { description: "Return information about an expression", lazy: !0, signature: "(any) -> string", evaluate: ([e], { engine: t }) => {
+        } }, Unevaluated: { description: "Prevent an expression from being evaluated", lazy: !0, signature: "(any) -> unknown", type: ([e]) => e.type, canonical: (e, { engine: t, scope: i }) => t._fn("Unevaluated", Or(t, e, i)), evaluate: ([e], t) => e.evaluate(t) }, Hold: { description: "Hold an expression, preventing it from being canonicalized or evaluated until `ReleaseHold` is applied to it", lazy: !0, signature: "(any) -> unknown", type: ([e]) => e.symbol ? "symbol" : e.string ? "string" : e.isNumberLiteral ? e.type : e.ops ? un(e.type.type) ?? "unknown" : "unknown", eq: (e, t) => (t.operator === "Hold" && (t = t.ops[0]), e.ops[0].isSame(t)), evaluate: ([e], { engine: t }) => t.hold(e) }, ReleaseHold: { description: "Release an expression held by `Hold`", lazy: !0, signature: "(any) -> unknown", type: ([e]) => e.operator === "Hold" ? e.op1.type : e.type, evaluate: ([e], t) => (e.operator === "Hold" && (e = e.op1), e.canonical.evaluate(t)) }, HorizontalSpacing: { signature: "(number) -> nothing", canonical: (e, { engine: t }) => e.length === 2 ? e[0].canonical : t.Nothing }, Annotated: { signature: "(expression, dictionary) -> expression", type: ([e]) => e.type, complexity: 9e3, lazy: !0, canonical: ([e, t], { engine: i }) => (e = e.canonical, t = t.canonical, !Aw(t) || t.keys.length === 0 ? e : i._fn("Annotated", [e, t])), evaluate: ([e, t], i) => e.evaluate(i) }, Text: { description: "A sequence of strings, annotated expressions and other Text expressions", signature: "(any*) -> expression" } }, { About: { description: "Return information about an expression", lazy: !0, signature: "(any) -> string", evaluate: ([e], { engine: t }) => {
           let i = [e.toString()];
           if (i.push(""), e.string) i.push("string");
           else if (e.symbol) if (e.valueDefinition) {
@@ -25217,10 +25217,10 @@ ${k.message}`), b;
               return new A1(e);
             case "complex128":
             case "complex64":
-              return new Q8(e);
+              return new Qw(e);
             case "bool":
             case "expression":
-              return new H8(e);
+              return new Hw(e);
             case void 0:
               return new A1(e);
           }
@@ -25290,7 +25290,7 @@ ${k.message}`), b;
           conjugate(e) {
             return e;
           }
-        }, H8 = class {
+        }, Hw = class {
           constructor(e) {
             I(this, "one");
             I(this, "zero");
@@ -25361,7 +25361,7 @@ ${k.message}`), b;
           conjugate(e) {
             return this.ce.function("Conjugate", [e]).evaluate();
           }
-        }, Q8 = class {
+        }, Qw = class {
           constructor(e) {
             I(this, "one");
             I(this, "zero");
@@ -25436,7 +25436,7 @@ ${k.message}`), b;
         function k1(e, t) {
           return e === void 0 ? t : e === t ? e : e === "expression" || t === "expression" ? "expression" : e === "complex128" || t === "complex128" ? "complex128" : e === "complex64" || t === "complex64" ? "complex64" : e === "float64" || t === "float64" ? "float64" : e === "float32" || t === "float32" ? "float32" : e === "int32" || t === "int32" ? "int32" : e === "uint8" || t === "uint8" ? "uint8" : e === "bool" || t === "bool" ? "bool" : "expression";
         }
-        function X8(e) {
+        function Xw(e) {
           if (e.symbol === "True" || e.symbol === "False") return "bool";
           if (e.symbol === "NaN" || e.symbol === "PositiveInfinity" || e.symbol === "NegativeInfinity") return "float64";
           if (e.symbol === "ComplexInfinity" || e.symbol === "ImaginaryUnit") return "complex128";
@@ -25466,7 +25466,7 @@ ${k.message}`), b;
             I(this, "shape");
             I(this, "rank");
             I(this, "_strides");
-            this.ce = t, this.shape = i.shape, this.rank = this.shape.length, this._strides = _8(this.shape), this.field = w1(t, i.dtype);
+            this.ce = t, this.shape = i.shape, this.rank = this.shape.length, this._strides = _w(this.shape), this.field = w1(t, i.dtype);
           }
           static align(t, i) {
             if (t.dtype === i.dtype) return [t, i];
@@ -25728,12 +25728,12 @@ ${k.message}`), b;
             return this.dtype !== t.dtype ? !!this.data.every((c, d) => i(c, a(t.data[d], s))) : this.data.every((c, d) => i(c, t.data[d]));
           }
         };
-        function _8(e) {
+        function _w(e) {
           let t = new Array(e.length);
           for (let i = e.length - 1, a = 1; i >= 0; i--) t[i] = a, a *= e[i];
           return t;
         }
-        var $8 = class extends Lu {
+        var $w = class extends Lu {
           constructor(t, i) {
             super(t, i);
             I(this, "dtype", "float64");
@@ -25743,21 +25743,21 @@ ${k.message}`), b;
           get isZero() {
             return this.data.every((t) => t === 0);
           }
-        }, ew = class extends Lu {
+        }, e8 = class extends Lu {
           constructor(t, i) {
             super(t, i);
             I(this, "dtype", "complex128");
             I(this, "data");
             this.data = i.data;
           }
-        }, tw = class extends Lu {
+        }, t8 = class extends Lu {
           constructor(t, i) {
             super(t, i);
             I(this, "dtype", "bool");
             I(this, "data");
             this.data = i.data;
           }
-        }, iw = class extends Lu {
+        }, i8 = class extends Lu {
           constructor(t, i) {
             super(t, i);
             I(this, "dtype", "expression");
@@ -25767,7 +25767,7 @@ ${k.message}`), b;
         };
         function Qi(e, t) {
           let i = t.dtype;
-          return i === "float64" || i === "float32" || i === "uint8" || i === "int32" ? new $8(e, t) : i === "bool" ? new tw(e, t) : i === "complex64" || i === "complex128" ? new ew(e, t) : new iw(e, t);
+          return i === "float64" || i === "float32" || i === "uint8" || i === "int32" ? new $w(e, t) : i === "bool" ? new t8(e, t) : i === "complex64" || i === "complex128" ? new e8(e, t) : new i8(e, t);
         }
         function oo(e) {
           var t;
@@ -25790,7 +25790,7 @@ ${k.message}`), b;
             I(this, "_tensor");
             I(this, "_expression");
             this.input = a, this.options = s;
-            let c = nw(i, "List", a.ops, a.shape, a.dtype);
+            let c = n8(i, "List", a.ops, a.shape, a.dtype);
             if (!c) throw new Error("Invalid tensor");
             this._tensor = Qi(i, c);
           }
@@ -25955,7 +25955,7 @@ ${k.message}`), b;
         function Xi(e) {
           return e instanceof S1;
         }
-        function rw(e, t) {
+        function r8(e, t) {
           let i, a = [], s = !0, c = (d, m = 0) => {
             if (!s) return;
             let b = d.length;
@@ -25974,11 +25974,11 @@ ${k.message}`), b;
             }
             if (x === b) {
               for (let M of d) if (c(M.ops, m + 1), !s) return;
-            } else for (let M of d) i = k1(i, X8(M));
+            } else for (let M of d) i = k1(i, Xw(M));
           };
           return c(t), s ? { shape: a, dtype: i } : void 0;
         }
-        function nw(e, t, i, a, s) {
+        function n8(e, t, i, a, s) {
           let c = !0, d = [], m = w1(e, "expression"), b = m.cast.bind(m), x = (k, M = 0) => {
             if (k.length !== 0) {
               if (a[M] === void 0) a[M] = k.length;
@@ -26002,7 +26002,7 @@ ${k.message}`), b;
           };
           if (x(i), !!c) return { shape: a, rank: a.length, data: d, dtype: s };
         }
-        var aw = [{ Matrix: { complexity: 9e3, lazy: !0, signature: "(matrix, string?, string?) -> matrix", type: ([e]) => e.type, canonical: ow, evaluate: (e, t) => e[0].evaluate(t) }, Vector: { complexity: 9e3, lazy: !0, signature: "(number+) -> vector", type: (e) => ze(`vector<${e.length}>`, e[0].engine._typeResolver), canonical: (e, { engine: t }) => t._fn("Matrix", [t.function("List", e.map((i) => t.function("List", [i])))]) } }, { Shape: { complexity: 8200, signature: "(value) -> tuple", evaluate: ([e], { engine: t }) => t.tuple(...e.shape) }, Rank: { description: "The length of the shape of the expression. Note this is not the matrix rank (the number of linearly independent rows or columns in the matrix)", complexity: 8200, signature: "(value) -> number", sgn: () => "positive", evaluate: ([e], { engine: t }) => t.number(e.rank) }, Reshape: { complexity: 8200, signature: "(list<number>, tuple) -> value", type: ([e, t]) => {
+        var a8 = [{ Matrix: { complexity: 9e3, lazy: !0, signature: "(matrix, string?, string?) -> matrix", type: ([e]) => e.type, canonical: o8, evaluate: (e, t) => e[0].evaluate(t) }, Vector: { complexity: 9e3, lazy: !0, signature: "(number+) -> vector", type: (e) => ze(`vector<${e.length}>`, e[0].engine._typeResolver), canonical: (e, { engine: t }) => t._fn("Matrix", [t.function("List", e.map((i) => t.function("List", [i])))]) } }, { Shape: { complexity: 8200, signature: "(value) -> tuple", evaluate: ([e], { engine: t }) => t.tuple(...e.shape) }, Rank: { description: "The length of the shape of the expression. Note this is not the matrix rank (the number of linearly independent rows or columns in the matrix)", complexity: 8200, signature: "(value) -> number", sgn: () => "positive", evaluate: ([e], { engine: t }) => t.number(e.rank) }, Reshape: { complexity: 8200, signature: "(list<number>, tuple) -> value", type: ([e, t]) => {
           if (!e.type.matches("list")) return "nothing";
           let i = e.type.type;
           return oe(i.elements, "number") ? ze(`list<number^${t.ops.map((a) => a.toString()).join("x")}>`) : "nothing";
@@ -26039,14 +26039,14 @@ ${k.message}`), b;
           let t = e[0];
           if (Xi(t)) return t.tensor.trace();
         } } }];
-        function ow(e, { engine: t }) {
+        function o8(e, { engine: t }) {
           var d, m;
           let i = "Matrix";
           if (e.length === 0) return t._fn(i, []);
           let a = e[0].operator === "Vector" ? e[0].canonical.ops[0] : e[0].canonical, s = (d = e[1]) == null ? void 0 : d.canonical, c = (m = e[2]) == null ? void 0 : m.canonical;
           return e.length > 3 ? t._fn(i, Ur(t, e, 3)) : c ? t._fn(i, [a, s, c]) : s ? t._fn(i, [a, s]) : t._fn(i, [a]);
         }
-        var sw = { True: { wikidata: "Q16751793", type: "boolean", isConstant: !0 }, False: { wikidata: "Q5432619", type: "boolean", isConstant: !0 }, And: { wikidata: "Q191081", broadcastable: !0, associative: !0, commutative: !0, idempotent: !0, complexity: 1e4, signature: "(boolean+) -> boolean", evaluate: M1 }, Or: { wikidata: "Q1651704", broadcastable: !0, associative: !0, commutative: !0, idempotent: !0, complexity: 1e4, signature: "(boolean+) -> boolean", evaluate: C1 }, Not: { wikidata: "Q190558", broadcastable: !0, involution: !0, complexity: 10100, signature: "(boolean) -> boolean", evaluate: E1 }, Equivalent: { wikidata: "Q220433", broadcastable: !0, complexity: 10200, signature: "(boolean, boolean) -> boolean", canonical: (e, { engine: t }) => {
+        var s8 = { True: { wikidata: "Q16751793", type: "boolean", isConstant: !0 }, False: { wikidata: "Q5432619", type: "boolean", isConstant: !0 }, And: { wikidata: "Q191081", broadcastable: !0, associative: !0, commutative: !0, idempotent: !0, complexity: 1e4, signature: "(boolean+) -> boolean", evaluate: M1 }, Or: { wikidata: "Q1651704", broadcastable: !0, associative: !0, commutative: !0, idempotent: !0, complexity: 1e4, signature: "(boolean+) -> boolean", evaluate: C1 }, Not: { wikidata: "Q190558", broadcastable: !0, involution: !0, complexity: 10100, signature: "(boolean) -> boolean", evaluate: E1 }, Equivalent: { wikidata: "Q220433", broadcastable: !0, complexity: 10200, signature: "(boolean, boolean) -> boolean", canonical: (e, { engine: t }) => {
           let i = e[0].symbol, a = e[1].symbol;
           return i === "True" && a === "True" || i === "False" && a === "False" ? t.True : i === "True" && a === "False" || i === "False" && a === "True" ? t.False : t._fn("Equivalent", e);
         }, evaluate: N1 }, Implies: { wikidata: "Q7881229", broadcastable: !0, complexity: 10200, signature: "(boolean, boolean) -> boolean", evaluate: L1 }, Exists: { signature: "function", lazy: !0 }, NotExists: { signature: "function", lazy: !0 }, ExistsUnique: { signature: "function", lazy: !0 }, ForAll: { signature: "function", lazy: !0 }, NotForAll: { signature: "function", lazy: !0 }, KroneckerDelta: { description: "Return 1 if the arguments are equal, 0 otherwise", signature: "(value+) -> integer", evaluate: (e, { engine: t }) => {
@@ -26099,12 +26099,12 @@ ${k.message}`), b;
           if (i === "True" && a === "True" || i === "False" && a === "False" || i === "False" && a === "True") return t.True;
           if (i === "True" && a === "False") return t.False;
         }
-        function lw(e) {
+        function l8(e) {
           var i, a;
           let t = (a = (i = { And: M1, Or: C1, Not: E1, Equivalent: N1, Implies: L1 })[e.operator]) == null ? void 0 : a.call(i, e.engine, e.ops);
           if (t) return { value: t, because: "logic" };
         }
-        var uw = [{ Totient: { wikidata: "Q190026", description: "Euler’s totient function φ(n): count of positive integers ≤ n that are coprime to n.", signature: "(integer) -> integer", evaluate: ([e], { engine: t }) => {
+        var u8 = [{ Totient: { wikidata: "Q190026", description: "Euler’s totient function φ(n): count of positive integers ≤ n that are coprime to n.", signature: "(integer) -> integer", evaluate: ([e], { engine: t }) => {
           let i = Tt(e);
           if (i === null || i < 1) return;
           let a = 1n;
@@ -26186,7 +26186,7 @@ ${k.message}`), b;
           if (a === null) return t.False;
           for (; !i.has(a); ) {
             if (a === 1n) return t.True;
-            i.add(a), a = cw(a);
+            i.add(a), a = c8(a);
           }
           return t.False;
         } }, IsAbundant: { description: "True if n is an abundant number (sum of divisors > 2n).", signature: "(integer) -> boolean", evaluate: ([e], { engine: t }) => {
@@ -26200,7 +26200,7 @@ ${k.message}`), b;
           }
           return t.symbol(a > i ? "True" : "False");
         } } }];
-        function cw(e) {
+        function c8(e) {
           return e.toString().split("").map((t) => BigInt(t)).reduce((t, i) => t + i * i, 0n);
         }
         function Du(e) {
@@ -26217,7 +26217,7 @@ ${k.message}`), b;
         function Fs(e) {
           let t = e.operator;
           if ($n(t)) {
-            let i = Vr.from(e.op1), a = Vr.from(e.op2), [s, c] = y8(i, a), d = s.sgn() === -1;
+            let i = Vr.from(e.op1), a = Vr.from(e.op2), [s, c] = yw(i, a), d = s.sgn() === -1;
             return s.isOne || (i.div(s), a.div(s)), c.is(1) || (c.isPositive ? (i.div(c), a.div(c)) : c.isNegative && (i.div(c.neg()), a.div(c.neg()), d = !d)), d && ([i, a] = [a, i]), e.engine.function(t, [i.asExpression(), a.asExpression()]);
           }
           if (t === "Negate") return Fs(e.ops[0]).neg();
@@ -26237,12 +26237,12 @@ ${k.message}`), b;
           let s = e.engine;
           return e.operator === i ? s.box([a, ...e.ops.map((c) => tp(c, t, i, a))]) : t.operator === i ? s.box([a, ...t.ops.map((c) => tp(e, c, i, a))]) : s.box([a, e, t]);
         }
-        function hw(e, t = "Add", i = "Multiply") {
+        function h8(e, t = "Add", i = "Multiply") {
           if (e.operator !== i) return e;
           let a = e.ops;
           return !a || a.length < 2 ? e : e.engine.box([t, a.slice(1).reduce((s, c) => tp(s, c, t, i), a[0])]);
         }
-        var dw = [{ Expand: { description: "Expand out products and positive integer powers", lazy: !0, signature: "(value)-> value", evaluate: ([e]) => mr(e.canonical) ?? e.canonical }, ExpandAll: { description: "Recursively expand out products and positive integer powers", lazy: !0, signature: "(value)-> value", evaluate: ([e]) => Pd(e.canonical) ?? e.canonical }, Factor: { description: "Factors an algebraic expression into a product of irreducible factors", lazy: !0, signature: "(value)-> value", evaluate: ([e]) => Fs(e.canonical) ?? e.canonical }, Together: { description: "Combine rational expressions into a single fraction", lazy: !0, signature: "(value)-> value", evaluate: ([e]) => Du(e.canonical) }, Distribute: { description: "Distribute multiplication over addition", lazy: !0, signature: "(value)-> value", evaluate: ([e]) => e && hw(e.canonical) } }], pw = { Congruent: { description: "Indicate that two expressions are congruent modulo a number", complexity: 11e3, signature: "(number, number, modulo: integer) -> boolean", evaluate: (e, { engine: t }) => {
+        var d8 = [{ Expand: { description: "Expand out products and positive integer powers", lazy: !0, signature: "(value)-> value", evaluate: ([e]) => mr(e.canonical) ?? e.canonical }, ExpandAll: { description: "Recursively expand out products and positive integer powers", lazy: !0, signature: "(value)-> value", evaluate: ([e]) => Pd(e.canonical) ?? e.canonical }, Factor: { description: "Factors an algebraic expression into a product of irreducible factors", lazy: !0, signature: "(value)-> value", evaluate: ([e]) => Fs(e.canonical) ?? e.canonical }, Together: { description: "Combine rational expressions into a single fraction", lazy: !0, signature: "(value)-> value", evaluate: ([e]) => Du(e.canonical) }, Distribute: { description: "Distribute multiplication over addition", lazy: !0, signature: "(value)-> value", evaluate: ([e]) => e && h8(e.canonical) } }], p8 = { Congruent: { description: "Indicate that two expressions are congruent modulo a number", complexity: 11e3, signature: "(number, number, modulo: integer) -> boolean", evaluate: (e, { engine: t }) => {
           if (e.length < 3) return;
           let [i, a, s] = e, c = i.value, d = a.value, m = s.value;
           if (typeof c == "number" && typeof d == "number" && typeof m == "number") return c % m === d % m ? t.True : t.False;
@@ -26302,8 +26302,8 @@ ${k.message}`), b;
         function D1(e, t, i) {
           return e.operator === t.operator ? e.nops !== t.nops ? !1 : e.ops.every((a, s) => a.isEqual(t.ops[s])) : t.operator === i ? e.nops !== t.nops ? !1 : e.ops.every((a, s) => a.isEqual(t.ops[t.nops - 1 - s])) : !1;
         }
-        var mw = { EmptySet: { type: "set", isConstant: !0, wikidata: "Q226183", description: "The empty set, a set containing no elements.", eq: (e) => e.type.matches("set") && e.xsize === 0, collection: { iterator: () => ({ next: () => ({ value: void 0, done: !0 }) }), count: () => 0, isEmpty: () => !0, isFinite: () => !0, contains: () => !1, subsetOf: () => !0, eltsgn: () => {
-        }, elttype: () => "never" } }, Numbers: { type: "set<number>", isConstant: !0, description: "The set of all numbers.", collection: { iterator: ip, count: () => 1 / 0, isEmpty: () => !1, isFinite: () => !1, contains: (e, t) => t.type.matches("number"), subsetOf: (e, t, i) => t.operator === "Range" || t.operator === "Linspace" ? !0 : t.type.matches(xe.setNumber) && (!i || t.symbol !== "Numbers"), eltsgn: () => "unsigned", elttype: () => "number" } }, ComplexNumbers: { type: "set<finite_complex>", isConstant: !0, description: "The set of all finite complex numbers.", collection: { iterator: ip, count: () => 1 / 0, isEmpty: () => !1, isFinite: () => !1, contains: (e, t) => t.type.matches("finite_complex"), subsetOf: (e, t, i) => t.operator === "Range" || t.operator === "Linspace" ? !0 : t.type.matches(xe.setComplex) && (!i || t.symbol !== "ComplexNumbers"), eltsgn: () => "unsigned", elttype: () => "finite_complex" } }, ExtendedComplexNumbers: { type: "set<complex>", isConstant: !0, description: "The set of all complex numbers, including infinities.", collection: { iterator: ip, count: () => 1 / 0, isEmpty: () => !1, isFinite: () => !1, contains: (e, t) => t.type.matches("complex"), subsetOf: (e, t, i) => t.operator === "Range" || t.operator === "Linspace" ? !0 : t.type.matches(xe.setComplex) && (!i || t.symbol !== "ComplexNumbers"), eltsgn: () => "unsigned", elttype: () => "complex" } }, ImaginaryNumbers: { type: "set<imaginary>", isConstant: !0, description: "The set of all imaginary numbers.", collection: { iterator: yw, count: () => 1 / 0, isEmpty: () => !1, isFinite: () => !1, contains: (e, t) => t.type.matches(xe.setImaginary), subsetOf: (e, t, i) => t.type.matches(xe.setImaginary) && (!i || t.symbol !== "ImaginaryNumbers"), eltsgn: () => "unsigned", elttype: () => "imaginary" } }, RealNumbers: { type: "set<finite_real>", isConstant: !0, description: "The set of all finite real numbers.", collection: { iterator: (e) => yn(e), contains: (e, t) => t.type.matches("finite_real"), count: () => 1 / 0, isEmpty: () => !1, isFinite: () => !1, subsetOf: (e, t, i) => t.type.matches(xe.setReal) && (!i || t.symbol !== "RealNumbers"), eltsgn: () => {
+        var m8 = { EmptySet: { type: "set", isConstant: !0, wikidata: "Q226183", description: "The empty set, a set containing no elements.", eq: (e) => e.type.matches("set") && e.xsize === 0, collection: { iterator: () => ({ next: () => ({ value: void 0, done: !0 }) }), count: () => 0, isEmpty: () => !0, isFinite: () => !0, contains: () => !1, subsetOf: () => !0, eltsgn: () => {
+        }, elttype: () => "never" } }, Numbers: { type: "set<number>", isConstant: !0, description: "The set of all numbers.", collection: { iterator: ip, count: () => 1 / 0, isEmpty: () => !1, isFinite: () => !1, contains: (e, t) => t.type.matches("number"), subsetOf: (e, t, i) => t.operator === "Range" || t.operator === "Linspace" ? !0 : t.type.matches(xe.setNumber) && (!i || t.symbol !== "Numbers"), eltsgn: () => "unsigned", elttype: () => "number" } }, ComplexNumbers: { type: "set<finite_complex>", isConstant: !0, description: "The set of all finite complex numbers.", collection: { iterator: ip, count: () => 1 / 0, isEmpty: () => !1, isFinite: () => !1, contains: (e, t) => t.type.matches("finite_complex"), subsetOf: (e, t, i) => t.operator === "Range" || t.operator === "Linspace" ? !0 : t.type.matches(xe.setComplex) && (!i || t.symbol !== "ComplexNumbers"), eltsgn: () => "unsigned", elttype: () => "finite_complex" } }, ExtendedComplexNumbers: { type: "set<complex>", isConstant: !0, description: "The set of all complex numbers, including infinities.", collection: { iterator: ip, count: () => 1 / 0, isEmpty: () => !1, isFinite: () => !1, contains: (e, t) => t.type.matches("complex"), subsetOf: (e, t, i) => t.operator === "Range" || t.operator === "Linspace" ? !0 : t.type.matches(xe.setComplex) && (!i || t.symbol !== "ComplexNumbers"), eltsgn: () => "unsigned", elttype: () => "complex" } }, ImaginaryNumbers: { type: "set<imaginary>", isConstant: !0, description: "The set of all imaginary numbers.", collection: { iterator: y8, count: () => 1 / 0, isEmpty: () => !1, isFinite: () => !1, contains: (e, t) => t.type.matches(xe.setImaginary), subsetOf: (e, t, i) => t.type.matches(xe.setImaginary) && (!i || t.symbol !== "ImaginaryNumbers"), eltsgn: () => "unsigned", elttype: () => "imaginary" } }, RealNumbers: { type: "set<finite_real>", isConstant: !0, description: "The set of all finite real numbers.", collection: { iterator: (e) => yn(e), contains: (e, t) => t.type.matches("finite_real"), count: () => 1 / 0, isEmpty: () => !1, isFinite: () => !1, subsetOf: (e, t, i) => t.type.matches(xe.setReal) && (!i || t.symbol !== "RealNumbers"), eltsgn: () => {
         }, elttype: () => "finite_real" } }, ExtendedRealNumbers: { type: "set<real>", isConstant: !0, description: "The set of all real numbers, including infinities.", collection: { iterator: (e) => yn(e), contains: (e, t) => t.type.matches("real"), count: () => 1 / 0, isEmpty: () => !1, isFinite: () => !1, subsetOf: (e, t, i) => t.type.matches(xe.setReal) && (!i || t.symbol !== "ExtendedRealNumbers"), eltsgn: () => {
         }, elttype: () => "real" } }, Integers: { type: "set<finite_integer>", isConstant: !0, description: "The set of all finite integers.", collection: { iterator: T1, contains: (e, t) => t.type.matches("finite_integer"), count: () => 1 / 0, isEmpty: () => !1, isFinite: () => !1, subsetOf: (e, t, i) => t.operator === "Range" ? !0 : t.type.matches(xe.setFiniteInteger) && (!i || t.symbol !== "Integers"), eltsgn: () => {
         }, elttype: () => "finite_integer" } }, ExtendedIntegers: { type: "set<integer>", isConstant: !0, description: "The set of all integers, including infinities.", collection: { iterator: T1, contains: (e, t) => t.type.matches("integer"), count: () => 1 / 0, isEmpty: () => !1, isFinite: () => !1, subsetOf: (e, t, i) => t.operator === "Range" ? !0 : t.type.matches(xe.setInteger) && (!i || t.symbol !== "ExtendedIntegers"), eltsgn: () => {
@@ -26404,39 +26404,39 @@ ${k.message}`), b;
         } }, Complement: { wikidata: "Q242767", signature: "(set+) -> set", description: "Return the elements of the first set that are not in any of the subsequent sets.", collection: { contains: (e, t) => {
           let [i, ...a] = e.ops;
           return (i.xcontains(t) ?? !1) && a.every((s) => !s.xcontains(t));
-        }, count: (e) => Iu(e, (t) => e.ops.slice(1).every((i) => !i.xcontains(t))), iterator: ww } }, Intersection: { wikidata: "Q185837", signature: "(set+) -> set", description: "Return the intersection of two or more sets.", canonical: (e, { engine: t }) => e.length === 0 || e.length === 1 ? t.symbol("EmptySet") : (e = Su(t, Lt(e, "Intersection"), ze("(set+) -> set")) ?? e, t._fn("Intersection", e)), evaluate: gw, collection: { contains: Mw, count: (e) => Iu(e, (t) => e.ops.slice(1).every((i) => i.xcontains(t))), iterator: Aw } }, Union: { wikidata: "Q185359", signature: "(collection+) -> set", description: "Return the union of two or more collections as a set.", canonical: (e, { engine: t }) => e.length === 0 ? t.symbol("EmptySet") : (e = Su(t, Lt(e, "Union"), ze("(collection+) -> set")) ?? e, t._fn("Union", e)), evaluate: fw, collection: { contains: (e, t) => e.ops.some((i) => i.xcontains(t)), count: (e) => Sw(e, (t, i) => i.every((a) => !a.xcontains(t))), isEmpty: (e) => e.ops.every((t) => t.isEmptyCollection), isFinite: (e) => e.ops.every((t) => t.isFiniteCollection), iterator: vw } }, SetMinus: { wikidata: "Q18192442", signature: "(set, value*) -> set", description: "Return the set difference between the first set and subsequent values.", evaluate: bw, collection: { contains: (e, t) => {
+        }, count: (e) => Iu(e, (t) => e.ops.slice(1).every((i) => !i.xcontains(t))), iterator: w8 } }, Intersection: { wikidata: "Q185837", signature: "(set+) -> set", description: "Return the intersection of two or more sets.", canonical: (e, { engine: t }) => e.length === 0 || e.length === 1 ? t.symbol("EmptySet") : (e = Su(t, Lt(e, "Intersection"), ze("(set+) -> set")) ?? e, t._fn("Intersection", e)), evaluate: g8, collection: { contains: M8, count: (e) => Iu(e, (t) => e.ops.slice(1).every((i) => i.xcontains(t))), iterator: A8 } }, Union: { wikidata: "Q185359", signature: "(collection+) -> set", description: "Return the union of two or more collections as a set.", canonical: (e, { engine: t }) => e.length === 0 ? t.symbol("EmptySet") : (e = Su(t, Lt(e, "Union"), ze("(collection+) -> set")) ?? e, t._fn("Union", e)), evaluate: f8, collection: { contains: (e, t) => e.ops.some((i) => i.xcontains(t)), count: (e) => S8(e, (t, i) => i.every((a) => !a.xcontains(t))), isEmpty: (e) => e.ops.every((t) => t.isEmptyCollection), isFinite: (e) => e.ops.every((t) => t.isFiniteCollection), iterator: v8 } }, SetMinus: { wikidata: "Q18192442", signature: "(set, value*) -> set", description: "Return the set difference between the first set and subsequent values.", evaluate: b8, collection: { contains: (e, t) => {
           let [i, ...a] = e.ops;
           return (i.xcontains(t) ?? !1) && !a.some((s) => s.isSame(t));
         }, count: (e) => Iu(e, (t) => {
           let [i, ...a] = e.ops;
           return !a.some((s) => s.isSame(t));
-        }), iterator: xw } }, SymmetricDifference: { wikidata: "Q1147242", signature: "(set, set) -> set", description: "Return the symmetric difference of two sets (elements in either set but not both).", collection: { contains: (e, t) => {
+        }), iterator: x8 } }, SymmetricDifference: { wikidata: "Q1147242", signature: "(set, set) -> set", description: "Return the symmetric difference of two sets (elements in either set but not both).", collection: { contains: (e, t) => {
           let [i, a] = e.ops, s = i.xcontains(t) ?? !1, c = a.xcontains(t) ?? !1;
           return s && !c || !s && c;
         }, count: (e) => Iu(e, (t) => {
           let [i, a] = e.ops, s = i.xcontains(t) ?? !1, c = a.xcontains(t) ?? !1;
           return s && !c || !s && c;
-        }), iterator: kw } } };
+        }), iterator: k8 } } };
         function aa(e, t, i = !0) {
           var a, s, c;
           return !e.isCollection || !t.isCollection ? !1 : !!((c = (s = (a = e.baseDefinition) == null ? void 0 : a.collection) == null ? void 0 : s.subsetOf) != null && c.call(s, e, t, i));
         }
-        function fw(e, { engine: t }) {
+        function f8(e, { engine: t }) {
           let i = e.map((s) => s.isCollection ? s : t.function("Set", [s]));
           if (i.reduce((s, c) => s + (c.xsize ?? 0), 0) > o7) return t._fn("Union", i);
           let a = [];
           for (let s of i) for (let c of s.each()) a.every((d) => !d.isSame(c)) && a.push(c);
           return a.length === 0 ? t.symbol("EmptySet") : t._fn("Set", a);
         }
-        function gw(e, { engine: t }) {
+        function g8(e, { engine: t }) {
           let i = [...e[0].ops ?? []];
           for (let a of e.slice(1)) _t(a) ? i = i.filter((s) => [...a.each()].some((c) => s.isSame(c))) : i = i.filter((s) => s.isSame(a));
           return i.length === 0 ? t.symbol("EmptySet") : t._fn("Set", i);
         }
-        function bw(e, { engine: t }) {
+        function b8(e, { engine: t }) {
           return t.symbol("EmptySet");
         }
-        function yw(e) {
+        function y8(e) {
           let t = y0();
           return { next: () => {
             let { value: i, done: a } = t.next();
@@ -26470,25 +26470,25 @@ ${k.message}`), b;
           let a = t;
           for (; ; ) yield e.number(a), a += i;
         }
-        function* vw(e) {
+        function* v8(e) {
           let t = [];
           for (let i of e.ops) {
             for (let a of i.each()) t.every((s) => !s.xcontains(a)) && (yield a);
             t.push(i);
           }
         }
-        function* xw(e) {
+        function* x8(e) {
           let [t, ...i] = e.ops;
           for (let a of t.each()) i.some((s) => s.isSame(a)) || (yield a);
         }
-        function* ww(e) {
+        function* w8(e) {
           let [t, ...i] = e.ops;
           for (let a of t.each()) i.every((s) => !s.xcontains(a)) && (yield a);
         }
-        function* Aw(e) {
+        function* A8(e) {
           for (let t of e.ops[0].each()) e.ops.slice(1).every((i) => i.xcontains(t)) && (yield t);
         }
-        function* kw(e) {
+        function* k8(e) {
           let [t, i] = e.ops;
           for (let a of t.each()) (i.xcontains(a) ?? !1) || (yield a);
           for (let a of i.each()) (t.xcontains(a) ?? !1) || (yield a);
@@ -26499,7 +26499,7 @@ ${k.message}`), b;
           for (let a of e.ops[0].each()) t(a) && (i += 1);
           return i;
         }
-        function Sw(e, t) {
+        function S8(e, t) {
           if (e.ops.some((s) => s.xsize === 1 / 0)) return 1 / 0;
           let i = [], a = 0;
           for (let s of e.ops) {
@@ -26508,10 +26508,10 @@ ${k.message}`), b;
           }
           return a;
         }
-        function Mw(e, t) {
+        function M8(e, t) {
           return e.ops.every((i) => i.xcontains(t) ?? !1);
         }
-        var Cw = [{ Erf: { complexity: 7500, signature: "(number) -> number", evaluate: (e, { engine: t }) => {
+        var C8 = [{ Erf: { complexity: 7500, signature: "(number) -> number", evaluate: (e, { engine: t }) => {
           let i = e[0].re;
           if (Number.isFinite(i)) return t.number(kg(i));
         } }, Erfc: { complexity: 7500, signature: "(number) -> number", evaluate: (e, { engine: t }) => {
@@ -26588,7 +26588,7 @@ ${k.message}`), b;
         function* $i(e) {
           for (let t of I1(e)) yield t.bignumRe ?? t.engine.bignum(t.re);
         }
-        var Ew = { Sin: [[1, "Sin"], [1, "Cos"], [-1, "Sin"], [-1, "Cos"]], Cos: [[1, "Cos"], [-1, "Sin"], [-1, "Cos"], [1, "Sin"]], Sec: [[1, "Sec"], [-1, "Csc"], [-1, "Sec"], [1, "Csc"]], Csc: [[1, "Csc"], [1, "Sec"], [-1, "Csc"], [-1, "Sec"]], Tan: [[1, "Tan"], [-1, "Cot"], [1, "Tan"], [-1, "Cot"]], Cot: [[1, "Cot"], [-1, "Tan"], [1, "Cot"], [-1, "Tan"]] }, vn = ["Sqrt", 2], lo = ["Sqrt", 3], uo = ["Sqrt", 5], Bu = ["Sqrt", 6], Nw = [[[0, 1], { Sin: 0, Cos: 1, Tan: 0, Cot: "ComplexInfinity", Sec: 1, Csc: "ComplexInfinity" }], [[1, 12], { Sin: ["Divide", ["Subtract", Bu, vn], 4], Cos: ["Divide", ["Add", Bu, vn], 4], Tan: ["Subtract", 2, lo], Cot: ["Add", 2, lo], Sec: ["Subtract", Bu, vn], Csc: ["Add", Bu, vn] }], [[1, 10], { Sin: ["Divide", ["Subtract", uo, 1], 4], Cos: ["Divide", ["Sqrt", ["Add", 10, ["Multiply", 2, uo]]], 4], Tan: ["Divide", ["Sqrt", ["Subtract", 25, ["Multiply", 10, uo]]], 5], Cot: ["Sqrt", ["Add", 5, ["Multiply", 2, uo]]], Sec: ["Divide", ["Sqrt", ["Subtract", 50, ["Multiply", 10, uo]]], 5], Csc: ["Add", 1, uo] }], [[1, 8], { Sin: "$\\frac{\\sqrt{2-\\sqrt2}}{2}$", Cos: "$\\frac{\\sqrt {2+{\\sqrt {2}}}}{2}$", Tan: "$\\sqrt{2} - 1$", Cot: "$\\sqrt{2} + 1$", Sec: "$\\sqrt{ 4 - 2\\sqrt{2}}$", Csc: "$\\sqrt{ 4 + 2\\sqrt{2}}$" }], [[1, 6], { Sin: "$\\frac{1}{2}$", Cos: "$\\frac{\\sqrt{3}}{2}$", Tan: "$\\frac{\\sqrt{3}}{3}$", Cot: "$\\sqrt{3}$", Sec: "$\\frac{2\\sqrt{3}}{3}$", Csc: 2 }], [[1, 5], { Sin: "$\\frac{\\sqrt{10- 2\\sqrt{5}}} {4}$", Cos: "$\\frac{1+ \\sqrt{5}} {4}$", Tan: "$\\sqrt{5-2\\sqrt5}$", Cot: "$\\frac{\\sqrt{25+10\\sqrt5}} {5}$", Sec: "$\\sqrt{5} - 1$", Csc: "$\\frac{\\sqrt{50+10\\sqrt{5}}} {5}$" }], [[1, 4], { Sin: ["Divide", vn, 2], Cos: ["Divide", vn, 2], Tan: 1, Cot: 1, Sec: vn, Csc: vn }], [[3, 10], { Sin: "$\\frac{1+ \\sqrt5} {4}$", Cos: "$\\frac{\\sqrt{10- 2\\sqrt5}} {4}$", Tan: "$\\frac{\\sqrt{25+10\\sqrt5}} {5}$", Cot: "$\\sqrt{5-2\\sqrt5}$", Sec: "$\\frac{\\sqrt{50+10\\sqrt5}} {5}$", Csc: "$\\sqrt5-1$" }], [[1, 3], { Sin: ["Divide", lo, 2], Cos: "Half", Tan: lo, Cot: ["Divide", lo, 3], Sec: 2, Csc: ["Divide", ["Multiply", 2, lo], 3] }], [[3, 8], { Sin: "$\\frac{ \\sqrt{2 + \\sqrt{2}} } {2}$", Cos: "$\\frac{ \\sqrt{2 - \\sqrt{2}} } {2}$", Tan: "$\\sqrt{2} + 1$", Cot: "$\\sqrt{2} - 1$", Sec: "$\\sqrt{ 4 + 2 \\sqrt{2} }$", Csc: "$\\sqrt{ 4 - 2 \\sqrt{2} }$" }], [[2, 5], { Sin: "$\\frac{\\sqrt{10+ 2\\sqrt{5}}} {4}$", Cos: "$\\frac{\\sqrt{5}-1} {4}$", Tan: "$\\sqrt{5+2\\sqrt{5}}$", Cot: "$\\frac{\\sqrt{25-10\\sqrt{5}}} {5}$", Sec: "$1 + \\sqrt{5}$", Csc: "$\\frac{\\sqrt{50-10\\sqrt{5}}} {5}$" }], [[5, 12], { Sin: "$\\frac{\\sqrt{6} + \\sqrt{2}} {4}$", Cos: "$\\frac{ \\sqrt{6} - \\sqrt{2}} {4}$", Tan: "$2+\\sqrt{3}$", Cot: "$2-\\sqrt{3}$", Sec: "$\\sqrt{6}+\\sqrt{2}$", Csc: "$\\sqrt{6} - \\sqrt{2}$" }], [[1, 2], { Sin: 1, Cos: 0, Tan: "ComplexInfinity", Cot: 0, Sec: "ComplexInfinity", Csc: 1 }]];
+        var E8 = { Sin: [[1, "Sin"], [1, "Cos"], [-1, "Sin"], [-1, "Cos"]], Cos: [[1, "Cos"], [-1, "Sin"], [-1, "Cos"], [1, "Sin"]], Sec: [[1, "Sec"], [-1, "Csc"], [-1, "Sec"], [1, "Csc"]], Csc: [[1, "Csc"], [1, "Sec"], [-1, "Csc"], [-1, "Sec"]], Tan: [[1, "Tan"], [-1, "Cot"], [1, "Tan"], [-1, "Cot"]], Cot: [[1, "Cot"], [-1, "Tan"], [1, "Cot"], [-1, "Tan"]] }, vn = ["Sqrt", 2], lo = ["Sqrt", 3], uo = ["Sqrt", 5], Bu = ["Sqrt", 6], N8 = [[[0, 1], { Sin: 0, Cos: 1, Tan: 0, Cot: "ComplexInfinity", Sec: 1, Csc: "ComplexInfinity" }], [[1, 12], { Sin: ["Divide", ["Subtract", Bu, vn], 4], Cos: ["Divide", ["Add", Bu, vn], 4], Tan: ["Subtract", 2, lo], Cot: ["Add", 2, lo], Sec: ["Subtract", Bu, vn], Csc: ["Add", Bu, vn] }], [[1, 10], { Sin: ["Divide", ["Subtract", uo, 1], 4], Cos: ["Divide", ["Sqrt", ["Add", 10, ["Multiply", 2, uo]]], 4], Tan: ["Divide", ["Sqrt", ["Subtract", 25, ["Multiply", 10, uo]]], 5], Cot: ["Sqrt", ["Add", 5, ["Multiply", 2, uo]]], Sec: ["Divide", ["Sqrt", ["Subtract", 50, ["Multiply", 10, uo]]], 5], Csc: ["Add", 1, uo] }], [[1, 8], { Sin: "$\\frac{\\sqrt{2-\\sqrt2}}{2}$", Cos: "$\\frac{\\sqrt {2+{\\sqrt {2}}}}{2}$", Tan: "$\\sqrt{2} - 1$", Cot: "$\\sqrt{2} + 1$", Sec: "$\\sqrt{ 4 - 2\\sqrt{2}}$", Csc: "$\\sqrt{ 4 + 2\\sqrt{2}}$" }], [[1, 6], { Sin: "$\\frac{1}{2}$", Cos: "$\\frac{\\sqrt{3}}{2}$", Tan: "$\\frac{\\sqrt{3}}{3}$", Cot: "$\\sqrt{3}$", Sec: "$\\frac{2\\sqrt{3}}{3}$", Csc: 2 }], [[1, 5], { Sin: "$\\frac{\\sqrt{10- 2\\sqrt{5}}} {4}$", Cos: "$\\frac{1+ \\sqrt{5}} {4}$", Tan: "$\\sqrt{5-2\\sqrt5}$", Cot: "$\\frac{\\sqrt{25+10\\sqrt5}} {5}$", Sec: "$\\sqrt{5} - 1$", Csc: "$\\frac{\\sqrt{50+10\\sqrt{5}}} {5}$" }], [[1, 4], { Sin: ["Divide", vn, 2], Cos: ["Divide", vn, 2], Tan: 1, Cot: 1, Sec: vn, Csc: vn }], [[3, 10], { Sin: "$\\frac{1+ \\sqrt5} {4}$", Cos: "$\\frac{\\sqrt{10- 2\\sqrt5}} {4}$", Tan: "$\\frac{\\sqrt{25+10\\sqrt5}} {5}$", Cot: "$\\sqrt{5-2\\sqrt5}$", Sec: "$\\frac{\\sqrt{50+10\\sqrt5}} {5}$", Csc: "$\\sqrt5-1$" }], [[1, 3], { Sin: ["Divide", lo, 2], Cos: "Half", Tan: lo, Cot: ["Divide", lo, 3], Sec: 2, Csc: ["Divide", ["Multiply", 2, lo], 3] }], [[3, 8], { Sin: "$\\frac{ \\sqrt{2 + \\sqrt{2}} } {2}$", Cos: "$\\frac{ \\sqrt{2 - \\sqrt{2}} } {2}$", Tan: "$\\sqrt{2} + 1$", Cot: "$\\sqrt{2} - 1$", Sec: "$\\sqrt{ 4 + 2 \\sqrt{2} }$", Csc: "$\\sqrt{ 4 - 2 \\sqrt{2} }$" }], [[2, 5], { Sin: "$\\frac{\\sqrt{10+ 2\\sqrt{5}}} {4}$", Cos: "$\\frac{\\sqrt{5}-1} {4}$", Tan: "$\\sqrt{5+2\\sqrt{5}}$", Cot: "$\\frac{\\sqrt{25-10\\sqrt{5}}} {5}$", Sec: "$1 + \\sqrt{5}$", Csc: "$\\frac{\\sqrt{50-10\\sqrt{5}}} {5}$" }], [[5, 12], { Sin: "$\\frac{\\sqrt{6} + \\sqrt{2}} {4}$", Cos: "$\\frac{ \\sqrt{6} - \\sqrt{2}} {4}$", Tan: "$2+\\sqrt{3}$", Cot: "$2-\\sqrt{3}$", Sec: "$\\sqrt{6}+\\sqrt{2}$", Csc: "$\\sqrt{6} - \\sqrt{2}$" }], [[1, 2], { Sin: 1, Cos: 0, Tan: "ComplexInfinity", Cot: 0, Sec: "ComplexInfinity", Csc: 1 }]];
         function Bi(e, t, i, a) {
           var c;
           let s = (c = t1(e)) == null ? void 0 : c.N();
@@ -26661,7 +26661,7 @@ ${k.message}`), b;
               return Bi(t, Math.tanh, (a) => a.tanh(), (a) => a.tanh());
           }
         }
-        function Lw(e) {
+        function L8(e) {
           return !!(e.startsWith("Ar") && rp(e));
         }
         function rp(e) {
@@ -26679,7 +26679,7 @@ ${k.message}`), b;
         function B1(e) {
           return e !== "Cos" && e !== "Sec" ? -1 : 1;
         }
-        function Dw(e, t, i, a) {
+        function D8(e, t, i, a) {
           if (!i) return;
           let s = i.N().re;
           if (Number.isNaN(s)) return;
@@ -26704,7 +26704,7 @@ ${k.message}`), b;
         }
         function F1(e, t) {
           var s;
-          let [i, a] = Tw(t);
+          let [i, a] = T8(t);
           if (i !== void 0) return a !== void 0 && ((e === "Sin" || e === "Tan") && (a === 0 || a === 2) || (e === "Cos" || e === "Cot") && (a === 1 || a === 3)) ? "zero" : (s = { Sin: ["positive", "positive", "negative", "negative"], Cos: ["positive", "negative", "negative", "positive"], Sec: ["positive", "negative", "negative", "positive"], Csc: ["positive", "positive", "negative", "negative"], Tan: ["positive", "negative", "positive", "negative"], Cot: ["positive", "negative", "positive", "negative"] }[e]) == null ? void 0 : s[i];
         }
         function q1(e) {
@@ -26717,11 +26717,11 @@ ${k.message}`), b;
           if (t = t.N(), t.im !== 0) return;
           let a = t.re;
           if (Number.isNaN(a)) return;
-          let s = i._cache("constructible-trigonometric-values", () => Nw.map(([k, M]) => [k, Object.fromEntries(Object.entries(M).map(([C, q]) => [C, (i.parse(fs(q)) ?? i.box(q)).simplify()]))]), (k) => {
+          let s = i._cache("constructible-trigonometric-values", () => N8.map(([k, M]) => [k, Object.fromEntries(Object.entries(M).map(([C, q]) => [C, (i.parse(fs(q)) ?? i.box(q)).simplify()]))]), (k) => {
             for (let [M, C] of k) for (let q of Object.values(C)) q.reset();
             return k;
           });
-          if (Lw(e)) return Dw(i, e, t, s);
+          if (L8(e)) return D8(i, e, t, s);
           let c = i.angularUnit;
           c !== "rad" && (c === "deg" && (a *= Math.PI / 180), c === "grad" && (a *= Math.PI / 200), c === "turn" && (a *= 2 * Math.PI));
           let d = B1(e) == -1 ? Math.sign(a) : 1;
@@ -26729,13 +26729,13 @@ ${k.message}`), b;
           let m = Math.floor(a * 2 / Math.PI);
           a = a % (Math.PI / 2);
           let b;
-          [b, e] = ((x = Ew[e]) == null ? void 0 : x[m]) ?? [1, e];
+          [b, e] = ((x = E8[e]) == null ? void 0 : x[m]) ?? [1, e];
           for (let [[k, M], C] of s) {
             let q = C[e];
             if (q && Math.abs(a - Math.PI * k / M) <= 1e-12) return q.symbol === "ComplexInfinity" ? q : d * b < 0 ? q.neg() : q;
           }
         }
-        function Tw(e) {
+        function T8(e) {
           if (!e.isValid || !e.isNumberLiteral) return [void 0, void 0];
           if (e.im !== 0) return [void 0, void 0];
           let t = e.re;
@@ -26743,7 +26743,7 @@ ${k.message}`), b;
           let i = (t % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
           return Math.abs(i) < 1e-12 ? [1, 0] : Math.abs(i - Math.PI / 2) < 1e-12 ? [2, 1] : Math.abs(i - Math.PI) < 1e-12 ? [3, 2] : Math.abs(i - 3 * Math.PI / 2) < 1e-12 ? [4, 3] : [Math.floor(i / (Math.PI / 2)) + 1, void 0];
         }
-        var Iw = [{ Pi: { type: "finite_real", isConstant: !0, holdUntil: "N", wikidata: "Q167", value: (e) => e.number(Kt(e) ? e._BIGNUM_PI : Math.PI) } }, { Degrees: { signature: "(real) -> real", canonical: (e, { engine: t }) => {
+        var I8 = [{ Pi: { type: "finite_real", isConstant: !0, holdUntil: "N", wikidata: "Q167", value: (e) => e.number(Kt(e) ? e._BIGNUM_PI : Math.PI) } }, { Degrees: { signature: "(real) -> real", canonical: (e, { engine: t }) => {
           let i = t;
           if (i.angularUnit === "deg") return e[0];
           if (e.length !== 1) return i._fn("Degrees", e);
@@ -26765,14 +26765,14 @@ ${k.message}`), b;
           typeof e == "string" && (e = [e]);
           let t = [];
           for (let i of e) {
-            let a = Bw[i];
+            let a = B8[i];
             if (!a) throw Error(`Unknown library category ${i}`);
             Array.isArray(a) ? t.push(...a) : t.push(a);
           }
           return Object.freeze(t);
         }
-        var Bw = { algebra: [], arithmetic: [...C8, ...Y8], calculus: R8, collections: [mw, M7], combinatorics: U8, "control-structures": K8, core: Z8, dimensions: [], domains: [], "linear-algebra": aw, logic: sw, "number-theory": uw, numeric: [], other: [], relop: pw, polynomials: dw, physics: { Mu0: { description: "Vaccum permeability", isConstant: !0, wikidata: "Q1515261", type: "real", value: 125663706212e-17 } }, statistics: Cw, trigonometry: Iw, units: [] };
-        function Fw(e) {
+        var B8 = { algebra: [], arithmetic: [...Cw, ...Yw], calculus: Rw, collections: [m8, M7], combinatorics: Uw, "control-structures": Kw, core: Zw, dimensions: [], domains: [], "linear-algebra": a8, logic: s8, "number-theory": u8, numeric: [], other: [], relop: p8, polynomials: d8, physics: { Mu0: { description: "Vaccum permeability", isConstant: !0, wikidata: "Q1515261", type: "real", value: 125663706212e-17 } }, statistics: C8, trigonometry: I8, units: [] };
+        function F8(e) {
           if (e = e.normalize(), xi(e)) return e;
           throw new Error(`Invalid definition name "${e}": ${Qn(e)}`);
         }
@@ -26780,7 +26780,7 @@ ${k.message}`), b;
           let i = e.context.lexicalScope.bindings;
           e.strict;
           for (let [a, s] of Object.entries(t)) try {
-            if (a = Fw(a), jd(s)) try {
+            if (a = F8(a), jd(s)) try {
               if (i.has(a)) throw new Error(`Duplicate operator definition: "${a}"
 ${JSON.stringify(i.get(a), void 0, 4)}
 `);
@@ -26832,7 +26832,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           for (let [t, i] of Object.entries(e)) if (t !== "x" && t !== "_x" && i.has("_x")) return !1;
           return !0;
         }
-        var qw = [{ match: ["Multiply", "_x", "__a"], replace: 0, id: "ax", condition: Ot }, { match: ["Add", ["Divide", "_a", "_x"], "__b"], replace: 1 / 0, useVariations: !0, condition: Ot }, { match: ["Add", ["Multiply", "_x", "__a"], "__b"], replace: ["Divide", ["Negate", "__b"], "__a"], useVariations: !0, condition: Ot }, { match: ["Add", ["Multiply", "_a", ["Power", "_x", "_n"]], "__b"], replace: ["Power", ["Divide", ["Negate", "__b"], "_a"], ["Divide", 1, "_n"]], useVariations: !0, condition: (e) => Ot(e) && !e._n.is(0) }, { match: ["Add", ["Multiply", "_a", ["Power", "_x", "_n"]], "__b"], replace: ["Negate", ["Power", ["Divide", ["Negate", "__b"], "_a"], ["Divide", 1, "_n"]]], useVariations: !0, condition: (e) => Ot(e) && !e._n.is(0) && (e._n.isEven ?? !1) }, { match: ["Add", ["Multiply", "__a", ["Power", "_x", 2]], ["Multiply", "__b", "_x"], "__c"], replace: ["Divide", ["Add", ["Negate", "__b"], ["Sqrt", ["Subtract", ["Square", "__b"], ["Multiply", 4, "__a", "__c"]]]], ["Multiply", 2, "__a"]], useVariations: !0, condition: Ot }, { match: ["Add", ["Multiply", "__a", ["Power", "_x", 2]], ["Multiply", "__b", "_x"], "__c"], replace: ["Divide", ["Subtract", ["Negate", "__b"], ["Sqrt", ["Subtract", ["Square", "__b"], ["Multiply", 4, "__a", "__c"]]]], ["Multiply", 2, "__a"]], useVariations: !0, condition: Ot }, { id: "a^x + b = 0", match: ["Add", ["Power", "_a", "_x"], "__b"], replace: ["Ln", ["Negate", "__b"], "_a"], useVariations: !0, onBeforeMatch: () => {
+        var q8 = [{ match: ["Multiply", "_x", "__a"], replace: 0, id: "ax", condition: Ot }, { match: ["Add", ["Divide", "_a", "_x"], "__b"], replace: 1 / 0, useVariations: !0, condition: Ot }, { match: ["Add", ["Multiply", "_x", "__a"], "__b"], replace: ["Divide", ["Negate", "__b"], "__a"], useVariations: !0, condition: Ot }, { match: ["Add", ["Multiply", "_a", ["Power", "_x", "_n"]], "__b"], replace: ["Power", ["Divide", ["Negate", "__b"], "_a"], ["Divide", 1, "_n"]], useVariations: !0, condition: (e) => Ot(e) && !e._n.is(0) }, { match: ["Add", ["Multiply", "_a", ["Power", "_x", "_n"]], "__b"], replace: ["Negate", ["Power", ["Divide", ["Negate", "__b"], "_a"], ["Divide", 1, "_n"]]], useVariations: !0, condition: (e) => Ot(e) && !e._n.is(0) && (e._n.isEven ?? !1) }, { match: ["Add", ["Multiply", "__a", ["Power", "_x", 2]], ["Multiply", "__b", "_x"], "__c"], replace: ["Divide", ["Add", ["Negate", "__b"], ["Sqrt", ["Subtract", ["Square", "__b"], ["Multiply", 4, "__a", "__c"]]]], ["Multiply", 2, "__a"]], useVariations: !0, condition: Ot }, { match: ["Add", ["Multiply", "__a", ["Power", "_x", 2]], ["Multiply", "__b", "_x"], "__c"], replace: ["Divide", ["Subtract", ["Negate", "__b"], ["Sqrt", ["Subtract", ["Square", "__b"], ["Multiply", 4, "__a", "__c"]]]], ["Multiply", 2, "__a"]], useVariations: !0, condition: Ot }, { id: "a^x + b = 0", match: ["Add", ["Power", "_a", "_x"], "__b"], replace: ["Ln", ["Negate", "__b"], "_a"], useVariations: !0, onBeforeMatch: () => {
         }, condition: (e) => Ot(e) && (e._a.isPositive ?? !1) && (e.__b.isNegative ?? !1) }, { match: ["Add", ["Multiply", "__a", ["Exp", ["Multiply", "__b", "_x"]]], "__c"], replace: ["Divide", ["Ln", ["Negate", ["Divide", "__c", "__a"]]], "__b"], useVariations: !0, condition: (e) => Ot(e) && ((!e.__a.is(0) && e.__c.div(e.__a).isNegative) ?? !1) }, { match: ["Add", ["Multiply", "__a", ["Exp", "_x"]], "__c"], replace: ["Ln", ["Negate", ["Divide", "__c", "__a"]]], useVariations: !0, condition: (e) => Ot(e) && ((!e.__a.is(0) && e.__c.div(e.__a).isNegative) ?? !1) && !e.__a.has("_x") && !e.__c.has("_x") }, { match: ["Add", ["Exp", "_x"], "__c"], replace: ["Ln", ["Negate", "__c"]], useVariations: !0, condition: (e) => Ot(e) && (e.__c.isNegative ?? !1) }, { match: ["Add", ["Exp", ["Multiply", "__b", "_x"]], "__c"], replace: ["Divide", ["Ln", ["Negate", "__c"]], "__b"], useVariations: !0, condition: (e) => Ot(e) && (e.__c.isNegative ?? !1) }, { match: ["Add", ["Multiply", "__a", ["Log", "_x", "__b"]], "__c"], replace: ["Power", "__b", ["Negate", ["Divide", "__c", "__a"]]], useVariations: !0, condition: (e) => (Ot(e) && !e.__a.is(0) && e.__b.isPositive) ?? !1 }, { match: ["Multiply", "__a", ["Log", "_x", "__b"]], replace: ["Power", "__b", ["Negate", ["Divide", "__c", "__a"]]], useVariations: !0, condition: (e) => (Ot(e) && !e.__a.is(0) && e.__b.isPositive) ?? !1 }, { match: ["Add", ["Abs", ["Add", ["Multiply", "__a", "_x"], "__b"]], "__c"], replace: ["Divide", ["Subtract", "__b", "__c"], "__a"], condition: Ot }, { match: ["Add", ["Abs", ["Add", ["Multiply", "__a", "_x"], "__b"]], "__c"], replace: ["Divide", ["Negate", ["Add", "__b", "__c"], "__a"]], condition: Ot }, { match: "ax + \\mathrm{__b} \\sqrt{cx + \\mathrm{__d}} + \\mathrm{__g}", replace: "\\frac{-(2 a g - \\mathrm{__b}^2 c) + \\sqrt{(2 a \\mathrm{__g} - \\mathrm{__b}^2 c)^2 - 4 a^2(g^2 - b^2 \\mathrm{__d})}}{2 a^2}", useVariations: !0, condition: Ot }, { match: "ax + \\mathrm{__b} \\sqrt{cx + \\mathrm{__d}} + \\mathrm{__g}", replace: "\\frac{-(2 a g - \\mathrm{__b}^2 c) - \\sqrt{(2 a \\mathrm{__g} - \\mathrm{__b}^2 c)^2 - 4 a^2(g^2 - b^2 \\mathrm{__d})}}{2 a^2}", useVariations: !0, condition: Ot }];
         function O1(e, t) {
           let i = e.engine;
@@ -26840,14 +26840,14 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           let a = i.getRuleSet("solve-univariate"), s = [e.subs({ [t]: "_x" }, { canonical: !1 })];
           i.pushScope(), i.declare("_x", "number");
           let c = s.flatMap((d) => Ds(d, a, { _x: i.symbol("_x") }, { useVariations: !0, canonical: !0 }));
-          return c.length === 0 && (s = s.flatMap((d) => P1(d)), c = s.flatMap((d) => Ds(d, a, { _x: i.symbol(t) }, { useVariations: !0, canonical: !0 }))), c.length === 0 && (s = s.flatMap((d) => mr(d.canonical)).filter((d) => d !== null), s = s.flatMap((d) => P1(d)), c = s.flatMap((d) => Ds(d, a, { _x: i.symbol(t) }, { useVariations: !0, canonical: !0 }))), i.popScope(), Rw(e, t, c.map((d) => d.evaluate().simplify()));
+          return c.length === 0 && (s = s.flatMap((d) => P1(d)), c = s.flatMap((d) => Ds(d, a, { _x: i.symbol(t) }, { useVariations: !0, canonical: !0 }))), c.length === 0 && (s = s.flatMap((d) => mr(d.canonical)).filter((d) => d !== null), s = s.flatMap((d) => P1(d)), c = s.flatMap((d) => Ds(d, a, { _x: i.symbol(t) }, { useVariations: !0, canonical: !0 }))), i.popScope(), R8(e, t, c.map((d) => d.evaluate().simplify()));
         }
-        var zw = [{ match: ["Add", ["Abs", ["Add", ["Multiply", "__a", "_x"], "__b"]], "__c"], replace: ["Add", ["Multiply", "__a", "_x"], "__b", "__c"] }, { match: ["Add", ["Abs", ["Add", ["Multiply", "__a", "_x"], "__b"]], "__c"], replace: ["Add", ["Negate", ["Multiply", "__a", "_x"]], ["Negate", "__b"], "__c"] }, { match: ["Multiply", "__a", ["Power", "_b", "_n"]], replace: "_b", condition: ({ __a: e, _b: t, _n: i }) => !e.has("_x") && t.has("_x") && !i.is(0) && !i.has("_x") }, { match: ["Multiply", "__a", ["Sqrt", "_b"]], replace: ["Multiply", ["Square", "_a"], "__b"], condition: ({ _b: e }) => e.has("_x") }, { match: ["Divide", "_a", "_b"], replace: "_a", condition: ({ _a: e, _b: t }) => e.has("_x") && !t.is(0) }, { match: ["Multiply", "__a", "_b"], replace: "_b", condition: ({ __a: e, _b: t }) => !e.has("_x") && t.has("_x") }, { match: ["Add", ["Ln", "_a"], ["Ln", "_b"], "__c"], replace: ["Add", ["Ln", ["Multiply", "_a", "_b"]], "__c"] }, { match: ["Multiply", ["Exp", "__a"], ["Exp", "__b"], "__c"], replace: ["Multiply", ["Exp", ["Add", "_a", "_b"]], "__c"] }, { match: ["Ln", "_a"], replace: ["Subtract", "_a", 1], condition: ({ _a: e }) => e.has("_x") }, { match: ["Sin", "_a"], replace: "_a", condition: ({ _a: e }) => e.has("_x") }, { match: ["Cos", "_a"], replace: ["Subtract", "_a", ["Divide", "Pi", 2]], condition: ({ _a: e }) => e.has("_x") }, { match: ["Tan", "_a"], replace: "_a", condition: ({ _a: e }) => e.has("_x") }, { match: ["Add", ["Sin", "_a"], ["Cos", "_a"]], replace: 1, condition: ({ _a: e }) => e.has("_x") }, { match: ["Subtract", ["Square", ["Sin", "_a"]], ["Square", ["Cos", "_a"]]], replace: ["PlusMinus", ["Sin", "_a"], ["Divide", ["Sqrt", 2], 2]], condition: ({ _a: e }) => e.has("_x") }];
+        var z8 = [{ match: ["Add", ["Abs", ["Add", ["Multiply", "__a", "_x"], "__b"]], "__c"], replace: ["Add", ["Multiply", "__a", "_x"], "__b", "__c"] }, { match: ["Add", ["Abs", ["Add", ["Multiply", "__a", "_x"], "__b"]], "__c"], replace: ["Add", ["Negate", ["Multiply", "__a", "_x"]], ["Negate", "__b"], "__c"] }, { match: ["Multiply", "__a", ["Power", "_b", "_n"]], replace: "_b", condition: ({ __a: e, _b: t, _n: i }) => !e.has("_x") && t.has("_x") && !i.is(0) && !i.has("_x") }, { match: ["Multiply", "__a", ["Sqrt", "_b"]], replace: ["Multiply", ["Square", "_a"], "__b"], condition: ({ _b: e }) => e.has("_x") }, { match: ["Divide", "_a", "_b"], replace: "_a", condition: ({ _a: e, _b: t }) => e.has("_x") && !t.is(0) }, { match: ["Multiply", "__a", "_b"], replace: "_b", condition: ({ __a: e, _b: t }) => !e.has("_x") && t.has("_x") }, { match: ["Add", ["Ln", "_a"], ["Ln", "_b"], "__c"], replace: ["Add", ["Ln", ["Multiply", "_a", "_b"]], "__c"] }, { match: ["Multiply", ["Exp", "__a"], ["Exp", "__b"], "__c"], replace: ["Multiply", ["Exp", ["Add", "_a", "_b"]], "__c"] }, { match: ["Ln", "_a"], replace: ["Subtract", "_a", 1], condition: ({ _a: e }) => e.has("_x") }, { match: ["Sin", "_a"], replace: "_a", condition: ({ _a: e }) => e.has("_x") }, { match: ["Cos", "_a"], replace: ["Subtract", "_a", ["Divide", "Pi", 2]], condition: ({ _a: e }) => e.has("_x") }, { match: ["Tan", "_a"], replace: "_a", condition: ({ _a: e }) => e.has("_x") }, { match: ["Add", ["Sin", "_a"], ["Cos", "_a"]], replace: 1, condition: ({ _a: e }) => e.has("_x") }, { match: ["Subtract", ["Square", ["Sin", "_a"]], ["Square", ["Cos", "_a"]]], replace: ["PlusMinus", ["Sin", "_a"], ["Divide", ["Sqrt", 2], 2]], condition: ({ _a: e }) => e.has("_x") }];
         function P1(e) {
           let t = e.engine, i = t.getRuleSet("harmonization");
           return Ds(e, i, { _x: t.symbol("_x") });
         }
-        function Rw(e, t, i) {
+        function R8(e, t, i) {
           return i.filter((a) => {
             let s = e.subs({ [t]: a }).canonical.evaluate();
             return s === null || !s.isValid || s.isNaN || s.has(t) ? !1 : s.isEqual(0);
@@ -26873,7 +26873,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           }
           return ja(c, s);
         }
-        async function Kw(e, t) {
+        async function K8(e, t) {
           if (!e.ops) return [];
           let i = e.ops, a = e.operatorDefinition;
           if (!a || i.length === 0) return i;
@@ -26902,13 +26902,13 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           let a = e.engine, s = t != null && t.rules ? a.rules(t.rules, { canonical: !0 }) : a.getRuleSet("standard-simplification");
           t = { ...t, rules: s };
           do {
-            let c = Pw(e, s, t, i);
+            let c = P8(e, s, t, i);
             if (c.length <= i.length) break;
             e = c.at(-1).value, i = c;
           } while (!i.slice(0, -1).some((c) => c.value.isSame(e)));
           return i;
         }
-        function Ow(e, t, i) {
+        function O8(e, t, i) {
           if (t == null || e === t || e.isSame(t)) return !1;
           let a = e.engine;
           return i ?? (i = (s) => a.costFunction(s)), i(t) <= 1.2 * i(e);
@@ -26916,7 +26916,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
         function U1(e, t) {
           return e.ops ? e.engine.function(e.operator, V1(e, (i) => qs(i, t).at(-1).value)) : e;
         }
-        function Pw(e, t, i, a) {
+        function P8(e, t, i, a) {
           if (e.isNumberLiteral || e.string) return a;
           if (e.symbol) {
             let d = Ls(e, t, { recursive: !1, canonical: !0, useVariations: !1 });
@@ -26924,14 +26924,14 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           }
           let s = U1(e, i);
           s.isSame(e) || (a = [...a, { value: s, because: "simplified operands" }], e = s);
-          let c = Vw(e, t, i, a);
+          let c = V8(e, t, i, a);
           return c.length > a.length ? c : a;
         }
-        function Vw(e, t, i, a) {
+        function V8(e, t, i, a) {
           let s = Ls(e, t, { recursive: !1, canonical: !0, useVariations: i.useVariations ?? !1 });
           if (s.length === 0) return a;
           let c = s.at(-1).value;
-          return c.isSame(e) || (c = U1(c), !Ow(e, c, i == null ? void 0 : i.costFunction)) ? a : (s.at(-1).value = c, [...a, ...s]);
+          return c.isSame(e) || (c = U1(c), !O8(e, c, i == null ? void 0 : i.costFunction)) ? a : (s.at(-1).value = c, [...a, ...s]);
         }
         function sp(e) {
           return typeof e == "string" ? e.startsWith("_") : oo(e) ? !0 : e.ops ? sp(e.operator) || e.ops.some(sp) : !1;
@@ -26949,15 +26949,15 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           if (d !== null) return d === e.symbol ? i : s ? lp(e, t, i, a) : null;
           if (t.ops) {
             let m = a.useVariations ?? !1, b = e.engine, x = null, k = t.operator;
-            if (k.startsWith("_") ? (x = zu(k, b.box(e.operator), i), x !== null && (x = up(e, t.ops, x, a))) : k === e.operator && (x = t.operatorDefinition.commutative ? Gw(e, t, i, a) : up(e, t.ops, i, a)), x === null && m) {
+            if (k.startsWith("_") ? (x = zu(k, b.box(e.operator), i), x !== null && (x = up(e, t.ops, x, a))) : k === e.operator && (x = t.operatorDefinition.commutative ? G8(e, t, i, a) : up(e, t.ops, i, a)), x === null && m) {
               if (!s) return null;
               x = lp(e, t, i, a);
             }
-            return x !== null && (i = x), a.recursive && e.ops && (x = Uw(e, t, i, { ...a, acceptVariants: s }) ?? x), x;
+            return x !== null && (i = x), a.recursive && e.ops && (x = U8(e, t, i, { ...a, acceptVariants: s }) ?? x), x;
           }
           return null;
         }
-        function Uw(e, t, i, a) {
+        function U8(e, t, i, a) {
           e.ops;
           let s = null;
           for (let c of e.ops) {
@@ -27010,7 +27010,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           }
           return null;
         }
-        function Gw(e, t, i, a) {
+        function G8(e, t, i, a) {
           e.operator, t.operator;
           let s = O5(t.ops);
           for (let c of s) {
@@ -27062,7 +27062,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           let a = (i == null ? void 0 : i.useVariations) ?? !1, s = { recursive: (i == null ? void 0 : i.recursive) ?? !1, useVariations: a, acceptVariants: a }, c = (i == null ? void 0 : i.substitution) ?? {};
           return oa(e.structural, t.structural, c, s);
         }
-        function Ww(e) {
+        function W8(e) {
           let t = e.engine;
           if (e.operator === "Hold") return;
           let i;
@@ -27099,7 +27099,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
         function G1(e, t, i) {
           return e.generation = t, e.value = i(), e.value;
         }
-        var jw = [5, 5], Pt = class extends Bt {
+        var j8 = [5, 5], Pt = class extends Bt {
           constructor(t, i, a, s) {
             super(t, s == null ? void 0 : s.metadata);
             I(this, "_operator");
@@ -27271,7 +27271,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           get sgn() {
             let t = this.isPure && this._ops.every((i) => i.isConstant) ? void 0 : this.engine._generation;
             return G1(this._sgn, t, () => {
-              if (!(!this.isValid || this.isNumber !== !0)) return Ww(this);
+              if (!(!this.isValid || this.isNumber !== !0)) return W8(this);
             });
           }
           get isNaN() {
@@ -27482,17 +27482,17 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           }
           get type() {
             let t = this.isPure && this._ops.every((i) => i.isConstant) ? void 0 : this.engine._generation;
-            return G1(this._type, t, () => new xe(Yw(this), this.engine._typeResolver)) ?? xe.unknown;
+            return G1(this._type, t, () => new xe(Y8(this), this.engine._typeResolver)) ?? xe.unknown;
           }
           simplify(t) {
             var i;
             return ((i = qs(this, t).at(-1)) == null ? void 0 : i.value) ?? this;
           }
           evaluate(t) {
-            return Jw(this.engine, this._computeValue(t))();
+            return J8(this.engine, this._computeValue(t))();
           }
           evaluateAsync(t) {
-            return Zw(this.engine, this._computeValueAsync(t))();
+            return Z8(this.engine, this._computeValueAsync(t))();
           }
           N() {
             return this.evaluate({ numericApproximation: !0 });
@@ -27583,7 +27583,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
                 }
                 return M.length === 0 ? this.engine.Nothing : M.length === 1 ? M[0] : this.engine._fn("List", M);
               }
-              if (a !== !1 && !s.evaluate && this.isLazyCollection) return Hw(this, s, t);
+              if (a !== !1 && !s.evaluate && this.isLazyCollection) return H8(this, s, t);
               let c = V1(this, (k) => k.evaluate(t)), d = this._localScope !== void 0 || (t == null ? void 0 : t.withArguments);
               if (d && (this.engine._pushEvalContext(this._localScope ?? { parent: (b = this.engine.context) == null ? void 0 : b.lexicalScope, bindings: /* @__PURE__ */ new Map() }), t == null ? void 0 : t.withArguments)) for (let [k, M] of Object.entries(t.withArguments)) this.engine.context.values[k] = M;
               let m = (x = s.evaluate) == null ? void 0 : x.call(s, c, { numericApproximation: i, engine: this.engine, materialization: a });
@@ -27608,14 +27608,14 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
                 }
                 return q.length === 0 ? this.engine.Nothing : q.length === 1 ? q[0] : Promise.all(q).then((P) => this.engine._fn("List", P));
               }
-              let s = await Kw(this, async (C) => await C.evaluateAsync(t)), c = this._localScope !== void 0 || (t == null ? void 0 : t.withArguments);
+              let s = await K8(this, async (C) => await C.evaluateAsync(t)), c = this._localScope !== void 0 || (t == null ? void 0 : t.withArguments);
               if (c && (this.engine._pushEvalContext(this._localScope ?? { parent: (x = this.engine.context) == null ? void 0 : x.lexicalScope, bindings: /* @__PURE__ */ new Map() }), t == null ? void 0 : t.withArguments)) for (let [C, q] of Object.entries(t.withArguments)) this.engine.context.values[C] = q;
               let d = this.engine, m = { numericApproximation: i, engine: d, signal: t == null ? void 0 : t.signal, eager: t == null ? void 0 : t.materialization }, b = ((k = a.evaluateAsync) == null ? void 0 : k.call(a, s, m)) ?? ((M = a.evaluate) == null ? void 0 : M.call(a, s, m));
               return c && this.engine._popEvalContext(), Promise.resolve(b).then((C) => C ?? d.function(this._operator, s));
             };
           }
         };
-        function Yw(e) {
+        function Y8(e) {
           if (!e.isValid) return "error";
           if (e.operator === "Function") {
             let i = e.ops[0].type, a = e.ops.slice(1);
@@ -27632,7 +27632,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           }
           return e.valueDefinition ? un(e.valueDefinition.type.type) ?? "unknown" : "unknown";
         }
-        function Jw(e, t) {
+        function J8(e, t) {
           return () => {
             if (e._deadline === void 0) {
               e._deadline = Date.now() + e.timeLimit;
@@ -27642,7 +27642,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
             return t();
           };
         }
-        function Zw(e, t) {
+        function Z8(e, t) {
           return async () => {
             if (e._deadline === void 0) {
               e._deadline = Date.now() + e.timeLimit;
@@ -27658,11 +27658,11 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           let s = e.ops.map((c) => c.evaluate(i));
           return !a || a.type.isUnknown ? e.engine.function(e.operator, s) : ea(a, s);
         }
-        function Hw(e, t, i) {
+        function H8(e, t, i) {
           var b, x;
           if (!e.isValid || (i == null ? void 0 : i.materialization) === !1) return e;
           let a = (i == null ? void 0 : i.materialization) ?? !1;
-          typeof a == "boolean" && (a = jw);
+          typeof a == "boolean" && (a = j8);
           let s = e.isIndexedCollection, c = e.isFiniteCollection, d = [];
           if (!e.isEmptyCollection) if (!s || !c) {
             let k = typeof a == "number" ? a : a[0], M = e.each();
@@ -27736,13 +27736,13 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
             return this._utf8Buffer;
           }
           get unicodeScalars() {
-            return this._unicodeScalarValues === void 0 && (this._unicodeScalarValues = Qw(this._string)), this._unicodeScalarValues;
+            return this._unicodeScalarValues === void 0 && (this._unicodeScalarValues = Q8(this._string)), this._unicodeScalarValues;
           }
           match(i, a) {
             return io(i) || (i = this.engine.box(i, { canonical: !1 })), oo(i) ? { [so(i)]: this } : i instanceof d4 && this._string === i._string ? {} : null;
           }
         };
-        function Qw(e) {
+        function Q8(e) {
           let t = [];
           for (let i = 0; i < e.length; i++) {
             let a = e.codePointAt(i);
@@ -27926,11 +27926,11 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
               i = [d];
             }
           }
-          return a.canonical === !0 ? Xw(e, t, i, a.metadata, a.scope) : Is(new Pt(e, t, i.map((c) => gr(e, c, { canonical: a.canonical, structural: s, scope: a.scope })), { metadata: a.metadata, canonical: !1, structural: s, scope: a.scope }), a.canonical ?? !1, a.scope);
+          return a.canonical === !0 ? X8(e, t, i, a.metadata, a.scope) : Is(new Pt(e, t, i.map((c) => gr(e, c, { canonical: a.canonical, structural: s, scope: a.scope })), { metadata: a.metadata, canonical: !1, structural: s, scope: a.scope }), a.canonical ?? !1, a.scope);
         }
         function gr(e, t, i) {
           if (t == null) return e.error("missing");
-          if (t instanceof Dt) return $w(e, t);
+          if (t instanceof Dt) return $8(e, t);
           if (t instanceof Bt) return Is(t, (i == null ? void 0 : i.canonical) ?? !0, i == null ? void 0 : i.scope);
           i = i ? { ...i } : {}, "canonical" in i || (i.canonical = !0);
           let a = i.canonical === !0, s = i.structural ?? !1;
@@ -27961,11 +27961,11 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           }
           return e.symbol("Undefined");
         }
-        function Xw(e, t, i, a, s) {
-          let c = _w(e, t, i, a, s);
+        function X8(e, t, i, a, s) {
+          let c = _8(e, t, i, a, s);
           if (c) return c;
           if (t === "List") {
-            let M = i.map((q) => e.box(q, { canonical: !1 })), C = rw("List", M);
+            let M = i.map((q) => e.box(q, { canonical: !1 })), C = r8("List", M);
             return C && C.dtype ? new S1(e, { ops: Or(e, M, s), shape: C.shape, dtype: C.dtype }, { metadata: a }) : new Pt(e, "List", Or(e, M, s), { canonical: !0 });
           }
           if (t === "Dictionary") {
@@ -28006,7 +28006,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           }
           return new Pt(e, t, yd(t, x), { metadata: a, canonical: !0, scope: s });
         }
-        function _w(e, t, i, a, s) {
+        function _8(e, t, i, a, s) {
           let c = [];
           if (t === "Add" || t === "Multiply") c = Ii(e, sa(e, i, s), { flatten: t });
           else if (t === "Negate" || t === "Square" || t === "Sqrt" || t === "Exp") c = Ii(e, sa(e, i, s), 1);
@@ -28016,7 +28016,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           else return null;
           if (!c.every((d) => d.isValid)) return new Pt(e, t, c, { metadata: a, canonical: !0 });
           if (t === "Add") return Pr(e, c);
-          if (t === "Negate") return f8(c[0]);
+          if (t === "Negate") return fw(c[0]);
           if (t === "Multiply") return li(e, c);
           if (t === "Divide") return c.length === 2 ? gn(...c) : c.slice(1).reduce((d, m) => gn(d, m), c[0]);
           if (t === "Exp") return Ha(e.E, c[0]);
@@ -28033,7 +28033,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           }
           return null;
         }
-        function $w(e, t) {
+        function $8(e, t) {
           if (t.isZero) return e.Zero;
           if (t.isOne) return e.One;
           if (t.isNegativeOne) return e.NegativeOne;
@@ -28749,7 +28749,7 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           if (e.operator !== "Arctan2") return;
           let [t, i] = e.ops, a = e.engine;
           return t.isFinite === !1 && i.isFinite === !1 ? { value: a.NaN, because: "arctan2" } : t.is(0) && i.is(0) ? { value: a.Zero, because: "arctan2" } : i.isFinite === !1 ? { value: i.isPositive ? a.Zero : a.Pi, because: "arctan2" } : t.isFinite === !1 ? { value: t.isPositive ? a.Pi.div(2) : a.Pi.div(-2), because: "arctan2" } : t.is(0) ? { value: i.isPositive ? a.Zero : a.Pi, because: "arctan2" } : { value: a.function("Arctan", [t.div(i)]).simplify(), because: "arctan2" };
-        }, "\\arcsinh(x) -> \\ln(x+\\sqrt{x^2+1})", "\\arccosh(x) -> \\ln(x+\\sqrt{x^2-1})", "\\arctanh(x) -> \\frac{1}{2}\\ln(\\frac{1+x}{1-x})", "\\arccoth(x) -> \\frac{1}{2}\\ln(\\frac{x+1}{x-1})", "\\arcsech(x) -> \\ln(\\frac{1+\\sqrt{1-x^2}}{x})", "\\arccsch(x) -> \\ln(\\frac{1}{x} + \\sqrt{\\frac{1}{x^2}+1})", lw];
+        }, "\\arcsinh(x) -> \\ln(x+\\sqrt{x^2+1})", "\\arccosh(x) -> \\ln(x+\\sqrt{x^2-1})", "\\arctanh(x) -> \\frac{1}{2}\\ln(\\frac{1+x}{1-x})", "\\arccoth(x) -> \\frac{1}{2}\\ln(\\frac{x+1}{x-1})", "\\arcsech(x) -> \\ln(\\frac{1+\\sqrt{1-x^2}}{x})", "\\arccsch(x) -> \\ln(\\frac{1}{x} + \\sqrt{\\frac{1}{x^2}+1})", l8];
         function t9(e) {
           let t = e.operator;
           if (!Ga(t) && !eu(t)) return;
@@ -29276,8 +29276,8 @@ Error in definition of "${a}"`, "", JSON.stringify(s, void 0, 4), "", c.message]
           }
           getRuleSet(t) {
             if (t ?? (t = "standard-simplification"), t === "standard-simplification") return this._cache("standard-simplification-rules", () => Cu(this, e9, { canonical: !0 }));
-            if (t === "solve-univariate") return this._cache("univariate-roots-rules", () => Cu(this, qw));
-            if (t === "harmonization") return this._cache("harmonization-rules", () => Cu(this, zw));
+            if (t === "solve-univariate") return this._cache("univariate-roots-rules", () => Cu(this, q8));
+            if (t === "harmonization") return this._cache("harmonization-rules", () => Cu(this, z8));
           }
           _fn(t, i, a) {
             let s = (a == null ? void 0 : a.canonical) ?? !0;
@@ -32685,7 +32685,7 @@ const TC = `
 .mrw-history {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 3px;
 }
 
 .mrw-empty {
@@ -32778,12 +32778,21 @@ const TC = `
   color: var(--mrw-muted);
 }
 
+/* A zona de insercao nao ocupa espaco: fica sobre a divisa entre dois cards. */
 .mrw-insert-zone {
   position: relative;
-  height: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  height: 0;
+  z-index: 2;
+}
+
+/* area de hover um pouco maior que a divisa, sem cobrir os botoes dos cards */
+.mrw-insert-zone::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -5px;
+  bottom: -5px;
 }
 
 .mrw-insert-line {
@@ -32798,15 +32807,24 @@ const TC = `
 }
 
 .mrw-insert-actions {
-  position: relative;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
   z-index: 1;
   display: inline-flex;
+  pointer-events: none;
   align-items: center;
   gap: 6px;
   padding: 0 6px;
   background: var(--mrw-surface);
   opacity: 0;
   transition: opacity 0.12s ease;
+}
+
+.mrw-insert-zone:hover .mrw-insert-actions,
+.mrw-insert-zone:focus-within .mrw-insert-actions {
+  pointer-events: auto;
 }
 
 .mrw-insert-zone:hover .mrw-insert-line,
@@ -32835,18 +32853,68 @@ const TC = `
   background: var(--mrw-accent-soft);
 }
 
+/* Botoes finais: centralizados sobre uma linha tracejada, no mesmo estilo da divisa entre cards, com mais destaque e sempre visiveis */
 .mrw-inline-add-bar {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding-top: 2px;
+  padding: 6px 0 2px;
+}
+
+.mrw-inline-add-bar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% + 2px);
+  border-top: 1px dashed var(--mrw-border-strong);
+  pointer-events: none;
+}
+
+.mrw-inline-add-bar .mrw-btn.mrw-add-math-btn,
+.mrw-inline-add-bar .mrw-btn.mrw-add-note-btn {
+  position: relative;
+  z-index: 1;
+  border-radius: 999px;
+  padding: 3px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.mrw-inline-add-bar .mrw-btn.mrw-add-math-btn {
+  background: var(--mrw-accent-soft);
+  color: var(--mrw-accent);
+  border: 1px solid var(--mrw-accent);
+}
+
+.mrw-inline-add-bar .mrw-btn.mrw-add-note-btn {
+  background: var(--mrw-surface-alt);
+  color: var(--mrw-text);
+  border: 1px solid var(--mrw-border-strong);
+}
+
+.mrw-inline-add-bar .mrw-btn.mrw-add-math-btn:hover:not(:disabled) {
+  background: var(--mrw-accent);
+  color: #fff;
+}
+
+.mrw-inline-add-bar .mrw-btn.mrw-add-note-btn:hover:not(:disabled) {
+  border-color: var(--mrw-accent);
+  color: var(--mrw-accent);
+  background: var(--mrw-accent-soft);
 }
 
 @media (hover: none) {
   .mrw-insert-line,
   .mrw-insert-actions {
     opacity: 1;
+  }
+  .mrw-insert-actions {
+    pointer-events: auto;
   }
 }
 

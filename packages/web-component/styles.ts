@@ -210,7 +210,7 @@ export const WORKSPACE_STYLES = `
 .mrw-history {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 3px;
 }
 
 .mrw-empty {
@@ -303,12 +303,21 @@ export const WORKSPACE_STYLES = `
   color: var(--mrw-muted);
 }
 
+/* A zona de insercao nao ocupa espaco: fica sobre a divisa entre dois cards. */
 .mrw-insert-zone {
   position: relative;
-  height: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  height: 0;
+  z-index: 2;
+}
+
+/* area de hover um pouco maior que a divisa, sem cobrir os botoes dos cards */
+.mrw-insert-zone::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -5px;
+  bottom: -5px;
 }
 
 .mrw-insert-line {
@@ -323,15 +332,24 @@ export const WORKSPACE_STYLES = `
 }
 
 .mrw-insert-actions {
-  position: relative;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
   z-index: 1;
   display: inline-flex;
+  pointer-events: none;
   align-items: center;
   gap: 6px;
   padding: 0 6px;
   background: var(--mrw-surface);
   opacity: 0;
   transition: opacity 0.12s ease;
+}
+
+.mrw-insert-zone:hover .mrw-insert-actions,
+.mrw-insert-zone:focus-within .mrw-insert-actions {
+  pointer-events: auto;
 }
 
 .mrw-insert-zone:hover .mrw-insert-line,
@@ -360,18 +378,68 @@ export const WORKSPACE_STYLES = `
   background: var(--mrw-accent-soft);
 }
 
+/* Botoes finais: centralizados sobre uma linha tracejada, no mesmo estilo da divisa entre cards, com mais destaque e sempre visiveis */
 .mrw-inline-add-bar {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding-top: 2px;
+  padding: 6px 0 2px;
+}
+
+.mrw-inline-add-bar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% + 2px);
+  border-top: 1px dashed var(--mrw-border-strong);
+  pointer-events: none;
+}
+
+.mrw-inline-add-bar .mrw-btn.mrw-add-math-btn,
+.mrw-inline-add-bar .mrw-btn.mrw-add-note-btn {
+  position: relative;
+  z-index: 1;
+  border-radius: 999px;
+  padding: 3px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.mrw-inline-add-bar .mrw-btn.mrw-add-math-btn {
+  background: var(--mrw-accent-soft);
+  color: var(--mrw-accent);
+  border: 1px solid var(--mrw-accent);
+}
+
+.mrw-inline-add-bar .mrw-btn.mrw-add-note-btn {
+  background: var(--mrw-surface-alt);
+  color: var(--mrw-text);
+  border: 1px solid var(--mrw-border-strong);
+}
+
+.mrw-inline-add-bar .mrw-btn.mrw-add-math-btn:hover:not(:disabled) {
+  background: var(--mrw-accent);
+  color: #fff;
+}
+
+.mrw-inline-add-bar .mrw-btn.mrw-add-note-btn:hover:not(:disabled) {
+  border-color: var(--mrw-accent);
+  color: var(--mrw-accent);
+  background: var(--mrw-accent-soft);
 }
 
 @media (hover: none) {
   .mrw-insert-line,
   .mrw-insert-actions {
     opacity: 1;
+  }
+  .mrw-insert-actions {
+    pointer-events: auto;
   }
 }
 
